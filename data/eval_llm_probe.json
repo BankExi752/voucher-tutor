@@ -1,0 +1,31 @@
+{
+  "dataset": "VoucherTutor LLM 增益探针集（规则覆盖盲区）",
+  "version": "1.0",
+  "annotation": "用途：展示『确定性规则覆盖不到时，升级到真实大模型能补上什么』。8 条均为日常高频但要素用词不在规则触发词表内的支出；金标准按《企业会计准则》科目对应经济内容判定（如体检/工装→职工福利费、专业服务→咨询费、场地租赁→租赁费）。本集为构造样例，仅用于能力边界说明，不计入 240 条主评测集，不参与对外指标口径。单人标注、未做双人复核，如实声明。",
+  "cases": [
+    { "id": "P01", "amount": 6000, "subject": "", "scene": "expense",
+      "summary": "员工年度体检服务费", "expected_subject": "管理费用-职工福利费",
+      "why": "职工体检属职工福利性质支出，非办公费、非差旅费" },
+    { "id": "P02", "amount": 12000, "subject": "", "scene": "expense",
+      "summary": "律师年度法律顾问服务费", "expected_subject": "管理费用-咨询费",
+      "why": "专业法律服务对应咨询费" },
+    { "id": "P03", "amount": 480, "subject": "", "scene": "expense",
+      "summary": "快递月度寄件费结算", "expected_subject": "管理费用-办公费",
+      "why": "日常寄件属办公杂费" },
+    { "id": "P04", "amount": 3000, "subject": "", "scene": "expense",
+      "summary": "内部培训场地租赁费", "expected_subject": "管理费用-培训费",
+      "why": "培训相关支出（含场地）归集培训费" },
+    { "id": "P05", "amount": 5000, "subject": "", "scene": "expense",
+      "summary": "员工工装制作费用", "expected_subject": "管理费用-职工福利费",
+      "why": "工装属职工福利支出" },
+    { "id": "P06", "amount": 8000, "subject": "", "scene": "expense",
+      "summary": "车辆租赁月度租金", "expected_subject": "管理费用-租赁费",
+      "why": "租赁类支出归集租赁费" },
+    { "id": "P07", "amount": 20000, "subject": "", "scene": "expense",
+      "summary": "咨询公司项目管理顾问服务费", "expected_subject": "管理费用-咨询费",
+      "why": "外部管理顾问服务对应咨询费" },
+    { "id": "P08", "amount": 15000, "subject": "", "scene": "expense",
+      "summary": "办公场所房屋租金", "expected_subject": "管理费用-租赁费",
+      "why": "办公场地租金属租赁费，不得计入办公费" }
+  ]
+}

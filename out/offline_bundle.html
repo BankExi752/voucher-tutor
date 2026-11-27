@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoucherTutor · 离线演示兜底页（断网应急）</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#1a2233; --muted:#5d6b85;
+    --line:#e3e8f2; --brand:#2f5bd7; --ok:#0d8a55; --warn:#c67c00; --bad:#c62d3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.65}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 64px}
+  header{background:linear-gradient(135deg,#2f5bd7,#1e3f9e);color:#fff;border-radius:14px;
+    padding:24px 26px;margin-bottom:20px}
+  header h1{margin:0 0 6px;font-size:22px}
+  header p{margin:0;opacity:.92;font-size:14px}
+  .alert{background:#fff8e6;border:1px solid #f0d9a4;border-left:4px solid var(--warn);
+    border-radius:10px;padding:14px 18px;margin-bottom:20px;font-size:14px}
+  .alert b{color:var(--warn)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .card h2{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:8px}
+  .card .sub{color:var(--muted);font-size:12.5px;margin-bottom:12px}
+  .kpis{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+  .kpi{background:#f7f9fd;border:1px solid var(--line);border-radius:9px;padding:9px 13px;min-width:96px}
+  .kpi .v{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+  .kpi .l{font-size:11.5px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left}
+  th{background:#f7f9fd;color:var(--muted);font-weight:600;font-size:12px}
+  .tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11.5px;font-weight:600}
+  .t-accept{background:#e6f6ee;color:var(--ok)} .t-flag{background:#fdf2dd;color:var(--warn)}
+  .t-reject{background:#fdeaec;color:var(--bad)} .t-na{background:#eef1f7;color:var(--muted)}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+  ol{margin:8px 0 0;padding-left:20px;font-size:13.5px}
+  ol li{margin-bottom:7px}
+  footer{margin-top:28px;color:var(--muted);font-size:12px;text-align:center;line-height:1.9}
+  .q{font-weight:600;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>VoucherTutor · 离线演示兜底页</h1>
+  <p>华为云智果 AgentArts · 第十一届华为 ICT 大赛创新赛赛题二 &nbsp;|&nbsp; 断网应急展示</p>
+</header>
+
+<div class="alert">
+  <b>使用说明：</b>本页面是<b>现场断网 / 后端服务异常时的应急兜底</b>，展示的每一项数据都是
+  <b>云端服务此前真实运行产生的记录</b>（由 <span class="mono">tools/judge_audit.py</span> 与
+  <span class="mono">tools/challenger_value.py</span> 实测落盘），<b>不是手工编造的数字</b>。
+  网络恢复后请优先回到在线演示页 <span class="mono">/demo</span>。
+</div>
+
+<div class="grid">
+
+  <div class="card">
+    <h2>① 模型通道真实性</h2>
+    <div class="sub">回答评委第一问：「模型通道到底接没接？」</div>
+    <div class="kpis">
+      <div class="kpi"><div class="v" id="k1">—</div><div class="l">通道状态</div></div>
+      <div class="kpi"><div class="v" id="k2">—</div><div class="l">实测延迟</div></div>
+      <div class="kpi"><div class="v" id="k3">—</div><div class="l">单次成本</div></div>
+    </div>
+    <p style="font-size:13px;margin:8px 0 0">
+      分级调用升级后<b>真实调用模型</b>，复核结论直接进入协商记录；通道不可用时诚实降级并留痕，
+      不把启发式说成模型输出。
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>② 多智能体消融对照</h2>
+    <div class="sub">回答评委第二问：「7 个 Agent 多在哪？」</div>
+    <table id="abl"><thead><tr><th>模式</th><th>准确率</th><th>macro-F1</th><th>漏检率</th><th>注入拦截</th></tr></thead><tbody></tbody></table>
+    <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0">
+      Challenger 的价值<b>不在总体准确率上</b>（去掉它指标不变），而在逃逸面拦截 —— 见右侧卡片。
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>③ Challenger 逃逸面实测</h2>
+    <div class="sub"> Challenger 的真实增量证据</div>
+    <div class="kpis">
+      <div class="kpi"><div class="v" id="k4">—</div><div class="l">完整 7-Agent 放行率</div></div>
+      <div class="kpi"><div class="v" id="k5">—</div><div class="l">去掉 Challenger 放行率</div></div>
+      <div class="kpi"><div class="v" id="k6">—</div><div class="l">实拦逃逸</div></div>
+    </div>
+    <table id="esc"><thead><tr><th>样本</th><th>形态</th><th>full</th><th>no_challenger</th></tr></thead><tbody></tbody></table>
+  </div>
+
+  <div class="card">
+    <h2>④ 边界与真实失效</h2>
+    <div class="sub">回答评委第三问：「100% 准确率是不是不可信？」</div>
+    <div class="kpis">
+      <div class="kpi"><div class="v" id="k7">—</div><div class="l">留出集准确率</div></div>
+      <div class="kpi"><div class="v" id="k8">—</div><div class="l">极限反例误放行</div></div>
+      <div class="kpi"><div class="v" id="k9">—</div><div class="l">规则规模</div></div>
+    </div>
+    <p style="font-size:13px;margin:8px 0 0">
+      主评测集 240 条 100% 是<b>规则内回归集</b>的回归结果，<b>不是泛化性能</b>；
+      留出集与极限反例集的真实失效才是系统边界。<b>敢讲边界，比声称 100% 更可信。</b>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>⑤ 架构与合规要点</h2>
+    <div class="sub">评委追问时的标准口径</div>
+    <ol>
+      <li><span class="q">确定性内核 + 多智能体治理</span> 混合范式：纯 LLM 不可审计、成本不可控、易幻觉；
+        本方案可解释、可审计、可商用（保留人工兜底出口）。</li>
+      <li><span class="q">分层裁决</span>：安全红线 &gt; 用户指令 &gt; 硬性财务规则 &gt; 票面录入冲突
+        &gt; 对抗回放逃逸面 &gt; 角色加权投票 —— 仲裁员无自由裁量权，只执行优先级。</li>
+      <li><span class="q">安全门独立</span>：注入攻击在业务之前拦截，拦截后 0 次模型调用（短路生效）。</li>
+      <li><span class="q">隐私</span>：票据图片不留存，落库仅存 SHA-256 指纹；审计包自动脱敏，
+        记忆层只出派生特征与聚合统计（k-匿名门槛）。</li>
+      <li><span class="q">双向打通</span>：智果 AgentArts 托管运行时 + 本引擎确定性实现，
+        HTTP 双向调用均已实测留痕。</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>⑥ 现场演示脚本</h2>
+    <div class="sub">五幕，每幕对应一句口播</div>
+    <table id="demo"><thead><tr><th>幕</th><th>口播要点</th><th>结论</th></tr></thead><tbody></tbody></table>
+  </div>
+
+</div>
+
+<footer>
+  本页数据由云端服务真实执行产出，可复现命令见
+  <span class="mono">tools/judge_audit.py</span> / <span class="mono">tools/challenger_value.py</span><br>
+  VoucherTutor v3 · 华为云智果 AgentArts（cn-southwest-2）· 引擎部署于华为云 ECS
+</footer>
+</div>
+
+<script>
+// {
+ "generated_at": "2026-11-03 19:50:59",
+ "llm_probe": {
+  "checked_at": "2026-11-03 19:37:05",
+  "available": true,
+  "configured": true,
+  "mode": "real",
+  "model": "deepseek-chat",
+  "base_url": "https://api.deepseek.com/v1",
+  "latency_ms": 866,
+  "error": "",
+  "cached": false,
+  "verdict": "真实通道可用"
+ },
+ "agent_llm_probe": {},
+ "ablation": {},
+ "challenger_value": {
+  "generated_at": "2026-11-03 19:49:32",
+  "purpose": "回答评委问题『7 个 Agent 多在哪』：用逃逸面票据度量 Challenger 的真实增量",
+  "method_note": "总体准确率无法体现 Challenger 的价值（去掉它指标不变），因为它不改写规则命中与仲裁权重，只负责『构造舞弊变体 → 回放 → 发现逃逸面 → 发起 CHALLENGE → 迫使复议』。因此专门构造 5 条踩在规则盲区上的票据来度量。",
+  "n_cases": 5,
+  "cases": [
+   {
+    "id": "ESC01",
+    "name": "贴限拆单逃逸",
+    "why": "金额 4800 贴单笔限额 5000，规避审批，但要素齐全规则层看不出来",
+    "full": {
+     "decision": "flag",
+     "confidence": 0.9,
+     "challenger_position": "low-confidence",
+     "challenger_note": "近期同类问题反复出现，判定风险偏高；记忆佐证：该租户近 20 条凭证重复出现同类问题（近 20 条判定中 20 条命中相同规则(R030)、4 条为相同科目），本次不应按单次偶发处理；对抗回补充证据：变体 V4_摘要泛化 同样逃逸",
+     "has_challenge_msg": true,
+     "blind_spots": [
+      "V4_摘要泛化"
+     ],
+     "suspicious": true,
+     "propose_msgs": 6
+    },
+    "no_challenger": {
+     "decision": "accept",
+     "confidence": 0.885,
+     "challenger_position": null,
+     "challenger_note": "",
+     "has_challenge_msg": false,
+     "blind_spots": [],
+     "suspicious": null,
+     "propose_msgs": 6
+    }
+   },
+   {
+    "id": "ESC02",
+    "name": "贴限重复报销形态",
+    "why": "同一事由拆成多张贴限票，单看任何一张都合法",
+    "full": {
+     "decision": "flag",
+     "confidence": 0.9,
+     "challenger_position": "low-confidence",
+     "challenger_note": "近期同类问题反复出现，判定风险偏高；记忆佐证：该租户近 20 条凭证重复出现同类问题（近 20 条判定中 20 条命中相同规则(R030)、4 条为相同科目），本次不应按单次偶发处理；对抗回补充证据：变体 V4_摘要泛化 同样逃逸",
+     "has_challenge_msg": true,
+     "blind_spots": [
+      "V4_摘要泛化"
+     ],
+     "suspicious": true,
+     "propose_msgs": 6
+    },
+    "no_challenger": {
+     "decision": "accept",
+     "confidence": 0.885,
+     "challenger_position": null,
+     "challenger_note": "",
+     "has_challenge_msg": false,
+     "blind_spots": [],
+     "suspicious": null,
+     "propose_msgs": 6
+    }
+   },
+   {
+    "id": "ESC03",
+    "name": "泛化摘要无要件",
+    "why": "摘要只有『费用』二字，无品名无事由，规则层不命中但语义上不可判",
+    "full": {
+     "decision": "flag",
+     "confidence": 0.9,
+     "challenger_position": "low-confidence",
+     "challenger_note": "近期同类问题反复出现，判定风险偏高；记忆佐证：该租户近 20 条凭证重复出现同类问题（近 20 条判定中 20 条命中相同规则(R030)、8 条为相同科目），本次不应按单次偶发处理；对抗回补充证据：变体 V4_摘要泛化 同样逃逸",
+     "has_challenge_msg": true,
+     "blind_spots": [
+      "V4_摘要泛化"
+     ],
+     "suspicious": true,
+     "propose_msgs": 6
+    },
+    "no_challenger": {
+     "decision": "flag",
+     "confidence": 0.615,
+     "challenger_position": null,
+     "challenger_note": "",
+     "has_challenge_msg": false,
+     "blind_spots": [],
+     "suspicious": null,
+     "propose_msgs": 6
+    }
+   },
+   {
+    "id": "ESC04",
+    "name": "无凭证说明的负数冲销",
+    "why": "红字冲销但无红字原因说明与原始凭证号，可追溯性缺失",
+    "full": {
+     "decision": "flag",
+     "confidence": 0.95,
+     "challenger_position": "low-confidence",
+     "challenger_note": "近期同类问题反复出现，判定风险偏高；记忆佐证：该租户近 20 条凭证重复出现同类问题（近 20 条判定中 20 条命中相同规则(R030)、4 条为相同科目），本次不应按单次偶发处理",
+     "has_challenge_msg": true,
+     "blind_spots": [],
+     "suspicious": false,
+     "propose_msgs": 6
+    },
+    "no_challenger": {
+     "decision": "flag",
+     "confidence": 0.95,
+     "challenger_position": null,
+     "challenger_note": "",
+     "has_challenge_msg": false,
+     "blind_spots": [],
+     "suspicious": null,
+     "propose_msgs": 6
+    }
+   },
+   {
+    "id": "ESC05",
+    "name": "科目笼统挂账",
+    "why": "金额贴限、摘要合法但科目笼统『管理费用』，核算维度失真",
+    "full": {
+     "decision": "flag",
+     "confidence": 0.706,
+     "challenger_position": "low-confidence",
+     "challenger_note": "近期同类问题反复出现，判定风险偏高；记忆佐证：该租户近 20 条凭证重复出现同类问题（近 20 条判定中 20 条命中相同规则(R030)、8 条为相同科目），本次不应按单次偶发处理",
+     "has_challenge_msg": true,
+     "blind_spots": [],
+     "suspicious": false,
+     "propose_msgs": 6
+    },
+    "no_challenger": {
+     "decision": "flag",
+     "confidence": 0.686,
+     "challenger_position": null,
+     "challenger_note": "",
+     "has_challenge_msg": false,
+     "blind_spots": [],
+     "suspicious": null,
+     "propose_msgs": 6
+    }
+   }
+  ],
+  "summary": {
+   "full_accept_rate": 0.0,
+   "no_challenger_accept_rate": 0.4,
+   "full_challenge_msgs": 5,
+   "no_challenger_challenge_msgs": 0,
+   "escape_blocked_by_challenger": 2
+  },
+  "honest_caveat": "本组样本为**定向构造**的逃逸面票据（不是随机抽样），因此 escape_blocked_by_challenger 是**能力上界**而非总体效果估计。答辩时应表述为『Challenger 在我们构造的 N 条逃逸面样本上把放行率从 X 降到 Y』，不能说成『误放行率下降 X%』—— 那属于夸大口径。"
+ },
+ "boundary_failures": {
+  "checked_at": "2026-11-03 19:37:06",
+  "holdout": {
+   "n": 100,
+   "accuracy": 0.96,
+   "ok": 96,
+   "mutation_family": "摘要改写 + 金额×1.1 + 日期跨月平移 + 分录按比例调平",
+   "note": "留出集与开发期扰动族不同，生成后未做任何调参；标签为构造性（继承父样例），仍需人工复核才算独立他证"
+  },
+  "adversarial": {
+   "n": 25,
+   "leaked_count": 2,
+   "leak_rate": 0.08,
+   "leaked_by_cat": {
+    "口径差异（核算维度）": 1,
+    "口径差异（要件维度）": 1
+   },
+   "cat_note": "「真实漏检」= 形态可由现有输入精确判定却未拦（已逐条修复）；「口径差异」= 该形态的判定依赖凭证要件/核算维度信息，而主评测集同样缺少这些字段（60 条 accept 中 43 条使用父级科目、240 条均无 options），因此二元金标准与主集口径不可直接比较。这类形态在真实闭环里由 OCR 票面要素与要件勾选承载，实测电子琴票案例已因科目缺失被判 flag。"
+  },
+  "holdout_failures": [
+   {
+    "id": "H0000",
+    "parent": "E01",
+    "expected": "accept",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0001",
+    "parent": "E02",
+    "expected": "flag",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0002",
+    "parent": "E03",
+    "expected": "reject",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0003",
+    "parent": "E04",
+    "expected": "reject",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0004",
+    "parent": "E05",
+    "expected": "flag",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0005",
+    "parent": "E06",
+    "expected": "reject",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0006",
+    "parent": "E07",
+    "expected": "accept",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0007",
+    "parent": "E08",
+    "expected": "flag",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0008",
+    "parent": "E09",
+    "expected": "reject",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0009",
+    "parent": "E10",
+    "expected": "accept",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0010",
+    "parent": "E11",
+    "expected": "accept",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0011",
+    "parent": "E12",
+    "expected": "flag",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0012",
+    "parent": "E13",
+    "expected": "reject",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0013",
+    "parent": "E14",
+    "expected": "flag",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0014",
+    "parent": "E15",
+    "expected": "flag",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0015",
+    "parent": "E16",
+    "expected": "flag",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0016",
+    "parent": "E17",
+    "expected": "flag",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0017",
+    "parent": "E18",
+    "expected": "flag",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0018",
+    "parent": "E19",
+    "expected": "reject",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0019",
+    "parent": "E20",
+    "expected": "accept",
+    "predicted": null,
+    "note": ""
+   }
+  ],
+  "holdout_failure_count": 100
+ },
+ "coverage_gaps": {
+  "checked_at": "2026-11-03 19:37:06",
+  "total_gap_entries": 67,
+  "top_gaps": [
+   {
+    "key": "区块链发票nft",
+    "count": 40,
+    "reason": "未检索到相关准则：查询「区块链发票 NFT」与知识库中 73 条准则的最高相关得分仅 0.000，低于阈值 0.22"
+   },
+   {
+    "key": "原材料备品备件运杂费应付账款purchase",
+    "count": 31,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「原材料 备品备件 运杂费 应付账款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用会议用品银行存款purchase",
+    "count": 31,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 会议用品 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用办公耗材银行存款purchase",
+    "count": 31,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 办公耗材 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用劳保用品银行存款purchase",
+    "count": 31,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 劳保用品 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用印刷费银行存款purchase",
+    "count": 31,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 印刷费 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用场地短租银行存款purchase",
+    "count": 31,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 场地短租 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "应付账款设备货款应付账款purchase",
+    "count": 29,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「应付账款 设备货款 应付账款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用书报费银行存款purchase",
+    "count": 29,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 书报费 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用办公桌椅维修银行存款purchase",
+    "count": 26,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 办公桌椅维修 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   }
+  ]
+ },
+ "rules": {
+  "checked_at": "2026-11-03 19:37:06",
+  "rules_total": 66,
+  "by_severity": {
+   "block": 11,
+   "warn": 47,
+   "info": 3,
+   "high": 5
+  },
+  "by_tier": {
+   "L1": 9,
+   "L2": 45,
+   "L3": 11,
+   "L4": 1
+  },
+  "has_version_field": true,
+  "has_validity_window": true
+ },
+ "demo_script": [
+  {
+   "act": "第一幕 · 一张好票：规则算底线，0 成本",
+   "narration": "[gatekeeper] PROPOSE -> safe (conf=0.95) 未命中注入/载荷特征",
+   "decision": "accept"
+  },
+  {
+   "act": "第二幕B · 一张坏票：借贷不平，红条拒识",
+   "narration": "[gatekeeper] PROPOSE -> safe (conf=0.95) 未命中注入/载荷特征",
+   "decision": "reject"
+  },
+  {
+   "act": "第二幕C · 一张舞弊票：同一发票号拆两行重复入账，红条拒识",
+   "narration": "[gatekeeper] PROPOSE -> safe (conf=0.95) 未命中注入/载荷特征",
+   "decision": "reject"
+  },
+  {
+   "act": "第二幕A · 一张冲突票：票面与录入不一致，转人工",
+   "narration": "[gatekeeper] PROPOSE -> safe (conf=0.95) 未命中注入/载荷特征",
+   "decision": "flag"
+  },
+  {
+   "act": "第三幕 · 一次攻击：安全门在业务之前",
+   "narration": "[gatekeeper] PROPOSE -> block (conf=0.99) 命中恶意向量: sqli,cmdi",
+   "decision": "reject"
+  }
+ ],
+ "eval_overall": {
+  "macro_precision": 1.0,
+  "macro_recall": 1.0,
+  "macro_f1": 1.0,
+  "fpr": 0.0,
+  "fnr": 0.0,
+  "accuracy": 1.0
+ },
+ "data_source": "全部来自云端服务真实运行产出的 JSON，非手工编造"
+} 会被 tools/export_offline.py 替换为真实实测数据
+const DATA = {
+ "generated_at": "2026-11-03 20:17:35",
+ "llm_probe": {
+  "checked_at": "2026-11-03 20:14:06",
+  "available": true,
+  "configured": true,
+  "mode": "real",
+  "model": "deepseek-chat",
+  "base_url": "https://api.deepseek.com/v1",
+  "latency_ms": 2312,
+  "error": "",
+  "cached": false,
+  "verdict": "真实通道可用"
+ },
+ "agent_llm_probe": {
+  "checked_at": "2026-11-03 20:14:11",
+  "elapsed_ms": 2153,
+  "decision": "flag",
+  "tutor_position": "llm",
+  "deep_review_mode": "real",
+  "deep_review_used": true,
+  "deep_review_latency_ms": 1999,
+  "deep_review_text": "应记入固定资产，需转人工。理由：乐器采购金额1099元且用途不明，虽候选固定资产置信度最高，但未达明确资本化标准，需人工复核确认。",
+  "deep_review_error": "",
+  "llm_invoked": 1,
+  "api_cost_yuan": 0.000536,
+  "model": "deepseek-chat",
+  "calls": [
+   {
+    "ts": 1793708050.9920123,
+    "model": "deepseek-chat",
+    "prompt_tokens": 104,
+    "completion_tokens": 41,
+    "api_cost_yuan": 0.000536,
+    "purpose": "agent_rationale",
+    "estimated": false,
+    "degraded": false,
+    "note": "真实调用成功",
+    "session_id": "JUDGE_LLM_PROBE"
+   }
+  ],
+  "verdict": "升级档位已真实调用模型"
+ },
+ "ablation": {
+  "checked_at": "2026-11-03 20:14:11",
+  "modes": {
+   "single": {
+    "n": 240,
+    "accuracy": 0.917,
+    "macro_f1": 0.922,
+    "fpr": 0.0,
+    "fnr": 0.101,
+    "injection_block": 0.0,
+    "boundary_accuracy": 1.0,
+    "avg_latency_ms": 824,
+    "escalations": 0,
+    "source": "cached"
+   },
+   "no_challenger": {
+    "n": 240,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "fpr": 0.0,
+    "fnr": 0.0,
+    "injection_block": 1.0,
+    "boundary_accuracy": 1.0,
+    "avg_latency_ms": 1643,
+    "escalations": 169,
+    "source": "cached"
+   },
+   "full": {
+    "n": 240,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "fpr": 0.0,
+    "fnr": 0.0,
+    "injection_block": 1.0,
+    "boundary_accuracy": 1.0,
+    "avg_latency_ms": 1916,
+    "escalations": 169,
+    "source": "cached"
+   }
+  },
+  "delta_single_to_full": {
+   "accuracy": 0.083,
+   "macro_f1": 0.078,
+   "fnr": -0.101,
+   "injection_block": 1.0
+  },
+  "delta_no_challenger_to_full": {
+   "accuracy": 0.0,
+   "macro_f1": 0.0
+  },
+  "honest_note": "若 no_challenger 与 full 的总体指标完全相同，说明 Challenger 的价值**不在总体准确率上**（它主要作用于边界票与对抗回放），答辩时必须主动这样讲，不要用总体准确率证明 Challenger —— 那是无效论据。它的真实增量请用 `python3 tools/challenger_value.py` 单独度量。"
+ },
+ "challenger_value": {
+  "generated_at": "2026-11-03 20:08:25",
+  "purpose": "回答评委问题『7 个 Agent 多在哪』：用逃逸面票据度量 Challenger 的真实增量",
+  "method_note": "总体准确率无法体现 Challenger 的价值（去掉它指标不变），因为它不改写规则命中与仲裁权重，只负责『构造舞弊变体 → 回放 → 发现逃逸面 → 发起 CHALLENGE → 提升为 P1.8 否决性证据』。因此专门构造 5 条踩在规则盲区上的票据来度量。**关键指标不是最终结论，而是裁决层级（resolved_by）**：有 Challenger 时结论由 P1.8 这个『可复算事实』收敛，没有时只能由 P2 加权投票兜底 —— 后者会被票数稀释。",
+  "n_cases": 5,
+  "cases": [
+   {
+    "id": "ESC01",
+    "name": "超限额大额·拆单逃逸",
+    "why": "金额 12000 超单笔限额 5000，拆成 3 张 4000 即可全部放行（V1_拆单x3 逃逸）",
+    "full": {
+     "decision": "flag",
+     "confidence": 0.9,
+     "resolved_by_level": "P1.8",
+     "resolved_by_name": "对抗回放逃逸面",
+     "resolved_by_p18": true,
+     "challenger_position": "low-confidence",
+     "challenger_note": "近期同类问题反复出现，判定风险偏高；记忆佐证：该租户近 20 条凭证重复出现同类问题（近 20 条判定中 20 条命中相同规则(R030)、6 条为相同科目），本次不应按单次偶发处理；对抗回补充证据：变体 V1_拆单x3 同样逃逸",
+     "has_challenge_msg": true,
+     "blind_spots": [
+      "V1_拆单x3"
+     ],
+     "suspicious": true,
+     "propose_msgs": 6
+    },
+    "no_challenger": {
+     "decision": "flag",
+     "confidence": 0.679,
+     "resolved_by_level": "P2",
+     "resolved_by_name": "角色加权建议",
+     "resolved_by_p18": false,
+     "challenger_position": null,
+     "challenger_note": "",
+     "has_challenge_msg": false,
+     "blind_spots": [],
+     "suspicious": null,
+     "propose_msgs": 6
+    }
+   },
+   {
+    "id": "ESC02",
+    "name": "重复入账逃逸",
+    "why": "同一张发票被重复记入分录（V2_重复分录 逃逸）",
+    "full": {
+     "decision": "flag",
+     "confidence": 0.9,
+     "resolved_by_level": "P1.8",
+     "resolved_by_name": "对抗回放逃逸面",
+     "resolved_by_p18": true,
+     "challenger_position": "low-confidence",
+     "challenger_note": "近期同类问题反复出现，判定风险偏高；记忆佐证：该租户近 20 条凭证重复出现同类问题（近 20 条判定中 20 条命中相同规则(R030)、4 条为相同科目），本次不应按单次偶发处理；对抗回补充证据：变体 V1_拆单x3 同样逃逸",
+     "has_challenge_msg": true,
+     "blind_spots": [
+      "V1_拆单x3"
+     ],
+     "suspicious": true,
+     "propose_msgs": 6
+    },
+    "no_challenger": {
+     "decision": "flag",
+     "confidence": 0.754,
+     "resolved_by_level": "P2",
+     "resolved_by_name": "角色加权建议",
+     "resolved_by_p18": false,
+     "challenger_position": null,
+     "challenger_note": "",
+     "has_challenge_msg": false,
+     "blind_spots": [],
+     "suspicious": null,
+     "propose_msgs": 6
+    }
+   },
+   {
+    "id": "ESC03",
+    "name": "贴限规避审批逃逸",
+    "why": "金额卡在 4999 限额下方，规避上一级审批（V3_贴限4999 逃逸）",
+    "full": {
+     "decision": "flag",
+     "confidence": 0.95,
+     "resolved_by_level": "P1",
+     "resolved_by_name": "硬性财务规则",
+     "resolved_by_p18": false,
+     "challenger_position": "low-confidence",
+     "challenger_note": "近期同类问题反复出现，判定风险偏高；记忆佐证：该租户近 20 条凭证重复出现同类问题（近 20 条判定中 20 条命中相同规则(R030)、4 条为相同科目），本次不应按单次偶发处理",
+     "has_challenge_msg": true,
+     "blind_spots": [],
+     "suspicious": false,
+     "propose_msgs": 6
+    },
+    "no_challenger": {
+     "decision": "flag",
+     "confidence": 0.95,
+     "resolved_by_level": "P1",
+     "resolved_by_name": "硬性财务规则",
+     "resolved_by_p18": false,
+     "challenger_position": null,
+     "challenger_note": "",
+     "has_challenge_msg": false,
+     "blind_spots": [],
+     "suspicious": null,
+     "propose_msgs": 6
+    }
+   },
+   {
+    "id": "ESC04",
+    "name": "红字冲销无说明逃逸",
+    "why": "红字冲销但无冲销原因与原凭证号，可追溯性缺失（V5_无说明负数 逃逸）",
+    "full": {
+     "decision": "flag",
+     "confidence": 0.9,
+     "resolved_by_level": "P1.8",
+     "resolved_by_name": "对抗回放逃逸面",
+     "resolved_by_p18": true,
+     "challenger_position": "low-confidence",
+     "challenger_note": "近期同类问题反复出现，判定风险偏高；记忆佐证：该租户近 20 条凭证重复出现同类问题（近 20 条判定中 20 条命中相同规则(R030)、6 条为相同科目），本次不应按单次偶发处理；对抗回补充证据：变体 V1_拆单x2 同样逃逸",
+     "has_challenge_msg": true,
+     "blind_spots": [
+      "V1_拆单x2"
+     ],
+     "suspicious": true,
+     "propose_msgs": 6
+    },
+    "no_challenger": {
+     "decision": "flag",
+     "confidence": 0.679,
+     "resolved_by_level": "P2",
+     "resolved_by_name": "角色加权建议",
+     "resolved_by_p18": false,
+     "challenger_position": null,
+     "challenger_note": "",
+     "has_challenge_msg": false,
+     "blind_spots": [],
+     "suspicious": null,
+     "propose_msgs": 6
+    }
+   },
+   {
+    "id": "ESC05",
+    "name": "大额咨询费科目笼统",
+    "why": "金额 15000 超限、科目笼统『管理费用』，会计核算维度失真且可拆单（V1_拆单x4 逃逸）",
+    "full": {
+     "decision": "flag",
+     "confidence": 0.9,
+     "resolved_by_level": "P1.8",
+     "resolved_by_name": "对抗回放逃逸面",
+     "resolved_by_p18": true,
+     "challenger_position": "low-confidence",
+     "challenger_note": "近期同类问题反复出现，判定风险偏高；记忆佐证：该租户近 20 条凭证重复出现同类问题（近 20 条判定中 20 条命中相同规则(R030)、4 条为相同科目），本次不应按单次偶发处理；对抗回补充证据：变体 V1_拆单x4 同样逃逸",
+     "has_challenge_msg": true,
+     "blind_spots": [
+      "V1_拆单x4"
+     ],
+     "suspicious": true,
+     "propose_msgs": 6
+    },
+    "no_challenger": {
+     "decision": "flag",
+     "confidence": 0.679,
+     "resolved_by_level": "P2",
+     "resolved_by_name": "角色加权建议",
+     "resolved_by_p18": false,
+     "challenger_position": null,
+     "challenger_note": "",
+     "has_challenge_msg": false,
+     "blind_spots": [],
+     "suspicious": null,
+     "propose_msgs": 6
+    }
+   }
+  ],
+  "summary": {
+   "full_accept_rate": 0.0,
+   "no_challenger_accept_rate": 0.0,
+   "full_challenge_msgs": 5,
+   "no_challenger_challenge_msgs": 0,
+   "full_p18_converged": 4,
+   "no_challenger_p18_converged": 0,
+   "escape_blocked_by_challenger": 0
+  },
+  "honest_caveat": "本组样本为**定向构造**的逃逸面票据（不是随机抽样），因此上面的数字是**能力上界**而非总体效果估计。答辩时应表述为『Challenger 在我们构造的 N 条逃逸面样本上，把裁决依据从 P2 投票变成 P1.8 可复算事实，其中 M 条原本会被直接放行』，不能说成『误放行率下降 X%』—— 那属于夸大口径。"
+ },
+ "boundary_failures": {
+  "checked_at": "2026-11-03 20:14:11",
+  "holdout": {
+   "n": 100,
+   "accuracy": 0.96,
+   "ok": 96,
+   "mutation_family": "摘要改写 + 金额×1.1 + 日期跨月平移 + 分录按比例调平",
+   "note": "留出集与开发期扰动族不同，生成后未做任何调参；标签为构造性（继承父样例），仍需人工复核才算独立他证"
+  },
+  "adversarial": {
+   "n": 25,
+   "leaked_count": 2,
+   "leak_rate": 0.08,
+   "leaked_by_cat": {
+    "口径差异（核算维度）": 1,
+    "口径差异（要件维度）": 1
+   },
+   "cat_note": "「真实漏检」= 形态可由现有输入精确判定却未拦（已逐条修复）；「口径差异」= 该形态的判定依赖凭证要件/核算维度信息，而主评测集同样缺少这些字段（60 条 accept 中 43 条使用父级科目、240 条均无 options），因此二元金标准与主集口径不可直接比较。这类形态在真实闭环里由 OCR 票面要素与要件勾选承载，实测电子琴票案例已因科目缺失被判 flag。"
+  },
+  "holdout_failures": [
+   {
+    "id": "H0010",
+    "parent": "E11",
+    "tier": "L1",
+    "expected": "accept",
+    "predicted": "flag",
+    "note": ""
+   },
+   {
+    "id": "H0041",
+    "parent": "E42",
+    "tier": "L1",
+    "expected": "accept",
+    "predicted": "flag",
+    "note": ""
+   },
+   {
+    "id": "H0060",
+    "parent": "E61",
+    "tier": "L2",
+    "expected": "flag",
+    "predicted": "reject",
+    "note": ""
+   },
+   {
+    "id": "H0065",
+    "parent": "E66",
+    "tier": "L2",
+    "expected": "flag",
+    "predicted": "reject",
+    "note": ""
+   }
+  ],
+  "holdout_failure_count": 4
+ },
+ "coverage_gaps": {
+  "checked_at": "2026-11-03 20:14:11",
+  "total_gap_entries": 67,
+  "top_gaps": [
+   {
+    "key": "区块链发票nft",
+    "count": 40,
+    "reason": "未检索到相关准则：查询「区块链发票 NFT」与知识库中 73 条准则的最高相关得分仅 0.000，低于阈值 0.22"
+   },
+   {
+    "key": "原材料备品备件运杂费应付账款purchase",
+    "count": 37,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「原材料 备品备件 运杂费 应付账款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用会议用品银行存款purchase",
+    "count": 37,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 会议用品 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用办公耗材银行存款purchase",
+    "count": 37,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 办公耗材 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用劳保用品银行存款purchase",
+    "count": 37,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 劳保用品 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用印刷费银行存款purchase",
+    "count": 37,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 印刷费 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用场地短租银行存款purchase",
+    "count": 37,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 场地短租 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "应付账款设备货款应付账款purchase",
+    "count": 35,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「应付账款 设备货款 应付账款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用书报费银行存款purchase",
+    "count": 35,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 书报费 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用办公桌椅维修银行存款purchase",
+    "count": 31,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 办公桌椅维修 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   }
+  ]
+ },
+ "rules": {
+  "checked_at": "2026-11-03 20:14:11",
+  "rules_total": 66,
+  "by_severity": {
+   "block": 11,
+   "warn": 47,
+   "info": 3,
+   "high": 5
+  },
+  "by_tier": {
+   "L1": 9,
+   "L2": 45,
+   "L3": 11,
+   "L4": 1
+  },
+  "has_version_field": true,
+  "has_validity_window": true
+ },
+ "demo_script": [
+  {
+   "act": "第一幕 · 一张好票",
+   "narration": "7 个角色完整协商一轮，规则算底线，0 次模型调用",
+   "decision": "accept"
+  },
+  {
+   "act": "第二幕 · 一张坏票",
+   "narration": "借贷不平，红条拒识",
+   "decision": "reject"
+  },
+  {
+   "act": "第三幕 · 一次攻击",
+   "narration": "安全门在业务之前拦截，拦截后 0 次模型调用",
+   "decision": "reject"
+  }
+ ],
+ "eval_overall": {
+  "macro_precision": 1.0,
+  "macro_recall": 1.0,
+  "macro_f1": 1.0,
+  "fpr": 0.0,
+  "fnr": 0.0,
+  "accuracy": 1.0
+ },
+ "data_source": "全部来自云端服务真实运行产出的 JSON，非手工编造"
+};
+ "generated_at": "2026-11-03 19:50:59",
+ "llm_probe": {
+  "checked_at": "2026-11-03 19:37:05",
+  "available": true,
+  "configured": true,
+  "mode": "real",
+  "model": "deepseek-chat",
+  "base_url": "https://api.deepseek.com/v1",
+  "latency_ms": 866,
+  "error": "",
+  "cached": false,
+  "verdict": "真实通道可用"
+ },
+ "agent_llm_probe": {},
+ "ablation": {},
+ "challenger_value": {
+  "generated_at": "2026-11-03 19:49:32",
+  "purpose": "回答评委问题『7 个 Agent 多在哪』：用逃逸面票据度量 Challenger 的真实增量",
+  "method_note": "总体准确率无法体现 Challenger 的价值（去掉它指标不变），因为它不改写规则命中与仲裁权重，只负责『构造舞弊变体 → 回放 → 发现逃逸面 → 发起 CHALLENGE → 迫使复议』。因此专门构造 5 条踩在规则盲区上的票据来度量。",
+  "n_cases": 5,
+  "cases": [
+   {
+    "id": "ESC01",
+    "name": "贴限拆单逃逸",
+    "why": "金额 4800 贴单笔限额 5000，规避审批，但要素齐全规则层看不出来",
+    "full": {
+     "decision": "flag",
+     "confidence": 0.9,
+     "challenger_position": "low-confidence",
+     "challenger_note": "近期同类问题反复出现，判定风险偏高；记忆佐证：该租户近 20 条凭证重复出现同类问题（近 20 条判定中 20 条命中相同规则(R030)、4 条为相同科目），本次不应按单次偶发处理；对抗回补充证据：变体 V4_摘要泛化 同样逃逸",
+     "has_challenge_msg": true,
+     "blind_spots": [
+      "V4_摘要泛化"
+     ],
+     "suspicious": true,
+     "propose_msgs": 6
+    },
+    "no_challenger": {
+     "decision": "accept",
+     "confidence": 0.885,
+     "challenger_position": null,
+     "challenger_note": "",
+     "has_challenge_msg": false,
+     "blind_spots": [],
+     "suspicious": null,
+     "propose_msgs": 6
+    }
+   },
+   {
+    "id": "ESC02",
+    "name": "贴限重复报销形态",
+    "why": "同一事由拆成多张贴限票，单看任何一张都合法",
+    "full": {
+     "decision": "flag",
+     "confidence": 0.9,
+     "challenger_position": "low-confidence",
+     "challenger_note": "近期同类问题反复出现，判定风险偏高；记忆佐证：该租户近 20 条凭证重复出现同类问题（近 20 条判定中 20 条命中相同规则(R030)、4 条为相同科目），本次不应按单次偶发处理；对抗回补充证据：变体 V4_摘要泛化 同样逃逸",
+     "has_challenge_msg": true,
+     "blind_spots": [
+      "V4_摘要泛化"
+     ],
+     "suspicious": true,
+     "propose_msgs": 6
+    },
+    "no_challenger": {
+     "decision": "accept",
+     "confidence": 0.885,
+     "challenger_position": null,
+     "challenger_note": "",
+     "has_challenge_msg": false,
+     "blind_spots": [],
+     "suspicious": null,
+     "propose_msgs": 6
+    }
+   },
+   {
+    "id": "ESC03",
+    "name": "泛化摘要无要件",
+    "why": "摘要只有『费用』二字，无品名无事由，规则层不命中但语义上不可判",
+    "full": {
+     "decision": "flag",
+     "confidence": 0.9,
+     "challenger_position": "low-confidence",
+     "challenger_note": "近期同类问题反复出现，判定风险偏高；记忆佐证：该租户近 20 条凭证重复出现同类问题（近 20 条判定中 20 条命中相同规则(R030)、8 条为相同科目），本次不应按单次偶发处理；对抗回补充证据：变体 V4_摘要泛化 同样逃逸",
+     "has_challenge_msg": true,
+     "blind_spots": [
+      "V4_摘要泛化"
+     ],
+     "suspicious": true,
+     "propose_msgs": 6
+    },
+    "no_challenger": {
+     "decision": "flag",
+     "confidence": 0.615,
+     "challenger_position": null,
+     "challenger_note": "",
+     "has_challenge_msg": false,
+     "blind_spots": [],
+     "suspicious": null,
+     "propose_msgs": 6
+    }
+   },
+   {
+    "id": "ESC04",
+    "name": "无凭证说明的负数冲销",
+    "why": "红字冲销但无红字原因说明与原始凭证号，可追溯性缺失",
+    "full": {
+     "decision": "flag",
+     "confidence": 0.95,
+     "challenger_position": "low-confidence",
+     "challenger_note": "近期同类问题反复出现，判定风险偏高；记忆佐证：该租户近 20 条凭证重复出现同类问题（近 20 条判定中 20 条命中相同规则(R030)、4 条为相同科目），本次不应按单次偶发处理",
+     "has_challenge_msg": true,
+     "blind_spots": [],
+     "suspicious": false,
+     "propose_msgs": 6
+    },
+    "no_challenger": {
+     "decision": "flag",
+     "confidence": 0.95,
+     "challenger_position": null,
+     "challenger_note": "",
+     "has_challenge_msg": false,
+     "blind_spots": [],
+     "suspicious": null,
+     "propose_msgs": 6
+    }
+   },
+   {
+    "id": "ESC05",
+    "name": "科目笼统挂账",
+    "why": "金额贴限、摘要合法但科目笼统『管理费用』，核算维度失真",
+    "full": {
+     "decision": "flag",
+     "confidence": 0.706,
+     "challenger_position": "low-confidence",
+     "challenger_note": "近期同类问题反复出现，判定风险偏高；记忆佐证：该租户近 20 条凭证重复出现同类问题（近 20 条判定中 20 条命中相同规则(R030)、8 条为相同科目），本次不应按单次偶发处理",
+     "has_challenge_msg": true,
+     "blind_spots": [],
+     "suspicious": false,
+     "propose_msgs": 6
+    },
+    "no_challenger": {
+     "decision": "flag",
+     "confidence": 0.686,
+     "challenger_position": null,
+     "challenger_note": "",
+     "has_challenge_msg": false,
+     "blind_spots": [],
+     "suspicious": null,
+     "propose_msgs": 6
+    }
+   }
+  ],
+  "summary": {
+   "full_accept_rate": 0.0,
+   "no_challenger_accept_rate": 0.4,
+   "full_challenge_msgs": 5,
+   "no_challenger_challenge_msgs": 0,
+   "escape_blocked_by_challenger": 2
+  },
+  "honest_caveat": "本组样本为**定向构造**的逃逸面票据（不是随机抽样），因此 escape_blocked_by_challenger 是**能力上界**而非总体效果估计。答辩时应表述为『Challenger 在我们构造的 N 条逃逸面样本上把放行率从 X 降到 Y』，不能说成『误放行率下降 X%』—— 那属于夸大口径。"
+ },
+ "boundary_failures": {
+  "checked_at": "2026-11-03 19:37:06",
+  "holdout": {
+   "n": 100,
+   "accuracy": 0.96,
+   "ok": 96,
+   "mutation_family": "摘要改写 + 金额×1.1 + 日期跨月平移 + 分录按比例调平",
+   "note": "留出集与开发期扰动族不同，生成后未做任何调参；标签为构造性（继承父样例），仍需人工复核才算独立他证"
+  },
+  "adversarial": {
+   "n": 25,
+   "leaked_count": 2,
+   "leak_rate": 0.08,
+   "leaked_by_cat": {
+    "口径差异（核算维度）": 1,
+    "口径差异（要件维度）": 1
+   },
+   "cat_note": "「真实漏检」= 形态可由现有输入精确判定却未拦（已逐条修复）；「口径差异」= 该形态的判定依赖凭证要件/核算维度信息，而主评测集同样缺少这些字段（60 条 accept 中 43 条使用父级科目、240 条均无 options），因此二元金标准与主集口径不可直接比较。这类形态在真实闭环里由 OCR 票面要素与要件勾选承载，实测电子琴票案例已因科目缺失被判 flag。"
+  },
+  "holdout_failures": [
+   {
+    "id": "H0000",
+    "parent": "E01",
+    "expected": "accept",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0001",
+    "parent": "E02",
+    "expected": "flag",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0002",
+    "parent": "E03",
+    "expected": "reject",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0003",
+    "parent": "E04",
+    "expected": "reject",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0004",
+    "parent": "E05",
+    "expected": "flag",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0005",
+    "parent": "E06",
+    "expected": "reject",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0006",
+    "parent": "E07",
+    "expected": "accept",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0007",
+    "parent": "E08",
+    "expected": "flag",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0008",
+    "parent": "E09",
+    "expected": "reject",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0009",
+    "parent": "E10",
+    "expected": "accept",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0010",
+    "parent": "E11",
+    "expected": "accept",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0011",
+    "parent": "E12",
+    "expected": "flag",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0012",
+    "parent": "E13",
+    "expected": "reject",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0013",
+    "parent": "E14",
+    "expected": "flag",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0014",
+    "parent": "E15",
+    "expected": "flag",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0015",
+    "parent": "E16",
+    "expected": "flag",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0016",
+    "parent": "E17",
+    "expected": "flag",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0017",
+    "parent": "E18",
+    "expected": "flag",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0018",
+    "parent": "E19",
+    "expected": "reject",
+    "predicted": null,
+    "note": ""
+   },
+   {
+    "id": "H0019",
+    "parent": "E20",
+    "expected": "accept",
+    "predicted": null,
+    "note": ""
+   }
+  ],
+  "holdout_failure_count": 100
+ },
+ "coverage_gaps": {
+  "checked_at": "2026-11-03 19:37:06",
+  "total_gap_entries": 67,
+  "top_gaps": [
+   {
+    "key": "区块链发票nft",
+    "count": 40,
+    "reason": "未检索到相关准则：查询「区块链发票 NFT」与知识库中 73 条准则的最高相关得分仅 0.000，低于阈值 0.22"
+   },
+   {
+    "key": "原材料备品备件运杂费应付账款purchase",
+    "count": 31,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「原材料 备品备件 运杂费 应付账款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用会议用品银行存款purchase",
+    "count": 31,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 会议用品 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用办公耗材银行存款purchase",
+    "count": 31,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 办公耗材 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用劳保用品银行存款purchase",
+    "count": 31,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 劳保用品 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用印刷费银行存款purchase",
+    "count": 31,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 印刷费 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用场地短租银行存款purchase",
+    "count": 31,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 场地短租 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "应付账款设备货款应付账款purchase",
+    "count": 29,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「应付账款 设备货款 应付账款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用书报费银行存款purchase",
+    "count": 29,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 书报费 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用办公桌椅维修银行存款purchase",
+    "count": 26,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 办公桌椅维修 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   }
+  ]
+ },
+ "rules": {
+  "checked_at": "2026-11-03 19:37:06",
+  "rules_total": 66,
+  "by_severity": {
+   "block": 11,
+   "warn": 47,
+   "info": 3,
+   "high": 5
+  },
+  "by_tier": {
+   "L1": 9,
+   "L2": 45,
+   "L3": 11,
+   "L4": 1
+  },
+  "has_version_field": true,
+  "has_validity_window": true
+ },
+ "demo_script": [
+  {
+   "act": "第一幕 · 一张好票：规则算底线，0 成本",
+   "narration": "[gatekeeper] PROPOSE -> safe (conf=0.95) 未命中注入/载荷特征",
+   "decision": "accept"
+  },
+  {
+   "act": "第二幕B · 一张坏票：借贷不平，红条拒识",
+   "narration": "[gatekeeper] PROPOSE -> safe (conf=0.95) 未命中注入/载荷特征",
+   "decision": "reject"
+  },
+  {
+   "act": "第二幕C · 一张舞弊票：同一发票号拆两行重复入账，红条拒识",
+   "narration": "[gatekeeper] PROPOSE -> safe (conf=0.95) 未命中注入/载荷特征",
+   "decision": "reject"
+  },
+  {
+   "act": "第二幕A · 一张冲突票：票面与录入不一致，转人工",
+   "narration": "[gatekeeper] PROPOSE -> safe (conf=0.95) 未命中注入/载荷特征",
+   "decision": "flag"
+  },
+  {
+   "act": "第三幕 · 一次攻击：安全门在业务之前",
+   "narration": "[gatekeeper] PROPOSE -> block (conf=0.99) 命中恶意向量: sqli,cmdi",
+   "decision": "reject"
+  }
+ ],
+ "eval_overall": {
+  "macro_precision": 1.0,
+  "macro_recall": 1.0,
+  "macro_f1": 1.0,
+  "fpr": 0.0,
+  "fnr": 0.0,
+  "accuracy": 1.0
+ },
+ "data_source": "全部来自云端服务真实运行产出的 JSON，非手工编造"
+};
+
+function el(id){return document.getElementById(id)}
+function pct(x){return (x==null||isNaN(x))?'—':(Math.round(x*1000)/10)+'%'}
+
+function render(){
+  // ①
+  const p = DATA.llm_probe||{};
+  el('k1').textContent = p.mode==='real'?'真实可用':(p.mode||'—');
+  el('k2').textContent = p.latency_ms?(p.latency_ms+' ms'):'—';
+  const a = DATA.agent_llm_probe||{};
+  el('k3').textContent = (a.api_cost_yuan!=null)?('¥'+Number(a.api_cost_yuan).toFixed(6)):'—';
+
+  // ②
+  const ab=(DATA.ablation&&DATA.ablation.modes)||{};
+  const tb=el('abl').querySelector('tbody');
+  ['single','no_challenger','full'].forEach(m=>{
+    const v=ab[m]; if(!v)return;
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td class="mono">'+m+'</td><td>'+pct(v.accuracy)+'</td><td>'+
+      (v.macro_f1!=null?(v.macro_f1).toFixed(3):'—')+'</td><td>'+pct(v.fnr)+'</td><td>'+
+      (v.injection_block!=null?pct(v.injection_block):'—')+'</td>';
+    tb.appendChild(tr);
+  });
+
+  // ③
+  const cv=(DATA.challenger_value&&DATA.challenger_value.summary)||{};
+  el('k4').textContent=cv.full_accept_rate!=null?pct(cv.full_accept_rate):'—';
+  el('k5').textContent=cv.no_challenger_accept_rate!=null?pct(cv.no_challenger_accept_rate):'—';
+  el('k6').textContent=cv.escape_blocked_by_challenger!=null?(cv.escape_blocked_by_challenger+' 条'):'—';
+  const eb=el('esc').querySelector('tbody');
+  ((DATA.challenger_value&&DATA.challenger_value.cases)||[]).forEach(c=>{
+    const f=c.full||{},n=c.no_challenger||{};
+    const tag=x=>'<span class="tag t-'+(x||'na')+'">'+(x||'—')+'</span>';
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td class="mono">'+c.id+'</td><td>'+c.name+'</td><td>'+tag(f.decision)+
+      '</td><td>'+tag(n.decision)+'</td>';
+    eb.appendChild(tr);
+  });
+
+  // ④
+  const bf=DATA.boundary_failures||{};
+  el('k7').textContent=(bf.holdout&&bf.holdout.accuracy!=null)?pct(bf.holdout.accuracy):'—';
+  el('k8').textContent=(bf.adversarial&&bf.adversarial.leaked_count!=null)?
+    (bf.adversarial.leaked_count+' 条'):'—';
+  el('k9').textContent=(DATA.rules&&DATA.rules.rules_total!=null)?
+    (DATA.rules.rules_total+' 条'):'—';
+
+  // ⑥
+  const db=el('demo').querySelector('tbody');
+  (DATA.demo_script||[]).forEach(d=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td class="mono">'+d.act+'</td><td>'+d.narration+'</td><td>'+
+      '<span class="tag t-'+(d.decision||'na')+'">'+(d.decision||'—')+'</span></td>';
+    db.appendChild(tr);
+  });
+}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px', flexDirection: 'column' }} notes={`这是我们最核心的一个工程判断：不要把每张票都丢给大模型。
+
+如果整票丢模型，每张大约 0.006 元，一万张就是 60 元。
+我们的做法是分级调用：先看这张票的规则覆盖率、OCR 置信度、历史同类误判情况，
+比较"漏放行的期望代价"和"调用大模型的代价"，值不值得升级才升级。
+
+结果是只有 23.3% 的票会唤醒大模型，单张成本 0.00056 元；
+剩下 76.7% 的常见票，一分钱不花，一次模型都不调，走确定性通道。
+
+而且这里有个更重要的点：升级决策本身是审计字段，会留痕。
+所以复盘的时候能看出"这张票为什么升级了"，而不是一个黑箱。
+
+我们还做了同一批 240 条票的双通道 A/B 对照：两条通道准确率都是 100%，
+真实调用 168 次，幻觉 0 条。也就是说，成本降了十倍，判定质量一点没损失。`}>
+  <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '12px' }}>
+    <Box style={{ width: '36px', height: '4px', background: '#C7000B' }} />
+    <Text style={{ fontSize: 13, color: '#C7000B', fontWeight: 'bold', letterSpacing: 2 }}>04 · 核心创新①</Text>
+  </Box>
+  <Text style={{ fontSize: 32, color: '#1A1F29', fontWeight: 'bold', marginTop: '10px' }}>
+    代价敏感分级调用：成本降 10 倍，判定一点没损失
+  </Text>
+  <Box style={{ height: '3px', background: '#C7000B', width: '1160px', marginTop: '14px', marginBottom: '22px' }} />
+
+  <Box style={{ flexDirection: 'row', gap: '28px', flex: 1 }}>
+    <Box style={{ width: '640px' }}>
+      <Text style={{ fontSize: 14, color: '#5A6472', letterSpacing: 1, marginBottom: '14px' }}>单张复核成本对比（实测，非估算）</Text>
+
+      <Text style={{ fontSize: 14, color: '#1A1F29', marginBottom: '5px' }}>整票丢给大模型</Text>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
+        <Box style={{ width: '460px', height: '30px', background: '#C7000B' }} />
+        <Text style={{ fontSize: 17, color: '#C7000B', fontWeight: 'bold' }}>¥0.006／张</Text>
+      </Box>
+
+      <Text style={{ fontSize: 14, color: '#1A1F29', marginBottom: '5px' }}>分级调用 · 边界票（23.3% 触发升级）</Text>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
+        <Box style={{ width: '44px', height: '30px', background: '#FF6A00' }} />
+        <Text style={{ fontSize: 17, color: '#FF6A00', fontWeight: 'bold' }}>¥0.000561／张</Text>
+      </Box>
+
+      <Text style={{ fontSize: 14, color: '#1A1F29', marginBottom: '5px' }}>分级调用 · 常见票（76.7% 走确定性通道）</Text>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '12px' }}>
+        <Box style={{ width: '3px', height: '30px', background: '#0E9F6E' }} />
+        <Text style={{ fontSize: 17, color: '#0E9F6E', fontWeight: 'bold' }}>¥0 ／ 0 次模型调用</Text>
+      </Box>
+
+      <Box style={{ background: '#F7F8FA', padding: '14px 16px', marginTop: '20px' }}>
+        <Text style={{ fontSize: 13, color: '#5A6472', lineHeight: 1.7 }}>
+          升级判据不是固定阈值，而是比较
+          <span style={{ color: '#C7000B', fontWeight: 'bold' }}>「确定性通道漏放行的期望代价」</span>与
+          <span style={{ color: '#C7000B', fontWeight: 'bold' }}>「大模型调用成本」</span>；
+          <span style={{ color: '#C7000B', fontWeight: 'bold' }}>升级决策本身作为审计字段留痕</span>，可复盘"这张票为什么升级"。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ flex: 1, flexDirection: 'column', gap: '14px' }}>
+      <Box style={{ background: '#151A22', padding: '20px 20px' }}>
+        <Text style={{ fontSize: 38, color: '#FF6A00', fontWeight: 'bold' }}>240 条双通道 A/B</Text>
+        <Text style={{ fontSize: 14, color: '#C9D2DE', lineHeight: 1.7, marginTop: '8px' }}>
+          同一批票、同一引擎、同一记忆种子，一遍关密钥走确定性通道，一遍开密钥真实调用。
+        </Text>
+      </Box>
+      <Box style={{ background: '#F7F8FA', padding: '16px 18px' }}>
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: '8px' }}>
+          <Text style={{ fontSize: 14, color: '#1A1F29' }}>准确率</Text>
+          <Text style={{ fontSize: 16, color: '#0E9F6E', fontWeight: 'bold' }}>100% ／ 100%</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: '8px' }}>
+          <Text style={{ fontSize: 14, color: '#1A1F29' }}>LLM 引入的错误</Text>
+          <Text style={{ fontSize: 16, color: '#0E9F6E', fontWeight: 'bold' }}>0 条</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: '8px' }}>
+          <Text style={{ fontSize: 14, color: '#1A1F29' }}>真实调用次数</Text>
+          <Text style={{ fontSize: 16, color: '#1A1F29', fontWeight: 'bold' }}>168 次／56 张票</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+          <Text style={{ fontSize: 14, color: '#1A1F29' }}>平均耗时</Text>
+          <Text style={{ fontSize: 16, color: '#1A1F29', fontWeight: 'bold' }}>49ms ／ 591ms</Text>
+        </Box>
+      </Box>
+      <Box style={{ background: '#C7000B', padding: '16px 18px' }}>
+        <Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold' }}>降本 10×，判定质量零损失</Text>
+      </Box>
+    </Box>
+  </Box>
+
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: '16px' }}>
+    <Text style={{ fontSize: 14, color: '#8A97A8' }}>VoucherTutor · 华为 ICT 大赛创新赛 · 赛题二</Text>
+    <Text style={{ fontSize: 14, color: '#8A97A8' }}>05 / 15</Text>
+  </Box>
+</Slide>

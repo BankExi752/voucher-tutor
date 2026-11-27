@@ -1,0 +1,1029 @@
+{
+ "generated_at": "2026-11-03 15:29:28",
+ "model": "deepseek-chat",
+ "dataset": {
+  "file": "data/eval_subject.json",
+  "n": 36
+ },
+ "decision_tree_only": {
+  "top1_hit": 36,
+  "n": 36,
+  "accuracy": 1.0
+ },
+ "real_llm": {
+  "top1_hit": 36,
+  "n": 36,
+  "accuracy": 1.0,
+  "llm_calls_total": 15,
+  "cost_yuan_total": 0.013042,
+  "cost_yuan_per_case": 0.000362
+ },
+ "llm_broke": [],
+ "llm_fixed": [],
+ "records": [
+  {
+   "id": "S01",
+   "expected": "管理费用-办公费",
+   "A": {
+    "top1": "管理费用-办公费",
+    "candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "低值易耗品"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "管理费用-办公费",
+    "candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "低值易耗品"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S02",
+   "expected": "管理费用-办公费",
+   "A": {
+    "top1": "管理费用-办公费",
+    "candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "低值易耗品"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "管理费用-办公费",
+    "candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "低值易耗品"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S03",
+   "expected": "管理费用-办公费",
+   "A": {
+    "top1": "管理费用-办公费",
+    "candidates": [
+     "管理费用-办公费",
+     "固定资产",
+     "低值易耗品"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "管理费用-办公费",
+    "candidates": [
+     "管理费用-办公费",
+     "固定资产",
+     "低值易耗品"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S04",
+   "expected": "管理费用-差旅费",
+   "A": {
+    "top1": "管理费用-差旅费",
+    "candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "管理费用-差旅费",
+    "candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S05",
+   "expected": "管理费用-差旅费",
+   "A": {
+    "top1": "管理费用-差旅费",
+    "candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "管理费用-差旅费",
+    "candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S06",
+   "expected": "管理费用-差旅费",
+   "A": {
+    "top1": "管理费用-差旅费",
+    "candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "管理费用-差旅费",
+    "candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S07",
+   "expected": "管理费用-差旅费",
+   "A": {
+    "top1": "管理费用-差旅费",
+    "candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "管理费用-差旅费",
+    "candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S08",
+   "expected": "管理费用-业务招待费",
+   "A": {
+    "top1": "管理费用-业务招待费",
+    "candidates": [
+     "管理费用-业务招待费",
+     "管理费用-职工福利费",
+     "管理费用-办公费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "管理费用-业务招待费",
+    "candidates": [
+     "管理费用-业务招待费",
+     "管理费用-职工福利费",
+     "管理费用-办公费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S09",
+   "expected": "管理费用-职工福利费",
+   "A": {
+    "top1": "管理费用-职工福利费",
+    "candidates": [
+     "管理费用-职工福利费",
+     "管理费用-业务招待费",
+     "管理费用-办公费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "管理费用-职工福利费",
+    "candidates": [
+     "管理费用-职工福利费",
+     "管理费用-业务招待费",
+     "管理费用-办公费"
+    ],
+    "hit": true,
+    "llm_calls": 3,
+    "cost_yuan": 0.002274,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S10",
+   "expected": "职工教育经费",
+   "A": {
+    "top1": "职工教育经费",
+    "candidates": [
+     "职工教育经费",
+     "管理费用-培训费",
+     "管理费用-办公费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "职工教育经费",
+    "candidates": [
+     "职工教育经费",
+     "管理费用-培训费",
+     "管理费用-办公费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S11",
+   "expected": "会议费",
+   "A": {
+    "top1": "会议费",
+    "candidates": [
+     "会议费",
+     "管理费用-职工福利费",
+     "管理费用-业务招待费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "会议费",
+    "candidates": [
+     "会议费",
+     "管理费用-职工福利费",
+     "管理费用-业务招待费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S12",
+   "expected": "管理费用-租赁费",
+   "A": {
+    "top1": "管理费用-租赁费",
+    "candidates": [
+     "管理费用-租赁费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "管理费用-租赁费",
+    "candidates": [
+     "管理费用-租赁费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S13",
+   "expected": "固定资产",
+   "A": {
+    "top1": "固定资产",
+    "candidates": [
+     "固定资产",
+     "在建工程",
+     "低值易耗品"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "固定资产",
+    "candidates": [
+     "固定资产",
+     "在建工程",
+     "低值易耗品"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S14",
+   "expected": "原材料",
+   "A": {
+    "top1": "原材料",
+    "candidates": [
+     "原材料",
+     "固定资产",
+     "管理费用-办公费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "原材料",
+    "candidates": [
+     "原材料",
+     "固定资产",
+     "管理费用-办公费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S15",
+   "expected": "应付职工薪酬",
+   "A": {
+    "top1": "应付职工薪酬",
+    "candidates": [
+     "应付职工薪酬",
+     "应付职工薪酬-工资"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "应付职工薪酬",
+    "candidates": [
+     "应付职工薪酬",
+     "应付职工薪酬-工资"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S16",
+   "expected": "管理费用-业务招待费",
+   "A": {
+    "top1": "管理费用-业务招待费",
+    "candidates": [
+     "管理费用-业务招待费",
+     "管理费用-职工福利费",
+     "管理费用-办公费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "管理费用-业务招待费",
+    "candidates": [
+     "管理费用-业务招待费",
+     "管理费用-职工福利费",
+     "管理费用-办公费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S17",
+   "expected": "管理费用-办公费",
+   "A": {
+    "top1": "管理费用-办公费",
+    "candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "低值易耗品"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "管理费用-办公费",
+    "candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "低值易耗品"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S18",
+   "expected": "管理费用-差旅费",
+   "A": {
+    "top1": "管理费用-差旅费",
+    "candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "管理费用-差旅费",
+    "candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "hit": true,
+    "llm_calls": 3,
+    "cost_yuan": 0.002366,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S19",
+   "expected": "管理费用-职工福利费",
+   "A": {
+    "top1": "管理费用-职工福利费",
+    "candidates": [
+     "管理费用-职工福利费",
+     "管理费用-业务招待费",
+     "管理费用-办公费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "管理费用-职工福利费",
+    "candidates": [
+     "管理费用-职工福利费",
+     "管理费用-业务招待费",
+     "管理费用-办公费"
+    ],
+    "hit": true,
+    "llm_calls": 3,
+    "cost_yuan": 0.002738,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S20",
+   "expected": "管理费用-办公费",
+   "A": {
+    "top1": "管理费用-办公费",
+    "candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "低值易耗品"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "管理费用-办公费",
+    "candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "低值易耗品"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S21",
+   "expected": "会议费",
+   "A": {
+    "top1": "会议费",
+    "candidates": [
+     "会议费",
+     "管理费用-职工福利费",
+     "管理费用-业务招待费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "会议费",
+    "candidates": [
+     "会议费",
+     "管理费用-职工福利费",
+     "管理费用-业务招待费"
+    ],
+    "hit": true,
+    "llm_calls": 3,
+    "cost_yuan": 0.002456,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S22",
+   "expected": "职工教育经费",
+   "A": {
+    "top1": "职工教育经费",
+    "candidates": [
+     "职工教育经费",
+     "管理费用-培训费",
+     "管理费用-办公费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "职工教育经费",
+    "candidates": [
+     "职工教育经费",
+     "管理费用-培训费",
+     "管理费用-办公费"
+    ],
+    "hit": true,
+    "llm_calls": 3,
+    "cost_yuan": 0.003208,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S23",
+   "expected": "管理费用-租赁费",
+   "A": {
+    "top1": "管理费用-租赁费",
+    "candidates": [
+     "管理费用-租赁费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "管理费用-租赁费",
+    "candidates": [
+     "管理费用-租赁费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S24",
+   "expected": "固定资产",
+   "A": {
+    "top1": "固定资产",
+    "candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "固定资产",
+    "candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S25",
+   "expected": "管理费用-差旅费",
+   "A": {
+    "top1": "管理费用-差旅费",
+    "candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "管理费用-差旅费",
+    "candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S26",
+   "expected": "管理费用-差旅费",
+   "A": {
+    "top1": "管理费用-差旅费",
+    "candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "管理费用-差旅费",
+    "candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S27",
+   "expected": "管理费用-差旅费",
+   "A": {
+    "top1": "管理费用-差旅费",
+    "candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "管理费用-差旅费",
+    "candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S28",
+   "expected": "管理费用-业务招待费",
+   "A": {
+    "top1": "管理费用-业务招待费",
+    "candidates": [
+     "管理费用-业务招待费",
+     "管理费用-职工福利费",
+     "管理费用-办公费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "管理费用-业务招待费",
+    "candidates": [
+     "管理费用-业务招待费",
+     "管理费用-职工福利费",
+     "管理费用-办公费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S29",
+   "expected": "原材料",
+   "A": {
+    "top1": "原材料",
+    "candidates": [
+     "原材料",
+     "固定资产",
+     "管理费用-办公费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "原材料",
+    "candidates": [
+     "原材料",
+     "固定资产",
+     "管理费用-办公费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S30",
+   "expected": "管理费用-办公费",
+   "A": {
+    "top1": "管理费用-办公费",
+    "candidates": [
+     "管理费用-办公费",
+     "固定资产",
+     "低值易耗品"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "管理费用-办公费",
+    "candidates": [
+     "管理费用-办公费",
+     "固定资产",
+     "低值易耗品"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S31",
+   "expected": "管理费用-差旅费",
+   "A": {
+    "top1": "管理费用-差旅费",
+    "candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "管理费用-差旅费",
+    "candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S32",
+   "expected": "管理费用-业务招待费",
+   "A": {
+    "top1": "管理费用-业务招待费",
+    "candidates": [
+     "管理费用-业务招待费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "管理费用-业务招待费",
+    "candidates": [
+     "管理费用-业务招待费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S33",
+   "expected": "会议费",
+   "A": {
+    "top1": "会议费",
+    "candidates": [
+     "会议费",
+     "管理费用-租赁费",
+     "管理费用-办公费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "会议费",
+    "candidates": [
+     "会议费",
+     "管理费用-租赁费",
+     "管理费用-办公费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S34",
+   "expected": "管理费用-租赁费",
+   "A": {
+    "top1": "管理费用-租赁费",
+    "candidates": [
+     "管理费用-租赁费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "管理费用-租赁费",
+    "candidates": [
+     "管理费用-租赁费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S35",
+   "expected": "职工教育经费",
+   "A": {
+    "top1": "职工教育经费",
+    "candidates": [
+     "职工教育经费",
+     "管理费用-培训费",
+     "管理费用-办公费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "职工教育经费",
+    "candidates": [
+     "职工教育经费",
+     "管理费用-培训费",
+     "管理费用-办公费"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  },
+  {
+   "id": "S36",
+   "expected": "应付职工薪酬",
+   "A": {
+    "top1": "应付职工薪酬",
+    "candidates": [
+     "应付职工薪酬",
+     "应付职工薪酬-工资"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   },
+   "B": {
+    "top1": "应付职工薪酬",
+    "candidates": [
+     "应付职工薪酬",
+     "应付职工薪酬-工资"
+    ],
+    "hit": true,
+    "llm_calls": 0,
+    "cost_yuan": 0.0,
+    "insufficient": false
+   }
+  }
+ ]
+}

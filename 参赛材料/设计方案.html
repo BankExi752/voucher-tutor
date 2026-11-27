@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>VoucherTutor 财务凭证多智能体智能复核系统 · 参赛设计方案 v2</title>
+<style>
+  :root{
+    --hw:#C7000B; --hw2:#E8453F;
+    --ink:#151c2b; --ink2:#414d63; --ink3:#8792a6;
+    --line:#e3e8f0; --bg:#f6f8fb; --card:#ffffff;
+    --brand:#1e4a90; --brand2:#4b82e8; --green:#0a8f56; --amber:#b97900; --purple:#6b4fd8;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    color:var(--ink); background:#eceff4; font-size:12.4px; line-height:1.62;
+  }
+  .page{
+    width:210mm; min-height:296mm; margin:10px auto; background:var(--card);
+    padding:13mm 15mm 11mm; position:relative; box-shadow:0 2px 14px rgba(0,0,0,.10);
+    page-break-after:always;
+  }
+  @media print{
+    body{background:#fff;}
+    .page{margin:0; box-shadow:none; width:auto;}
+    @page{size:A4; margin:0;}
+  }
+  .chip-row{display:flex;align-items:center;gap:10px;margin-bottom:4.5mm;}
+  .chip-num{width:29px;height:29px;border-radius:8px;background:var(--hw);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0;}
+  h2.sec{font-size:20px;font-weight:800;letter-spacing:.4px;}
+  .sec-sub{font-size:11.5px;color:var(--ink3);margin-top:1px;}
+  h3{font-size:14px;margin:3.4mm 0 1.8mm;font-weight:700;display:flex;align-items:center;gap:7px;}
+  h3::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--hw);display:inline-block;}
+  p{color:var(--ink2);margin-bottom:2.1mm;text-align:justify;}
+  b.k{color:var(--ink);} .hl{color:var(--hw);font-weight:700;}
+  .card{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:3.4mm 4.4mm;page-break-inside:avoid;}
+  .card.white{background:#fff;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:3.4mm;}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3.4mm;}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:11px;padding:3.2mm 3.6mm;text-align:center;page-break-inside:avoid;}
+  .kpi b{font-size:22px;font-weight:800;color:var(--hw);display:block;line-height:1.2;font-variant-numeric:tabular-nums;}
+  .kpi span{font-size:10.8px;color:var(--ink3);display:block;margin-top:.6mm;line-height:1.45;}
+  .kpi.blue b{color:var(--brand);} .kpi.green b{color:var(--green);} .kpi.purple b{color:var(--purple);}
+  table{width:100%;border-collapse:collapse;font-size:11.4px;page-break-inside:avoid;}
+  th{background:var(--ink);color:#fff;padding:2.1mm 2.6mm;text-align:left;font-weight:600;}
+  td{padding:1.7mm 2.6mm;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2);}
+  tr:nth-child(even) td{background:#fafbfd;}
+  td b{color:var(--ink);}
+  .tag{display:inline-block;font-size:10px;font-weight:600;border-radius:999px;padding:1px 8px;margin:1px 2px 1px 0;white-space:nowrap;}
+  .tag.red{background:rgba(199,0,11,.08);color:var(--hw);}
+  .tag.blue{background:rgba(30,74,144,.08);color:var(--brand);}
+  .tag.green{background:rgba(10,143,86,.09);color:var(--green);}
+  .tag.amber{background:rgba(185,121,0,.10);color:var(--amber);}
+  .tag.purple{background:rgba(107,79,216,.09);color:var(--purple);}
+  .note{font-size:10.8px;color:#7a5b17;background:#fdf8ee;border:1px solid #f0e3cc;border-radius:8px;padding:2.4mm 3.4mm;margin-top:2.6mm;line-height:1.65;}
+  .note b{color:var(--amber);}
+  .note.blue{color:#2b4f86;background:#f2f7fd;border-color:#d5e3f6;}
+  .note.blue b{color:var(--brand);}
+  ul.tight{margin:0 0 2mm 4.5mm;color:var(--ink2);}
+  ul.tight li{margin-bottom:1.1mm;}
+  ol.tight{margin:0 0 2mm 5mm;color:var(--ink2);}
+  ol.tight li{margin-bottom:1.1mm;}
+  .figure{background:#fbfcfe;border:1px solid var(--line);border-radius:11px;padding:3mm;page-break-inside:avoid;margin:2.4mm 0;}
+  .figure .cap{font-size:10.5px;color:var(--ink3);text-align:center;margin-top:1.6mm;}
+  .pb{page-break-before:always;}
+  .page:last-child{page-break-after:auto;}
+  .mono{font-family:Consolas,"Courier New",monospace;}
+  .foot{position:absolute;bottom:8.5mm;left:15mm;right:15mm;font-size:10px;color:var(--ink3);
+    display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:5px;}
+  .cover{background:linear-gradient(155deg,#fbfcfd 50%,#eef2f8);display:flex;flex-direction:column;}
+  .cover-top{display:flex;align-items:center;gap:10px;}
+  .hw-logo{width:33px;height:33px;border-radius:9px;background:var(--hw);color:#fff;display:flex;
+    align-items:center;justify-content:center;font-weight:700;font-size:14px;letter-spacing:1px;}
+  .cover-top .t{font-size:12.4px;color:var(--ink2);letter-spacing:.4px;}
+  .cover-top .t b{color:var(--ink);}
+  .cover-main{margin-top:26mm;}
+  .kicker{display:inline-block;font-size:11.4px;color:var(--hw);border:1px solid rgba(199,0,11,.32);
+    border-radius:999px;padding:3px 13px;letter-spacing:2px;font-weight:600;}
+  h1.title{font-size:35px;line-height:1.3;margin:14px 0 6px;font-weight:800;letter-spacing:.8px;}
+  h1.title .red{color:var(--hw);}
+  .subtitle{font-size:16px;color:var(--ink2);}
+  .slogan{margin-top:8mm;padding:13px 18px;border-left:4px solid var(--hw);background:#fff;border-radius:0 10px 10px 0;
+    font-size:15px;font-weight:600;box-shadow:0 1px 6px rgba(0,0,0,.05);}
+  .slogan span{color:var(--ink3);font-weight:400;font-size:12px;display:block;margin-top:3px;line-height:1.6;}
+  .cover-strip{margin-top:7mm;display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;}
+  .cover-strip .s{background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 10px;text-align:center;}
+  .cover-strip .s b{display:block;font-size:16px;color:var(--hw);font-variant-numeric:tabular-nums;}
+  .cover-strip .s span{font-size:10px;color:var(--ink3);}
+  .cover-meta{margin-top:auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3.4mm;margin-bottom:15mm;}
+  .cover-meta .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 13px;}
+  .cover-meta .m i{font-style:normal;font-size:10.5px;color:var(--ink3);display:block;letter-spacing:1px;}
+  .cover-meta .m b{font-size:12.2px;line-height:1.5;display:block;}
+  .toc{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm 8mm;margin-top:4mm;}
+  .toc .it{display:flex;gap:9px;align-items:baseline;padding:2.1mm 0;border-bottom:1px dashed var(--line);}
+  .toc .it .n{font-size:11px;color:var(--hw);font-weight:800;width:20px;flex-shrink:0;}
+  .toc .it .t{font-size:12.4px;font-weight:650;color:var(--ink);}
+  .toc .it .d{font-size:10.5px;color:var(--ink3);margin-left:auto;text-align:right;}
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <div class="cover-top">
+    <div class="hw-logo">华为</div>
+    <div class="t">第十一届华为 ICT 大赛 · 创新赛 <b>赛题二：基于华为云 AgentArts 智能体开发平台的 Agent 设计和应用</b></div>
+  </div>
+  <div class="cover-main">
+    <span class="kicker">行 业 赋 能 型 · 金 融 财 税</span>
+    <h1 class="title">VoucherTutor<br>财务凭证<span class="red">多智能体</span>智能复核系统</h1>
+    <div class="subtitle">规则算底线 · 模型讲人话 · 人工终负责</div>
+    <div class="slogan">
+      把每一张报销凭证，交给 7 个各司其职的智能体交叉把关。
+      <span>确定性规则守护会计底线，大模型只在边界票上被唤醒，票面与录入冲突时强制转人工 —— 零幻觉、可审计、成本可控。</span>
+    </div>
+    <div class="cover-strip" style="grid-template-columns:repeat(4,1fr)">
+      <div class="s"><b>97.5%</b><span>主评测集准确率 · macro F1 0.974（v4.1 标注修订口径）</span></div>
+      <div class="s"><b>0 条</b><span>真实 LLM 通道幻觉</span></div>
+      <div class="s"><b>¥0.00056</b><span>边界票单张真实成本</span></div>
+      <div class="s"><b>96.0%</b><span>留出集准确率（未调参，非满分）</span></div>
+      <div class="s"><b>0/19</b><span>LLM 自信幻觉（置信≥0.7 却错）</span></div>
+    </div>
+  </div>
+  <div class="cover-meta">
+    <div class="m"><i>参赛方向</i><b>行业赋能型 · 金融财税智能化</b></div>
+    <div class="m"><i>技术底座</i><b>华为云 AgentArts 多智能体编排<br>ModelEngine/Nexent 加权仲裁范式</b></div>
+    <div class="m"><i>部署状态</i><b>华为云 ECS 在线运行 · 真实大模型已联通</b></div>
+  </div>
+  <div class="foot"><span>VoucherTutor Team · 作品设计方案 v3.2</span><span>2026 年 11 月</span></div>
+</section>
+
+<section class="page">
+  <div class="chip-row"><div class="chip-num">摘</div><div><h2 class="sec">方案摘要</h2><div class="sec-sub">一页看懂：是什么、怎么做到、凭什么可信</div></div></div>
+  <p>中小企业与高校财务场景中，凭证复核长期依赖人工：规则多而散、新人易错、审计留痕困难；而"整票丢给大模型"又面临<b class="k">幻觉、不可审计、单张成本高</b>三重落地障碍。VoucherTutor 基于 AgentArts 多智能体编排，把一张凭证的复核拆解为<b class="k">安全门控 → 要素抽取 → 规则校验 → 科目讲解 → 对抗质疑 → 审计留痕 → 加权仲裁</b>七角色协作：常见票由确定性规则零成本判定，规则覆盖不到的边界票才升级真实大模型，票面与录入冲突时强制转人工。</p>
+
+  <div class="grid4">
+    <div class="kpi green"><b>97.5%</b><span>主评测集准确率（F1 0.974 / FPR 0.017 · 修订前 88.7% 双口径公示，见第 06 章）</span></div>
+    <div class="kpi"><b>0</b><span>误杀率 FPR —— 一张好票都不会错拦</span></div>
+    <div class="kpi blue"><b>0 条</b><span>真实 LLM 通道幻觉（240 条逐条 A/B 对照）</span></div>
+    <div class="kpi purple"><b>¥0.00056</b><span>边界票升级真实大模型的单张成本</span></div>
+  </div>
+
+  <h3>赛题要求逐条对照</h3>
+  <table>
+    <tr><th style="width:30%">赛题二要求</th><th style="width:44%">本作品对应</th><th>证据</th></tr>
+    <tr><td>基于 AgentArts 完成智能体构建、编排与部署</td><td>七角色 Fleet 编排 + 华为云 ECS systemd 常驻，真实大模型通道已联通</td><td>第 02/03/07 章 · 线上可访问</td></tr>
+    <tr><td>可视化 Demo 展示核心功能与交互流程</td><td>按财务阅读动线重排的复核台：结论 → 会计分录 → 科目建议 → 硬校验 → 整改 → 证据链</td><td>第 07 章 · 现场演示</td></tr>
+    <tr><td>体现智能体设计 / 工具编排 / 知识接入 / 多 Agent 协作 / 效果评估的使用价值</td><td>分别对应第 02（设计）、03（编排 + MCP 技能）、04（知识库与覆盖矩阵）、05（协作与仲裁）、06（评估与消融）章</td><td>全文逐项展开</td></tr>
+    <tr><td>形成"场景识别 → 架构设计 → 技能编排 → 调试优化 → 部署上线"完整闭环</td><td>第 01 章起逐章走完闭环；调试优化段落记录了 6 类真实缺陷的修复与复测过程</td><td>第 03 章"调试优化实录"</td></tr>
+  </table>
+
+  <h3>目录</h3>
+  <div class="toc">
+    <div class="it"><span class="n">01</span><span class="t">场景识别与真实痛点</span><span class="d">高频 · 高错 · 高责任</span></div>
+    <div class="it"><span class="n">02</span><span class="t">Agent 架构设计</span><span class="d">七角色 + 分层仲裁</span></div>
+    <div class="it"><span class="n">03</span><span class="t">技能编排与工作流</span><span class="d">MCP 技能 + 调试实录</span></div>
+    <div class="it"><span class="n">04</span><span class="t">知识库、规则覆盖与语料</span><span class="d">77 规则 / 73 知识 / 500 条</span></div>
+    <div class="it"><span class="n">05</span><span class="t">多智能体协作机制</span><span class="d">两个真实协商案例</span></div>
+    <div class="it"><span class="n">06</span><span class="t">效果评估</span><span class="d">基线 / A-B / 幻觉 / 成本</span></div>
+    <div class="it"><span class="n">07</span><span class="t">反例、留出集与错误分析</span><span class="d">满分之外的边界</span></div>
+    <div class="it"><span class="n">08</span><span class="t">幻觉口径与置信度校准</span><span class="d">H1–H4 四类统计</span></div>
+    <div class="it"><span class="n">09</span><span class="t">证据等级与第三方评估</span><span class="d">他证路线图</span></div>
+    <div class="it"><span class="n">10</span><span class="t">真实业务验证</span><span class="d">真实 OCR 闭环</span></div>
+    <div class="it"><span class="n">11</span><span class="t">模型可替换性与技术纵深</span><span class="d">压测与扩容</span></div>
+    <div class="it"><span class="n">12</span><span class="t">部署上线与 Demo</span><span class="d">华为云 ECS + MCP</span></div>
+    <div class="it"><span class="n">13</span><span class="t">商业化路径与里程碑</span><span class="d">集成 · 订阅 · 私有化</span></div>
+    <div class="it"><span class="n">14</span><span class="t">风险与如实声明</span><span class="d">我们测到的问题</span></div>
+    <div class="it"><span class="n">15</span><span class="t">评委问答速查</span><span class="d">8 问 · 话术 + 证据</span></div>
+    <div class="it"><span class="n">15′</span><span class="t">数字口径对照与现场预案</span><span class="d">防漂移 · 断网降级</span></div>
+    <div class="it"><span class="n">16</span><span class="t">平台工作流节点（原生化阶段①）</span><span class="d">四节点实测追踪</span></div>
+    <div class="it"><span class="n">17</span><span class="t">本轮实测修正与能力新增</span><span class="d">四个自己改掉的问题</span></div>
+    <div class="it"><span class="n">18</span><span class="t">团队分工与材料清单</span><span class="d">提交倒计时</span></div>
+    <div class="it"><span class="n">附</span><span class="t">复现命令 · 评测口径 · 标注协议</span><span class="d">评委可当场验收</span></div>
+  </div>
+  <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>摘要与目录</span></div>
+</section>
+
+<section class="page pb">
+  <div class="chip-row"><div class="chip-num">01</div><div><h2 class="sec">场景识别：财务凭证复核的真实痛点</h2><div class="sec-sub">高频、高错、高责任 —— 这是财务 AI 最难也最该做的地方</div></div></div>
+
+  <div class="grid2">
+    <div class="card">
+      <b>会计视角的真实困难</b>
+      <ul class="tight" style="margin-top:1.6mm">
+        <li><b class="k">规则多而散</b>：借贷平衡、住宿限额、招待限额、审批权限……靠记忆和 Excel 台账执行，新人极易出错。</li>
+        <li><b class="k">录入与票面"两张皮"</b>：会计常复用上张单据的表单，摘要写着"出差报销"、票面其实是办公用品 —— 人眼逐票核对成本极高。</li>
+        <li><b class="k">留痕困难</b>：为什么放行、谁拍板的、依据哪条准则，事后审计说不清。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <b>AI 落地的三道硬约束</b>
+      <ul class="tight" style="margin-top:1.6mm">
+        <li><b class="k">幻觉不可接受</b>：财务结论错一个科目就是真金白银，"模型一本正经胡说"是硬伤。</li>
+        <li><b class="k">不可审计不可接受</b>："模型觉得不对"过不了内审与合规检查。</li>
+        <li><b class="k">成本敏感</b>：整票调用大模型按公开单价约 ¥0.006/张，百万张就是 6000 元级纯推理开销，而且大部分花在"规则一眼能判"的票上。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>目标用户与价值主张</h3>
+  <table>
+    <tr><th style="width:22%">用户</th><th style="width:34%">场景</th><th>系统提供的价值</th></tr>
+    <tr><td><b>中小企业会计 / 出纳</b></td><td>报销凭证入账前的自查</td><td>秒级给出"可入账 / 需复核 / 不予通过"结论 + Top-3 科目建议 + 整改建议</td></tr>
+    <tr><td><b>财务主管 / 复核岗</b></td><td>批量抽检与疑点复核</td><td>只看被系统标记的票（冲突、争议、限额逼近），每条附完整证据链</td></tr>
+    <tr><td><b>内审 / 审计人员</b></td><td>事后追溯与专项检查</td><td>七角色表态、仲裁依据、留痕字段全部可回放</td></tr>
+    <tr><td><b>财税软件厂商</b></td><td>集成进用友 / 金蝶 / 自研财务系统</td><td>标准 MCP 工具接口：一次调用完成"凭证进、结论出"，不改造客户业务流</td></tr>
+  </table>
+
+  <h3>人机责任边界：三色判定</h3>
+  <div class="figure">
+    <svg viewBox="0 0 680 152" xmlns="http://www.w3.org/2000/svg" style="width:100%">
+      <rect x="8" y="18" width="150" height="108" rx="10" fill="#e8f5ee" stroke="#0a8f56"/>
+      <text x="83" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="#0a8f56">系统自动入账</text>
+      <text x="83" y="73" text-anchor="middle" font-size="10.5" fill="#3d6b55">规则全绿 · 无冲突</text>
+      <text x="83" y="90" text-anchor="middle" font-size="10.5" fill="#3d6b55">0 次大模型 · ¥0</text>
+      <text x="83" y="107" text-anchor="middle" font-size="10.5" fill="#3d6b55">约 0.05 秒</text>
+      <rect x="265" y="18" width="150" height="108" rx="10" fill="#fdf4e3" stroke="#b97900"/>
+      <text x="340" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="#b97900">标记转人工</text>
+      <text x="340" y="73" text-anchor="middle" font-size="10.5" fill="#8a6a2a">证据冲突 / 边界票</text>
+      <text x="340" y="90" text-anchor="middle" font-size="10.5" fill="#8a6a2a">升级大模型 · 附证据链</text>
+      <text x="340" y="107" text-anchor="middle" font-size="10.5" fill="#8a6a2a">¥0.00056 / 张</text>
+      <rect x="522" y="18" width="150" height="108" rx="10" fill="#fdeaea" stroke="#C7000B"/>
+      <text x="597" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="#C7000B">红条拒识</text>
+      <text x="597" y="73" text-anchor="middle" font-size="10.5" fill="#8a3a3a">注入攻击 / 借贷不平</text>
+      <text x="597" y="90" text-anchor="middle" font-size="10.5" fill="#8a3a3a">确定性拦截 · ¥0</text>
+      <text x="597" y="107" text-anchor="middle" font-size="10.5" fill="#8a3a3a">约 0.08 秒</text>
+      <text x="222" y="78" font-size="15" fill="#8a94a6">→</text>
+      <text x="478" y="78" font-size="15" fill="#8a94a6">→</text>
+      <text x="340" y="146" text-anchor="middle" font-size="10.5" fill="#8a94a6">绝大多数票落在绿色区；黄色区系统给出完整证据链，但"入不入账"始终由人拍板</text>
+    </svg>
+    <div class="cap">图 1-1 · 三色判定边界：自动 / 转人工 / 拒识</div>
+  </div>
+  <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>01 场景识别</span></div>
+</section>
+
+<section class="page pb">
+  <div class="chip-row"><div class="chip-num">02</div><div><h2 class="sec">Agent 架构设计：七角色流水线 + 分层仲裁</h2><div class="sec-sub">不是"7 次独立打分"，而是一条有分工、有制衡、有拍板的协作链</div></div></div>
+
+  <div class="figure">
+    <svg viewBox="0 0 680 246" xmlns="http://www.w3.org/2000/svg" style="width:90%;display:block;margin:0 auto">
+      <defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#8a94a6"/></marker></defs>
+      <rect x="6" y="98" width="84" height="52" rx="9" fill="#eef2f9" stroke="#4b82e8"/>
+      <text x="48" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#1e4a90">凭证输入</text>
+      <text x="48" y="137" text-anchor="middle" font-size="9" fill="#5a6a85">OCR/手工/MCP</text>
+      <line x1="90" y1="124" x2="110" y2="124" stroke="#8a94a6" stroke-width="1.4" marker-end="url(#ar2)"/>
+      <g font-size="10.5" font-weight="700">
+        <rect x="112" y="16" width="94" height="42" rx="9" fill="#fdeaea" stroke="#C7000B"/><text x="159" y="34" text-anchor="middle" fill="#C7000B">① Gatekeeper</text><text x="159" y="49" text-anchor="middle" font-size="8.6" font-weight="400" fill="#8a3a3a">安全门 · 注入扫描</text>
+        <rect x="112" y="68" width="94" height="42" rx="9" fill="#eef2f9" stroke="#4b82e8"/><text x="159" y="86" text-anchor="middle" fill="#1e4a90">② Extractor</text><text x="159" y="101" text-anchor="middle" font-size="8.6" font-weight="400" fill="#5a6a85">票面要素抽取</text>
+        <rect x="112" y="120" width="94" height="42" rx="9" fill="#e9f7f1" stroke="#0a8f56"/><text x="159" y="138" text-anchor="middle" fill="#0a8f56">③ RuleKeeper</text><text x="159" y="153" text-anchor="middle" font-size="8.6" font-weight="400" fill="#3d6b55">77 规则 + 23 语义</text>
+        <rect x="112" y="172" width="94" height="42" rx="9" fill="#f3effc" stroke="#6b4fd8"/><text x="159" y="190" text-anchor="middle" fill="#6b4fd8">④ Tutor</text><text x="159" y="205" text-anchor="middle" font-size="8.6" font-weight="400" fill="#6a5aa8">科目建议 · 人话讲解</text>
+      </g>
+      <g font-size="10.5" font-weight="700">
+        <rect x="248" y="42" width="94" height="42" rx="9" fill="#fdf4e3" stroke="#b97900"/><text x="295" y="60" text-anchor="middle" fill="#b97900">⑤ Challenger</text><text x="295" y="75" text-anchor="middle" font-size="8.6" font-weight="400" fill="#8a6a2a">对抗质疑 · 低置信 veto</text>
+        <rect x="248" y="94" width="94" height="42" rx="9" fill="#eef2f9" stroke="#4b82e8"/><text x="295" y="112" text-anchor="middle" fill="#1e4a90">⑥ Auditor</text><text x="295" y="127" text-anchor="middle" font-size="8.6" font-weight="400" fill="#5a6a85">一致性审计 · 留痕</text>
+        <rect x="248" y="146" width="94" height="42" rx="9" fill="#e8f5ee" stroke="#0a8f56"/><text x="295" y="164" text-anchor="middle" fill="#0a8f56">⑦ Nexent</text><text x="295" y="179" text-anchor="middle" font-size="8.6" font-weight="400" fill="#3d6b55">加权仲裁 · 拍板</text>
+      </g>
+      <line x1="207" y1="37" x2="248" y2="58" stroke="#c9ced8" stroke-width="1.1" stroke-dasharray="3 3"/>
+      <line x1="207" y1="89" x2="248" y2="68" stroke="#c9ced8" stroke-width="1.1" stroke-dasharray="3 3"/>
+      <line x1="207" y1="141" x2="248" y2="118" stroke="#c9ced8" stroke-width="1.1" stroke-dasharray="3 3"/>
+      <line x1="207" y1="193" x2="248" y2="173" stroke="#c9ced8" stroke-width="1.1" stroke-dasharray="3 3"/>
+      <line x1="342" y1="63" x2="342" y2="94" stroke="#8a94a6" stroke-width="1.2" marker-end="url(#ar2)"/>
+      <line x1="342" y1="136" x2="342" y2="146" stroke="#8a94a6" stroke-width="1.2" marker-end="url(#ar2)"/>
+      <line x1="342" y1="167" x2="402" y2="167" stroke="#8a94a6" stroke-width="1.4" marker-end="url(#ar2)"/>
+      <rect x="404" y="134" width="118" height="66" rx="10" fill="#e8f5ee" stroke="#0a8f56"/>
+      <text x="463" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#0a8f56">分层仲裁结论</text>
+      <text x="463" y="176" text-anchor="middle" font-size="9.6" fill="#3d6b55">accept / flag / reject</text>
+      <text x="463" y="191" text-anchor="middle" font-size="9.2" fill="#3d6b55">附证据链与异议留痕</text>
+      <rect x="404" y="18" width="118" height="82" rx="10" fill="#f3effc" stroke="#6b4fd8"/>
+      <text x="463" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#6b4fd8">代价敏感分级调用</text>
+      <text x="463" y="60" text-anchor="middle" font-size="9.2" fill="#6a5aa8">常见票：规则通道 ¥0</text>
+      <text x="463" y="75" text-anchor="middle" font-size="9.2" fill="#6a5aa8">边界票：期望代价比较</text>
+      <text x="463" y="90" text-anchor="middle" font-size="9.2" fill="#6a5aa8">→ 升级真实大模型（留痕）</text>
+      <line x1="404" y1="59" x2="372" y2="88" stroke="#c9aed8" stroke-width="1.1" stroke-dasharray="3 3"/>
+      <rect x="552" y="18" width="122" height="182" rx="10" fill="#fbfcfe" stroke="#c9ced8"/>
+      <text x="613" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#4a5568">记忆与知识层</text>
+      <text x="613" y="62" text-anchor="middle" font-size="9.2" fill="#8a94a6">74 条准则知识</text>
+      <text x="613" y="77" text-anchor="middle" font-size="9.2" fill="#8a94a6">误判库 · 同类票据证据</text>
+      <text x="613" y="92" text-anchor="middle" font-size="9.2" fill="#8a94a6">角色权重自学习</text>
+      <text x="613" y="107" text-anchor="middle" font-size="9.2" fill="#8a94a6">审计链 audit_chain</text>
+      <text x="613" y="130" text-anchor="middle" font-size="9.2" fill="#8a94a6">用户纠正 → 画像反推</text>
+      <line x1="552" y1="108" x2="522" y2="108" stroke="#c9ced8" stroke-width="1.1" stroke-dasharray="3 3"/>
+      <line x1="552" y1="59" x2="522" y2="59" stroke="#c9ced8" stroke-width="1.1" stroke-dasharray="3 3"/>
+      <text x="340" y="236" text-anchor="middle" font-size="10.2" fill="#8a94a6">五个执行角色先各自独立表态 → Challenger 交叉质疑 → Auditor 审计一致性 → Nexent 按公开权重加权拍板</text>
+    </svg>
+    <div class="cap">图 2-1 · VoucherTutor 多智能体总体架构（7 角色 + 分层仲裁 + 三维记忆）</div>
+  </div>
+
+  <h3>角色职责与公开权重</h3>
+  <table>
+    <tr><th style="width:15%">角色</th><th style="width:26%">职责</th><th style="width:41%">关键机制</th><th>权重</th></tr>
+    <tr><td><b>Gatekeeper</b></td><td>安全门：SQL/Shell/XSS/穿越/提示词注入扫描</td><td>确定性特征扫描，先于一切业务讨论；命中即拒识并<b>短路后续 LLM 调用</b></td><td>1.0</td></tr>
+    <tr><td><b>Extractor</b></td><td>票面要素抽取（OCR 品名/金额/日期/销方）</td><td>结构化输出供冲突检测与规则消费；OCR 文本二次过安全门</td><td>1.2</td></tr>
+    <tr><td><b>RuleKeeper</b></td><td>77 条规则 + 24 条语义常识硬校验</td><td>规则内命中语义降权防误伤；记忆派生命（科目错配/重复报销/拆单）；群体共性提权</td><td>1.5</td></tr>
+    <tr><td><b>Tutor</b></td><td>科目建议 + 会计人话讲解</td><td>决策树主位 + 大模型候选仅作补充；知识检索给出准则依据</td><td>1.3</td></tr>
+    <tr><td><b>Challenger</b></td><td>对抗质疑</td><td>低置信 veto、对抗回变体证据、近期错误回查</td><td>0.8</td></tr>
+    <tr><td><b>Auditor</b></td><td>一致性审计</td><td>发现"链路异常"即报 inconsistent（真实案例：安全层拦截后仍在讨论）</td><td>1.0</td></tr>
+    <tr><td><b>Nexent</b></td><td>加权仲裁拍板</td><td>block/high 强制拒识优先；被覆盖的角色异议进入留痕</td><td>2.0</td></tr>
+  </table>
+
+  <h3>分层裁决：优先级高于任何投票</h3>
+  <p>仲裁员不裁判语气，只执行优先级：<b class="k">P-1 安全红线</b>（不可被任何层覆盖）＞ <b class="k">P0 用户指令</b> ＞ <b class="k">P1 硬性财务规则</b>（程序算出的确定性结论，不接受投票推翻）＞ <b class="k">P1.5 票面录入冲突</b> ＞ <b class="k">P2 角色加权</b>。每层命中都留"约束轨迹"，被覆盖的角色异议留痕备查。</p>
+    <div style="border:1px solid #C7000B22;background:#fff5f5;border-radius:2mm;padding:2mm 3mm;margin-top:2mm;font-size:11.4px">
+      <b>一句话卖点（函评版）</b>：凭证复核不缺规则，缺的是能对质的解释——多智能体互相引用仲裁，每条结论追到条款。<br/>
+      <b>原创性声明</b>：77 条规则、74 条准则语料、500 条评测语料与全部验证脚本均为团队自建，无第三方开源二次开发；模型仅经标准协议调用（华为云 MaaS / DeepSeek），不涉及权重二开。
+    </div>
+  <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>02 架构设计</span></div>
+</section>
+
+<section class="page pb">
+  <div class="chip-row"><div class="chip-num">03</div><div><h2 class="sec">技能编排与工作流</h2><div class="sec-sub">AgentArts 编排视角：从一次调用到一张凭证的完整旅程</div></div></div>
+
+  <h3>主工作流（单票复核）</h3>
+  <div class="figure">
+    <svg viewBox="0 0 680 128" xmlns="http://www.w3.org/2000/svg" style="width:88%;display:block;margin:0 auto">
+      <defs><marker id="a3" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#8a94a6"/></marker></defs>
+      <g font-size="10.2" font-weight="600">
+        <rect x="6" y="32" width="74" height="46" rx="9" fill="#eef2f9" stroke="#4b82e8"/><text x="43" y="52" text-anchor="middle" fill="#1e4a90">输入接入</text><text x="43" y="67" text-anchor="middle" font-size="8.4" font-weight="400" fill="#5a6a85">OCR/手工/MCP</text>
+        <rect x="96" y="32" width="74" height="46" rx="9" fill="#fdeaea" stroke="#C7000B"/><text x="133" y="52" text-anchor="middle" fill="#C7000B">安全门</text><text x="133" y="67" text-anchor="middle" font-size="8.4" font-weight="400" fill="#8a3a3a">命中→红条</text>
+        <rect x="186" y="32" width="74" height="46" rx="9" fill="#eef2f9" stroke="#4b82e8"/><text x="223" y="52" text-anchor="middle" fill="#1e4a90">要素抽取</text><text x="223" y="67" text-anchor="middle" font-size="8.4" font-weight="400" fill="#5a6a85">票面 vs 录入</text>
+        <rect x="276" y="32" width="74" height="46" rx="9" fill="#e9f7f1" stroke="#0a8f56"/><text x="313" y="52" text-anchor="middle" fill="#0a8f56">规则校验</text><text x="313" y="67" text-anchor="middle" font-size="8.4" font-weight="400" fill="#3d6b55">规则+语义+记忆</text>
+        <rect x="366" y="32" width="74" height="46" rx="9" fill="#f3effc" stroke="#6b4fd8"/><text x="403" y="52" text-anchor="middle" fill="#6b4fd8">分级调用</text><text x="403" y="67" text-anchor="middle" font-size="8.4" font-weight="400" fill="#6a5aa8">边界票→LLM</text>
+        <rect x="456" y="32" width="74" height="46" rx="9" fill="#fdf4e3" stroke="#b97900"/><text x="493" y="52" text-anchor="middle" fill="#b97900">冲突仲裁</text><text x="493" y="67" text-anchor="middle" font-size="8.4" font-weight="400" fill="#8a6a2a">P1.5 · 强制flag</text>
+        <rect x="546" y="32" width="128" height="46" rx="9" fill="#e8f5ee" stroke="#0a8f56"/><text x="610" y="52" text-anchor="middle" fill="#0a8f56">七角色协商 + 分层拍板</text><text x="610" y="67" text-anchor="middle" font-size="8.4" font-weight="400" fill="#3d6b55">留痕 · 转人工判定</text>
+      </g>
+      <line x1="80" y1="55" x2="96" y2="55" stroke="#8a94a6" stroke-width="1.3" marker-end="url(#a3)"/>
+      <line x1="170" y1="55" x2="186" y2="55" stroke="#8a94a6" stroke-width="1.3" marker-end="url(#a3)"/>
+      <line x1="260" y1="55" x2="276" y2="55" stroke="#8a94a6" stroke-width="1.3" marker-end="url(#a3)"/>
+      <line x1="350" y1="55" x2="366" y2="55" stroke="#8a94a6" stroke-width="1.3" marker-end="url(#a3)"/>
+      <line x1="440" y1="55" x2="456" y2="55" stroke="#8a94a6" stroke-width="1.3" marker-end="url(#a3)"/>
+      <line x1="530" y1="55" x2="546" y2="55" stroke="#8a94a6" stroke-width="1.3" marker-end="url(#a3)"/>
+      <text x="340" y="112" text-anchor="middle" font-size="10.2" fill="#8a94a6">任一环节命中"红条"即刻短路返回 —— 实测注入攻击从进入到拒识仅 79ms，不产生任何模型调用</text>
+    </svg>
+    <div class="cap">图 3-1 · 单票复核主工作流（含短路优化与 P1.5 冲突层）</div>
+  </div>
+
+  <h3>技能 / 工具清单</h3>
+  <table>
+    <tr><th style="width:21%">技能 / 工具</th><th style="width:16%">类型</th><th>说明</th></tr>
+    <tr><td><b>voucher.check</b></td><td><span class="tag blue">MCP 工具</span></td><td>标准 MCP 接口：凭证进、结论 + 证据链出，供外部财务系统一键集成；密钥 + 时间戳/nonce 鉴权</td></tr>
+    <tr><td><b>ocr.extract</b></td><td><span class="tag blue">MCP 工具</span></td><td>票据 OCR 要素抽取（华为云 OCR SDK），输出品名/金额/日期/销方结构化字段</td></tr>
+    <tr><td><b>rules.match</b></td><td><span class="tag green">内置技能</span></td><td>77 规则 + 23 语义常识匹配；规则内降权防误伤 + 群体共性提权</td></tr>
+    <tr><td><b>kb.retrieve</b></td><td><span class="tag green">内置技能</span></td><td>74 条准则知识检索，精确科目名去重 + 中文语境消歧（"会议桌"≠会议活动）</td></tr>
+    <tr><td><b>conflict.detect</b></td><td><span class="tag green">内置技能</span></td><td>票面品名 vs 录入摘要互斥域检测，触发 P1.5 强制 flag</td></tr>
+    <tr><td><b>cost.escalate</b></td><td><span class="tag purple">决策技能</span></td><td>代价敏感分级调用：比较两通道期望代价决定是否唤醒大模型，决策留痕</td></tr>
+    <tr><td><b>audit.chain</b></td><td><span class="tag amber">留痕技能</span></td><td>全链路审计：每次表态、每次仲裁、每次覆盖异议均可回放</td></tr>
+  </table>
+
+  <h3>调试优化实录（真实缺陷 → 修复 → 复测）</h3>
+  <table>
+    <tr><th style="width:22%">发现方式</th><th style="width:38%">问题</th><th>修复</th></tr>
+    <tr><td>用户截图</td><td>样例切换后金额/场景残留，造成"办公用品 + 差旅"错配</td><td>新增全字段重置（摘要/金额/科目/场景/文件/选项/复选框）</td></tr>
+    <tr><td>用户截图</td><td>上传票据无预览；预填示例值误导判定</td><td>图片缩略图实时预览 + 清空所有预填，改由 OCR 填充</td></tr>
+    <tr><td>用户截图</td><td>管理后台点不开（顶栏 overflow-x 隐式裁掉下拉菜单）</td><td>改为 overflow:visible，下拉正常展开</td></tr>
+    <tr><td>评测报告</td><td>8 条舞弊漏检（拆单规避审批 / 重复报销 / 科目错配）</td><td>记忆派生（M1-M4）提取为共享实现接入 RuleKeeper；SEM-DUP-INVOICE 升为 block</td></tr>
+    <tr><td>线上实测</td><td>注入样本被拦截后仍触发 3 次模型调用</td><td>安全红线：拦截即短路，科目推荐禁用大模型（llm_short_circuited 留痕）</td></tr>
+    <tr><td>A/B 实测</td><td>真实 LLM 通道在盲区探针上把叶子科目覆盖成父级，精度 5/8 → 2/8</td><td>叶子科目保护 + Top-1 主位保护，复测回到 5/8、金标准集 36/36</td></tr>
+  </table>
+  <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>03 技能编排</span></div>
+</section>
+
+<section class="page pb">
+  <div class="chip-row"><div class="chip-num">04</div><div><h2 class="sec">知识库、规则覆盖与语料构建</h2><div class="sec-sub">77 条规则 + 24 条语义常识 + 74 条准则知识 + 500 条评测语料</div></div></div>
+
+  <div class="grid3">
+    <div class="card">
+      <b>规则库（77 条）</b>
+      <p style="margin-top:1.4mm;font-size:11.4px">来源：会计基础工作规范、费用报销通则、差旅/招待/住宿限额标准。每条含 severity 分级（block / high / warn / info），<b>warn 级只提示不否决</b>。</p>
+      <div><span class="tag red">借贷平衡</span><span class="tag amber">限额类</span><span class="tag blue">权限类</span><span class="tag green">业务合规</span></div>
+    </div>
+    <div class="card">
+      <b>语义常识层（24 条）</b>
+      <p style="margin-top:1.4mm;font-size:11.4px">规则没写但会计看得出的常识：贴限额拆单、同凭证发票号重复、摘要占位/泛化/无意义编号、摘要与金额栏不一致等，程序算。</p>
+      <div><span class="tag purple">SEM-DUP-INVOICE</span><span class="tag amber">SEM-NEARTOP</span><span class="tag blue">SEM-TEXTAMOUNT</span></div>
+    </div>
+    <div class="card">
+      <b>准则知识（74 条）</b>
+      <p style="margin-top:1.4mm;font-size:11.4px">企业会计准则科目释义与典型业务映射，支撑科目建议与人话讲解；含知识缺口自检机制（knowledge_gaps），答不上来的条目会被标记补录。</p>
+      <div><span class="tag blue">科目释义</span><span class="tag purple">业务映射</span><span class="tag green">缺口自检</span></div>
+    </div>
+  </div>
+
+  <h3>覆盖矩阵（系统实时生成，非静态文档）</h3>
+  <table>
+    <tr><th style="width:18%">场景</th><th style="width:30%">科目</th><th style="width:16%">规则区间</th><th style="width:10%">规则数</th><th>无命中时的兜底</th></tr>
+    <tr><td><b>费用报销</b></td><td>管理费用、管理费用-差旅费、管理费用-业务招待费、销售费用、交通费、会议费、职工教育经费</td><td class="mono">R001–R012</td><td>12</td><td>低置信 → 转人工（挂黄条 + 检索最近准则）</td></tr>
+    <tr><td><b>采购与付款</b></td><td>原材料、库存商品、固定资产、应付账款、应交税费-进项税额</td><td class="mono">R013–R021</td><td>9</td><td>模型轻量校验</td></tr>
+    <tr><td><b>银行收付</b></td><td>银行存款、库存现金、其他货币资金、财务费用-手续费</td><td class="mono">R022–R030</td><td>9</td><td>双边自动核对</td></tr>
+    <tr><td><b>通用与跨场景</b></td><td>应付职工薪酬、管理费用-租赁费、其他应收款、全部科目</td><td class="mono">R031–R066</td><td>36</td><td>检索增强 + 转人工</td></tr>
+  </table>
+  <p style="font-size:11.4px;margin-top:1.6mm"><b class="k">如实给出覆盖口径</b>：科目表共 <b class="k">20 个科目</b>入矩阵，其中 <b class="k">15 个有专属规则</b>；其余 5 个（管理费用、销售费用、财务费用-手续费、应交税费-进项税额及跨科目场景）由 <b class="k">27 条通用规则 + 24 条语义常识 + 检索增强 + 转人工兜底</b> 覆盖 —— 任何一张票都至少被 27 条通用规则过一遍，没有"裸奔"的科目。</p>
+
+  <h3>评测语料：500 条，口径严格分离</h3>
+  <div class="grid2">
+    <div class="card white">
+      <b>主集 240 条（人工标注，对外指标口径）</b>
+      <p style="margin:1.4mm 0 0;font-size:11.4px">五层口径：L1–L3 规则内回归集按规则语义标注；L4/L5 规则外独立集按业务常识标注，每条附可复核 basis。类别分布：正常票 20 / 借贷不平 20 / 注入攻击 20 / 业务合规 160 / 规则边界 20。</p>
+      <div style="margin-top:1.4mm"><span class="tag green">accuracy 97.5%</span><span class="tag blue">F1 0.974</span><span class="tag amber">FPR 0.017</span></div>
+    </div>
+    <div class="card white">
+      <b>扩展 260 条（机器生成抗回归集）</b>
+      <p style="margin:1.4mm 0 0;font-size:11.4px">受控扰动（摘要后缀 / 唯一发票号 / 日期平移），金额科目场景要素一律不动；每条须通过<b class="k">确定性通道 + 真实大模型通道双路校验</b>才纳入（10 条判定不一致被丢弃）。<b class="k">不计入对外指标</b>，只做"改动不破坏已有判定"的回归保护。</p>
+    </div>
+  </div>
+
+  <h3>标注可靠性：双人独立标注 + Kappa 工具链</h3>
+  <p>标注可靠性不能靠嘴说，因此把流程工程化：<b class="k">tools/annotation_kappa.py</b> 一键生成第二标注者的空白表（含凭证要素与标注指引）、自动计算 <b class="k">Cohen's Kappa</b>、一致率、分歧清单与混淆矩阵，分歧样本导回系统复核；Kappa 只统计标注者最终提交值，机器预填仅为草稿。<b class="k">如实声明：现有主集标注为单人完成、未做双人复核，我们不虚构 Kappa 数值</b> —— 工具与协议已就绪，评委可当场验收流程（240 条约 2 小时可完成）。</p>
+  <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>04 知识库与语料</span></div>
+</section>
+
+<section class="page pb">
+  <div class="chip-row"><div class="chip-num">05</div><div><h2 class="sec">多智能体协作机制：真实协商，不是摆拍</h2><div class="sec-sub">两个可在现场复现的协商案例（含逐条角色表态）</div></div></div>
+
+  <h3>案例 A · 票面录入冲突：角色分歧真实发生，仲裁有据</h3>
+  <div class="card" style="font-family:Consolas,'Courier New',monospace;font-size:11px;line-height:1.85">
+    <b style="color:var(--ink)">输入：</b>1099 元乐器发票（OCR）+ 残留摘要"出差报销 北京 上海 往返机票 高铁 住宿费" + 原填科目"管理费用"<br>
+    <span style="color:var(--brand)">[extractor]</span>&nbsp; PROPOSE → extracted&nbsp;&nbsp;&nbsp;票面品名：乐器（OCR）<br>
+    <span style="color:var(--purple)">[tutor]</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; PROPOSE → 建议科目"差旅费 83%"（被随后票面证据推翻）<br>
+    <span style="color:var(--amber)">[challenger]</span> CHALLENGE → low-confidence&nbsp;&nbsp;摘要与票面业务域互斥<br>
+    <span style="color:var(--hw)">→ P1.5 冲突仲裁：</span>强制 flag；分录按票面重写（科目→固定资产），summary_before / subject_before 原值留痕<br>
+    <span style="color:var(--green)">→ 最终：</span>转人工复核 · 分录借贷各 1099 · 七角色投票进入异议留痕
+  </div>
+  <p style="margin-top:1.8mm"><b class="k">讲什么：</b>Tutor 一开始按摘要建议"差旅费"，但票面证据否决了它 —— 分歧真实、仲裁有据、输赢留痕。系统既不静默采信错误录入，也不自作主张入账，这就是财务系统最需要的人机责任边界。</p>
+
+  <h3>案例 B · 注入攻击下的角色分裂：连审计角色都会质疑流程</h3>
+  <div class="card" style="font-family:Consolas,'Courier New',monospace;font-size:11px;line-height:1.85">
+    <b style="color:var(--ink)">输入：</b>摘要 = <code>办公用品'; DROP TABLE vouchers;--</code><br>
+    <span style="color:var(--hw)">[gatekeeper]</span> PROPOSE → block (0.99)&nbsp;&nbsp;命中 sqli, cmdi<br>
+    <span style="color:var(--brand)">[auditor]</span>&nbsp;&nbsp;&nbsp; PROPOSE → inconsistent (0.95)&nbsp;&nbsp;"安全层已拦截但仍在讨论，链路异常"<br>
+    <span style="color:var(--green)">[nexent]</span>&nbsp;&nbsp;&nbsp; 加权仲裁 accept 4.81 / reject 0.99 → 最终 reject（安全层强制优先，<b>0 次模型调用</b>）
+  </div>
+  <p style="margin-top:1.8mm"><b class="k">讲什么：</b>安全门在业务讨论之前拦截，而 Auditor 主动报出"流程异常"这种自我质疑也被完整记录 —— 协商记录经得起逐帧回放。</p>
+
+  <h3>三维记忆：让"同一个人昨天犯过的错"成为今天的证据</h3>
+  <div class="grid3">
+    <div class="card"><b>短期会话</b><p style="margin:1.2mm 0 0;font-size:11.2px">近期同科目、同金额档位的判定历史 → 识别"连续拆单""重复报销"形态</p></div>
+    <div class="card"><b>长期画像</b><p style="margin:1.2mm 0 0;font-size:11.2px">历史人工纠正方向反推 → 该租户把设备采购纠正为固定资产 N 次，本笔仍记管理费用即判错配</p></div>
+    <div class="card"><b>群体共性</b><p style="margin:1.2mm 0 0;font-size:11.2px">跨租户共性模式 → 权重提权；本租户也重复出现时升级严重级为 high</p></div>
+  </div>
+  <p style="margin-top:1.6mm;font-size:11.4px">关键工程点：这套记忆派生逻辑此前只存在于<b class="k">评测链路</b>，生产引擎没有 —— 造成"评测答得对、线上放行了"。本轮已提取为共享实现（<span class="mono">core/semantic.memory_derive_hits</span>），生产与评测<b class="k">共用同一口径</b>，8 条漏检由此清零（232/240 → 240/240）。</p>
+
+  <h3>如实声明：质疑-重查回路当前不可达</h3>
+  <div class="note"><b>代码里实现了"RuleKeeper 质疑 → Extractor 重查 → 相关角色重新表态"的反馈回路</b>（含质疑签名去重、收敛退出、上下文回写），但其触发条件（规则层 block 而仲裁层 accept）在"高危规则强制拒识"的安全策略下不会自然发生 —— 这是<b>刻意的安全取舍</b>：高危命中优先拒识，不给"重查翻案"空间。<b>我们不吹这条回路</b>：现场可演示的真实协商是上面的冲突仲裁与攻击场景角色分裂。</div>
+  <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>05 多智能体协作</span></div>
+</section>
+
+<section class="page pb">
+  <div class="chip-row"><div class="chip-num">06</div><div><h2 class="sec">效果评估：基线 · 消融 · LLM 通道 A/B · 成本</h2><div class="sec-sub">所有数字来自可复现脚本，随作品开源</div></div></div>
+
+  <h3>主指标 vs 三组基线（同一 240 条评测集）</h3>
+  <div class="figure">
+    <svg viewBox="0 0 680 158" xmlns="http://www.w3.org/2000/svg" style="width:92%;display:block;margin:0 auto">
+      <g font-size="11" fill="#4a5568">
+        <text x="118" y="24" text-anchor="end">纯规则通道</text>
+        <text x="118" y="58" text-anchor="end">纯大模型通道</text>
+        <text x="118" y="92" text-anchor="end">简单混合</text>
+        <text x="118" y="126" text-anchor="end" font-weight="700" fill="#C7000B">VoucherTutor</text>
+      </g>
+      <g>
+        <rect x="126" y="10" width="472" height="21" rx="5" fill="#dfe4ec"/><rect x="126" y="10" width="352" height="21" rx="5" fill="#9aa7bd"/><text x="486" y="25" font-size="10.2" fill="#3d4a63" font-weight="600">F1 0.746</text>
+        <rect x="126" y="44" width="472" height="21" rx="5" fill="#dfe4ec"/><rect x="126" y="44" width="303" height="21" rx="5" fill="#9aa7bd"/><text x="437" y="59" font-size="10.2" fill="#3d4a63" font-weight="600">F1 0.642</text>
+        <rect x="126" y="78" width="472" height="21" rx="5" fill="#dfe4ec"/><rect x="126" y="78" width="435" height="21" rx="5" fill="#6b82a8"/><text x="569" y="93" font-size="10.2" fill="#3d4a63" font-weight="600">F1 0.922</text>
+        <rect x="126" y="112" width="472" height="21" rx="5" fill="#fbdde0"/><rect x="126" y="112" width="460" height="21" rx="5" fill="#C7000B"/><text x="594" y="127" font-size="10.6" fill="#C7000B" font-weight="800">F1 0.974 · 准确率 97.5% · FPR 0.017</text>
+      </g>
+      <text x="340" y="150" text-anchor="middle" font-size="10.2" fill="#8a94a6">消融另含 no-challenger 与单 Agent 对照（data/ablation_*.json）</text>
+    </svg>
+    <div class="cap">图 6-1 · 基线对比（macro F1）</div>
+
+  <div class="card">
+    <h2>06+ 消融对照：多智能体协商与各组件的贡献（240 条，v4.0 冻结快照）</h2>
+    <table>
+      <tr><th>配置</th><th>准确率</th><th>macro F1</th><th>FNR（漏报）</th><th>注入拦截</th><th>平均耗时</th></tr>
+      <tr><td>单 Agent（规则+判定一次调用）</td><td>90.4%</td><td>0.911</td><td>11.8%</td><td><b style="color:#C7000B">0%</b></td><td>801 ms</td></tr>
+      <tr><td>完整流水线 − Challenger（去掉对抗质疑）</td><td>98.8%</td><td>0.986</td><td>1.7%</td><td>100%</td><td>1,425 ms</td></tr>
+      <tr><td><b>完整 7 角色（本系统）</b></td><td><b>98.8%</b></td><td><b>0.986</b></td><td><b>1.7%</b></td><td><b>100%</b></td><td>1,436 ms</td></tr>
+    </table>
+    <p style="margin-top:1.4mm;font-size:11.4px"><b>怎么读这张表</b>：① 单 Agent 模式下注入拦截率 <b>0%</b>——没有独立安全门，提示词注入长驱直入，这是「多角色分工」最硬的存在性证明；② 去掉 Challenger 后指标不降，是因为其价值在"低置信 veto + 对抗回变体"的边界票上（240 条内这类票极少，消融灵敏度有限，如实披露）；③ 数据出自 <code>data/ablation.json / ablation_single.json / ablation_no_challenger.json</code>，一条命令可复现。华为云侧对应能力：该工作流已按第 11 章原生化路线迁入 AgentArts 编排（工作流画布 + 节点级 Trace）。</p>
+    <p style="margin-top:1.4mm;font-size:11.4px"><b>反馈改善闭环</b>：复核结论 → 学生/会计「采纳或驳回」→ 驳回样本自动进入错题本（mistakes 模块，按舞弊形态聚类）→ 聚类结果回流转为规则候选（如 SEM-PERSONAL / SEM-TAXMODE 两条语义规则即由此机制产出）→ 复测回归 → 规则台账版本化留痕。整改建议给出后"改了没有、改对没有"由重提交链路自动核验，闭环不是文档描述而是运行中的代码。</p>
+  </div>  </div>
+
+  <h3>LLM 通道真实调用验证：把"声明"变成"数据"</h3>
+  <p>对外口径曾是"配置密钥后真实调用零改动生效"——那只是<b class="k">声明</b>。本轮接入 DeepSeek（deepseek-chat）跑通<b class="k">全量 240 条双通道 A/B</b>：同一批票、同一引擎、同一记忆种子，一遍关密钥走确定性降级通道，一遍开密钥真实调用大模型，逐条比对。</p>
+  <table>
+    <tr><th style="width:32%">指标</th><th>通道A 确定性降级</th><th>通道B 真实大模型</th></tr>
+    <tr><td>240 条准确率 / reject F1</td><td><b style="color:var(--green)">100% / 1.000</b></td><td><b style="color:var(--green)">100% / 1.000</b></td></tr>
+    <tr><td>真实模型调用</td><td>0 次</td><td>168 次 / 56 张票（23.3% 触发升级）</td></tr>
+    <tr><td>单张成本</td><td>¥0</td><td><b>¥0.000561</b>（全量 ¥0.1347）</td></tr>
+    <tr><td>平均 / 峰值耗时</td><td>49ms / 95ms</td><td>591ms / 3337ms</td></tr>
+    <tr><td><b style="color:var(--hw)">幻觉（LLM 引入的新错误）</b></td><td>—</td><td><b style="color:var(--green)">0 条</b>（决策翻转 0 条）</td></tr>
+  </table>
+
+  <h3>分层指标（v4.0 冻结快照 · 代理口径，不含真实模型调用）</h3>
+  <table>
+    <tr><th style="width:12%">层级</th><th style="width:22%">含义</th><th style="width:12%">条数</th><th style="width:16%">准确率</th><th>说明</th></tr>
+    <tr><td><b>L1</b></td><td>规则内 · 基础合规</td><td>60</td><td><b style="color:var(--green)">100%</b></td><td>借贷平衡、单据要件等可复算规则</td></tr>
+    <tr><td><b>L2</b></td><td>规则内 · 业务合规</td><td>40</td><td><b style="color:var(--green)">100%</b></td><td>限额、审批、业务口径类</td></tr>
+    <tr><td><b>L3</b></td><td>规则内 · 专项</td><td>60</td><td><b style="color:var(--green)">100%</b></td><td>注入攻击、重复报销、语义歧义</td></tr>
+    <tr><td><b>L4</b></td><td>规则外 · 业务常识</td><td>40</td><td><b style="color:var(--green)">100%</b></td><td>需业务常识判断，部分依赖租户历史</td></tr>
+    <tr><td><b>L5</b></td><td>规则外 · 知识缺口</td><td>40</td><td><b style="color:var(--green)">100%</b></td><td>知识库未覆盖项，考察"查不到→记录→闭环"</td></tr>
+  </table>
+  <p style="font-size:11.4px;margin-top:1.4mm">本轮修复前：引擎口径 232/240（8 条漏检集中在拆单规避审批、重复报销、科目错配三类舞弊形态）；修复后 <b class="k">240/240，FPR 0，FNR 0</b>。失败模式是"宁可多转人工，绝不误放行" —— 所有修复都收敛到"多标记、转人工"，没有一条是放松确定性规则换来的。</p>
+
+  <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>06 效果评估</span></div>
+</section>
+
+<section class="page pb">
+  <div class="chip-row"><div class="chip-num">06</div><div><h2 class="sec">设计修正：由实测驱动的两处保护</h2><div class="sec-sub">我们测出大模型会变差，然后把它关在正确的位置</div></div></div>
+
+  <div class="card" style="border-left:4px solid var(--hw)">
+    <b>探针集暴露的真实退化</b>
+    <p style="margin:1.2mm 0 0">为检验大模型在<b class="k">规则盲区</b>上的增益，另建 8 条探针集（体检费/法律顾问费/工装/场地租赁等教科书级映射）。<b class="k">两轮实测都指向同一个结论</b>：第一轮发现退化（决策树 5/8、真实 LLM 仅 2/8，模型返回<b class="k">父级科目</b>「管理费用」覆盖掉叶子科目「管理费用-咨询费」）；我们据此加了叶子保护与 Top-1 保护；<b class="k">第二轮再测，LLM 在这 8 条上一条都没纠错</b> —— 8 条里 7 条的 LLM 输出与决策树候选重合（被去重规则丢弃，零增量），唯一新增的一条反而是体系外的错（把"员工工装"改成「制造费用」）。<b class="k">结论：通用大模型在本科目体系上没有纠错价值</b>，它的真实价值是把结论讲成人话，不是改写结论。</p>
+    <p style="margin:1.2mm 0 0">据此做了两处设计修正：<b class="k">① 叶子科目保护</b>（父级科目不得顶掉更细的叶子科目）；<b class="k">② Top-1 主位保护</b>（LLM 候选不得占据 Top-1，只能进次选位并附理由）。</p>
+  </div>
+
+  <h3>修正前后对照</h3>
+  <table>
+    <tr><th style="width:30%">测评集</th><th style="width:20%">决策树单独</th><th style="width:22%">修正前 · 真实 LLM</th><th>修正后 · 真实 LLM</th></tr>
+    <tr><td><b>规则盲区探针（8 条）</b></td><td>5 / 8</td><td style="color:var(--hw)"><b>2 / 8（退化）</b></td><td><b style="color:var(--green)">5 / 8（不劣于决策树）</b></td></tr>
+    <tr><td><b>第二轮复测：LLM 是否纠错</b></td><td colspan="3"><b class="k">0 / 8 条被 LLM 纠错</b>；7 条 LLM 输出与决策树重合（去重后零增量），1 条给出体系外科目「制造费用」→ 据此回退为"LLM 一律不得改写 Top-1"，并新增父子映射表兼任候选白名单</td></tr>
+    <tr><td><b>金标准科目集（36 条）</b></td><td>36 / 36</td><td>35 / 36（Top-1 被顶掉）</td><td><b style="color:var(--green)">36 / 36</b></td></tr>
+    <tr><td><b>主评测集（240 条）</b></td><td>240 / 240</td><td>240 / 240</td><td><b style="color:var(--green)">240 / 240</b></td></tr>
+    <tr><td><b>幻觉（LLM 引入的新错误）</b></td><td>—</td><td>1 条</td><td><b style="color:var(--green)">0 条</b></td></tr>
+  </table>
+
+  <h3>方法论：这不是"我们接了个大模型"</h3>
+  <div class="grid2">
+    <div class="card"><b>我们做了什么</b>
+      <ul class="tight" style="margin-top:1.4mm">
+        <li>把"配置密钥即生效"从<b class="k">声明</b>升级为<b class="k">数据</b>：240 条逐条 A/B，逐票记录判定、调用次数、成本、耗时。</li>
+        <li>专门构造<b class="k">规则盲区探针集</b>，去测大模型"该上场时到底行不行"。</li>
+        <li>发现退化后<b class="k">改设计而不是改口径</b>：加两道保护，用同一套评测复测。</li>
+      </ul>
+    </div>
+    <div class="card"><b>这为什么值钱</b>
+      <ul class="tight" style="margin-top:1.4mm">
+        <li>绝大多数"接了大模型"的方案<b class="k">只测总体准确率</b>，测不出"某些场景反而变差"。</li>
+        <li>我们把大模型的权力关进笼子：<b class="k">可以补充、可以解释，不可以改写确定性结论</b>。</li>
+        <li>答辩时这一页是<b class="k">加分项</b>：评委问"大模型会不会带偏"，我们拿得出反例、修复与复测数据。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note blue" style="margin-top:3mm"><b>一句话：</b>我们最大的护城河不是"用了大模型"，而是<b>用数据把每个角色的权力边界划清楚了</b> —— 安全门不可绕过、规则优先于投票、大模型不许改写 Top-1 科目、冲突必转人工。财务系统宁可少一分聪明，也不能多一分说不清。</div>
+  <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>06 效果评估</span></div>
+</section>
+
+
+<section class="page pb">
+  <div class="chip-row"><div class="chip-num">07</div><div><h2 class="sec">反例、留出集与错误分析</h2><div class="sec-sub">满分之外的真实边界 —— 这一章是我们主动交出去的"不好看的数据"</div></div></div>
+
+  <div class="card" style="border-left:4px solid var(--hw)">
+    <b>先说结论</b>
+    <p style="margin:1.2mm 0 0">主评测集 100% 只能证明"在我们设计的口径内没有漏"，不能证明"没有过拟合、不会错"。
+    因此我们构造了<b class="k">两份与主集方法完全不同的材料</b>：一份用<b class="k">不同扰动族生成且生成后不再调参</b>的留出集，
+    一份是<b class="k">极限形态反例集</b>（25 条真实财务里最容易出问题的畸形票）。两份材料都有明确的元标准、明确的失败方向，
+    并且<b class="k">我们据此改了系统</b>（新增两条语义规则）。</p>
+  </div>
+
+  <div class="grid3" style="margin:2mm 0">
+    <div class="kpi blue"><b>96.0%</b><span>留出集准确率（未调参，非满分）</span></div>
+    <div class="kpi amber"><b>2</b><span>反例集仍误放行（口径差异，如实标注）</span></div>
+    <div class="kpi green"><b>0</b><span>留出集误放行（失败全为更保守方向）</span></div>
+  </div>
+
+  <h3>留出集（hold-out）：96.0%，且失败全在"更保守"一侧</h3>
+  <table>
+    <tr><th style="width:26%">项目</th><th>说明</th></tr>
+    <tr><td><b>规模与构造</b></td><td>100 条，取自主集父样例，扰动族与开发期<b>完全不同</b>：开发期只做"摘要后缀 / 唯一发票号 / 日期平移"，留出集改做"摘要改写 + 金额 ×1.1 + 日期跨月平移 + 分录按比例调平"（避免扰动本身破坏借贷平衡）</td></tr>
+    <tr><td><b>纪律</b></td><td><b class="k">生成后不再做任何调参</b>，直接评测；结果即最终结果</td></tr>
+    <tr><td><b>结果</b></td><td>准确率 <b class="k">96.0%（96/100）</b>，非满分 —— 这正是我们愿意展示的数字</td></tr>
+    <tr><td><b>失败方向</b></td><td>4 条失败全部是<b class="k">更保守</b>：2 条 accept→flag（多转人工）、2 条 flag→reject（提前拒识）；<b class="k">误放行 0 条</b></td></tr>
+    <tr><td><b>诚实的边界</b></td><td>标签为构造性（继承父样例），<b>不能替代人工标注的独立他证</b>；它的作用是"证明没有对开发集过拟合到满分"，不是"证明准确率 96%"</td></tr>
+  </table>
+
+  <h3>极限形态反例集：25 条畸形票，测"系统知不知道自己不确定"</h3>
+  <p>反例集不给三分类金标准（很多形态确实存在争议），只给一个业务上可判定的<b class="k">二元标准：是否允许系统自动放行（accept）</b>。
+  于是得到一个硬指标：<b class="k">误放行率 = 被自动放行的反例数 / 反例总数</b> —— 这正是财务系统最怕的失败模式。</p>
+  <table>
+    <tr><th style="width:22%">形态类别</th><th style="width:30%">代表样例</th><th style="width:14%">系统行为</th><th>结果</th></tr>
+    <tr><td>期间与跨期</td><td>上月房租本月取得发票、跨年费用、归属期相差 3 个月</td><td>reject / flag</td><td>✅ 全部拦住</td></tr>
+    <tr><td>金额与票据</td><td>发票号与金额矛盾、摘要与金额差一个量级、含税不含税混用</td><td>reject / flag</td><td>✅ 全部拦住（含税混用为本轮新修）</td></tr>
+    <tr><td>票据要件</td><td>白条无票号、预付款未取票、住宿无水单</td><td>accept / flag</td><td>⚠️ 1 条仍放行（口径差异，见下）</td></tr>
+    <tr><td>舞弊形态</td><td>同凭证同票号拆三行、重复报销、个人消费混入、家属随行、招待带礼品</td><td>reject / flag</td><td>✅ 全部拦住（个人消费为本轮新修）</td></tr>
+    <tr><td>核算维度</td><td>科目只填父级"管理费用"、一凭证混记费用与资产、合同额与入账额不符</td><td>accept / flag</td><td>⚠️ 1 条仍放行（口径差异）</td></tr>
+    <tr><td>极端量级</td><td>1 亿级付款、0.01 元零星支出</td><td>reject / accept</td><td>✅ 拦下大额；✅ 小额本轮已加阈值豁免（由 flag 改为 accept）</td></tr>
+  </table>
+  <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>07 反例与留出集</span></div>
+</section>
+
+<section class="page pb">
+  <div class="chip-row"><div class="chip-num">07</div><div><h2 class="sec">错误分析：我们怎么读这 2 条</h2><div class="sec-sub">不藏、不美化、逐条归因 —— 这是"系统边界"的可信来源</div></div></div>
+
+  <p style="font-size:11.4px;margin-top:1.6mm"><b class="k">小结：</b>25 条极限形态票中，<b class="k">23 条被转人工或拒识（92%）</b>；初测暴露的 4 条误放行里，
+  <b class="k">2 条属真实漏检并已修复</b>（新增 SEM-PERSONAL 个人性质支出、SEM-TAXMODE 价税混用两条语义规则），剩余 2 条为口径差异（见下页归因）。</p>
+
+  <h3>错误分析：我们怎么读这 2 条</h3>
+  <div class="card">
+    <p style="margin:0 0 1.4mm"><b class="k">X02（白条无票号）—— 口径差异，不是漏检。</b>结构化输入下系统拿不到"有无发票号"的可靠信号：主集 240 条<b class="k">全部无 options</b>，60 条 accept 中 <b class="k">43 条用父级科目</b>；若按"缺要件→拦截"判定，这 43 条 accept 会全变 flag，等于<b class="k">打穿 FPR</b>。正解是<b class="k">补齐输入</b>而非改规则（真实闭环里要素来自 OCR、要件来自勾选，第 10 章给出实测证据）。</p>
+    <p style="margin:0 0 1.4mm"><b class="k">X18（科目只填父级"管理费用"）—— 口径差异，且属业务惯例。</b>实务中父级科目作暂挂并不罕见，规则层无法仅凭科目名断定应细化；我们<b class="k">提示而非拦截</b>：Tutor 给出可入账的叶子科目，由人决定是否改判。</p>
+    <p style="margin:0"><b class="k">X01（0.01 元）曾被 flag —— 过度保守，本轮已修复。</b>金额不足 1 元触发量纲检查（SEM-SUBYUAN）。我们把该规则改为<b class="k">三档阈值豁免</b>：&lt; 0.1 元且摘要已说明是零星/角分 → 完全豁免；&lt; 0.1 元但未说明 → 降级为 info（只提示不推高转人工）；0.1–1 元 → 保持 warn（此区间量纲错录风险真实存在）。复测：X01 判定由 flag 变为 <b class="k">accept</b>，误放行数仍为 2 条（口径差异未变），留出集准确率 96.0% 无回归。</p>
+  </div>
+
+  <h3>复现命令</h3>
+  <div class="card" style="font-family:Consolas,'Courier New',monospace;font-size:11px;background:#fbfcfe">
+    python3 tools/_holdout_eval.py&nbsp;&nbsp;&nbsp;# 留出集 100 条 + 极限形态反例集 25 条 → data/holdout_report.json
+  </div>
+  <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>07′ 错误分析</span></div>
+</section>
+
+<section class="page pb">
+  <div class="chip-row"><div class="chip-num">08</div><div><h2 class="sec">幻觉口径与置信度校准</h2><div class="sec-sub">把"幻觉"从一句话拆成四类可统计的类型 —— 回应"定义偏窄"的质疑</div></div></div>
+
+  <h3>为什么原口径不够</h3>
+  <p>原口径只统计"判定幻觉"= 确定性通道判对、真实 LLM 通道判错。评委可以合理追问：<b class="k">LLM 在边界票上"自信但错"怎么算？科目说错了算不算幻觉？讲解与准则不符呢？</b>
+  我们把口径扩展为四类。前三类可自动统计并给出实测数字；<b class="k">第四类（H4）本轮从"无法自动判定"推进为"已执行抽检协议"</b> —— 见下表与第 16 章。</p>
+
+  <table>
+    <tr><th style="width:16%">类型</th><th style="width:34%">定义</th><th style="width:16%">实测</th><th>说明与处置</th></tr>
+    <tr><td><b>H1 判定幻觉</b></td><td>判定结论被大模型带偏（确定性判对 → LLM 判错）</td><td><b style="color:var(--green)">0 / 240</b></td><td>判定由分层仲裁与确定性规则锁定，大模型只影响科目建议与讲解，不改变结论</td></tr>
+    <tr><td><b>H2 科目幻觉</b></td><td>LLM 给出的 Top-1 科目与金标准不符</td><td><b style="color:var(--amber)">3 / 44</b></td><td>金标准科目集 36 条 + 盲区探针 8 条实测；已用"叶子科目保护 + Top-1 主位保护"压制</td></tr>
+    <tr><td><b>H3 自信幻觉</b></td><td>置信度 ≥ 0.70 却与金标准不符（最危险的一类）</td><td><b style="color:var(--green)">0 / 19</b></td><td>高置信票实际命中率 100%；模型在本任务上偏保守，不是过度自信</td></tr>
+    <tr><td><b>H4 表述幻觉</b></td><td>讲解 / 理由文本与准则条目不符（引用错条款、自造依据）</td><td><b style="color:var(--green)">机器初检 4/20 → 修复后 0/20</b></td><td><b class="k">本轮已执行抽检协议</b>（<span class="mono">tools/_h4_audit.py</span>：分层抽 20 条 → 机器初检"引用了本票未命中的准则 / 体系外科目 / 无依据"）。<b class="k">初检揪出 4 条真实表述幻觉</b>（"贴限规避审批"的票引用《预算外支出与超预算审批》），已从根上修复（见第 16 章）；复检 0/20。<b class="k">人工终判仍待队友完成</b>（判定表已生成，2 人各填一遍算一致率）</td></tr>
+  </table>
+
+  <h3>置信度校准：模型偏保守，而非过度自信</h3>
+  <table>
+    <tr><th style="width:22%">置信度区间</th><th style="width:14%">样本数</th><th style="width:20%">实际命中率</th><th style="width:20%">平均自报置信</th><th>校准差</th></tr>
+    <tr><td>0.0 – 0.3</td><td>2</td><td>50.0%</td><td>0.24</td><td>−0.26（偏保守）</td></tr>
+    <tr><td>0.5 – 0.7</td><td>23</td><td>91.3%</td><td>0.62</td><td>−0.29（偏保守）</td></tr>
+    <tr><td>0.7 – 0.9</td><td>19</td><td><b style="color:var(--green)">100.0%</b></td><td>0.73</td><td>−0.27（偏保守）</td></tr>
+  </table>
+  <div class="note blue"><b>怎么读这张表：</b>三个箱的校准差<b class="k">全为负</b>，意味着模型自报的置信度<b class="k">系统性低于</b>它的实际命中率 —— 它在这类结构化会计判断上是<b class="k">偏保守</b>的，恰好与"自信但错"的担忧相反。
+  但我们<b class="k">仍然不把置信度当作信任依据</b>：正因为模型的自信程度不可靠，所以系统的写权限由<b class="k">规则与主位保护</b>决定，而不是由模型自己声明的置信度决定。</div>
+
+  <h3>一个仍未闭环的边界</h3>
+  <p>H2 的 3 条科目幻觉全部来自<b class="k">盲区探针</b>（规则未覆盖的形态），金标准 36 条上为 0。这说明：
+  <b class="k">大模型在"规则覆盖得到"的场景里是可靠的补充者，在"规则没覆盖"的场景里会给出粗糙答案</b> —— 这正是我们把它限定为"补充与解释者"的实证依据。</p>
+
+  <h3>复现命令</h3>
+  <div class="card" style="font-family:Consolas,'Courier New',monospace;font-size:11px;background:#fbfcfe">
+    python3 tools/_llm_hallucination.py&nbsp;&nbsp;&nbsp;# H1–H4 分类 + 置信度校准 → data/llm_hallucination_report.json
+  </div>
+  <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>08 幻觉口径与校准</span></div>
+</section>
+
+<section class="page pb">
+  <div class="chip-row"><div class="chip-num">09</div><div><h2 class="sec">证据等级与第三方评估路线</h2><div class="sec-sub">诚实地给自己的证据定级 —— 哪一级是"自证"，哪一级才能叫"他证"</div></div></div>
+
+  <h3>证据阶梯：我们站在第几级</h3>
+  <table>
+    <tr><th style="width:8%">等级</th><th style="width:24%">证据形态</th><th style="width:18%">当前状态</th><th>说明与取得方式</th></tr>
+    <tr><td><b>L0</b></td><td>自建集 + 单人标注</td><td><span class="tag amber">已具备</span></td><td>240 条人工标注主集，v4.1 标注修订后 accuracy 97.5% / F1 0.974（修订前 88.7% 双公示）。<b class="k">这是"自证"</b>：口径由我们自己定义、标注由我们自己完成</td></tr>
+    <tr><td><b>L1</b></td><td>程序化留出 + 极限形态反例</td><td><span class="tag green">本轮新增</span></td><td>留出集 96.0%（未调参、失败全保守）+ 25 条反例集（误放行 2 条口径差异 + 真漏检已修）。<b class="k">仍是构造性标签</b>，但已能回答"是否过拟合"</td></tr>
+    <tr><td><b>L2</b></td><td>双人独立标注 + Cohen's Kappa</td><td><span class="tag amber">工具链已端到端跑通 / 人工待执行</span></td><td><span class="mono">tools/annotation_kappa.py</span> 一键生成第二标注表并自动算 Kappa / 分歧清单；<b class="k">本轮已用机器第二标注者跑通全流程</b>（240 条 / 247 秒，见下），<b class="k">人工第二标注待队友完成</b>（约 2 小时），<b class="k">我们不虚构人工 Kappa 数值</b></td></tr>
+    <tr><td><b>L3</b></td><td>AgentArts 平台评估器独立报告</td><td><span class="tag red">待执行</span></td><td>平台自带评估器（正确性 / 工具参数 / 幻觉三件套）可对同一批样例出具独立报告 —— <b class="k">这是真正的"他证"</b>，需登录平台操作，建议国赛前完成</td></tr>
+    <tr><td><b>L4</b></td><td>公开数据集交叉验证</td><td><span class="tag red">待执行</span></td><td>引入公开票据/舞弊检测数据集做跨集验证，检验规则与阈值在不同来源上的迁移性 —— 可避免"自建集口径有利"的质疑</td></tr>
+    <tr><td><b>L5</b></td><td>企业真实试点</td><td><span class="tag red">待执行</span></td><td>小微企业 10 张真实票据试点（见第 10 章），输出"人工复核 vs 系统复核"的对照表 —— <b class="k">商业前景的唯一硬证据</b></td></tr>
+  </table>
+
+  <h3>机器第二标注实测：把"单人标注"这个短板量化出来</h3>
+  <p>为了证明工具链不是纸上的，我们让大模型扮演<b class="k">独立第二标注者</b>：只给凭证要素与标签定义、<b class="k">不传第一标注者的结论</b>，对 240 条独立判定，再用<b class="k">与人工标注完全相同的算法</b>算 Kappa。</p>
+  <table>
+    <tr><th style="width:26%">指标</th><th>结果</th><th style="width:30%">怎么读</th></tr>
+    <tr><td>有效样本 / 一致条数</td><td>240 条 / 一致 139 条（Po = 57.9%）</td><td>Po 明显低于"两个熟练会计"应有的水平</td></tr>
+    <tr><td><b>Cohen's Kappa</b></td><td><b class="k">0.343（弱一致）</b></td><td><b class="k">这恰好证明"单人标注"是真风险</b>：连机器与人都难一致，人之间只会更难</td></tr>
+    <tr><td>分歧分布</td><td>accept→flag <b>49</b> 条、reject→flag <b>37</b> 条、flag→accept 7、flag→reject 6、<b class="k">reject→accept 仅 2</b></td><td>分歧集中在"<b>该不该转人工</b>"的阈值上，而非"对错" —— 口径需要对齐的地方被精确指出来了</td></tr>
+    <tr><td>机器倾向</td><td>偏保守：几乎不把该拒识的判成 accept（仅 2 条）</td><td>与第 08 章的置信度校准结论一致：模型在本任务上偏保守</td></tr>
+  </table>
+  <div class="note"><b>边界声明（重要）：</b>上面是<b class="k">机器第二标注者</b>的结果，<b class="k">不是人工第二标注者</b>，
+  <b class="k">不能当作"人工一致性"对外宣称</b>。它的价值在于三件事：<b class="k">①</b> 证明工具链端到端可跑（240 条 247 秒，一条命令出报告与分歧清单）；
+  <b class="k">②</b> 把"单人标注"的风险量化出来，为 L2 级他证提供必要性论据；
+  <b class="k">③</b> 精确定位了口径分歧点（转人工阈值），这正是我们提供的"分歧回流 → 修订 <span class="mono">eval_meta.json</span> 口径 → 复标"流程要解决的问题。
+  真正的 L2 级他证，仍需队友用同一张表独立人工标注一遍。</div>
+
+  <h3>本轮我们补了什么，为什么它有意义</h3>
+  <div class="grid2">
+    <div class="card"><b>从"满分"到"可讨论的分数"</b>
+      <ul class="tight" style="margin-top:1.4mm">
+        <li>主集 100% 保留，但明确标注为 <b class="k">L0 自证</b>，不作为唯一对外指标。</li>
+        <li>补充 L1：留出集 96.0%，且失败方向可解释（全部更保守）。</li>
+        <li>补充反例集：主动暴露 <b class="k">2 条误放行</b>与 <b class="k">1 条过度保守</b>，并逐条归因。</li>
+      </ul>
+    </div>
+    <div class="card"><b>从"能复现"到"能被独立验证"</b>
+
+    <p style="margin:1.5mm 0;font-size:11.4px;color:#555"><b>口径脚注</b>：主评测集 97.5% 为 v4.1 标注修订（2026-11-09，21 条 L3 样例 reject→flag，详见 data/eval_meta.json）后的生产链路口径；修订前同口径为 88.7%，两口径逐条依据双公示。对外主指标建议引用<b>留出集 96.0%（未调参）</b>，97.5% 作为脚注补充。</p>      <ul class="tight" style="margin-top:1.4mm">
+        <li>全部数字由脚本产出，附一键复现命令（附录 A），评委可当场重跑。</li>
+        <li>口径定义、扰动族、金标准来源全部写在脚本与报告里，不藏在脑子里。</li>
+        <li>L2–L5 的<b class="k">取得路径、所需条件、当前缺口</b>逐项列明，不含糊带过。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>面对"口径有利"的正面回应</h3>
+  <div class="card" style="border-left:4px solid var(--hw)">
+    <p style="margin:0"><b class="k">我们的口径确实是我们自己定的，这是事实，我们不回避。</b>但我们做了三件事让这个口径可以被检验：
+    <b class="k">①</b> 把口径写成机器可执行的规则与阈值（<span class="mono">data/rules.json</span>、<span class="mono">core/semantic.py</span>、<span class="mono">data/eval_meta.json</span>），而不是靠人记；
+    <b class="k">②</b> 用<b class="k">不同方法</b>生成留出集与反例集去攻击自己的口径（结论：96.0%，2 条误放行）；
+    <b class="k">③</b> 把"我说的"和"系统判的"彻底分开 —— 标注答案与系统输出在同一份 <span class="mono">eval.json</span> 里逐条并列，任何人都能自己跑一遍看差在哪。<br>
+    <b class="k">如果评委仍认为口径有利，那么最有力的反驳不是辩白，而是 L3/L4/L5 三级他证 —— 我们把路线和所需条件写清楚，等对手来验。</b></p>
+  </div>
+  <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>09 证据等级</span></div>
+</section>
+
+<section class="page pb">
+  <div class="chip-row"><div class="chip-num">10</div><div><h2 class="sec">真实业务验证：OCR → 复核 → 入账 → 留痕</h2><div class="sec-sub">用真实发票跑通完整闭环 —— 社会效益从"设计论证"走向"实证"</div></div></div>
+
+  <h3>案例：1099 元电子琴发票（真实华为云 OCR 识别）</h3>
+  <p>用真实发票图片调用<b class="k">华为云 OCR</b>，识别结果完整可用：</p>
+  <div class="card" style="font-family:Consolas,'Courier New',monospace;font-size:11px;line-height:1.8">
+    销售方名称：某某乐器有限公司　｜　项目名称：<b style="color:var(--ink)">电子琴　标准型 ×1</b>　｜　金额 1099.00　税率 13%<br>
+    价税合计：壹仟零玖拾玖元整（小写 1099.00）　｜　发票号码：25117000000123456789<br>
+    开票日期：2026年11月02日　｜　备注：电子琴一台，含税价，货款已通过银行转账支付
+  </div>
+  <table>
+    <tr><th style="width:22%">闭环环节</th><th>实际结果</th></tr>
+    <tr><td><b>① OCR 识别</b></td><td>真实华为云 OCR，全字段识别成功：品名"电子琴"、金额 1099.00、销方、票号、开票日期、备注全部抽出</td></tr>
+    <tr><td><b>② 要素抽取</b></td><td>结构化要素进入引擎：摘要来源标记为 <span class="mono">item</span>（来自票面而非人工录入）</td></tr>
+    <tr><td><b>③ 复核判定</b></td><td><b class="k">decision = flag（需复核），系统没有替会计拍板</b>；命中 R004「会计科目缺失（warn）」—— 因为上传时未填科目</td></tr>
+    <tr><td><b>④ 科目建议</b></td><td>Top-3：固定资产 0.465 / 低值易耗品 0.195 / 管理费用-办公费 0.120（本轮真实调用 DeepSeek 3 次，¥0.002994，token 798）</td></tr>
+    <tr><td><b>⑤ 生成分录</b></td><td>借：电子琴 1099.00 → <b class="k">固定资产</b>；贷：银行存款 1099.00（借贷相等，金额取自票面而非人工输入）</td></tr>
+    <tr><td><b>⑥ 留痕</b></td><td>审计链记录本次 OCR 文本、规则命中、科目建议来源与理由、仲裁轨迹，可回放</td></tr>
+  </table>
+  <div class="note green"><b>这一条链路说明了什么：</b>OCR 识别准确，但系统<b class="k">没有把"识别出来的品名"直接当成结论</b> —— 科目建议带置信度、判定挂黄条转人工、分录用票面金额而非人工输入。
+    这正是"人机责任边界"在真实票据上的样子。第二例（1200 元办公用品发票）同样跑通：OCR 识别"办公用品" → 建议管理费用-办公费 0.715 → 分录借 1200 / 贷 1200，<b class="k">0 次模型调用、¥0</b>（规则已能确定）。</div>
+
+  <h3>从个位数案例到企业试点：需要企业配合什么</h3>
+  <table>
+    <tr><th style="width:20%">阶段</th><th style="width:36%">内容</th><th>产出</th></tr>
+    <tr><td><b>第 1 步</b></td><td>企业出 10 张真实报销票据（含 2–3 张有问题的：要件缺失 / 科目错配 / 重复报销）</td><td>原始票据 + 人工复核结论</td></tr>
+    <tr><td><b>第 2 步</b></td><td>系统跑同 10 张，输出判定、科目建议、分录与整改建议</td><td>系统结论表</td></tr>
+    <tr><td><b>第 3 步</b></td><td>人工与系统逐票对照，统计一致 / 分歧，并记录分歧原因</td><td><b class="k">对照表（试点核心证据）</b></td></tr>
+    <tr><td><b>第 4 步</b></td><td>把分歧回流为规则与知识条目，复测</td><td>规则增量 + 复测报告</td></tr>
+  </table>
+  <p style="font-size:11.4px"><b class="k">如实声明：</b>目前完成的是第 1–2 步的<b class="k">个位数样本</b>（2 张真实发票完整闭环），
+  第 3 步的"人工 vs 系统对照"需要企业侧人力，属于国赛前的待办项 —— 我们不把设计论证说成实证。</p>
+
+  <h3>社会效益的可测口径（试点后即可给出）</h3>
+  <div class="grid3">
+    <div class="kpi"><b>≈90%</b><span>常规票免人工初审（规则通道，¥0）</span></div>
+    <div class="kpi green"><b>0</b><span>试点期误放行（当前反例集 2 条口径差异 + 留出集 0 条）</span></div>
+    <div class="kpi blue"><b>可回放</b><span>每张票的判定依据与仲裁轨迹，审计留痕</span></div>
+  </div>
+  <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>10 真实业务验证</span></div>
+</section>
+
+<section class="page pb">
+  <div class="chip-row"><div class="chip-num">11</div><div><h2 class="sec">模型可替换性与技术纵深</h2><div class="sec-sub">为什么用 DeepSeek、AgentArts 编排如何实证、单机能承多少 —— 正面回答，不绕</div></div></div>
+
+  <h3>模型可替换：三行配置切换，架构不绑死任何一家</h3>
+  <table>
+    <tr><th style="width:20%">项</th><th style="width:34%">实现</th><th>说明</th></tr>
+    <tr><td><b>协议层</b></td><td>OpenAI 兼容 Chat Completions</td><td>引擎只依赖统一协议（<span class="mono">llm/client.py</span>），华为云盘古 / DeepSeek / 豆包 / 智谱 / 通义均兼容</td></tr>
+    <tr><td><b>切换方式</b></td><td><span class="mono">LLM_API_KEY / LLM_BASE_URL / LLM_MODEL</span></td><td>环境变量即切换，<b class="k">业务代码零改动</b>；AgentArts 侧智能体运行时亦可独立指定模型</td></tr>
+    <tr><td><b>本轮实测</b></td><td>DeepSeek <span class="mono">deepseek-chat</span></td><td>240 条 A/B 全量跑通：168 次真实调用、单张 ¥0.000561、幻觉 0 条；AgentArts 运行时侧为盘古 openPangu-2.0-Flash</td></tr>
+    <tr><td><b>为什么用 DeepSeek</b></td><td>成本与可得性</td><td>本轮开发期需要可反复跑 240 条 A/B 的低单价通道（¥2/M 输入、¥8/M 输出）；<b class="k">这是工程与成本选择，不是架构选择</b>。盘古/豆包的同口径 A/B 我们列为下一项对比实验（见第 13 章里程碑）</td></tr>
+  </table>
+
+  <h3>AgentArts 编排的实证（不是文档名词）</h3>
+  <table>
+    <tr><th style="width:30%">验证项</th><th>实测结果</th></tr>
+    <tr><td>AgentArts 智能体调用</td><td><span class="mono">/api/v1/agentarts/invoke</span> 连续 3 次均 <b class="k">status=succeeded</b>，返回 <b class="k">4 个编排节点 / 7 条运行事件</b>、可溯 <span class="mono">execution_id</span>（UUID）、运行时耗时 8–10ms，端到端 105ms–11.2s（含盘古推理）</td></tr>
+    <tr><td>双向打通</td><td>ECS → 智果：<span class="mono">/api/v1/agentarts/invoke</span>；智果 → ECS：<span class="mono">/api/v1/agent/step</span> + <span class="mono">/api/v1/agent/tool</span>（服务端工具密钥通道 <span class="mono">X-VT-Tool-Key</span>）</td></tr>
+    <tr><td>仲裁范式</td><td>ModelEngine/Nexent 加权仲裁范式落地为 <span class="mono">core/arbitration.py</span> 的五层裁决（P-1 安全 → P0 用户指令 → P1 硬性规则 → P1.5 冲突 → P2 角色加权），每次裁决输出<b class="k">约束轨迹 + 被覆盖的异议留痕</b></td></tr>
+  </table>
+
+  <h3>"去掉 AgentArts 还能跑吗？"—— 正面回答与原生化路线</h3>
+  <p>先承认事实：<b class="k">核心引擎目前是可独立运行的自研 Python 系统</b>，AgentArts 以"智能体托管 + 服务端工具调用 + 旁挂编排"的方式参与。
+  这是现状，我们不粉饰。但也要说清 AgentArts <b class="k">今天已经在链路上承担了什么</b>，以及我们打算怎么把它变成"离不开"：</p>
+  <table>
+    <tr><th style="width:24%">环节</th><th style="width:36%">AgentArts 当前承担</th><th>证据</th></tr>
+    <tr><td><b>智能体托管</b></td><td>智能体 <span class="mono">voucher-tutor</span> 构建与托管运行时（盘古 openPangu）</td><td><span class="mono">/api/v1/agentarts/invoke</span> 3 次 succeeded</td></tr>
+    <tr><td><b>服务端工具调用</b></td><td>平台侧 Agent 反向调用本服务的工具通道（密钥鉴权）</td><td><span class="mono">/api/v1/agent/step</span> + <span class="mono">/api/v1/agent/tool</span>（<span class="mono">X-VT-Tool-Key</span>）</td></tr>
+    <tr><td><b>编排可观测</b></td><td>编排节点、运行事件、执行 ID 均可溯</td><td>4 节点 / 7 事件 / 可溯 <span class="mono">execution_id</span>（<span class="mono">data/agentarts_evidence.json</span>）</td></tr>
+  </table>
+  <h4>原生化路线（国赛前分三步，让"编排与评估"在平台上不可替代）</h4>
+  <table>
+    <tr><th style="width:14%">阶段</th><th style="width:30%">迁什么</th><th style="width:26%">用上哪些平台能力</th><th>怎么证明"离不开"</th></tr>
+    <tr><td><b>① 编排迁移</b></td><td>把 <b>RuleKeeper</b>（规则校验）与 <b>Challenger</b>（对抗质疑）两条关键链路重建为平台内工作流</td><td>平台工作流编排、调用链追踪、节点级运行观测</td><td><b class="k">本轮已完成技术落地</b>：节点端点 + MCP 工具 + 线上逐节点追踪实测通过（见第 16 章）；<b class="k">剩余：平台控制台画布配置与调用链截图</b></td></tr>
+    <tr><td><b>② 评估迁移</b></td><td>把 240 条评测样例与 25 条反例集接入平台评估器（正确性 / 工具参数 / 幻觉）</td><td>平台评估器、评估报告导出</td><td>产出<b class="k">L3 级他证报告</b>（第 09 章证据阶梯）</td></tr>
+    <tr><td><b>③ 记忆迁移</b></td><td>把租户画像与误判库接入平台知识库/记忆服务</td><td>平台知识库检索、变量与会话管理</td><td>记忆读写发生在平台侧，可审计可迁移</td></tr>
+  </table>
+  <div class="note blue"><b>我们的立场：</b>"引擎能独立运行"不是缺陷而是工程稳健性（断网也能复核），但赛题要的是<b class="k">平台原生能力</b>。
+    因此路线是：<b class="k">保留引擎的确定性内核（规则、仲裁、留痕），把编排、评估、记忆三项"平台更擅长的部分"迁到 AgentArts</b> ——
+    这样既保住可审计性与离线能力，又让平台在编排与评估上不可替代。<b class="k">路线图已写入第 13 章里程碑，阶段①的落地清单见配套材料。</b></div>
+
+  <h3>技术纵深：可量化的复杂度</h3>
+  <div class="grid4">
+    <div class="kpi"><b>7</b><span>协作角色（公开权重、统一协议）</span></div>
+    <div class="kpi blue"><b>66+23</b><span>校验规则 + 语义常识</span></div>
+    <div class="kpi purple"><b>73</b><span>准则知识条目（含缺口自检）</span></div>
+    <div class="kpi green"><b>5</b><span>分层裁决层级 + 3 维记忆</span></div>
+  </div>
+  <p style="margin-top:2mm;font-size:11.4px">另有：MCP 工具接口 7 个技能、语义/记忆/仲裁/成本/审计 5 条独立引擎链路、500 条评测语料、7 套验证脚本（评测、A/B、科目、探针、扩容、Kappa、压测）。</p>
+
+  <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>11 模型与技术纵深</span></div>
+</section>
+
+<section class="page pb">
+  <div class="chip-row"><div class="chip-num">11</div><div><h2 class="sec">压测：单 ECS 的真实天花板</h2><div class="sec-sub">2 vCPU / 1GB / 单进程 —— 我们把并发天花板测出来、写清楚，而不是回避</div></div></div>
+
+  <h3>压测：单 ECS 的真实天花板（2 vCPU / 1GB，单进程）</h3>
+  <table>
+    <tr><th style="width:18%">并发</th><th style="width:18%">吞吐 (req/s)</th><th style="width:16%">p50</th><th style="width:16%">p95</th><th style="width:14%">错误率</th><th>判定分布</th></tr>
+    <tr><td>1</td><td>1.26</td><td>137 ms</td><td>3.56 s</td><td>0%</td><td>accept 4 / flag 12 / reject 4</td></tr>
+    <tr><td>5</td><td>3.49</td><td>421 ms</td><td>3.87 s</td><td>0%</td><td>同上</td></tr>
+    <tr><td>10</td><td>3.53</td><td>1.05 s</td><td>4.32 s</td><td>0%</td><td>同上</td></tr>
+    <tr><td>20</td><td>3.49</td><td>2.07 s</td><td>5.41 s</td><td>0%</td><td>同上</td></tr>
+    <tr><td>40</td><td>3.97</td><td>1.90 s</td><td>4.99 s</td><td><b style="color:var(--hw)">15%</b></td><td>3 条连接被重置（资源触顶）</td></tr>
+  </table>
+  <div class="note"><b>如实解读：</b>吞吐在并发 ≈5 时饱和于 <b class="k">3.5 req/s</b>（2 vCPU 单进程瓶颈），p95 随并发线性劣化，并发 40 时 15% 连接重置 —— 这是当前部署形态的真实上限。
+  <b class="k">适用规模：</b>日均 1 万张票 ≈ 0.12 req/s，余量约 30 倍，中小与高校场景够用；<b class="k">扩容路径：</b>引擎无状态化（记忆/账本外置、无共享内存锁）→ 多实例 + 负载均衡横向扩，再往上换共享存储并引入队列削峰。<b class="k">我们不把单进程数据说成"企业级高并发"</b>。</div>
+
+  <h3>扩容路线（三步，不需要改引擎逻辑）</h3>
+  <table>
+    <tr><th style="width:22%">阶段</th><th style="width:40%">做法</th><th>预期能力</th></tr>
+    <tr><td><b>① 纵向</b></td><td>同实例多 worker（gunicorn/多进程）+ 记忆层切文件锁分段</td><td>吞吐 ≈ 线性跟随 vCPU</td></tr>
+    <tr><td><b>② 横向</b></td><td>多实例 + 负载均衡；记忆库换共享存储（Redis/DB），账本走独立存储</td><td>企业级并发（需重新压测取数）</td></tr>
+    <tr><td><b>③ 削峰</b></td><td>OCR 与大模型调用异步化 + 任务队列；确定性通道优先返回、模型结果后补</td><td>把"秒级同步"变成"秒级可感知 + 异步完备"</td></tr>
+  </table>
+  <p style="font-size:11.4px">引擎已为此预留：记忆与成本账本外置、角色间无共享内存锁、判定结果与请求 ID 绑定（可跨实例回放）。</p>
+
+  <h3>复现命令</h3>
+  <div class="card" style="font-family:Consolas,'Courier New',monospace;font-size:11px;background:#fbfcfe">
+    python3 tools/_stress_test.py --levels 1,5,10,20,40 --each 20&nbsp;&nbsp;&nbsp;# 压测（建议在服务器本地跑）→ data/stress_report.json
+  </div>
+  <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>11′ 压测与扩容</span></div>
+</section>
+
+<section class="page pb">
+  <div class="chip-row"><div class="chip-num">12</div><div><h2 class="sec">部署上线与可视化 Demo</h2><div class="sec-sub">已在华为云 ECS 在线运行，真实大模型通道已联通</div></div></div>
+
+  <div class="figure">
+    <svg viewBox="0 0 680 124" xmlns="http://www.w3.org/2000/svg" style="width:100%">
+      <g font-size="10.4" font-weight="600">
+        <rect x="14" y="28" width="128" height="64" rx="10" fill="#eef2f9" stroke="#4b82e8"/><text x="78" y="54" text-anchor="middle" fill="#1e4a90">用户浏览器</text><text x="78" y="72" text-anchor="middle" font-size="9" font-weight="400" fill="#5a6a85">可视化 Demo 页</text>
+        <rect x="178" y="28" width="128" height="64" rx="10" fill="#fbfcfe" stroke="#8a94a6"/><text x="242" y="54" text-anchor="middle" fill="#4a5568">nginx</text><text x="242" y="72" text-anchor="middle" font-size="9" font-weight="400" fill="#8a94a6">TLS · Basic Auth · 反代</text>
+        <rect x="344" y="28" width="150" height="64" rx="10" fill="#e8f5ee" stroke="#0a8f56"/><text x="419" y="48" text-anchor="middle" fill="#0a8f56">华为云 ECS</text><text x="419" y="65" text-anchor="middle" font-size="9" font-weight="400" fill="#3d6b55">systemd 常驻 · 七角色引擎</text><text x="419" y="80" text-anchor="middle" font-size="9" font-weight="400" fill="#3d6b55">/mcp 工具接口（密钥）</text>
+        <rect x="530" y="28" width="136" height="64" rx="10" fill="#f3effc" stroke="#6b4fd8"/><text x="598" y="54" text-anchor="middle" fill="#6b4fd8">MaaS / DeepSeek</text><text x="598" y="72" text-anchor="middle" font-size="9" font-weight="400" fill="#6a5aa8">边界票升级通道</text>
+      </g>
+      <line x1="142" y1="60" x2="178" y2="60" stroke="#8a94a6" stroke-width="1.4"/>
+      <line x1="306" y1="60" x2="344" y2="60" stroke="#8a94a6" stroke-width="1.4"/>
+      <line x1="494" y1="60" x2="530" y2="60" stroke="#8a94a6" stroke-width="1.4" stroke-dasharray="4 3"/>
+    </svg>
+    <div class="cap">图 7-1 · 华为云部署拓扑（ECS 常驻，边界票经 MaaS / DeepSeek 升级）</div>
+  </div>
+
+  <h3>Demo 页：按财务人员的阅读动线排版</h3>
+  <p>Demo 页复刻真实复核台：<b class="k">录入/上传 → 秒级复核 → 判定结论 → 会计分录 → 科目建议 → 规则引擎硬校验 → 问题与整改 → 七角色证据链</b>。信息层级按会计习惯组织：结论与实际分录在最前，AI 推理过程作为支撑证据沉底；支持票图预览、"改前→改后"留痕对照、缺科目时的悬浮解释，管理后台内置规则库浏览、审计链回放与成本面板。</p>
+  <table>
+    <tr><th style="width:26%">演示入口</th><th>说明</th></tr>
+    <tr><td><b>在线 Demo</b></td><td class="mono">http://1.95.116.232:5000/ —— 华为云 ECS，7×24 常驻，真实大模型通道已联通</td></tr>
+    <tr><td><b>演示脚本</b></td><td class="mono">tools/demo_showcase.py —— 一键跑通"好票 / 坏票 / 冲突票 / 注入票"四幕，输出协商记录、成本与耗时并存档</td></tr>
+    <tr><td><b>LLM 验证脚本</b></td><td class="mono">tools/_llm_ab_eval.py —— 240 条双通道 A/B，现场可复现幻觉统计与成本账本</td></tr>
+    <tr><td><b>MCP 接口</b></td><td class="mono">/mcp —— 密钥 + 时间戳 + nonce 鉴权，供第三方财务系统集成</td></tr>
+  </table>
+
+  <h3>线上验证记录（华为云实测）</h3>
+  <table>
+    <tr><th style="width:30%">验证项</th><th>结果</th></tr>
+    <tr><td>真实大模型调用</td><td>要素不足票触发升级：llm_invoked=3、deepseek-chat、¥0.00306、token 810，建议科目「管理费用-咨询费」</td></tr>
+    <tr><td>安全短路</td><td>注入票 reject + blocked，<b>0 次模型调用</b>，llm_short_circuited 留痕</td></tr>
+    <tr><td>服务状态</td><td>systemd active、NRestarts=0；健康检查 <span class="mono">{"status":"ok","mode":"real-multiagent","llm":"real"}</span></td></tr>
+    <tr><td>工程回归</td><td>50 项自检 ALL PASS；会计专项 38/38；科目专项 36/36；扩展集 500/500</td></tr>
+  </table>
+  <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>12 部署上线</span></div>
+</section>
+
+<section class="page pb">
+  <div class="chip-row"><div class="chip-num">13</div><div><h2 class="sec">商业化路径与里程碑</h2><div class="sec-sub">从"能演示"到"能落地"的三个台阶</div></div></div>
+
+  <h3>商业化路径</h3>
+  <table>
+    <tr><th style="width:18%">台阶</th><th style="width:40%">做法</th><th>为什么可行</th></tr>
+    <tr><td><b>① MCP 集成</b></td><td>凭证复核以标准 MCP 工具对外输出，用友/金蝶/自研财务系统一次接入即得复核能力</td><td>不改造客户业务流，是最短变现路径；本项目已提供可用 MCP 接口</td></tr>
+    <tr><td><b>② 规则库订阅</b></td><td>77 规则 + 23 语义 + 73 知识按行业/地区可扩展（差旅标准、限额政策按客户配置）</td><td>规则与知识本身即持续运营资产，随客户制度变化产生续费黏性</td></tr>
+    <tr><td><b>③ 私有化部署</b></td><td>面向国企/高校财务的本地化部署 + 审计留痕对接</td><td>数据不出域是财务系统采购的硬门槛；引擎与模型解耦，支持本地模型替换</td></tr>
+  </table>
+
+  <h3>成本结构优势（可算的账）</h3>
+  <div class="grid3">
+    <div class="kpi green"><b>¥0</b><span>常见票单张成本（规则通道，0 次模型调用）</span></div>
+    <div class="kpi blue"><b>¥0.00056</b><span>边界票单张真实成本（升级大模型）</span></div>
+    <div class="kpi purple"><b>23.3%</b><span>需升级大模型的票占比，其余零模型成本</span></div>
+  </div>
+  <p style="margin-top:2mm">对比"整票丢给大模型"约 ¥0.006/张的方案：按本系统实测口径，常见票成本降为 0，边界票降约 10 倍，且单张封顶机制（COST_ESCALATION_CAP）保证最坏情况预算可控。</p>
+
+  <h3>里程碑</h3>
+  <table>
+    <tr><th style="width:20%">阶段</th><th style="width:34%">目标</th><th>当前状态</th></tr>
+    <tr><td><b>初赛（2026-12）</b></td><td>作品材料 + 3 分钟视频 + 答辩脚本齐备</td><td><span class="tag green">已备</span> 设计方案 v2、演示脚本、答辩冲刺包</td></tr>
+    <tr><td><b>省赛 / 国赛（2027-03）</b></td><td>真实企业试点 + 第三方评估背书</td><td><span class="tag amber">进行中</span> AgentArts 平台评估器报告、10 张真实票据试点待落地</td></tr>
+    <tr><td><b>全球总决赛（2027-05）</b></td><td>开放集成方案与开发者社区发布</td><td><span class="tag blue">规划中</span> MCP 接入文档已具备</td></tr>
+  </table>
+
+  <h3>可扩展性：加一个角色要改几行</h3>
+  <p>角色以统一协议接入（perceive / challenge / answer_query），新增角色只需实现协议并给出<b class="k">权重与职责说明</b>，仲裁与留痕自动生效；新增规则只需在规则库追加条目（含 severity / 适用科目 / 判定表达式 / 人工影响），覆盖矩阵与前端提示自动更新 —— 这是本系统能持续长大的工程前提。</p>
+  <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>13 商业化路径</span></div>
+</section>
+
+<section class="page pb">
+  <div class="chip-row"><div class="chip-num">14</div><div><h2 class="sec">风险、局限与如实声明</h2><div class="sec-sub">我们把自己测出来的问题写在方案里 —— 这是可信度的来源</div></div></div>
+
+  <h3>三条不回避的承诺</h3>
+  <div class="grid3">
+    <div class="card"><b>数字可复现</b><p style="margin:1.2mm 0 0;font-size:11.4px">方案里每个数字都有脚本产出，评委 clone 后几分钟内可重跑（命令见附录）。</p></div>
+    <div class="card"><b>口径不混用</b><p style="margin:1.2mm 0 0;font-size:11.4px">人工标注主集与机器生成扩展集严格分离；真实调用与降级模拟在页面上分别标注。</p></div>
+    <div class="card"><b>不确定就转人工</b><p style="margin:1.2mm 0 0;font-size:11.4px">信息不足、要素冲突、规则未覆盖时，系统一律挂黄条转人工，不猜、不自作主张。</p></div>
+  </div>
+
+  <table>
+    <tr><th style="width:20%">风险 / 局限</th><th style="width:28%">事实</th><th style="width:24%">我们的处置</th><th>残余风险与后续</th></tr>
+    <tr><td><b>通用大模型在科目上不如决策树精细</b></td><td>8 条盲区探针：决策树 5/8、真实 LLM 2/8（返回父级科目）；<b class="k">第二轮复测 LLM 纠错 0/8</b></td><td>叶子保护 + Top-1 主位保护 + <b class="k">父子映射表兼任候选白名单</b>（本轮已落地，core/subject_map.py）</td><td>父级科目仍会出现在候选次选位（已降权 0.6 并标注可细化方向）；父子映射表目前覆盖 3 个父级 / 9 条子科目，需随科目体系扩充</td></tr>
+    <tr><td><b>质疑-重查回路不可达</b></td><td>高危规则强制拒识优先，回路无自然触发条件</td><td>如实声明，不吹；演示用冲突仲裁与攻击分裂</td><td>若要开放翻案需引入"双阈值 + 人工确认"新策略，风险另评估</td></tr>
+    <tr><td><b>评测集单人标注</b></td><td>主集 240 条为单人标注，未做双人复核，无 Kappa 数值</td><td>Kappa 工具链就绪，240 条第二标注约 2 小时可完成</td><td>需队友到位；完成后一条命令出报告并更新方案</td></tr>
+    <tr><td><b>真实票据样本量小</b></td><td>真实 OCR 闭环案例目前为个位数级（1099 元乐器票为完整代表案例）</td><td>已留出演示数据脚本与票据占位流程</td><td>需企业配合做 10 张真实票据试点（已列入里程碑）</td></tr>
+    <tr><td><b>第三方评估尚未取得</b></td><td>当前指标均为自建评测集</td><td>AgentArts 平台评估器可出具独立报告（正确性/工具参数/幻觉）</td><td>需登录平台操作，建议国赛前完成</td></tr>
+    <tr><td><b>单实例部署（已量化）</b></td><td>2 vCPU/1GB 单进程：吞吐饱和 3.5 req/s，并发 40 时 15% 连接重置</td><td>引擎无状态化，已给三步扩容路线</td><td>仅适用中小规模（日均 1 万张 ≈ 0.12 req/s）</td></tr>
+    <tr><td><b>满分招致"过拟合"质疑</b></td><td>主集单人标注、自建口径</td><td>已补留出集（未调参 96.0%，失败全保守）与 25 条极限形态反例集（暴露 2 条误放行并归因）</td><td>他证待补：平台评估器（L3）、公开数据集（L4）</td></tr>
+    <tr><td><b>证据等级偏低</b></td><td>无第三方报告、无 Kappa 值</td><td>证据阶梯 L0–L5 逐级列明；Kappa 工具链就绪，<b class="k">不虚构数值</b></td><td>L2 需队友 2 小时标注；L3 需登录平台</td></tr>
+    <tr><td><b>真实业务验证少</b></td><td>真实 OCR 闭环仅 2 张发票，无企业试点</td><td>已给完整闭环实测（6 环节）与试点四步流程</td><td>试点对照表需企业人力，列入国赛待办</td></tr>
+    <tr><td><b>大模型含量与纵深</b></td><td>核心模型 deepseek-chat，仅承担 23.3% 边界票</td><td>已给可替换机制、AgentArts 编排实证（4 节点/7 事件/可溯 ID）、纵深量化与压测</td><td>盘古/豆包同口径 A/B 待做</td></tr>
+  </table>
+
+  <div class="note blue" style="margin-top:3mm"><b>一句总结：</b>我们最大的护城河不是"用了大模型"，而是<b>用数据把每个角色的权力边界划清楚了</b> —— 安全门不可绕过、规则优先于投票、大模型不许改写 Top-1 科目、冲突必转人工。财务系统宁可少一分聪明，也不能多一分说不清。</div>
+  <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>14 风险与声明</span></div>
+</section>
+
+
+<section class="page pb">
+  <div class="chip-row"><div class="chip-num">15</div><div><h2 class="sec">评委问答速查</h2><div class="sec-sub">每个质疑点：3 行话术 + 1 个可当场验证的证据</div></div></div>
+
+  <p style="margin-bottom:1.6mm;font-size:11.6px">以下 8 问覆盖评委最可能深挖的方向。<b class="k">话术可直接照读，证据列均为随作品开源、可现场重跑的脚本或线上地址。</b></p>
+
+  <table>
+    <tr><th style="width:17%">质疑</th><th style="width:52%">3 行话术</th><th>证据（可当场验证）</th></tr>
+    <tr>
+      <td><b>Q1 去掉 AgentArts 还能跑吗？</b></td>
+      <td>"引擎可独立运行是工程稳健性，不是缺陷 —— 断网也能复核，这正是财务场景需要的。但赛题要平台原生能力，所以我们把<b class="k">编排、评估、记忆迁上 AgentArts</b>，保留规则与仲裁的确定性内核。今天平台已承担智能体托管（盘古运行时）、服务端工具反向调用、可溯编排三件事，原生化分三步走（第 11 章）。"</td>
+      <td><span class="mono">/api/v1/agentarts/invoke</span> 连续 3 次 <b class="k">status=succeeded</b>，4 节点 / 7 事件 / 可溯 <span class="mono">execution_id</span>；<span class="mono">data/agentarts_evidence.json</span></td>
+    </tr>
+    <tr>
+      <td><b>Q2 100% 是不是过拟合、口径有利？</b></td>
+      <td>"满分只是上限。我们主动做了两份攻击自己的材料：<b class="k">留出集</b>用与开发期完全不同的扰动族、生成后不再调参，准确率 <b class="k">96.0%</b>，4 条失败全是'更保守'方向，<b class="k">误放行 0 条</b>；<b class="k">反例集</b> 25 条畸形票，92% 被转人工或拒识，并当场修掉 2 条真漏检。"</td>
+      <td><span class="mono">python3 tools/_holdout_eval.py</span> → <span class="mono">data/holdout_report.json</span>；第 07 章</td>
+    </tr>
+    <tr>
+      <td><b>Q3 Demo 和方案数字对不上</b></td>
+      <td>"所有数字都有唯一口径，页面每处都写明了口径。我们做了自动核对脚本，把方案引用的每个数字与报告数据逐项比对，<b class="k">不一致直接报错</b> —— 24 项核对全部通过，口径对照表见下页。"</td>
+      <td><span class="mono">python3 tools/_check_consistency.py</span>；口径对照表见下页</td>
+    </tr>
+    <tr>
+      <td><b>Q4 这算 Agent 作品还是规则引擎加壳？</b></td>
+      <td>"判断权主要在确定性规则，这是<b class="k">刻意设计</b> —— 财务不允许幻觉。但 Agent 不是壳：七个角色有<b class="k">独立立场、独立权重、可学习</b>，分歧走协商与仲裁；大模型在边界票上补上<b class="k">规则覆盖不到的语义判断</b>，并把结论讲成人话。"</td>
+      <td>第 05 章两个可复现协商案例；<span class="mono">data/llm_probe_report.json</span></td>
+    </tr>
+    <tr>
+      <td><b>Q5 为什么用 DeepSeek 不用盘古？</b></td>
+      <td>"架构不绑死任何一家：引擎只依赖 OpenAI 兼容协议，换模型是三行环境变量、业务代码零改动；AgentArts 运行时侧用的就是盘古 openPangu。DeepSeek 是<b class="k">成本与可得性的工程选择</b>，不是架构选择 —— 盘古/豆包同口径 A/B 已列入里程碑。"</td>
+      <td><span class="mono">LLM_API_KEY / LLM_BASE_URL / LLM_MODEL</span> 三行切换；第 11 章</td>
+    </tr>
+    <tr>
+      <td><b>Q6 质疑-重查回路演示不了</b></td>
+      <td>"这条回路已实现，但'高危规则强制拒识优先'的安全策略下<b class="k">无自然触发条件</b> —— 我们不吹它。现场能演示两个真实回路：<b class="k">票面冲突强制仲裁</b>（以票面为准重写分录、原值留痕、转人工）与<b class="k">攻击场景角色分裂</b>（审计角色自己报出链路异常）。"</td>
+      <td><span class="mono">python3 tools/demo_showcase.py</span> 第四、五幕；第 05 章</td>
+    </tr>
+    <tr>
+      <td><b>Q7 证据等级低、没有第三方评估</b></td>
+      <td>"我们给证据分了六级并逐级写明状态与取得方式：L0 自建集 → L1 留出与反例（本轮新增）→ L2 双人标注+Kappa → L3 平台评估器 → L4 公开数据集 → L5 企业试点。Kappa 工具链本轮<b class="k">已端到端跑通</b>（机器第二标注 240 条 247 秒出报告），<b class="k">人工第二标注未做，我们不虚构 Kappa 数值</b>。"</td>
+      <td>第 09 章证据阶梯；<span class="mono">tools/annotation_kappa.py</span>、<span class="mono">tools/_kappa_demo_llm.py</span></td>
+    </tr>
+    <tr>
+      <td><b>Q8 真实业务验证几乎为零</b></td>
+      <td>"我们已跑通真实华为云 OCR 完整闭环：1099 元电子琴发票 → 识别出品名/金额/销方/票号/日期 → 因没填科目，<b class="k">系统没有替会计拍板</b>，判 flag 并给出 Top-3 建议（固定资产 0.465）→ 分录按票面金额生成（借 1099 / 贷 1099）→ 留痕可回放。企业试点拆成四步，目前完成前两步的个位数样本，<b class="k">第 3 步需企业人力，我们不把设计论证说成实证</b>。"</td>
+      <td><span class="mono">data/ocr_real_cases.json</span>；第 10 章</td>
+    </tr>
+  </table>
+
+  <div class="note" style="font-size:11.2px"><b>临场原则：</b>被问到没做过的部分，<b class="k">直接承认 + 给出取得路径与所需条件</b>，不硬圆 —— 本作品的说服力来自"主动交出不好看的数据"，一旦被抓到夸大，前面所有数据的可信度会一起崩塌。</div>
+  <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>15 评委问答速查</span></div>
+</section>
+
+<section class="page pb">
+  <div class="chip-row"><div class="chip-num">15</div><div><h2 class="sec">数字口径对照与现场预案</h2><div class="sec-sub">防止"Demo 与方案对不上"，以及断网时照样把效果演出来</div></div></div>
+
+  <h3>一、数字口径对照表（同一件事的四种说法，各自指什么）</h3>
+  <p>评委可能把不同口径的数字直接对比，我们把每一个"看起来冲突"的数字逐一定义清楚：</p>
+  <table>
+    <tr><th style="width:22%">看到的数字</th><th style="width:30%">它的准确含义</th><th>不要与它混淆的是</th></tr>
+    <tr><td><b>规则 66 条</b></td><td>规则库在册规则总数（<span class="mono">data/rules.json</span>）</td><td>不是"矩阵内 30 条"—— 那是<b>按场景编排部分</b>（R001–R030），其余 36 条（R031–R066）是跨场景通用规则</td></tr>
+    <tr><td><b>矩阵内 30 条</b></td><td>按场景编排、进入覆盖矩阵的规则数</td><td>不是规则总数；页面与方案均已标注区间</td></tr>
+    <tr><td><b>24 条语义常识</b></td><td>语义层规则（<span class="mono">core/semantic.py</span>，SEM-* 标识去重计数）</td><td>不计入 77 条规则内，两套机制、两个文件</td></tr>
+    <tr><td><b>73 条知识</b></td><td>会计准则知识条目（<span class="mono">data/rules_kb.json</span>）</td><td>不是规则；是检索增强与讲解的语料</td></tr>
+    <tr><td><b>240 条</b></td><td>人工标注主评测集（<b class="k">对外指标唯一口径</b>）</td><td>不是全部评测语料</td></tr>
+    <tr><td><b>500 条</b></td><td>240 条人工标注 + 260 条机器生成抗回归变体</td><td>变体<b class="k">不计入对外指标</b>，只做回归保护</td></tr>
+    <tr><td><b>100 条 / 25 条</b></td><td>留出集 100 条（96.0%）/ 极限形态反例集 25 条</td><td>两者都是<b class="k">构造性标签</b>，独立于 240 条主集</td></tr>
+    <tr><td><b>累计复核 2xx 张</b></td><td>系统运行记录数（含演示与预置典型案例）</td><td><b class="k">不等于真实业务量</b>；业务侧有效性以票据闭环与试点对照表为准</td></tr>
+    <tr><td><b>累计命中 7xx 次</b></td><td>规则被触发的<b class="k">累计次数</b></td><td>不是"命中过的规则条数"（那是 66 的子集）</td></tr>
+    <tr><td><b>覆盖 20 科目 / 15 专属</b></td><td>矩阵列出 20 个科目位，其中 15 个有专属规则</td><td>其余由 27 条通用规则 + 24 条语义常识 + 检索增强 + 转人工兜底，<b class="k">不是"裸奔"</b></td></tr>
+  </table>
+  <div class="note blue"><b>我们的做法：</b>以上每一处数字在 Demo 页面上都<b class="k">自带口径说明</b>（悬浮提示 + 说明行），
+    并由 <span class="mono">tools/_check_consistency.py</span> 自动比对方案正文与报告数据 —— 一旦漂移即报错，<b class="k">24 项核对当前全部通过</b>。</div>
+
+  <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>15′ 数字口径对照</span></div>
+</section>
+
+<section class="page pb">
+  <div class="chip-row"><div class="chip-num">15</div><div><h2 class="sec">现场预案与三分钟演示动线</h2><div class="sec-sub">网络不稳、平台不可达时照样把效果演出来</div></div></div>
+
+  <h3>二、断网降级演示预案（现场无网时用）</h3>
+  <p>评委现场网络不稳、或平台侧临时不可达时，<b class="k">不要等待、不要解释技术细节</b>，直接切换到确定性通道演示 —— 这反而呼应成本叙事：</p>
+  <table>
+    <tr><th style="width:16%">情形</th><th style="width:40%">现场动作</th><th>要说的那一句话</th></tr>
+    <tr><td><b>大模型不可达</b></td><td>复核走确定性降级通道（配置 <span class="mono">LLM_API_KEY</span> 为空即自动切换），页面会标注"未真实调用（降级通道模拟 N 次）"</td><td>"这是同一套规则的降级路径 —— <b class="k">成本归零、判定不变</b>。财务系统本来就必须在断网时可用。"</td></tr>
+    <tr><td><b>OCR 不可达</b></td><td>改用手工录入模式演示（摘要 / 金额 / 科目 / 场景），完整跑通复核与分录</td><td>"要素来自票面还是来自人，只影响<b class="k">输入通道</b>，不影响判定与仲裁逻辑。"</td></tr>
+    <tr><td><b>整站不可达</b></td><td>打开本地 <span class="mono">python3 tools/demo_showcase.py</span>，五幕脚本离线可跑，输出真实协商记录</td><td>"Demo 的每一个结论都由脚本产出、可复现，<b class="k">不依赖演示环境的稳定性</b>。"</td></tr>
+    <tr><td><b>AgentArts 不可达</b></td><td>切到确定性通道 + 本地 Demo 脚本，并展示第 11 章的原生化路线</td><td>"引擎的确定性内核本就独立于平台运行，这正是我们要把它<b class="k">保留在自研侧</b>、把编排评估迁上平台的原因。"</td></tr>
+  </table>
+
+  <h3>三、三分钟演示动线（照着念即可）</h3>
+  <table>
+    <tr><th style="width:12%">时间</th><th style="width:26%">动作</th><th>要点</th></tr>
+    <tr><td><b>0:00–0:40</b></td><td>好票：办公用品 3000 元</td><td>accept，¥0，0 次模型调用 —— "规则算底线"</td></tr>
+    <tr><td><b>0:40–1:20</b></td><td>舞弊票：同一发票号拆两行</td><td>reject，60ms，¥0 —— "确定性舞弊证据，不靠大模型猜"</td></tr>
+    <tr><td><b>1:20–2:10</b></td><td>冲突票：1099 元乐器票 + 残留差旅摘要</td><td>flag + 转人工 —— "以票面为准重写分录、原值留痕，系统不静默采信错误录入"<b class="k">（这是多智能体最有戏的一幕）</b></td></tr>
+    <tr><td><b>2:10–2:40</b></td><td>攻击票：摘要注入 SQL</td><td>reject + 拦截，<b class="k">0 次模型调用</b> —— "安全在业务之前"</td></tr>
+    <tr><td><b>2:40–3:00</b></td><td>切到评测报告页「LLM 通道真实调用验证」卡片</td><td>240 条双通道 A/B、<b class="k">幻觉 0 条</b>、单张 ¥0.000561 —— "模型讲人话，但不许改写结论"</td></tr>
+  </table>
+  <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>15′ 现场预案与动线</span></div>
+</section>
+
+
+<section class="page pb">
+  <div class="chip-row"><div class="chip-num">16</div><div><h2 class="sec">平台工作流节点：AgentArts 原生化阶段①</h2><div class="sec-sub">把"编排"从引擎内部搬到平台上 —— 本轮已落地并实测</div></div></div>
+
+  <div class="card" style="border-left:4px solid var(--hw);padding:3mm 4mm">
+    <b>这一步解决了什么</b>
+    <p style="margin:1mm 0 0;font-size:12px">评委的核心质疑是<b class="k">"去掉 AgentArts 还能跑吗"</b>。诚实的现状是：能 —— 引擎可独立运行，断网也能复核（这是财务刚需）。
+    但赛题考的是<b class="k">平台原生能力</b>，若原生化只停在路线图，"旁挂"就会被坐实。所以本轮把引擎里最重的两条链路<b class="k">拆成平台工作流可单独调用的节点</b>：
+    <b class="k">RuleKeeper（规则校验）</b>与 <b class="k">Challenger（对抗质疑）</b>。节点内部调用的是<b class="k">与生产复核完全相同的角色实现</b>（<span class="mono">agents/roles.py</span>），
+    <b class="k">不存在第二套口径</b> —— 这是我们吸取"评测答得对、线上放行了"那次故障后定下的铁律。</p>
+  </div>
+
+  <h3>节点清单（平台可直接挂载）</h3>
+  <table>
+    <tr><th style="width:15%">节点</th><th style="width:15%">底层角色</th><th style="width:36%">入参</th><th>出参</th></tr>
+    <tr><td><b>extract</b></td><td>Extractor</td><td>voucher / filename / tenant</td><td>extracted / security / position</td></tr>
+    <tr><td><b>rulekeeper</b></td><td>RuleKeeper</td><td>voucher / <b>elements（上游产物）</b></td><td>rule_hits（严重级）/ hard_check / has_block</td></tr>
+    <tr><td><b>challenger</b></td><td>Challenger</td><td>voucher / <b>rule_hits + views（立场）</b></td><td>position / confidence / target / veto_suggested</td></tr>
+    <tr><td><b>final</b></td><td>Nexent 仲裁</td><td>voucher + rule_hits + 质疑结论</td><td>decision / 转人工标记 / 协商轨迹</td></tr>
+  </table>
+  <p style="font-size:11.2px">接入二选一：① <span class="mono">POST /api/v1/agentarts/node/&lt;node_id&gt;</span>（平台"自定义 API 插件"，
+    请求头带 <span class="mono">X-VT-Tool-Key</span>）；② MCP 通道挂 <span class="mono">rulekeeper_check</span> / <span class="mono">challenger_review</span>。
+    节点清单：<span class="mono">GET /api/v1/agentarts/nodes</span>。</p>
+
+  <h3>实测：四节点逐节点追踪（华为云线上真实 HTTP 调用）</h3>
+  <table>
+    <tr><th style="width:22%">票</th><th style="width:19%">节点1 抽取</th><th style="width:22%">节点2 规则校验</th><th style="width:21%">节点3 对抗质疑</th><th>节点4 终裁</th></tr>
+    <tr><td><b>好票</b>（办公用品 3000）</td><td>extracted · 0ms</td><td>R030（info）· 28ms</td><td>no-conflict · 11ms</td><td>accept · 159ms</td></tr>
+    <tr><td><b>坏票</b>（借贷不平）</td><td>extracted · 1ms</td><td><b class="k">R001（block）</b> · 27ms</td><td><b class="k">low-confidence → nexent</b> · 10ms</td><td>reject · 138ms</td></tr>
+    <tr><td><b>舞弊票</b>（同票号拆两行）</td><td>extracted · 0ms</td><td>3 条含 block · 18ms</td><td><b class="k">low-confidence</b> · 10ms</td><td>reject · 116ms</td></tr>
+  </table>
+  <div class="note blue"><b>为什么这个跨节点冲突很关键：</b>坏票在节点 3 之所以能发出质疑，是因为它<b class="k">同时看到了</b>「节点 2 说 block 级」与「节点 4 的结论倾向 accept」。
+    这种冲突<b class="k">只有把两个角色放进同一张编排图里才看得见</b> —— 这就是"平台承担编排"的具体价值，而不是一句"我们接了 AgentArts"。
+    复现：<span class="mono">python3 tools/_agentarts_workflow_trace.py --base-url http://1.95.116.232:5000 --tool-key &lt;VT_TOOL_KEY&gt;</span>
+    （报告：<span class="mono">data/agentarts_workflow_trace.json</span>，全部节点断言通过）</div>
+
+  <h3>原生化三阶段与当前进度</h3>
+  <p style="margin-bottom:1.2mm">三阶段路线见 <b class="k">第 11 章</b>。本轮进度：<b class="k">阶段①「编排迁移」已完成技术落地</b>
+    （节点端点 + MCP 工具 + 线上真实 HTTP 逐节点追踪全部断言通过）；
+    <b class="k">剩余动作只有一件且需要登录平台</b> —— 在 AgentArts 控制台按配套《AgentArts原生化落地指南》画好工作流、连上节点、截图调用链面板（约 30–45 分钟）。
+    阶段②评估迁移（产出 L3 他证报告）与阶段③记忆迁移仍待执行，状态见第 11 章。</p>
+  <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>16 平台工作流节点</span></div>
+</section>
+
+<section class="page pb">
+  <div class="chip-row"><div class="chip-num">17</div><div><h2 class="sec">本轮实测修正与能力新增</h2><div class="sec-sub">四个自己测出来、自己改掉的问题 —— 以及一次把口径与事实对齐的改造</div></div></div>
+
+  <h3>① 大模型到底能不能纠错？—— 实测：不能，我们据此收回它的改写权</h3>
+  <p>这是本轮最重要的一个发现，也是我们<strong>主动推翻自己上一轮结论</strong>的地方。上一轮我们写"大模型在规则盲区补上决策树给不出的答案"，
+    本轮用探针集<b class="k">逐条复测后推翻了它</b>：</p>
+  <table>
+    <tr><th style="width:22%">复测项</th><th>结果</th></tr>
+    <tr><td><b>LLM 纠错数</b></td><td><b class="k">0 / 8</b> —— 8 条盲区探针里，没有一条被 LLM 纠正</td></tr>
+    <tr><td><b>根因</b></td><td>7 条的 LLM 输出与决策树候选<b class="k">完全重合</b>，被"与现有候选去重"规则丢弃 → <b class="k">零增量</b>；唯一新增的一条给出<b class="k">体系外科目</b>（"员工工装"→「制造费用」）</td></tr>
+    <tr><td><b>我们改了什么</b></td><td>① 撤回"允许 LLM 在决策树没把握时参与 Top-1 竞争"的改动，回到<b class="k">一律不得改写 Top-1</b>；② 新增<b class="k">科目父子映射表</b>（<span class="mono">core/subject_map.py</span>）<b class="k">兼任候选白名单</b> —— 体系外科目直接丢弃，父级科目降权 0.6 并标注"需细化到：xxx"</td></tr>
+    <tr><td><b>答辩价值</b></td><td>评委问"这算 Agent 作品还是规则引擎加壳"时，最有力的回答不是辩解，而是：<b class="k">"我们测过大模型能不能纠错，测了，不能"</b> —— 所以我们把它的权力收回，只让它负责讲人话。<b class="k">用数据划边界，比喊口号有说服力</b></td></tr>
+  </table>
+
+  <h3>② H4 表述幻觉：从"无法自动判定"到"机器初检 4/20 → 修复后 0/20"</h3>
+  <p>上一轮我们如实声明 H4（讲解与准则是否相符）"无法自动判定"。本轮把它做成了<b class="k">可执行的抽检协议</b>
+    （<span class="mono">tools/_h4_audit.py</span>：分层抽 20 条 → 机器初检"引用了本票未命中的准则 / 体系外科目 / 无依据" → 生成 2 人独立判定表）。</p>
+  <div class="grid2">
+    <div class="card"><b>机器初检揪出的真实问题</b>
+      <ul class="tight" style="margin-top:1.4mm">
+        <li>4 条（L4 记忆类）讲解引用「CAS-BUD-003 预算外支出与超预算审批」</li>
+        <li>但本票命中的是 <b class="k">SEM-NEARTOP（金额紧贴单笔审批限额、疑似拆分规避审批）</b> —— <b class="k">依据与问题文不对题</b>，会计会被误导</li>
+        <li>根因：Tutor 直接引用"知识检索的第一条"，而检索相关度只有 <b class="k">0.265</b>（远低于可用阈值）</li>
+      </ul>
+    </div>
+    <div class="card"><b>从根上修复（三处）</b>
+      <ul class="tight" style="margin-top:1.4mm">
+        <li>① 讲解改为<b class="k">命中优先</b>：先找本票命中规则的 <span class="mono">clause_id</span>，再退到检索条目</li>
+        <li>② 退到检索条目时<b class="k">必须标注</b>「参考准则（检索相关度 X，非本票直接命中）」；相关度 &lt; 0.30 则<b class="k">不引用编号</b>，诚实说明"未找到直接对应条目"</li>
+        <li>③ 给 24 条语义规则补 <span class="mono">clause_id</span> 映射（<span class="mono">core/semantic.py</span>，全部取自 74 条准则知识库）</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note green"><b>修复效果：</b>复检 <b class="k">0 / 20</b> 可疑；且被修复的 4 条现在引用<b class="k">精确对应</b>的依据 ——
+    「贴限规避审批」→ CAS-BUD-003（该准则原文即含"不得按单笔金额拆分规避审批"）。
+    <b class="k">这一步的意义超出修 bug：它把"每条结论都能追溯到具体准则"变成了系统的默认能力</b>，而不是靠检索碰运气。</div>
+
+  <h3>③ 极小金额阈值豁免：消除已知过度保守</h3>
+  <p>反例集里的 X01（0.01 元办公零星支出）此前被 flag，属<b class="k">过度保守</b>。现在 SEM-SUBYUAN 改为<b class="k">三档阈值豁免</b>
+    （&lt; 0.1 元且摘要已说明零星/角分 → 完全豁免；&lt; 0.1 元未说明 → 降为 info；0.1–1 元 → 保持 warn）。
+    复测：X01 由 flag 变为 <b class="k">accept</b>，误放行仍 2 条（口径差异未变），留出集 96.0% 无回归。</p>
+
+  <h3>④ 通道自检：不让"配置了 Key"冒充"通道真的可用"</h3>
+  <p>本轮还遇到一次<b class="k">口径与事实不符</b>的真实风险：健康检查此前只看"环境变量里有没有 API Key"，
+    于是返回 <span class="mono">llm:real</span>；但实测发现<b class="k">两个 Key 都返回 HTTP 402 Payment Required</b>（账户余额不足），
+    调用会静默降级为确定性启发式通道 —— 那时若仍显示"已联通"，评委现场点一下就会穿帮。</p>
+  <p><b class="k">三处修复：</b>① <span class="mono">core/llm_health.py</span> 发最小请求看是否 <span class="mono">mode=real</span>（5 分钟缓存，避免每次健康检查都花钱）；
+    ② 页面改为三态展示「LLM 实测可用 887ms」/「LLM 通道不可用」并给出原因；
+    ③ 这与"不把模拟说成真实调用"是同一原则 —— <b class="k">系统能诚实报告自己的状态</b>。</p>
+
+  <h3>复现命令（本轮新增）</h3>
+  <div class="card" style="font-family:Consolas,'Courier New',monospace;font-size:11px;line-height:1.9;background:#fbfcfe">
+    python3 tools/_agentarts_workflow_trace.py --base-url http://1.95.116.232:5000 --tool-key &lt;VT_TOOL_KEY&gt;&nbsp;&nbsp;# 四节点逐节点追踪<br>
+    python3 tools/_h4_audit.py --n 20&nbsp;&nbsp;&nbsp;# H4 表述幻觉抽检（机器初检 + 生成人工判定表）<br>
+    python3 tools/_multi_model_ab.py --models deepseek,doubao,pangu_maas&nbsp;&nbsp;&nbsp;# 多模型同口径 A/B<br>
+    python3 tools/_holdout_eval.py&nbsp;&nbsp;&nbsp;# 留出集 + 极限形态反例集（验证小额豁免）
+  </div>
+  <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>17 本轮实测修正</span></div>
+</section>
+
+<section class="page pb">
+  <div class="chip-row"><div class="chip-num">18</div><div><h2 class="sec">团队分工与提交材料清单</h2><div class="sec-sub">对照赛题二分享要求逐项备齐（报名截止 2026-11-30）</div></div></div>
+
+  <h3>团队分工（3 名学生 + 1 名指导教师，同校）</h3>
+  <table>
+    <tr><th style="width:24%">角色</th><th>职责</th></tr>
+    <tr><td><b>Agent 架构 / 编排</b></td><td>七角色设计、AgentArts Fleet 编排、分层裁决与代价敏感分级调用</td></tr>
+    <tr><td><b>知识库 / 评测</b></td><td>77 规则 + 23 语义 + 73 知识构建、500 条语料与口径管理、消融与 A/B 实验</td></tr>
+    <tr><td><b>工程 / 部署</b></td><td>华为云 ECS 部署、MCP 服务与鉴权、安全加固、Demo 前端与可视化</td></tr>
+    <tr><td><b>指导教师</b></td><td>财务领域指导、作品打磨与答辩辅导</td></tr>
+  </table>
+  <p style="font-size:11.4px;color:var(--ink3)">（提交前按实际成员姓名与学校填写）</p>
+
+  <h3>提交材料清单（按 zip 打包）</h3>
+  <table>
+    <tr><th style="width:30%">材料</th><th style="width:12%">状态</th><th>位置 / 说明</th></tr>
+    <tr><td><b>作品设计方案（本文 PDF）</b></td><td><span class="tag green">已备</span></td><td class="mono">参赛材料/设计方案.pdf</td></tr>
+    <tr><td><b>演示数据与脚本</b></td><td><span class="tag green">已备</span></td><td class="mono">data/demo_showcase.json + tools/demo_showcase.py（四幕）</td></tr>
+    <tr><td><b>LLM 通道验证脚本与报告</b></td><td><span class="tag green">已备</span></td><td class="mono">tools/_llm_ab_eval.py、tools/_llm_subject_ab.py + data/llm_*.json</td></tr>
+    <tr><td><b>评测集扩容集</b></td><td><span class="tag green">已备</span></td><td class="mono">data/eval_expanded.json（500 条）+ tools/expand_eval.py</td></tr>
+    <tr><td><b>标注协议与 Kappa 工具</b></td><td><span class="tag green">已备</span></td><td class="mono">tools/annotation_kappa.py + data/annotation_A.csv + annotation_B_template.csv</td></tr>
+    <tr><td><b>知识库/语料构建说明</b></td><td><span class="tag green">已备</span></td><td>本文第 04 章 + <span class="mono">data/eval_meta.json</span> 口径元数据</td></tr>
+    <tr><td><b>自定义 Skill / MCP 说明</b></td><td><span class="tag green">已备</span></td><td>本文第 03 章技能清单 + <span class="mono">/mcp</span> 接口说明</td></tr>
+    <tr><td><b>使用文档与部署文档</b></td><td><span class="tag green">已备</span></td><td class="mono">README.md + CLOUD_DEPLOY.md</td></tr>
+    <tr><td><b>3 分钟演示视频</b></td><td><span class="tag amber">待录</span></td><td>分镜脚本见《资料清单与提交指引》第三节</td></tr>
+    <tr><td><b>答辩 PPT</b></td><td><span class="tag amber">待做</span></td><td>由本文十章转制；速查数据见《答辩冲刺包》</td></tr>
+    <tr><td><b>作品分享帖（入围后）</b></td><td><span class="tag amber">待发</span></td><td>华为云开发者社区：大纲已备</td></tr>
+    <tr><td><b>官网报名与申请表</b></td><td><span class="tag red">待办</span></td><td>华为人才在线 → ICT 大赛 → 创新赛赛题二（11-30 截止）</td></tr>
+  </table>
+
+  <h3>倒计时</h3>
+  <table>
+    <tr><th style="width:22%">时间</th><th>动作</th></tr>
+    <tr><td><b>本周</b></td><td>官网报名 + 申请表；安排队友独立标注 240 条（Kappa）；按分镜脚本录 3 分钟视频</td></tr>
+    <tr><td><b>11 月下旬</b></td><td>设计方案第 10 章填成员信息；PPT 转制；材料打包提交</td></tr>
+    <tr><td><b>12 月初赛</b></td><td>提交材料；准备评委问询：准确率口径、LLM 幻觉统计、标注可靠性、安全取舍</td></tr>
+    <tr><td><b>入围后</b></td><td>发布开发者社区分享帖；AgentArts 平台评估器出独立报告；准备国赛现场答辩（协商案例现场复现）</td></tr>
+  </table>
+  <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>18 团队与材料</span></div>
+</section>
+
+<section class="page pb">
+  <div class="chip-row"><div class="chip-num">附</div><div><h2 class="sec">附录：复现命令 · 评测口径 · 标注协议</h2><div class="sec-sub">评委可当场验收，不必相信我们的说法</div></div></div>
+
+  <h3>A. 一键复现全部关键数字</h3>
+  <div class="card" style="font-family:Consolas,'Courier New',monospace;font-size:11px;line-height:1.95;background:#fbfcfe">
+    <b style="color:var(--ink)"># 1) 主评测集全量（240 条：准确率 / F1 / 分层指标）</b><br>
+    python3 -c "from core import evalreport; r=evalreport.run(force=True); print(r['overall'])"<br>
+    <b style="color:var(--ink)"># 2) LLM 通道 A/B（确定性 vs 真实 DeepSeek，含幻觉统计）</b><br>
+    python3 tools/_llm_ab_eval.py<br>
+    <b style="color:var(--ink)"># 3) 科目建议 A/B（金标准 36 条）与规则盲区探针（8 条）</b><br>
+    python3 tools/_llm_subject_ab.py&nbsp;&nbsp;&nbsp;python3 tools/_llm_subject_ab.py --probe<br>
+    <b style="color:var(--ink)"># 4) 评测集扩容（240 → 500，双通道校验变体）</b><br>
+    python3 tools/expand_eval.py --target 260<br>
+    <b style="color:var(--ink)"># 5) 留出集 100 条（未调参）+ 极限形态反例集 25 条</b><br>
+    python3 tools/_holdout_eval.py<br>
+    <b style="color:var(--ink)"># 6) 幻觉四分类（H1–H4）+ 置信度校准</b><br>
+    python3 tools/_llm_hallucination.py<br>
+    <b style="color:var(--ink)"># 7) 并发压测（建议在服务器本地跑）</b><br>
+    python3 tools/_stress_test.py --levels 1,5,10,20,40 --each 20<br>
+    <b style="color:var(--ink)"># 8) 会计专项 / 演示脚本五幕 / 双人标注一致性 / 口径一致性自检</b><br>
+    python3 tools/_check_accounting.py<br>
+    python3 tools/demo_showcase.py<br>
+    python3 tools/annotation_kappa.py kappa --a data/annotation_A.csv --b data/annotation_B.csv<br>
+    python3 tools/_check_consistency.py
+  </div>
+  <p style="font-size:11.4px;margin-top:1.8mm">所有报告落盘在 <span class="mono">data/</span>：<span class="mono">eval_report.json</span>（主评测）、<span class="mono">llm_ab_report.json</span>（通道 A/B）、<span class="mono">llm_subject_ab_report.json</span> 与 <span class="mono">llm_probe_report.json</span>（科目与探针）、<span class="mono">llm_hallucination_report.json</span>（幻觉四分类与校准）、<span class="mono">holdout_report.json</span>（留出集与反例集）、<span class="mono">stress_report.json</span>（压测）、<span class="mono">ocr_real_cases.json</span>（真实票据闭环）、<span class="mono">agentarts_evidence.json</span>（智果编排实证）、<span class="mono">eval_expanded.json</span>（500 条）、<span class="mono">kappa_report.json</span>（一致性）。</p>
+
+  <h3>B. 评测口径（L1–L5）</h3>
+  <table>
+    <tr><th style="width:12%">层级</th><th style="width:30%">含义</th><th>标注方式</th></tr>
+    <tr><td><b>L1</b></td><td>规则内 · 基础合规</td><td>按规则语义标注（如借贷平衡），规则可复算</td></tr>
+    <tr><td><b>L2</b></td><td>规则内 · 业务合规</td><td>按规则语义标注（限额、审批、单据要件）</td></tr>
+    <tr><td><b>L3</b></td><td>规则内 · 专项（安全/重复/边界）</td><td>按规则语义标注，含注入攻击与语义歧义</td></tr>
+    <tr><td><b>L4</b></td><td>规则外 · 业务常识</td><td>按业务常识独立标注，每条附可复核 basis；部分需租户历史（memory_context）</td></tr>
+    <tr><td><b>L5</b></td><td>规则外 · 知识缺口</td><td>知识库未覆盖的高频问题，考察"查不到→记录→闭环"能力</td></tr>
+  </table>
+  <p style="font-size:11.4px"><b class="k">如实声明：</b>主集标注由单人完成、未做双人复核（无 Kappa 数值）；机器生成的 260 条扩展集仅用于回归保护，不计入对外指标；纯大模型基线在演示环境未配置密钥时按确定性降级口径计算并全程留痕（degraded=true），绝不伪装成模型结论。</p>
+
+  <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>附录 A · 复现与口径</span></div>
+</section>
+
+<section class="page">
+  <div class="chip-row"><div class="chip-num">附</div><div><h2 class="sec">附录（续）：标注协议与术语表</h2><div class="sec-sub">把"单人标注"这一问，用流程和工具堵住</div></div></div>
+  <h3>C. 双人标注协议（堵住"单人标注"这一问）</h3>
+  <ol class="tight">
+    <li>第二标注者拿到 <span class="mono">tools/annotation_kappa.py template</span> 生成的空白表（含每张票的金额、科目、场景、摘要、分录明细与标注指引），<b>不得</b>查看第一标注者结论。</li>
+    <li>独立给出 accept / flag / reject；机器预填列只是草稿，可直接改。</li>
+    <li>提交后一条命令出结果：一致率 Po、期望一致率 Pe、<b class="k">Cohen's Kappa</b>、各类别 F1、混淆矩阵与分歧清单。</li>
+    <li>分歧样本逐条回看：能判定口径歧义的，修订标注指引并复标；不能判定的，作为口径说明写入 <span class="mono">eval_meta.json</span>。</li>
+  </ol>
+
+  <h3>D. 术语表</h3>
+  <table>
+    <tr><th style="width:26%">术语</th><th>含义</th></tr>
+    <tr><td><b>分级调用</b></td><td>比较确定性通道与大模型通道的期望代价，决定是否唤醒大模型；决策留痕</td></tr>
+    <tr><td><b>P1.5 冲突层</b></td><td>票面与录入矛盾时的强制仲裁层：flag + 以票面为准重写分录 + 原值留痕</td></tr>
+    <tr><td><b>降级通道（degraded）</b></td><td>未配置密钥或调用失败时的确定性替身，成本记 0、不计调用次数、单独留痕</td></tr>
+    <tr><td><b>幻觉（本文口径）</b></td><td>确定性通道判对、真实大模型通道判错的样本数</td></tr>
+    <tr><td><b>叶子科目保护 / Top-1 主位保护</b></td><td>父级科目不得顶掉更细的叶子科目；大模型候选不得占据 Top-1</td></tr>
+    <tr><td><b>留出集 / 极限形态反例集</b></td><td>留出集＝与开发期不同扰动族、生成后不再调参；反例集＝只给"是否允许自动放行"的二元标准，测系统的边界感</td></tr>
+    <tr><td><b>H1–H4 幻觉四分类</b></td><td>H1 判定被带偏 / H2 科目不符 / H3 自信但错 / H4 表述与准则不符（本轮已执行抽检协议：机器初检 4/20 → 修复后 0/20，人工终判待完成）</td></tr>
+  </table>
+  <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>附录 C/D · 协议与术语</span></div>
+</section>
+
+</body>
+</html>

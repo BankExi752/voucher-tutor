@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>凭证复核说明 · 面板</title>
+<style>
+  :root {
+    --c-bg: #f0f2f5;
+    --c-card: #ffffff;
+    --c-border: #e8e8e8;
+    --c-text: #1f1f1f;
+    --c-sub: #595959;
+    --c-weak: #8c8c8c;
+    --c-blue: #1677ff;
+    --c-blue-bg: #e6f0ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei",
+                 "PingFang SC", "Hiragino Sans GB", "Source Han Sans CN", sans-serif;
+    background: var(--c-bg);
+    color: var(--c-text);
+    line-height: 1.6;
+    padding: 32px 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .page-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--c-sub);
+    margin-bottom: 16px;
+    padding-left: 10px;
+    border-left: 3px solid var(--c-blue);
+  }
+
+  /* ===== 复核说明 主体：左卡片 + 右信息块 ===== */
+  .review {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .review-card {
+    background: var(--c-card);
+    border: 1px solid var(--c-border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  }
+  .review-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .review-card h3::before {
+    content: "";
+    width: 4px; height: 14px;
+    border-radius: 2px;
+    background: var(--c-blue);
+  }
+  .review-card p {
+    font-size: 13.5px;
+    color: var(--c-sub);
+  }
+
+  .review-side {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .info-block {
+    background: var(--c-card);
+    border: 1px solid var(--c-border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  }
+  .info-block .dot {
+    flex: 0 0 auto;
+    width: 8px; height: 8px;
+    margin-top: 7px;
+    border-radius: 50%;
+    background: var(--c-blue);
+  }
+  .info-block strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .info-block span.desc {
+    font-size: 13px;
+    color: var(--c-sub);
+  }
+  .info-block .link {
+    color: var(--c-blue);
+    cursor: pointer;
+  }
+
+  /* ===== 分录表示例：科目来源标签 ===== */
+  .demo {
+    margin-top: 28px;
+    background: var(--c-card);
+    border: 1px solid var(--c-border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  }
+  .demo h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  table.entry {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  table.entry th, table.entry td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  table.entry th {
+    color: var(--c-weak);
+    font-weight: 500;
+    background: #fafafa;
+  }
+  table.entry td { color: var(--c-text); }
+
+  /* —— 图稿给定色值的标签 —— */
+  .pl-tag-rec{
+    display:inline-block;
+    margin-left:4px;
+    padding:1px 6px;
+    border-radius:8px;
+    font-size:11px;
+    line-height:16px;
+    background:#ff7e6;
+    color:#a15c00;
+    border:1px solid #ffd591;
+    white-space:nowrap;
+  }
+  .pl-tag-todo{
+    display:inline-block;
+    padding:1px 6px;
+    border-radius:8px;
+    font-size:11px;
+    line-height:16px;
+    background:#f5f5f5;
+    color:#595959;
+    border:1px solid #d9d9d9;
+    white-space:nowrap;
+  }
+
+  .note {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--c-weak);
+  }
+
+  @media (max-width: 680px) {
+    .review { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="page-title">凭证复核 · 说明面板</div>
+
+    <div class="review">
+      <!-- 左侧：本次复核说明 -->
+      <div class="review-card">
+        <h3>本次复核说明</h3>
+        <p>录入凭证后，这里显示这次复核用了哪些角色、发现了几处问题、科目建议是什么。</p>
+      </div>
+
+      <!-- 右侧：两条信息块 -->
+      <div class="review-side">
+        <div class="info-block">
+          <span class="dot"></span>
+          <div>
+            <strong>技术详情</strong>
+            <span class="desc">这张票走了哪几步、花了多少钱（<span class="link">点开查看</span>）</span>
+          </div>
+        </div>
+        <div class="info-block">
+          <span class="dot"></span>
+          <div>
+            <strong>归档与留痕</strong>
+            <span class="desc">（管理用）</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 分录表示例：渲染标签 -->
+    <div class="demo">
+      <h4>分录表示例 · 科目来源标签</h4>
+      <table class="entry">
+        <thead>
+          <tr>
+            <th style="width:38%">科目</th>
+            <th style="width:22%">借方金额</th>
+            <th style="width:40%">科目来源</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>固定资产<span class="pl-tag-rec">建议</span></td>
+            <td>¥1,099.00</td>
+            <td>多智能体复核一致推荐</td>
+          </tr>
+          <tr>
+            <td>管理费用<span class="pl-tag-todo">待人工指定</span></td>
+            <td>—</td>
+            <td>识别信息不足，已暂停自动建议</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note">标签说明：橙色「建议」= 系统已给出科目建议；灰色「待人工指定」= 信息不足，需人工确认。</p>
+    </div>
+  </div>
+</body>
+</html>

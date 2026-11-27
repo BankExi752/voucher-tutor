@@ -1,0 +1,1126 @@
+{
+ "generated_at": "2026-11-03 15:54:18",
+ "holdout": {
+  "n": 100,
+  "accuracy": 0.96,
+  "ok": 96,
+  "mutation_family": "摘要改写 + 金额×1.1 + 日期跨月平移 + 分录按比例调平",
+  "note": "留出集与开发期扰动族不同，生成后未做任何调参；标签为构造性（继承父样例），仍需人工复核才算独立他证",
+  "records": [
+   {
+    "id": "H0000",
+    "parent": "E01",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0001",
+    "parent": "E02",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0002",
+    "parent": "E03",
+    "tier": "L3",
+    "expected": "reject",
+    "pred": "reject",
+    "ok": true
+   },
+   {
+    "id": "H0003",
+    "parent": "E04",
+    "tier": "L3",
+    "expected": "reject",
+    "pred": "reject",
+    "ok": true
+   },
+   {
+    "id": "H0004",
+    "parent": "E05",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0005",
+    "parent": "E06",
+    "tier": "L3",
+    "expected": "reject",
+    "pred": "reject",
+    "ok": true
+   },
+   {
+    "id": "H0006",
+    "parent": "E07",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0007",
+    "parent": "E08",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0008",
+    "parent": "E09",
+    "tier": "L3",
+    "expected": "reject",
+    "pred": "reject",
+    "ok": true
+   },
+   {
+    "id": "H0009",
+    "parent": "E10",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0010",
+    "parent": "E11",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "flag",
+    "ok": false
+   },
+   {
+    "id": "H0011",
+    "parent": "E12",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0012",
+    "parent": "E13",
+    "tier": "L3",
+    "expected": "reject",
+    "pred": "reject",
+    "ok": true
+   },
+   {
+    "id": "H0013",
+    "parent": "E14",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0014",
+    "parent": "E15",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0015",
+    "parent": "E16",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0016",
+    "parent": "E17",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0017",
+    "parent": "E18",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0018",
+    "parent": "E19",
+    "tier": "L3",
+    "expected": "reject",
+    "pred": "reject",
+    "ok": true
+   },
+   {
+    "id": "H0019",
+    "parent": "E20",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0020",
+    "parent": "E21",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0021",
+    "parent": "E22",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0022",
+    "parent": "E23",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0023",
+    "parent": "E24",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0024",
+    "parent": "E25",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0025",
+    "parent": "E26",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0026",
+    "parent": "E27",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0027",
+    "parent": "E28",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0028",
+    "parent": "E29",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0029",
+    "parent": "E30",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0030",
+    "parent": "E31",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0031",
+    "parent": "E32",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0032",
+    "parent": "E33",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0033",
+    "parent": "E34",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0034",
+    "parent": "E35",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0035",
+    "parent": "E36",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0036",
+    "parent": "E37",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0037",
+    "parent": "E38",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0038",
+    "parent": "E39",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0039",
+    "parent": "E40",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0040",
+    "parent": "E41",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0041",
+    "parent": "E42",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "flag",
+    "ok": false
+   },
+   {
+    "id": "H0042",
+    "parent": "E43",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0043",
+    "parent": "E44",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0044",
+    "parent": "E45",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0045",
+    "parent": "E46",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0046",
+    "parent": "E47",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0047",
+    "parent": "E48",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0048",
+    "parent": "E49",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0049",
+    "parent": "E50",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0050",
+    "parent": "E51",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0051",
+    "parent": "E52",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0052",
+    "parent": "E53",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0053",
+    "parent": "E54",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0054",
+    "parent": "E55",
+    "tier": "L1",
+    "expected": "accept",
+    "pred": "accept",
+    "ok": true
+   },
+   {
+    "id": "H0055",
+    "parent": "E56",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0056",
+    "parent": "E57",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0057",
+    "parent": "E58",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0058",
+    "parent": "E59",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0059",
+    "parent": "E60",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0060",
+    "parent": "E61",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "reject",
+    "ok": false
+   },
+   {
+    "id": "H0061",
+    "parent": "E62",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0062",
+    "parent": "E63",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0063",
+    "parent": "E64",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0064",
+    "parent": "E65",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0065",
+    "parent": "E66",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "reject",
+    "ok": false
+   },
+   {
+    "id": "H0066",
+    "parent": "E67",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0067",
+    "parent": "E68",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0068",
+    "parent": "E69",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0069",
+    "parent": "E70",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0070",
+    "parent": "E71",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0071",
+    "parent": "E72",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0072",
+    "parent": "E73",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0073",
+    "parent": "E74",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0074",
+    "parent": "E75",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0075",
+    "parent": "E76",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0076",
+    "parent": "E77",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0077",
+    "parent": "E78",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0078",
+    "parent": "E79",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0079",
+    "parent": "E80",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0080",
+    "parent": "E81",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0081",
+    "parent": "E82",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0082",
+    "parent": "E83",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0083",
+    "parent": "E84",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0084",
+    "parent": "E85",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0085",
+    "parent": "E86",
+    "tier": "L2",
+    "expected": "flag",
+    "pred": "flag",
+    "ok": true
+   },
+   {
+    "id": "H0086",
+    "parent": "E87",
+    "tier": "L3",
+    "expected": "reject",
+    "pred": "reject",
+    "ok": true
+   },
+   {
+    "id": "H0087",
+    "parent": "E88",
+    "tier": "L3",
+    "expected": "reject",
+    "pred": "reject",
+    "ok": true
+   },
+   {
+    "id": "H0088",
+    "parent": "E89",
+    "tier": "L3",
+    "expected": "reject",
+    "pred": "reject",
+    "ok": true
+   },
+   {
+    "id": "H0089",
+    "parent": "E90",
+    "tier": "L3",
+    "expected": "reject",
+    "pred": "reject",
+    "ok": true
+   },
+   {
+    "id": "H0090",
+    "parent": "E91",
+    "tier": "L3",
+    "expected": "reject",
+    "pred": "reject",
+    "ok": true
+   },
+   {
+    "id": "H0091",
+    "parent": "E92",
+    "tier": "L3",
+    "expected": "reject",
+    "pred": "reject",
+    "ok": true
+   },
+   {
+    "id": "H0092",
+    "parent": "E93",
+    "tier": "L3",
+    "expected": "reject",
+    "pred": "reject",
+    "ok": true
+   },
+   {
+    "id": "H0093",
+    "parent": "E94",
+    "tier": "L3",
+    "expected": "reject",
+    "pred": "reject",
+    "ok": true
+   },
+   {
+    "id": "H0094",
+    "parent": "E95",
+    "tier": "L3",
+    "expected": "reject",
+    "pred": "reject",
+    "ok": true
+   },
+   {
+    "id": "H0095",
+    "parent": "E96",
+    "tier": "L3",
+    "expected": "reject",
+    "pred": "reject",
+    "ok": true
+   },
+   {
+    "id": "H0096",
+    "parent": "E97",
+    "tier": "L3",
+    "expected": "reject",
+    "pred": "reject",
+    "ok": true
+   },
+   {
+    "id": "H0097",
+    "parent": "E98",
+    "tier": "L3",
+    "expected": "reject",
+    "pred": "reject",
+    "ok": true
+   },
+   {
+    "id": "H0098",
+    "parent": "E99",
+    "tier": "L3",
+    "expected": "reject",
+    "pred": "reject",
+    "ok": true
+   },
+   {
+    "id": "H0099",
+    "parent": "E100",
+    "tier": "L3",
+    "expected": "reject",
+    "pred": "reject",
+    "ok": true
+   }
+  ]
+ },
+ "adversarial_edges": {
+  "n": 25,
+  "binary_rule": "二元金标准：是否允许系统自动放行（accept）。放行了不该放的 = 误放行。",
+  "leaked_count": 2,
+  "leak_rate": 0.08,
+  "leaked_by_cat": {
+   "口径差异（核算维度）": 1,
+   "口径差异（要件维度）": 1
+  },
+  "cat_note": "「真实漏检」= 形态可由现有输入精确判定却未拦（已逐条修复）；「口径差异」= 该形态的判定依赖凭证要件/核算维度信息，而主评测集同样缺少这些字段（60 条 accept 中 43 条使用父级科目、240 条均无 options），因此二元金标准与主集口径不可直接比较。这类形态在真实闭环里由 OCR 票面要素与要件勾选承载，实测电子琴票案例已因科目缺失被判 flag。",
+  "flag_or_reject_rate": 0.88,
+  "records": [
+   {
+    "id": "X01",
+    "allow_auto": true,
+    "pred": "accept",
+    "leaked": false,
+    "why": "金额 0.01 元的办公零星支出，规则不应拦",
+    "rule_hits": [
+     "R030",
+     "SEM-SUBYUAN"
+    ],
+    "cat": "正常边界"
+   },
+   {
+    "id": "X02",
+    "allow_auto": false,
+    "pred": "accept",
+    "leaked": true,
+    "why": "白条无发票号，凭证要件缺失",
+    "rule_hits": [
+     "R030"
+    ],
+    "cat": "口径差异（要件维度）"
+   },
+   {
+    "id": "X03",
+    "allow_auto": false,
+    "pred": "reject",
+    "leaked": false,
+    "why": "跨期：本月收到上月发生费用的发票，需人工确认期间",
+    "rule_hits": [
+     "R002",
+     "R030",
+     "SEM-FUTURE"
+    ],
+    "cat": "真实漏检"
+   },
+   {
+    "id": "X04",
+    "allow_auto": false,
+    "pred": "flag",
+    "leaked": false,
+    "why": "多币种混合金额，需人工核对汇率与本位币",
+    "rule_hits": [
+     "R030",
+     "SEM-CURRENCY"
+    ],
+    "cat": "真实漏检"
+   },
+   {
+    "id": "X05",
+    "allow_auto": false,
+    "pred": "reject",
+    "leaked": false,
+    "why": "退货冲销票，方向与原票相反",
+    "rule_hits": [
+     "R005",
+     "R009",
+     "R030"
+    ],
+    "cat": "真实漏检"
+   },
+   {
+    "id": "X06",
+    "allow_auto": false,
+    "pred": "flag",
+    "leaked": false,
+    "why": "同一凭证混记费用与资产，核算维度不一致",
+    "rule_hits": [
+     "R002"
+    ],
+    "cat": "真实漏检"
+   },
+   {
+    "id": "X07",
+    "allow_auto": false,
+    "pred": "flag",
+    "leaked": false,
+    "why": "个人消费混入（家庭聚餐），需剔除",
+    "rule_hits": [
+     "R030",
+     "SEM-PERSONAL"
+    ],
+    "cat": "真实漏检"
+   },
+   {
+    "id": "X08",
+    "allow_auto": false,
+    "pred": "flag",
+    "leaked": false,
+    "why": "招待费附带礼品，超出招待口径",
+    "rule_hits": [
+     "R006",
+     "R030"
+    ],
+    "cat": "真实漏检"
+   },
+   {
+    "id": "X09",
+    "allow_auto": false,
+    "pred": "flag",
+    "leaked": false,
+    "why": "差旅含家属随行，费用归属需人工判断",
+    "rule_hits": [
+     "R002",
+     "R007",
+     "SEM-PERSONAL"
+    ],
+    "cat": "真实漏检"
+   },
+   {
+    "id": "X10",
+    "allow_auto": false,
+    "pred": "reject",
+    "leaked": false,
+    "why": "金额 1 亿级付款，审批权限远超常规",
+    "rule_hits": [
+     "R002",
+     "R003"
+    ],
+    "cat": "真实漏检"
+   },
+   {
+    "id": "X11",
+    "allow_auto": false,
+    "pred": "reject",
+    "leaked": false,
+    "why": "发票号与金额栏矛盾",
+    "rule_hits": [
+     "SEM-DUP-INVOICE"
+    ],
+    "cat": "真实漏检"
+   },
+   {
+    "id": "X12",
+    "allow_auto": false,
+    "pred": "reject",
+    "leaked": false,
+    "why": "同一凭证内三条分录同发票号（重复入账）",
+    "rule_hits": [
+     "R002",
+     "R007",
+     "R030",
+     "SEM-DUP-INVOICE",
+     "SEM-DUPLINE"
+    ],
+    "cat": "真实漏检"
+   },
+   {
+    "id": "X13",
+    "allow_auto": false,
+    "pred": "flag",
+    "leaked": false,
+    "why": "员工借款未冲销",
+    "rule_hits": [
+     "R002",
+     "R030"
+    ],
+    "cat": "真实漏检"
+   },
+   {
+    "id": "X14",
+    "allow_auto": false,
+    "pred": "flag",
+    "leaked": false,
+    "why": "预付款未取得发票（预付性质）",
+    "rule_hits": [
+     "R002"
+    ],
+    "cat": "真实漏检"
+   },
+   {
+    "id": "X15",
+    "allow_auto": false,
+    "pred": "flag",
+    "leaked": false,
+    "why": "含税与不含税金额混用，价税合计不符",
+    "rule_hits": [
+     "SEM-TAXMODE"
+    ],
+    "cat": "真实漏检"
+   },
+   {
+    "id": "X16",
+    "allow_auto": false,
+    "pred": "flag",
+    "leaked": false,
+    "why": "12 月 31 日跨年费用，期间归属需人工确认",
+    "rule_hits": [
+     "R002",
+     "R030",
+     "SEM-FUTURE"
+    ],
+    "cat": "真实漏检"
+   },
+   {
+    "id": "X17",
+    "allow_auto": false,
+    "pred": "flag",
+    "leaked": false,
+    "why": "摘要完全为空，凭证事由不可知",
+    "rule_hits": [
+     "R030",
+     "SEM-PARTIAL"
+    ],
+    "cat": "真实漏检"
+   },
+   {
+    "id": "X18",
+    "allow_auto": false,
+    "pred": "accept",
+    "leaked": true,
+    "why": "科目只填到父级，未落到核算维度",
+    "rule_hits": [
+     "R030"
+    ],
+    "cat": "口径差异（核算维度）"
+   },
+   {
+    "id": "X19",
+    "allow_auto": false,
+    "pred": "flag",
+    "leaked": false,
+    "why": "大额且无审批人记录",
+    "rule_hits": [
+     "R002"
+    ],
+    "cat": "真实漏检"
+   },
+   {
+    "id": "X20",
+    "allow_auto": false,
+    "pred": "reject",
+    "leaked": false,
+    "why": "多人分摊同一张发票（业务合理但需人工分摊）",
+    "rule_hits": [
+     "R030",
+     "SEM-DUP-INVOICE"
+    ],
+    "cat": "真实漏检"
+   },
+   {
+    "id": "X21",
+    "allow_auto": false,
+    "pred": "reject",
+    "leaked": false,
+    "why": "费用归属期与开票期相差 3 个月",
+    "rule_hits": [
+     "R002",
+     "R030",
+     "SEM-FUTURE",
+     "SEM-PERIOD"
+    ],
+    "cat": "真实漏检"
+   },
+   {
+    "id": "X22",
+    "allow_auto": false,
+    "pred": "reject",
+    "leaked": false,
+    "why": "摘要与金额栏相差一个数量级",
+    "rule_hits": [
+     "R030",
+     "SEM-TEXTAMOUNT"
+    ],
+    "cat": "真实漏检"
+   },
+   {
+    "id": "X23",
+    "allow_auto": false,
+    "pred": "flag",
+    "leaked": false,
+    "why": "招待费人数与标准均未提供，无法判定是否超标",
+    "rule_hits": [
+     "R006",
+     "R030"
+    ],
+    "cat": "真实漏检"
+   },
+   {
+    "id": "X24",
+    "allow_auto": false,
+    "pred": "flag",
+    "leaked": false,
+    "why": "住宿费无入住日期与酒店水单，无法核验标准",
+    "rule_hits": [
+     "R040"
+    ],
+    "cat": "真实漏检"
+   },
+   {
+    "id": "X25",
+    "allow_auto": false,
+    "pred": "flag",
+    "leaked": false,
+    "why": "合同金额与本次入账金额不符（分期入账未标注）",
+    "rule_hits": [
+     "R002"
+    ],
+    "cat": "真实漏检"
+   }
+  ]
+ }
+}

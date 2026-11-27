@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "created_ts": 1794496533.875424,
+  "updated_ts": 1794496669.3265371,
+  "tenants": {
+    "t_70fb38b937f4ca45": {
+      "tenant_key": "t_70fb38b937f4ca45",
+      "created_ts": 1794496533.9522822,
+      "profile": {
+        "fields": {},
+        "violations": {
+          "R030": {
+            "count": 3,
+            "severity": "block",
+            "first_ts": 1794496533.9523046,
+            "last_ts": 1794496556.3444889
+          },
+          "R001": {
+            "count": 1,
+            "severity": "block",
+            "first_ts": 1794496538.7435908,
+            "last_ts": 1794496538.743592
+          },
+          "R045": {
+            "count": 1,
+            "severity": "block",
+            "first_ts": 1794496538.7435944,
+            "last_ts": 1794496538.7435951
+          }
+        },
+        "patterns": {
+          "R030": {
+            "count": 3,
+            "last_ts": 1794496556.3444912
+          },
+          "R001": {
+            "count": 1,
+            "last_ts": 1794496538.7435963
+          },
+          "R045": {
+            "count": 1,
+            "last_ts": 1794496538.7436004
+          }
+        }
+      },
+      "short_term": [
+        {
+          "ts": 1794496533.9522858,
+          "session": "s_0e8058d9feee08b8",
+          "rule_ids": [
+            "R030"
+          ],
+          "subject": "差旅费",
+          "amount_bucket": "<=100",
+          "decision": "reject",
+          "severity": "info"
+        },
+        {
+          "ts": 1794496538.7435591,
+          "session": "s_3b1ab47c425cb203",
+          "rule_ids": [
+            "R001",
+            "R030",
+            "R045"
+          ],
+          "subject": "差旅费",
+          "amount_bucket": "100-1k",
+          "decision": "reject",
+          "severity": "block"
+        },
+        {
+          "ts": 1794496556.34447,
+          "session": "s_f2a1c52c5bafcd48",
+          "rule_ids": [
+            "R030"
+          ],
+          "subject": "差旅费",
+          "amount_bucket": "<=100",
+          "decision": "accept",
+          "severity": "info"
+        }
+      ]
+    },
+    "t_e3bcdd5dfbbdd463": {
+      "tenant_key": "t_e3bcdd5dfbbdd463",
+      "created_ts": 1794496571.6311266,
+      "profile": {
+        "fields": {},
+        "violations": {
+          "R004": {
+            "count": 1,
+            "severity": "warn",
+            "first_ts": 1794496571.631141,
+            "last_ts": 1794496571.631142
+          },
+          "R030": {
+            "count": 6,
+            "severity": "block",
+            "first_ts": 1794496571.6311426,
+            "last_ts": 1794496589.4066896
+          },
+          "R002": {
+            "count": 1,
+            "severity": "warn",
+            "first_ts": 1794496585.9356337,
+            "last_ts": 1794496585.9356344
+          },
+          "R006": {
+            "count": 1,
+            "severity": "warn",
+            "first_ts": 1794496585.9356349,
+            "last_ts": 1794496585.935635
+          },
+          "R071": {
+            "count": 1,
+            "severity": "warn",
+            "first_ts": 1794496585.9356365,
+            "last_ts": 1794496585.9356368
+          },
+          "R031": {
+            "count": 1,
+            "severity": "warn",
+            "first_ts": 1794496589.3258634,
+            "last_ts": 1794496589.3258638
+          },
+          "SEM-PLACEHOLDER": {
+            "count": 1,
+            "severity": "warn",
+            "first_ts": 1794496589.325864,
+            "last_ts": 1794496589.3258646
+          },
+          "R001": {
+            "count": 1,
+            "severity": "block",
+            "first_ts": 1794496589.4066873,
+            "last_ts": 1794496589.406688
+          }
+        },
+        "patterns": {
+          "R004": {
+            "count": 1,
+            "last_ts": 1794496571.6311443
+          },
+          "R030": {
+            "count": 6,
+            "last_ts": 1794496589.406691
+          },
+          "R002": {
+            "count": 1,
+            "last_ts": 1794496585.9356375
+          },
+          "R006": {
+            "count": 1,
+            "last_ts": 1794496585.9356377
+          },
+          "R071": {
+            "count": 1,
+            "last_ts": 1794496585.9356387
+          },
+          "R031": {
+            "count": 1,
+            "last_ts": 1794496589.325866
+          },
+          "SEM-PLACEHOLDER": {
+            "count": 1,
+            "last_ts": 1794496589.3258665
+          },
+          "R001": {
+            "count": 1,
+            "last_ts": 1794496589.4066906
+          }
+        }
+      },
+      "short_term": [
+        {
+          "ts": 1794496571.6311295,
+          "session": "s_acdc2c87a63455a0",
+          "rule_ids": [
+            "R004",
+            "R030"
+          ],
+          "subject": "",
+          "amount_bucket": "<=100",
+          "decision": "flag",
+          "severity": "warn"
+        },
+        {
+          "ts": 1794496575.0431063,
+          "session": "s_15ad8b4ea84cf462",
+          "rule_ids": [
+            "R030"
+          ],
+          "subject": "管理费用-办公费",
+          "amount_bucket": "<=100",
+          "decision": "accept",
+          "severity": "info"
+        },
+        {
+          "ts": 1794496580.4480333,
+          "session": "s_8d54cc9fa1e4bef1",
+          "rule_ids": [
+            "R030"
+          ],
+          "subject": "差旅费-住宿费",
+          "amount_bucket": "100-1k",
+          "decision": "accept",
+          "severity": "info"
+        },
+        {
+          "ts": 1794496585.9356198,
+          "session": "s_50024d3b1a6db2b8",
+          "rule_ids": [
+            "R002",
+            "R006",
+            "R030",
+            "R071"
+          ],
+          "subject": "管理费用-业务招待费",
+          "amount_bucket": "1k-10k",
+          "decision": "flag",
+          "severity": "warn"
+        },
+        {
+          "ts": 1794496589.3258483,
+          "session": "s_1180a2d124fbef7b",
+          "rule_ids": [
+            "R030",
+            "R031",
+            "SEM-PLACEHOLDER"
+          ],
+          "subject": "管理费用-办公费",
+          "amount_bucket": "100-1k",
+          "decision": "flag",
+          "severity": "warn"
+        },
+        {
+          "ts": 1794496589.406674,
+          "session": "s_572db223e8191a69",
+          "rule_ids": [
+            "R001",
+            "R030"
+          ],
+          "subject": "管理费用-办公费",
+          "amount_bucket": "100-1k",
+          "decision": "reject",
+          "severity": "block"
+        }
+      ]
+    },
+    "t_ca364f927cd60580": {
+      "tenant_key": "t_ca364f927cd60580",
+      "created_ts": 1794496644.5467193,
+      "profile": {
+        "fields": {},
+        "violations": {
+          "R004": {
+            "count": 2,
+            "severity": "warn",
+            "first_ts": 1794496644.546733,
+            "last_ts": 1794496669.326533
+          },
+          "R030": {
+            "count": 2,
+            "severity": "warn",
+            "first_ts": 1794496644.5467343,
+            "last_ts": 1794496669.3265345
+          }
+        },
+        "patterns": {
+          "R004": {
+            "count": 2,
+            "last_ts": 1794496669.3265355
+          },
+          "R030": {
+            "count": 2,
+            "last_ts": 1794496669.3265362
+          }
+        }
+      },
+      "short_term": [
+        {
+          "ts": 1794496644.5467227,
+          "session": "s_e4f0d20558e606a7",
+          "rule_ids": [
+            "R004",
+            "R030"
+          ],
+          "subject": "",
+          "amount_bucket": "<=100",
+          "decision": "flag",
+          "severity": "warn"
+        },
+        {
+          "ts": 1794496669.3265202,
+          "session": "s_269fe26c70390040",
+          "rule_ids": [
+            "R004",
+            "R030"
+          ],
+          "subject": "",
+          "amount_bucket": "<=100",
+          "decision": "flag",
+          "severity": "warn"
+        }
+      ]
+    }
+  }
+}

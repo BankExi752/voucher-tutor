@@ -1,0 +1,105 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px', flexDirection: 'column' }} notes={`这一页是团队和材料清单，顺便说一下接下来的节奏。
+
+分工是三块：架构与编排、知识库与评测、工程与部署，各有明确负责人，指导老师负责财务口径把关。
+提交前把姓名和学校填进去就行。
+
+材料这块，设计方案 32 页已经完成，PPT 就是各位现在看到的这份，
+演示脚本五幕已实测，AgentArts 原生化落地指南、答题速查卡都齐了。
+还没做的是三分钟演示视频，需要按分镜录屏。
+
+倒计时上，最要紧的是 11 月 30 日官网报名截止，这个不能拖。
+另外两件事需要队友配合：人工第二标注大概两小时，能拿到真正的 Kappa；
+还有在 AgentArts 控制台把工作流连上、截调用链的图，大约半小时到一小时。
+
+整个作品是开源的，所有数字都能一条命令复现，评委可以自己跑一遍看差在哪。`}>
+  <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '12px' }}>
+    <Box style={{ width: '36px', height: '4px', background: '#C7000B' }} />
+    <Text style={{ fontSize: 13, color: '#C7000B', fontWeight: 'bold', letterSpacing: 2 }}>12 · 团队与提交</Text>
+  </Box>
+  <Text style={{ fontSize: 32, color: '#1A1F29', fontWeight: 'bold', marginTop: '10px' }}>
+    分工、清单与倒计时
+  </Text>
+  <Box style={{ height: '3px', background: '#C7000B', width: '1160px', marginTop: '14px', marginBottom: '20px' }} />
+
+  <Box style={{ flexDirection: 'row', gap: '22px', flex: 1 }}>
+    <Box style={{ width: '540px' }}>
+      <Text style={{ fontSize: 14, color: '#5A6472', letterSpacing: 1, marginBottom: '10px' }}>团队分工（3 名学生 ＋ 1 名指导教师，同校）</Text>
+      <Box style={{ background: '#F7F8FA', padding: '12px 14px', marginBottom: '7px' }}>
+        <Text style={{ fontSize: 15, color: '#C7000B', fontWeight: 'bold' }}>Agent 架构 / 编排</Text>
+        <Text style={{ fontSize: 13, color: '#5A6472', marginTop: '4px', lineHeight: 1.6 }}>
+          七角色设计、AgentArts 工作流节点、分层裁决与代价敏感分级调用
+        </Text>
+      </Box>
+      <Box style={{ background: '#F7F8FA', padding: '12px 14px', marginBottom: '7px' }}>
+        <Text style={{ fontSize: 15, color: '#C7000B', fontWeight: 'bold' }}>知识库 / 评测</Text>
+        <Text style={{ fontSize: 13, color: '#5A6472', marginTop: '4px', lineHeight: 1.6 }}>
+          66 规则 ＋ 23 语义 ＋ 73 准则知识、500 条语料与口径管理、A/B 与消融实验
+        </Text>
+      </Box>
+      <Box style={{ background: '#F7F8FA', padding: '12px 14px', marginBottom: '7px' }}>
+        <Text style={{ fontSize: 15, color: '#C7000B', fontWeight: 'bold' }}>工程 / 部署</Text>
+        <Text style={{ fontSize: 13, color: '#5A6472', marginTop: '4px', lineHeight: 1.6 }}>
+          华为云 ECS 部署、MCP 服务与鉴权、安全加固、可视化 Demo、压测与扩容
+        </Text>
+      </Box>
+      <Box style={{ background: '#151A22', padding: '12px 14px' }}>
+        <Text style={{ fontSize: 15, color: '#FF6A00', fontWeight: 'bold' }}>指导教师</Text>
+        <Text style={{ fontSize: 13, color: '#8A97A8', marginTop: '4px' }}>财务领域指导、口径把关、作品打磨与答辩辅导</Text>
+      </Box>
+
+      <Text style={{ fontSize: 14, color: '#5A6472', letterSpacing: 1, marginTop: '16px', marginBottom: '8px' }}>提交材料状态</Text>
+      <Box style={{ flexDirection: 'row', gap: '10px' }}>
+        <Box style={{ flex: 1, background: '#F2FAF6', padding: '10px 12px' }}>
+          <Text style={{ fontSize: 13, color: '#0E9F6E', fontWeight: 'bold' }}>已完成</Text>
+          <Text style={{ fontSize: 12, color: '#5A6472', marginTop: '4px', lineHeight: 1.55 }}>
+            设计方案 32 页<br />答辩 PPT（本份）<br />五幕演示脚本<br />原生化落地指南<br />问答速查卡
+          </Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#FFF8EC', padding: '10px 12px' }}>
+          <Text style={{ fontSize: 13, color: '#FF6A00', fontWeight: 'bold' }}>待完成</Text>
+          <Text style={{ fontSize: 12, color: '#5A6472', marginTop: '4px', lineHeight: 1.55 }}>
+            3 分钟演示视频<br />成员姓名填写<br />平台工作流截图<br />人工 Kappa 报告
+          </Text>
+        </Box>
+      </Box>
+    </Box>
+
+    <Box style={{ flex: 1 }}>
+      <Text style={{ fontSize: 14, color: '#5A6472', letterSpacing: 1, marginBottom: '10px' }}>倒计时</Text>
+      <Box style={{ background: '#C7000B', padding: '14px 16px', marginBottom: '9px' }}>
+        <Text style={{ fontSize: 13, color: '#FFD9D9' }}>最紧急</Text>
+        <Text style={{ fontSize: 19, color: '#FFFFFF', fontWeight: 'bold', marginTop: '3px' }}>11 月 30 日 · 官网报名截止</Text>
+        <Text style={{ fontSize: 12, color: '#FFD9D9', marginTop: '4px' }}>3 名学生 ＋ 1 名指导教师，同校组队，官网线上报名</Text>
+      </Box>
+      <Box style={{ background: '#F7F8FA', padding: '13px 16px', marginBottom: '9px' }}>
+        <Text style={{ fontSize: 14, color: '#1A1F29', fontWeight: 'bold' }}>本周</Text>
+        <Text style={{ fontSize: 13, color: '#5A6472', marginTop: '5px', lineHeight: 1.65 }}>
+          · 队友完成 240 条人工第二标注 → 一条命令出 Kappa 报告（约 2 小时）<br />
+          · AgentArts 控制台连工作流节点、截图调用链面板（约 30–45 分钟）<br />
+          · 按分镜录制 3 分钟演示视频
+        </Text>
+      </Box>
+      <Box style={{ background: '#F7F8FA', padding: '13px 16px', marginBottom: '9px' }}>
+        <Text style={{ fontSize: 14, color: '#1A1F29', fontWeight: 'bold' }}>国赛前（2027-03）</Text>
+        <Text style={{ fontSize: 13, color: '#5A6472', marginTop: '5px', lineHeight: 1.65 }}>
+          · 阶段②评估迁移：接平台评估器，产出 L3 他证报告<br />
+          · 阶段③记忆迁移：接平台知识库／记忆服务<br />
+          · 公开数据集交叉验证（L4）<br />
+          · 1 家小微企业 10 张真实票据试点（L5）
+        </Text>
+      </Box>
+      <Box style={{ background: '#151A22', padding: '13px 16px' }}>
+        <Text style={{ fontSize: 14, color: '#FF6A00', fontWeight: 'bold' }}>可复现</Text>
+        <Text style={{ fontSize: 13, color: '#C9D2DE', marginTop: '5px', lineHeight: 1.6 }}>
+          作品开源，全部数字由脚本产出，评委 clone 后几分钟可重跑：
+          <span style={{ color: '#FFFFFF' }}>tools/_check_consistency.py</span> 一条命令核对方案引用的每个数字。
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: '16px' }}>
+    <Text style={{ fontSize: 14, color: '#8A97A8' }}>VoucherTutor · 华为 ICT 大赛创新赛 · 赛题二</Text>
+    <Text style={{ fontSize: 14, color: '#8A97A8' }}>14 / 15</Text>
+  </Box>
+</Slide>

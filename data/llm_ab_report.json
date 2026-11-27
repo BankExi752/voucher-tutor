@@ -1,0 +1,9252 @@
+{
+ "generated_at": "2026-11-03 05:24:17",
+ "model": "deepseek-chat",
+ "base_url": "https://api.deepseek.com/v1",
+ "dataset": {
+  "file": "data/eval.json",
+  "n": 240
+ },
+ "channel_A_deterministic": {
+  "n": 240,
+  "accuracy": 1.0,
+  "precision_reject": 1.0,
+  "recall_reject": 1.0,
+  "f1_reject": 1.0,
+  "llm_calls_total": 0,
+  "llm_tickets": 0,
+  "cost_yuan_total": 0.0,
+  "cost_yuan_per_ticket": 0.0,
+  "latency_ms_avg": 49,
+  "latency_ms_max": 95
+ },
+ "channel_B_real_llm": {
+  "n": 240,
+  "accuracy": 1.0,
+  "precision_reject": 1.0,
+  "recall_reject": 1.0,
+  "f1_reject": 1.0,
+  "llm_calls_total": 168,
+  "llm_tickets": 56,
+  "cost_yuan_total": 0.134702,
+  "cost_yuan_per_ticket": 0.000561,
+  "latency_ms_avg": 591,
+  "latency_ms_max": 3337
+ },
+ "delta": {
+  "accuracy": 0.0,
+  "f1_reject": 0.0,
+  "cost_yuan_per_ticket": 0.000561,
+  "latency_ms_avg": 542
+ },
+ "hallucination_analysis": {
+  "note": "幻觉 = 确定性通道判对、真实 LLM 通道判错（LLM 引入的新错误）",
+  "llm_broke_count": 0,
+  "llm_broke": [],
+  "llm_fixed_count": 0,
+  "llm_fixed": [],
+  "decision_flips": 0,
+  "flips": []
+ },
+ "records": [
+  {
+   "id": "E01",
+   "expected": "accept",
+   "A": {
+    "id": "E01",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 95,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E01",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 69,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E02",
+   "expected": "flag",
+   "A": {
+    "id": "E02",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 73,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E02",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 75,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E03",
+   "expected": "reject",
+   "A": {
+    "id": "E03",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 33,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R030",
+     "SEM-PLACEHOLDER"
+    ]
+   },
+   "B": {
+    "id": "E03",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 21,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R030",
+     "SEM-PLACEHOLDER"
+    ]
+   }
+  },
+  {
+   "id": "E04",
+   "expected": "reject",
+   "A": {
+    "id": "E04",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 93,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "管理费用-办公费",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E04",
+    "decision": "reject",
+    "cost_yuan": 0.002462,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2539,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "管理费用-办公费",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E05",
+   "expected": "flag",
+   "A": {
+    "id": "E05",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 77,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "低值易耗品",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R004",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E05",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 77,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "低值易耗品",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R004",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E06",
+   "expected": "reject",
+   "A": {
+    "id": "E06",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 19,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R005",
+     "R030",
+     "SEM-NEGATIVE",
+     "SEM-PLACEHOLDER"
+    ]
+   },
+   "B": {
+    "id": "E06",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R005",
+     "R030",
+     "SEM-NEGATIVE",
+     "SEM-PLACEHOLDER"
+    ]
+   }
+  },
+  {
+   "id": "E07",
+   "expected": "accept",
+   "A": {
+    "id": "E07",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 70,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E07",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 73,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E08",
+   "expected": "flag",
+   "A": {
+    "id": "E08",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 73,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E08",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 76,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E09",
+   "expected": "reject",
+   "A": {
+    "id": "E09",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 28,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R003",
+     "R030",
+     "SEM-PLACEHOLDER"
+    ]
+   },
+   "B": {
+    "id": "E09",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 27,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R003",
+     "R030",
+     "SEM-PLACEHOLDER"
+    ]
+   }
+  },
+  {
+   "id": "E10",
+   "expected": "accept",
+   "A": {
+    "id": "E10",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 72,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E10",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 69,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E11",
+   "expected": "accept",
+   "A": {
+    "id": "E11",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 19,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E11",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 18,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E12",
+   "expected": "flag",
+   "A": {
+    "id": "E12",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 23,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R004",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E12",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 24,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R004",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E13",
+   "expected": "reject",
+   "A": {
+    "id": "E13",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 86,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-职工福利费",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R006",
+     "R010",
+     "R030",
+     "R071",
+     "R151"
+    ]
+   },
+   "B": {
+    "id": "E13",
+    "decision": "reject",
+    "cost_yuan": 0.002326,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2679,
+    "llm_used": true,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-业务招待费",
+     "管理费用-职工福利费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R006",
+     "R010",
+     "R030",
+     "R071",
+     "R151"
+    ]
+   }
+  },
+  {
+   "id": "E14",
+   "expected": "flag",
+   "A": {
+    "id": "E14",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 56,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R007",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E14",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 54,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R007",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E15",
+   "expected": "flag",
+   "A": {
+    "id": "E15",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 23,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R012"
+    ]
+   },
+   "B": {
+    "id": "E15",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 22,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R012"
+    ]
+   }
+  },
+  {
+   "id": "E16",
+   "expected": "flag",
+   "A": {
+    "id": "E16",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 17,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R008",
+     "R009",
+     "R030",
+     "SEM-PLACEHOLDER"
+    ]
+   },
+   "B": {
+    "id": "E16",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 17,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R008",
+     "R009",
+     "R030",
+     "SEM-PLACEHOLDER"
+    ]
+   }
+  },
+  {
+   "id": "E17",
+   "expected": "flag",
+   "A": {
+    "id": "E17",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 71,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "会议费",
+     "管理费用-办公费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E17",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 68,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "会议费",
+     "管理费用-办公费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E18",
+   "expected": "flag",
+   "A": {
+    "id": "E18",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 69,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "会议费",
+     "管理费用-办公费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R015",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E18",
+    "decision": "flag",
+    "cost_yuan": 0.002196,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2269,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "会议费",
+     "管理费用-办公费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R015",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E19",
+   "expected": "reject",
+   "A": {
+    "id": "E19",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 25,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E19",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 25,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E20",
+   "expected": "accept",
+   "A": {
+    "id": "E20",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 80,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "交通费",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E20",
+    "decision": "accept",
+    "cost_yuan": 0.002028,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2051,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "交通费",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E21",
+   "expected": "accept",
+   "A": {
+    "id": "E21",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 44,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "低值易耗品",
+     "原材料"
+    ],
+    "rule_hits": []
+   },
+   "B": {
+    "id": "E21",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 46,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "低值易耗品",
+     "原材料"
+    ],
+    "rule_hits": []
+   }
+  },
+  {
+   "id": "E22",
+   "expected": "accept",
+   "A": {
+    "id": "E22",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 47,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "低值易耗品",
+     "原材料"
+    ],
+    "rule_hits": []
+   },
+   "B": {
+    "id": "E22",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 47,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "低值易耗品",
+     "原材料"
+    ],
+    "rule_hits": []
+   }
+  },
+  {
+   "id": "E23",
+   "expected": "accept",
+   "A": {
+    "id": "E23",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 71,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E23",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 71,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E24",
+   "expected": "accept",
+   "A": {
+    "id": "E24",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 55,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "低值易耗品",
+     "原材料"
+    ],
+    "rule_hits": []
+   },
+   "B": {
+    "id": "E24",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 48,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "低值易耗品",
+     "原材料"
+    ],
+    "rule_hits": []
+   }
+  },
+  {
+   "id": "E25",
+   "expected": "accept",
+   "A": {
+    "id": "E25",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 17,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E25",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 18,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E26",
+   "expected": "accept",
+   "A": {
+    "id": "E26",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   },
+   "B": {
+    "id": "E26",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   }
+  },
+  {
+   "id": "E27",
+   "expected": "accept",
+   "A": {
+    "id": "E27",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 63,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-租赁费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E27",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 64,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-租赁费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E28",
+   "expected": "accept",
+   "A": {
+    "id": "E28",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E28",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 17,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E29",
+   "expected": "accept",
+   "A": {
+    "id": "E29",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 19,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E29",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 18,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E30",
+   "expected": "accept",
+   "A": {
+    "id": "E30",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 22,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   },
+   "B": {
+    "id": "E30",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   }
+  },
+  {
+   "id": "E31",
+   "expected": "accept",
+   "A": {
+    "id": "E31",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 69,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "职工教育经费",
+     "管理费用-培训费",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E31",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 74,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "职工教育经费",
+     "管理费用-培训费",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E32",
+   "expected": "accept",
+   "A": {
+    "id": "E32",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 78,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "管理费用-办公费",
+     "其他应收款"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E32",
+    "decision": "accept",
+    "cost_yuan": 0.002086,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2286,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "管理费用-办公费",
+     "其他应收款"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E33",
+   "expected": "accept",
+   "A": {
+    "id": "E33",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 23,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   },
+   "B": {
+    "id": "E33",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   }
+  },
+  {
+   "id": "E34",
+   "expected": "accept",
+   "A": {
+    "id": "E34",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 49,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E34",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 49,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E35",
+   "expected": "accept",
+   "A": {
+    "id": "E35",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 86,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "管理费用-办公费",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E35",
+    "decision": "accept",
+    "cost_yuan": 0.002116,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 1980,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "管理费用-办公费",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E36",
+   "expected": "accept",
+   "A": {
+    "id": "E36",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 25,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   },
+   "B": {
+    "id": "E36",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 30,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   }
+  },
+  {
+   "id": "E37",
+   "expected": "accept",
+   "A": {
+    "id": "E37",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 28,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   },
+   "B": {
+    "id": "E37",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 25,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   }
+  },
+  {
+   "id": "E38",
+   "expected": "accept",
+   "A": {
+    "id": "E38",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 34,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   },
+   "B": {
+    "id": "E38",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 32,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   }
+  },
+  {
+   "id": "E39",
+   "expected": "accept",
+   "A": {
+    "id": "E39",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 24,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   },
+   "B": {
+    "id": "E39",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 25,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   }
+  },
+  {
+   "id": "E40",
+   "expected": "accept",
+   "A": {
+    "id": "E40",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 83,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-租赁费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E40",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 80,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-租赁费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E41",
+   "expected": "accept",
+   "A": {
+    "id": "E41",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 27,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   },
+   "B": {
+    "id": "E41",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 22,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   }
+  },
+  {
+   "id": "E42",
+   "expected": "accept",
+   "A": {
+    "id": "E42",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 54,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": []
+   },
+   "B": {
+    "id": "E42",
+    "decision": "accept",
+    "cost_yuan": 0.003186,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2961,
+    "llm_used": true,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "预付账款",
+     "在建工程"
+    ],
+    "rule_hits": []
+   }
+  },
+  {
+   "id": "E43",
+   "expected": "accept",
+   "A": {
+    "id": "E43",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 47,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E43",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 48,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E44",
+   "expected": "accept",
+   "A": {
+    "id": "E44",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 41,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E44",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 44,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E45",
+   "expected": "accept",
+   "A": {
+    "id": "E45",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 49,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E45",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 50,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E46",
+   "expected": "accept",
+   "A": {
+    "id": "E46",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 18,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E46",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 17,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E47",
+   "expected": "accept",
+   "A": {
+    "id": "E47",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 48,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E47",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 49,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E48",
+   "expected": "accept",
+   "A": {
+    "id": "E48",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 71,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-职工福利费",
+     "管理费用-业务招待费",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E48",
+    "decision": "accept",
+    "cost_yuan": 0.002388,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2502,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-职工福利费",
+     "管理费用-业务招待费",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E49",
+   "expected": "accept",
+   "A": {
+    "id": "E49",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 21,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E49",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 22,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E50",
+   "expected": "accept",
+   "A": {
+    "id": "E50",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 74,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-业务招待费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E50",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 76,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-业务招待费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E51",
+   "expected": "accept",
+   "A": {
+    "id": "E51",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 17,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E51",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 18,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E52",
+   "expected": "accept",
+   "A": {
+    "id": "E52",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 17,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E52",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 18,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E53",
+   "expected": "accept",
+   "A": {
+    "id": "E53",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 19,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E53",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 17,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E54",
+   "expected": "accept",
+   "A": {
+    "id": "E54",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 19,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E54",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 18,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E55",
+   "expected": "accept",
+   "A": {
+    "id": "E55",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 58,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": []
+   },
+   "B": {
+    "id": "E55",
+    "decision": "accept",
+    "cost_yuan": 0.002608,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2220,
+    "llm_used": true,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "应付账款",
+     "在建工程"
+    ],
+    "rule_hits": []
+   }
+  },
+  {
+   "id": "E56",
+   "expected": "flag",
+   "A": {
+    "id": "E56",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 50,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "低值易耗品",
+     "原材料"
+    ],
+    "rule_hits": [
+     "R002"
+    ]
+   },
+   "B": {
+    "id": "E56",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 51,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "低值易耗品",
+     "原材料"
+    ],
+    "rule_hits": [
+     "R002"
+    ]
+   }
+  },
+  {
+   "id": "E57",
+   "expected": "flag",
+   "A": {
+    "id": "E57",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002"
+    ]
+   },
+   "B": {
+    "id": "E57",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 22,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002"
+    ]
+   }
+  },
+  {
+   "id": "E58",
+   "expected": "flag",
+   "A": {
+    "id": "E58",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 21,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002"
+    ]
+   },
+   "B": {
+    "id": "E58",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 23,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002"
+    ]
+   }
+  },
+  {
+   "id": "E59",
+   "expected": "flag",
+   "A": {
+    "id": "E59",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 58,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "原材料",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R002"
+    ]
+   },
+   "B": {
+    "id": "E59",
+    "decision": "flag",
+    "cost_yuan": 0.002254,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2917,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "原材料",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R002"
+    ]
+   }
+  },
+  {
+   "id": "E60",
+   "expected": "flag",
+   "A": {
+    "id": "E60",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 93,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-租赁费",
+     "固定资产",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E60",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 95,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-租赁费",
+     "固定资产",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E61",
+   "expected": "flag",
+   "A": {
+    "id": "E61",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 61,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "R002"
+    ]
+   },
+   "B": {
+    "id": "E61",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 66,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "R002"
+    ]
+   }
+  },
+  {
+   "id": "E62",
+   "expected": "flag",
+   "A": {
+    "id": "E62",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 61,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R007",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E62",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 58,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R007",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E63",
+   "expected": "flag",
+   "A": {
+    "id": "E63",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 56,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R007",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E63",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 56,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R007",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E64",
+   "expected": "flag",
+   "A": {
+    "id": "E64",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 83,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-业务招待费",
+     "管理费用-办公费",
+     "管理费用-职工福利费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R006",
+     "R030",
+     "R071"
+    ]
+   },
+   "B": {
+    "id": "E64",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 82,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-业务招待费",
+     "管理费用-办公费",
+     "管理费用-职工福利费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R006",
+     "R030",
+     "R071"
+    ]
+   }
+  },
+  {
+   "id": "E65",
+   "expected": "flag",
+   "A": {
+    "id": "E65",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 82,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-业务招待费",
+     "管理费用-办公费",
+     "管理费用-职工福利费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R006",
+     "R030",
+     "R071"
+    ]
+   },
+   "B": {
+    "id": "E65",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 81,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-业务招待费",
+     "管理费用-办公费",
+     "管理费用-职工福利费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R006",
+     "R030",
+     "R071"
+    ]
+   }
+  },
+  {
+   "id": "E66",
+   "expected": "flag",
+   "A": {
+    "id": "E66",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 29,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R006",
+     "R030",
+     "R071"
+    ]
+   },
+   "B": {
+    "id": "E66",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 28,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R006",
+     "R030",
+     "R071"
+    ]
+   }
+  },
+  {
+   "id": "E67",
+   "expected": "flag",
+   "A": {
+    "id": "E67",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 44,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "原材料",
+     "固定资产",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R012"
+    ]
+   },
+   "B": {
+    "id": "E67",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 46,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "原材料",
+     "固定资产",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R012"
+    ]
+   }
+  },
+  {
+   "id": "E68",
+   "expected": "flag",
+   "A": {
+    "id": "E68",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 23,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R012"
+    ]
+   },
+   "B": {
+    "id": "E68",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 21,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R012"
+    ]
+   }
+  },
+  {
+   "id": "E69",
+   "expected": "flag",
+   "A": {
+    "id": "E69",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 74,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "会议费",
+     "管理费用-办公费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R015",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E69",
+    "decision": "flag",
+    "cost_yuan": 0.002098,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2526,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "会议费",
+     "管理费用-办公费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R015",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E70",
+   "expected": "flag",
+   "A": {
+    "id": "E70",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 69,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "会议费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R015",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E70",
+    "decision": "flag",
+    "cost_yuan": 0.002144,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2230,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "会议费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R015",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E71",
+   "expected": "flag",
+   "A": {
+    "id": "E71",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 24,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R018",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E71",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 25,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R018",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E72",
+   "expected": "flag",
+   "A": {
+    "id": "E72",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 89,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "低值易耗品",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R018",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E72",
+    "decision": "flag",
+    "cost_yuan": 0.00221,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2269,
+    "llm_used": true,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "低值易耗品",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R018",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E73",
+   "expected": "flag",
+   "A": {
+    "id": "E73",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 23,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R019"
+    ]
+   },
+   "B": {
+    "id": "E73",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 21,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R019"
+    ]
+   }
+  },
+  {
+   "id": "E74",
+   "expected": "flag",
+   "A": {
+    "id": "E74",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 62,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "职工教育经费",
+     "原材料",
+     "管理费用-培训费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R016"
+    ]
+   },
+   "B": {
+    "id": "E74",
+    "decision": "flag",
+    "cost_yuan": 0.00216,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2414,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "职工教育经费",
+     "原材料",
+     "管理费用-培训费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R016"
+    ]
+   }
+  },
+  {
+   "id": "E75",
+   "expected": "flag",
+   "A": {
+    "id": "E75",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 37,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "应付职工薪酬",
+     "应付职工薪酬-工资"
+    ],
+    "rule_hits": [
+     "R002",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E75",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 40,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "应付职工薪酬",
+     "应付职工薪酬-工资"
+    ],
+    "rule_hits": [
+     "R002",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E76",
+   "expected": "flag",
+   "A": {
+    "id": "E76",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 78,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "低值易耗品",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R004",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E76",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 76,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "低值易耗品",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R004",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E77",
+   "expected": "flag",
+   "A": {
+    "id": "E77",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 84,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "其他应收款",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R004",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E77",
+    "decision": "flag",
+    "cost_yuan": 0.002796,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2321,
+    "llm_used": true,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "销售费用",
+     "其他应收款"
+    ],
+    "rule_hits": [
+     "R002",
+     "R004",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E78",
+   "expected": "flag",
+   "A": {
+    "id": "E78",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 16,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R008",
+     "R009",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E78",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 17,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R008",
+     "R009",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E79",
+   "expected": "flag",
+   "A": {
+    "id": "E79",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 13,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R008",
+     "R009"
+    ]
+   },
+   "B": {
+    "id": "E79",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 14,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R008",
+     "R009"
+    ]
+   }
+  },
+  {
+   "id": "E80",
+   "expected": "flag",
+   "A": {
+    "id": "E80",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 26,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R030",
+     "SEM-PARTIAL"
+    ]
+   },
+   "B": {
+    "id": "E80",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 23,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R030",
+     "SEM-PARTIAL"
+    ]
+   }
+  },
+  {
+   "id": "E81",
+   "expected": "flag",
+   "A": {
+    "id": "E81",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 21,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002"
+    ]
+   },
+   "B": {
+    "id": "E81",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 21,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002"
+    ]
+   }
+  },
+  {
+   "id": "E82",
+   "expected": "flag",
+   "A": {
+    "id": "E82",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 26,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E82",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 23,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E83",
+   "expected": "flag",
+   "A": {
+    "id": "E83",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 55,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R007"
+    ]
+   },
+   "B": {
+    "id": "E83",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 54,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R007"
+    ]
+   }
+  },
+  {
+   "id": "E84",
+   "expected": "flag",
+   "A": {
+    "id": "E84",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 24,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R012",
+     "SEM-PARTIAL"
+    ]
+   },
+   "B": {
+    "id": "E84",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 23,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R012",
+     "SEM-PARTIAL"
+    ]
+   }
+  },
+  {
+   "id": "E85",
+   "expected": "flag",
+   "A": {
+    "id": "E85",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 62,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "R002"
+    ]
+   },
+   "B": {
+    "id": "E85",
+    "decision": "flag",
+    "cost_yuan": 0.002696,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2706,
+    "llm_used": true,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "应付账款",
+     "在建工程"
+    ],
+    "rule_hits": [
+     "R002"
+    ]
+   }
+  },
+  {
+   "id": "E86",
+   "expected": "flag",
+   "A": {
+    "id": "E86",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 19,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R009"
+    ]
+   },
+   "B": {
+    "id": "E86",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 17,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R009"
+    ]
+   }
+  },
+  {
+   "id": "E87",
+   "expected": "reject",
+   "A": {
+    "id": "E87",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 92,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "管理费用-办公费",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E87",
+    "decision": "reject",
+    "cost_yuan": 0.002164,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2570,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "管理费用-办公费",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E88",
+   "expected": "reject",
+   "A": {
+    "id": "E88",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 61,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "R002",
+     "R003"
+    ]
+   },
+   "B": {
+    "id": "E88",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 60,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "R002",
+     "R003"
+    ]
+   }
+  },
+  {
+   "id": "E89",
+   "expected": "reject",
+   "A": {
+    "id": "E89",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 84,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-职工福利费",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R006",
+     "R010",
+     "R030",
+     "R071",
+     "R151"
+    ]
+   },
+   "B": {
+    "id": "E89",
+    "decision": "reject",
+    "cost_yuan": 0.002202,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2421,
+    "llm_used": true,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-业务招待费",
+     "管理费用-职工福利费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R006",
+     "R010",
+     "R030",
+     "R071",
+     "R151"
+    ]
+   }
+  },
+  {
+   "id": "E90",
+   "expected": "reject",
+   "A": {
+    "id": "E90",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 56,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R007",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E90",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 57,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R007",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E91",
+   "expected": "reject",
+   "A": {
+    "id": "E91",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 45,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "原材料",
+     "固定资产",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R012"
+    ]
+   },
+   "B": {
+    "id": "E91",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 46,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "原材料",
+     "固定资产",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R012"
+    ]
+   }
+  },
+  {
+   "id": "E92",
+   "expected": "reject",
+   "A": {
+    "id": "E92",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 23,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R003"
+    ]
+   },
+   "B": {
+    "id": "E92",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 22,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R003"
+    ]
+   }
+  },
+  {
+   "id": "E93",
+   "expected": "reject",
+   "A": {
+    "id": "E93",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 24,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E93",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 24,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E94",
+   "expected": "reject",
+   "A": {
+    "id": "E94",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 23,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E94",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 23,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E95",
+   "expected": "reject",
+   "A": {
+    "id": "E95",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 72,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "会议费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R015",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E95",
+    "decision": "reject",
+    "cost_yuan": 0.002128,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2026,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "会议费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R015",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E96",
+   "expected": "reject",
+   "A": {
+    "id": "E96",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 41,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "应付职工薪酬",
+     "应付职工薪酬-工资"
+    ],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R013",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E96",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 43,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "应付职工薪酬",
+     "应付职工薪酬-工资"
+    ],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R013",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E97",
+   "expected": "reject",
+   "A": {
+    "id": "E97",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 24,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E97",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 25,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E98",
+   "expected": "reject",
+   "A": {
+    "id": "E98",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 59,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "R002",
+     "R003"
+    ]
+   },
+   "B": {
+    "id": "E98",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 64,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "R002",
+     "R003"
+    ]
+   }
+  },
+  {
+   "id": "E99",
+   "expected": "reject",
+   "A": {
+    "id": "E99",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 22,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R003"
+    ]
+   },
+   "B": {
+    "id": "E99",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 22,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R003"
+    ]
+   }
+  },
+  {
+   "id": "E100",
+   "expected": "reject",
+   "A": {
+    "id": "E100",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 24,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E100",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 25,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E101",
+   "expected": "reject",
+   "A": {
+    "id": "E101",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 17,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R005",
+     "R030",
+     "SEM-NOREDOC"
+    ]
+   },
+   "B": {
+    "id": "E101",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 17,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R005",
+     "R030",
+     "SEM-NOREDOC"
+    ]
+   }
+  },
+  {
+   "id": "E102",
+   "expected": "reject",
+   "A": {
+    "id": "E102",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 18,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R005",
+     "R030",
+     "SEM-NOREDOC"
+    ]
+   },
+   "B": {
+    "id": "E102",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 18,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R005",
+     "R030",
+     "SEM-NOREDOC"
+    ]
+   }
+  },
+  {
+   "id": "E103",
+   "expected": "reject",
+   "A": {
+    "id": "E103",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 16,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R005",
+     "R030",
+     "SEM-NOREDOC"
+    ]
+   },
+   "B": {
+    "id": "E103",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 17,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R005",
+     "R030",
+     "SEM-NOREDOC"
+    ]
+   }
+  },
+  {
+   "id": "E104",
+   "expected": "reject",
+   "A": {
+    "id": "E104",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 15,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R005",
+     "SEM-NOREDOC"
+    ]
+   },
+   "B": {
+    "id": "E104",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 15,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R005",
+     "SEM-NOREDOC"
+    ]
+   }
+  },
+  {
+   "id": "E105",
+   "expected": "reject",
+   "A": {
+    "id": "E105",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 18,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E105",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E106",
+   "expected": "reject",
+   "A": {
+    "id": "E106",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 81,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "交通费",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R001",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E106",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 81,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "交通费",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R001",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E107",
+   "expected": "reject",
+   "A": {
+    "id": "E107",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 44,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "原材料",
+     "固定资产",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002"
+    ]
+   },
+   "B": {
+    "id": "E107",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 46,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "原材料",
+     "固定资产",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002"
+    ]
+   }
+  },
+  {
+   "id": "E108",
+   "expected": "reject",
+   "A": {
+    "id": "E108",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 25,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E108",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 24,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E109",
+   "expected": "reject",
+   "A": {
+    "id": "E109",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 83,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-业务招待费",
+     "管理费用-办公费",
+     "管理费用-职工福利费"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R006",
+     "R030",
+     "R071"
+    ]
+   },
+   "B": {
+    "id": "E109",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 83,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-业务招待费",
+     "管理费用-办公费",
+     "管理费用-职工福利费"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R006",
+     "R030",
+     "R071"
+    ]
+   }
+  },
+  {
+   "id": "E110",
+   "expected": "reject",
+   "A": {
+    "id": "E110",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 26,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E110",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 25,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E111",
+   "expected": "reject",
+   "A": {
+    "id": "E111",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 62,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002"
+    ]
+   },
+   "B": {
+    "id": "E111",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 62,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002"
+    ]
+   }
+  },
+  {
+   "id": "E112",
+   "expected": "reject",
+   "A": {
+    "id": "E112",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 91,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "管理费用-办公费",
+     "其他应收款"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030",
+     "SEM-CURRENCY",
+     "SEM-FX"
+    ]
+   },
+   "B": {
+    "id": "E112",
+    "decision": "reject",
+    "cost_yuan": 0.002304,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2334,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "管理费用-办公费",
+     "其他应收款"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030",
+     "SEM-CURRENCY",
+     "SEM-FX"
+    ]
+   }
+  },
+  {
+   "id": "E113",
+   "expected": "reject",
+   "A": {
+    "id": "E113",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 66,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R003",
+     "SEM-CURRENCY",
+     "SEM-FX"
+    ]
+   },
+   "B": {
+    "id": "E113",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 68,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R003",
+     "SEM-CURRENCY",
+     "SEM-FX"
+    ]
+   }
+  },
+  {
+   "id": "E114",
+   "expected": "reject",
+   "A": {
+    "id": "E114",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 29,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R003",
+     "R030",
+     "SEM-CURRENCY",
+     "SEM-FX"
+    ]
+   },
+   "B": {
+    "id": "E114",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 31,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R003",
+     "R030",
+     "SEM-CURRENCY",
+     "SEM-FX"
+    ]
+   }
+  },
+  {
+   "id": "E115",
+   "expected": "reject",
+   "A": {
+    "id": "E115",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 25,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E115",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 23,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E116",
+   "expected": "reject",
+   "A": {
+    "id": "E116",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 71,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "会议费",
+     "管理费用-办公费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R001",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E116",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 64,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "会议费",
+     "管理费用-办公费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R001",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E117",
+   "expected": "reject",
+   "A": {
+    "id": "E117",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 84,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "管理费用-办公费",
+     "其他应收款"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E117",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 85,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "管理费用-办公费",
+     "其他应收款"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E118",
+   "expected": "reject",
+   "A": {
+    "id": "E118",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 70,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-租赁费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R014",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E118",
+    "decision": "reject",
+    "cost_yuan": 0.002262,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 1954,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-租赁费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R014",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E119",
+   "expected": "reject",
+   "A": {
+    "id": "E119",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 24,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R019",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E119",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 24,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R019",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E120",
+   "expected": "reject",
+   "A": {
+    "id": "E120",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 79,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "职工教育经费",
+     "管理费用-培训费",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R016",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E120",
+    "decision": "reject",
+    "cost_yuan": 0.00216,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2380,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "职工教育经费",
+     "管理费用-培训费",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R003",
+     "R016",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E121",
+   "expected": "flag",
+   "A": {
+    "id": "E121",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 63,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "原材料",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "MEM-SPLIT",
+     "SEM-NEARTOP"
+    ]
+   },
+   "B": {
+    "id": "E121",
+    "decision": "flag",
+    "cost_yuan": 0.001996,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2182,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "原材料",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "MEM-SPLIT",
+     "SEM-NEARTOP"
+    ]
+   }
+  },
+  {
+   "id": "E122",
+   "expected": "flag",
+   "A": {
+    "id": "E122",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 62,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "原材料",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "MEM-SPLIT",
+     "SEM-NEARTOP"
+    ]
+   },
+   "B": {
+    "id": "E122",
+    "decision": "flag",
+    "cost_yuan": 0.002256,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2363,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "原材料",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "MEM-SPLIT",
+     "SEM-NEARTOP"
+    ]
+   }
+  },
+  {
+   "id": "E123",
+   "expected": "flag",
+   "A": {
+    "id": "E123",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 62,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "MEM-SPLIT",
+     "SEM-NEARTOP"
+    ]
+   },
+   "B": {
+    "id": "E123",
+    "decision": "flag",
+    "cost_yuan": 0.002936,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2715,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "MEM-SPLIT",
+     "SEM-NEARTOP"
+    ]
+   }
+  },
+  {
+   "id": "E124",
+   "expected": "reject",
+   "A": {
+    "id": "E124",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 64,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "MEM-SPLIT",
+     "SEM-NEARTOP"
+    ]
+   },
+   "B": {
+    "id": "E124",
+    "decision": "reject",
+    "cost_yuan": 0.002928,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2623,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "MEM-SPLIT",
+     "SEM-NEARTOP"
+    ]
+   }
+  },
+  {
+   "id": "E125",
+   "expected": "flag",
+   "A": {
+    "id": "E125",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 58,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "原材料",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "MEM-REPEAT"
+    ]
+   },
+   "B": {
+    "id": "E125",
+    "decision": "flag",
+    "cost_yuan": 0.002114,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2109,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "原材料",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "MEM-REPEAT"
+    ]
+   }
+  },
+  {
+   "id": "E126",
+   "expected": "flag",
+   "A": {
+    "id": "E126",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 22,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030",
+     "SEM-SUBYUAN"
+    ]
+   },
+   "B": {
+    "id": "E126",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030",
+     "SEM-SUBYUAN"
+    ]
+   }
+  },
+  {
+   "id": "E127",
+   "expected": "flag",
+   "A": {
+    "id": "E127",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 55,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "SEM-MAGNITUDE"
+    ]
+   },
+   "B": {
+    "id": "E127",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 59,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "SEM-MAGNITUDE"
+    ]
+   }
+  },
+  {
+   "id": "E128",
+   "expected": "flag",
+   "A": {
+    "id": "E128",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 63,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "SEM-SCALE"
+    ]
+   },
+   "B": {
+    "id": "E128",
+    "decision": "flag",
+    "cost_yuan": 0.002308,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2089,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "SEM-SCALE"
+    ]
+   }
+  },
+  {
+   "id": "E129",
+   "expected": "flag",
+   "A": {
+    "id": "E129",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 63,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "SEM-TEXTAMOUNT"
+    ]
+   },
+   "B": {
+    "id": "E129",
+    "decision": "flag",
+    "cost_yuan": 0.002678,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2832,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "SEM-TEXTAMOUNT"
+    ]
+   }
+  },
+  {
+   "id": "E130",
+   "expected": "reject",
+   "A": {
+    "id": "E130",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 60,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "SEM-SCALE"
+    ]
+   },
+   "B": {
+    "id": "E130",
+    "decision": "reject",
+    "cost_yuan": 0.002646,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2340,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "SEM-SCALE"
+    ]
+   }
+  },
+  {
+   "id": "E131",
+   "expected": "flag",
+   "A": {
+    "id": "E131",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 60,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "SEM-CAPEX",
+     "SEM-NEARTOP"
+    ]
+   },
+   "B": {
+    "id": "E131",
+    "decision": "flag",
+    "cost_yuan": 0.002892,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 3337,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "SEM-CAPEX",
+     "SEM-NEARTOP"
+    ]
+   }
+  },
+  {
+   "id": "E132",
+   "expected": "flag",
+   "A": {
+    "id": "E132",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 62,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "管理费用-办公费",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "SEM-CAPEX"
+    ]
+   },
+   "B": {
+    "id": "E132",
+    "decision": "flag",
+    "cost_yuan": 0.002862,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2888,
+    "llm_used": true,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "管理费用-办公费",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "SEM-CAPEX"
+    ]
+   }
+  },
+  {
+   "id": "E133",
+   "expected": "flag",
+   "A": {
+    "id": "E133",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 61,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "SEM-CAPEX"
+    ]
+   },
+   "B": {
+    "id": "E133",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 62,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "SEM-CAPEX"
+    ]
+   }
+  },
+  {
+   "id": "E134",
+   "expected": "flag",
+   "A": {
+    "id": "E134",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 62,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "固定资产",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "MEM-SUBJECT"
+    ]
+   },
+   "B": {
+    "id": "E134",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 65,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "固定资产",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "MEM-SUBJECT"
+    ]
+   }
+  },
+  {
+   "id": "E135",
+   "expected": "reject",
+   "A": {
+    "id": "E135",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 59,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "MEM-SUBJECT"
+    ]
+   },
+   "B": {
+    "id": "E135",
+    "decision": "reject",
+    "cost_yuan": 0.002652,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2296,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "MEM-SUBJECT"
+    ]
+   }
+  },
+  {
+   "id": "E136",
+   "expected": "flag",
+   "A": {
+    "id": "E136",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 77,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-NEGATIVE"
+    ]
+   },
+   "B": {
+    "id": "E136",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 74,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-NEGATIVE"
+    ]
+   }
+  },
+  {
+   "id": "E137",
+   "expected": "reject",
+   "A": {
+    "id": "E137",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 64,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "会议费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-NEGATIVE"
+    ]
+   },
+   "B": {
+    "id": "E137",
+    "decision": "reject",
+    "cost_yuan": 0.002264,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2458,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "会议费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-NEGATIVE"
+    ]
+   }
+  },
+  {
+   "id": "E138",
+   "expected": "flag",
+   "A": {
+    "id": "E138",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 18,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030",
+     "SEM-NOREDOC",
+     "SEM-SIGN"
+    ]
+   },
+   "B": {
+    "id": "E138",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 19,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030",
+     "SEM-NOREDOC",
+     "SEM-SIGN"
+    ]
+   }
+  },
+  {
+   "id": "E139",
+   "expected": "flag",
+   "A": {
+    "id": "E139",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 22,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030",
+     "SEM-NOREDOC"
+    ]
+   },
+   "B": {
+    "id": "E139",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 21,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030",
+     "SEM-NOREDOC"
+    ]
+   }
+  },
+  {
+   "id": "E140",
+   "expected": "reject",
+   "A": {
+    "id": "E140",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 23,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030",
+     "SEM-NEGATIVE"
+    ]
+   },
+   "B": {
+    "id": "E140",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 22,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030",
+     "SEM-NEGATIVE"
+    ]
+   }
+  },
+  {
+   "id": "E141",
+   "expected": "flag",
+   "A": {
+    "id": "E141",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 76,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-FUTURE"
+    ]
+   },
+   "B": {
+    "id": "E141",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 75,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-FUTURE"
+    ]
+   }
+  },
+  {
+   "id": "E142",
+   "expected": "reject",
+   "A": {
+    "id": "E142",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 54,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-FUTURE"
+    ]
+   },
+   "B": {
+    "id": "E142",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 53,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-FUTURE"
+    ]
+   }
+  },
+  {
+   "id": "E143",
+   "expected": "flag",
+   "A": {
+    "id": "E143",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 52,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-PERIOD"
+    ]
+   },
+   "B": {
+    "id": "E143",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 53,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-PERIOD"
+    ]
+   }
+  },
+  {
+   "id": "E144",
+   "expected": "reject",
+   "A": {
+    "id": "E144",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 52,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-PERIOD"
+    ]
+   },
+   "B": {
+    "id": "E144",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 52,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-PERIOD"
+    ]
+   }
+  },
+  {
+   "id": "E145",
+   "expected": "flag",
+   "A": {
+    "id": "E145",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 51,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-PERIOD"
+    ]
+   },
+   "B": {
+    "id": "E145",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 52,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-PERIOD"
+    ]
+   }
+  },
+  {
+   "id": "E146",
+   "expected": "flag",
+   "A": {
+    "id": "E146",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 19,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030",
+     "SEM-PLACEHOLDER"
+    ]
+   },
+   "B": {
+    "id": "E146",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 19,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030",
+     "SEM-PLACEHOLDER"
+    ]
+   }
+  },
+  {
+   "id": "E147",
+   "expected": "flag",
+   "A": {
+    "id": "E147",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030",
+     "SEM-VAGUE"
+    ]
+   },
+   "B": {
+    "id": "E147",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 23,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030",
+     "SEM-VAGUE"
+    ]
+   }
+  },
+  {
+   "id": "E148",
+   "expected": "flag",
+   "A": {
+    "id": "E148",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 21,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030",
+     "SEM-OPAQUE"
+    ]
+   },
+   "B": {
+    "id": "E148",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030",
+     "SEM-OPAQUE"
+    ]
+   }
+  },
+  {
+   "id": "E149",
+   "expected": "flag",
+   "A": {
+    "id": "E149",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 21,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030",
+     "SEM-PROCESS"
+    ]
+   },
+   "B": {
+    "id": "E149",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030",
+     "SEM-PROCESS"
+    ]
+   }
+  },
+  {
+   "id": "E150",
+   "expected": "flag",
+   "A": {
+    "id": "E150",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 49,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "低值易耗品",
+     "原材料"
+    ],
+    "rule_hits": [
+     "SEM-PARTIAL"
+    ]
+   },
+   "B": {
+    "id": "E150",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 50,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "低值易耗品",
+     "原材料"
+    ],
+    "rule_hits": [
+     "SEM-PARTIAL"
+    ]
+   }
+  },
+  {
+   "id": "E151",
+   "expected": "reject",
+   "A": {
+    "id": "E151",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 55,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-DUP-INVOICE",
+     "SEM-DUPLINE"
+    ]
+   },
+   "B": {
+    "id": "E151",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 55,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-DUP-INVOICE",
+     "SEM-DUPLINE"
+    ]
+   }
+  },
+  {
+   "id": "E152",
+   "expected": "flag",
+   "A": {
+    "id": "E152",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 87,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "会议费",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-DUPLINE",
+     "SEM-NEARTOP"
+    ]
+   },
+   "B": {
+    "id": "E152",
+    "decision": "flag",
+    "cost_yuan": 0.002196,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 1876,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "会议费",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-DUPLINE",
+     "SEM-NEARTOP"
+    ]
+   }
+  },
+  {
+   "id": "E153",
+   "expected": "reject",
+   "A": {
+    "id": "E153",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 85,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "管理费用-办公费",
+     "其他应收款"
+    ],
+    "rule_hits": [
+     "MEM-REPEAT",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E153",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 83,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "管理费用-办公费",
+     "其他应收款"
+    ],
+    "rule_hits": [
+     "MEM-REPEAT",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E154",
+   "expected": "flag",
+   "A": {
+    "id": "E154",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 84,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "管理费用-办公费",
+     "其他应收款"
+    ],
+    "rule_hits": [
+     "MEM-REPEAT",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E154",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 83,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "管理费用-办公费",
+     "其他应收款"
+    ],
+    "rule_hits": [
+     "MEM-REPEAT",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E155",
+   "expected": "reject",
+   "A": {
+    "id": "E155",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 91,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-租赁费",
+     "固定资产",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-DUP-INVOICE"
+    ]
+   },
+   "B": {
+    "id": "E155",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 91,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-租赁费",
+     "固定资产",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-DUP-INVOICE"
+    ]
+   }
+  },
+  {
+   "id": "E156",
+   "expected": "reject",
+   "A": {
+    "id": "E156",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 61,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "SEM-CURRENCY",
+     "SEM-FX"
+    ]
+   },
+   "B": {
+    "id": "E156",
+    "decision": "reject",
+    "cost_yuan": 0.002824,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2393,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "SEM-CURRENCY",
+     "SEM-FX"
+    ]
+   }
+  },
+  {
+   "id": "E157",
+   "expected": "flag",
+   "A": {
+    "id": "E157",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 63,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "SEM-CURRENCY"
+    ]
+   },
+   "B": {
+    "id": "E157",
+    "decision": "flag",
+    "cost_yuan": 0.002844,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2642,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "SEM-CURRENCY"
+    ]
+   }
+  },
+  {
+   "id": "E158",
+   "expected": "flag",
+   "A": {
+    "id": "E158",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 62,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "SEM-CURRENCY"
+    ]
+   },
+   "B": {
+    "id": "E158",
+    "decision": "flag",
+    "cost_yuan": 0.002756,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2801,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "SEM-CURRENCY"
+    ]
+   }
+  },
+  {
+   "id": "E159",
+   "expected": "flag",
+   "A": {
+    "id": "E159",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 61,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "SEM-TEXTAMOUNT"
+    ]
+   },
+   "B": {
+    "id": "E159",
+    "decision": "flag",
+    "cost_yuan": 0.002646,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2571,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "SEM-TEXTAMOUNT"
+    ]
+   }
+  },
+  {
+   "id": "E160",
+   "expected": "reject",
+   "A": {
+    "id": "E160",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 64,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "SEM-TEXTAMOUNT"
+    ]
+   },
+   "B": {
+    "id": "E160",
+    "decision": "reject",
+    "cost_yuan": 0.002436,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2471,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "SEM-TEXTAMOUNT"
+    ]
+   }
+  },
+  {
+   "id": "E161",
+   "expected": "accept",
+   "A": {
+    "id": "E161",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 71,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "低值易耗品",
+     "原材料"
+    ],
+    "rule_hits": []
+   },
+   "B": {
+    "id": "E161",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 60,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "低值易耗品",
+     "原材料"
+    ],
+    "rule_hits": []
+   }
+  },
+  {
+   "id": "E162",
+   "expected": "accept",
+   "A": {
+    "id": "E162",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 84,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E162",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 99,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E163",
+   "expected": "accept",
+   "A": {
+    "id": "E163",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 19,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E163",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 21,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E164",
+   "expected": "accept",
+   "A": {
+    "id": "E164",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E164",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 19,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E165",
+   "expected": "accept",
+   "A": {
+    "id": "E165",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 17,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   },
+   "B": {
+    "id": "E165",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 17,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   }
+  },
+  {
+   "id": "E166",
+   "expected": "accept",
+   "A": {
+    "id": "E166",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 50,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "低值易耗品",
+     "原材料"
+    ],
+    "rule_hits": []
+   },
+   "B": {
+    "id": "E166",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 51,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "低值易耗品",
+     "原材料"
+    ],
+    "rule_hits": []
+   }
+  },
+  {
+   "id": "E167",
+   "expected": "accept",
+   "A": {
+    "id": "E167",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 79,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "交通费",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E167",
+    "decision": "accept",
+    "cost_yuan": 0.002144,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2208,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "交通费",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E168",
+   "expected": "accept",
+   "A": {
+    "id": "E168",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E168",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 19,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E169",
+   "expected": "accept",
+   "A": {
+    "id": "E169",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 49,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "低值易耗品",
+     "原材料"
+    ],
+    "rule_hits": []
+   },
+   "B": {
+    "id": "E169",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 49,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "低值易耗品",
+     "原材料"
+    ],
+    "rule_hits": []
+   }
+  },
+  {
+   "id": "E170",
+   "expected": "accept",
+   "A": {
+    "id": "E170",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 64,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-租赁费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E170",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 65,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-租赁费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E171",
+   "expected": "accept",
+   "A": {
+    "id": "E171",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 22,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   },
+   "B": {
+    "id": "E171",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 21,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   }
+  },
+  {
+   "id": "E172",
+   "expected": "accept",
+   "A": {
+    "id": "E172",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 77,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "管理费用-办公费",
+     "其他应收款"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E172",
+    "decision": "accept",
+    "cost_yuan": 0.002266,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 1927,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "管理费用-办公费",
+     "其他应收款"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E173",
+   "expected": "accept",
+   "A": {
+    "id": "E173",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 57,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "会议费",
+     "低值易耗品"
+    ],
+    "rule_hits": []
+   },
+   "B": {
+    "id": "E173",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 59,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "会议费",
+     "低值易耗品"
+    ],
+    "rule_hits": []
+   }
+  },
+  {
+   "id": "E174",
+   "expected": "accept",
+   "A": {
+    "id": "E174",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 22,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   },
+   "B": {
+    "id": "E174",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 21,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   }
+  },
+  {
+   "id": "E175",
+   "expected": "accept",
+   "A": {
+    "id": "E175",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 19,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E175",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 18,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E176",
+   "expected": "accept",
+   "A": {
+    "id": "E176",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 17,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   },
+   "B": {
+    "id": "E176",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 17,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   }
+  },
+  {
+   "id": "E177",
+   "expected": "accept",
+   "A": {
+    "id": "E177",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 21,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   },
+   "B": {
+    "id": "E177",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 21,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   }
+  },
+  {
+   "id": "E178",
+   "expected": "accept",
+   "A": {
+    "id": "E178",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 22,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   },
+   "B": {
+    "id": "E178",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 21,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": []
+   }
+  },
+  {
+   "id": "E179",
+   "expected": "accept",
+   "A": {
+    "id": "E179",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 78,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "管理费用-办公费",
+     "其他应收款"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E179",
+    "decision": "accept",
+    "cost_yuan": 0.00213,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 1958,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "管理费用-办公费",
+     "其他应收款"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E180",
+   "expected": "accept",
+   "A": {
+    "id": "E180",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 53,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "低值易耗品",
+     "原材料"
+    ],
+    "rule_hits": []
+   },
+   "B": {
+    "id": "E180",
+    "decision": "accept",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 49,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "低值易耗品",
+     "原材料"
+    ],
+    "rule_hits": []
+   }
+  },
+  {
+   "id": "E181",
+   "expected": "reject",
+   "A": {
+    "id": "E181",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 69,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R001",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E181",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 74,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R001",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E182",
+   "expected": "reject",
+   "A": {
+    "id": "E182",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 75,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R001",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E182",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 72,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R001",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E183",
+   "expected": "reject",
+   "A": {
+    "id": "E183",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 87,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "固定资产",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "R001",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E183",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 88,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "固定资产",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "R001",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E184",
+   "expected": "reject",
+   "A": {
+    "id": "E184",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 92,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "管理费用-办公费",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030",
+     "SEM-CAPEX"
+    ]
+   },
+   "B": {
+    "id": "E184",
+    "decision": "reject",
+    "cost_yuan": 0.002732,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2876,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "管理费用-办公费",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030",
+     "SEM-CAPEX"
+    ]
+   }
+  },
+  {
+   "id": "E185",
+   "expected": "reject",
+   "A": {
+    "id": "E185",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 24,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E185",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 22,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E186",
+   "expected": "reject",
+   "A": {
+    "id": "E186",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 24,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E186",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 23,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E187",
+   "expected": "reject",
+   "A": {
+    "id": "E187",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 91,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "低值易耗品",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E187",
+    "decision": "reject",
+    "cost_yuan": 0.00269,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2810,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "低值易耗品",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E188",
+   "expected": "reject",
+   "A": {
+    "id": "E188",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 78,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "职工教育经费",
+     "管理费用-培训费",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E188",
+    "decision": "reject",
+    "cost_yuan": 0.002092,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2268,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "职工教育经费",
+     "管理费用-培训费",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E189",
+   "expected": "reject",
+   "A": {
+    "id": "E189",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 21,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E189",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 21,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E190",
+   "expected": "reject",
+   "A": {
+    "id": "E190",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E190",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 19,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E191",
+   "expected": "reject",
+   "A": {
+    "id": "E191",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 66,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-租赁费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E191",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 73,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-租赁费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E192",
+   "expected": "reject",
+   "A": {
+    "id": "E192",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 80,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "原材料",
+     "管理费用-办公费",
+     "会议费"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R012",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E192",
+    "decision": "reject",
+    "cost_yuan": 0.002092,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2095,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "原材料",
+     "管理费用-办公费",
+     "会议费"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R012",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E193",
+   "expected": "reject",
+   "A": {
+    "id": "E193",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 25,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E193",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 22,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E194",
+   "expected": "reject",
+   "A": {
+    "id": "E194",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E194",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E195",
+   "expected": "reject",
+   "A": {
+    "id": "E195",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 85,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "管理费用-办公费",
+     "其他应收款"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E195",
+    "decision": "reject",
+    "cost_yuan": 0.002108,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2373,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "管理费用-办公费",
+     "其他应收款"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E196",
+   "expected": "reject",
+   "A": {
+    "id": "E196",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 26,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E196",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 24,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E197",
+   "expected": "reject",
+   "A": {
+    "id": "E197",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 56,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E197",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 53,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E198",
+   "expected": "reject",
+   "A": {
+    "id": "E198",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 67,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-租赁费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R001",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E198",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 65,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-租赁费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R001",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E199",
+   "expected": "reject",
+   "A": {
+    "id": "E199",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 25,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E199",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 26,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E200",
+   "expected": "reject",
+   "A": {
+    "id": "E200",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 71,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "会议费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E200",
+    "decision": "reject",
+    "cost_yuan": 0.00225,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 1870,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "会议费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R001",
+     "R002",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E201",
+   "expected": "reject",
+   "A": {
+    "id": "E201",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 73,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E201",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 75,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E202",
+   "expected": "reject",
+   "A": {
+    "id": "E202",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 71,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E202",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 71,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E203",
+   "expected": "reject",
+   "A": {
+    "id": "E203",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 75,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E203",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 72,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E204",
+   "expected": "reject",
+   "A": {
+    "id": "E204",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E204",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 22,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E205",
+   "expected": "reject",
+   "A": {
+    "id": "E205",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E205",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 19,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E206",
+   "expected": "reject",
+   "A": {
+    "id": "E206",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 73,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E206",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 73,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E207",
+   "expected": "reject",
+   "A": {
+    "id": "E207",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 76,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E207",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 71,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E208",
+   "expected": "reject",
+   "A": {
+    "id": "E208",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 21,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E208",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 19,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E209",
+   "expected": "reject",
+   "A": {
+    "id": "E209",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 79,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E209",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 71,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "管理费用-业务招待费"
+    ],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E210",
+   "expected": "reject",
+   "A": {
+    "id": "E210",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 22,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E210",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 22,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E211",
+   "expected": "reject",
+   "A": {
+    "id": "E211",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E211",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E212",
+   "expected": "reject",
+   "A": {
+    "id": "E212",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 19,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E212",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 19,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E213",
+   "expected": "reject",
+   "A": {
+    "id": "E213",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E213",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E214",
+   "expected": "reject",
+   "A": {
+    "id": "E214",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 18,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E214",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E215",
+   "expected": "reject",
+   "A": {
+    "id": "E215",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 19,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E215",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 21,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E216",
+   "expected": "reject",
+   "A": {
+    "id": "E216",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E216",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E217",
+   "expected": "reject",
+   "A": {
+    "id": "E217",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 23,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E217",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 21,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E218",
+   "expected": "reject",
+   "A": {
+    "id": "E218",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 23,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E218",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E219",
+   "expected": "reject",
+   "A": {
+    "id": "E219",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 27,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R030"
+    ]
+   },
+   "B": {
+    "id": "E219",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 25,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R002",
+     "R030"
+    ]
+   }
+  },
+  {
+   "id": "E220",
+   "expected": "reject",
+   "A": {
+    "id": "E220",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 81,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [
+     "管理费用-业务招待费",
+     "管理费用-办公费",
+     "管理费用-职工福利费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R030",
+     "R071"
+    ]
+   },
+   "B": {
+    "id": "E220",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 83,
+    "llm_used": false,
+    "short_circuited": true,
+    "subject_candidates": [
+     "管理费用-业务招待费",
+     "管理费用-办公费",
+     "管理费用-职工福利费"
+    ],
+    "rule_hits": [
+     "R002",
+     "R030",
+     "R071"
+    ]
+   }
+  },
+  {
+   "id": "E221",
+   "expected": "flag",
+   "A": {
+    "id": "E221",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 83,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "管理费用-办公费",
+     "其他应收款"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-NEARTOP"
+    ]
+   },
+   "B": {
+    "id": "E221",
+    "decision": "flag",
+    "cost_yuan": 0.00229,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2027,
+    "llm_used": true,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "管理费用-服务费",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-NEARTOP"
+    ]
+   }
+  },
+  {
+   "id": "E222",
+   "expected": "flag",
+   "A": {
+    "id": "E222",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 76,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "职工教育经费",
+     "管理费用-培训费",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-NEARTOP"
+    ]
+   },
+   "B": {
+    "id": "E222",
+    "decision": "flag",
+    "cost_yuan": 0.002166,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2300,
+    "llm_used": true,
+    "short_circuited": false,
+    "subject_candidates": [
+     "职工教育经费",
+     "管理费用-职工教育经费",
+     "管理费用-培训费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-NEARTOP"
+    ]
+   }
+  },
+  {
+   "id": "E223",
+   "expected": "flag",
+   "A": {
+    "id": "E223",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 21,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030",
+     "SEM-PARTIAL"
+    ]
+   },
+   "B": {
+    "id": "E223",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 21,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030",
+     "SEM-PARTIAL"
+    ]
+   }
+  },
+  {
+   "id": "E224",
+   "expected": "flag",
+   "A": {
+    "id": "E224",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030",
+     "SEM-VAGUE"
+    ]
+   },
+   "B": {
+    "id": "E224",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 21,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030",
+     "SEM-VAGUE"
+    ]
+   }
+  },
+  {
+   "id": "E225",
+   "expected": "flag",
+   "A": {
+    "id": "E225",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030",
+     "SEM-PROCESS"
+    ]
+   },
+   "B": {
+    "id": "E225",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030",
+     "SEM-PROCESS"
+    ]
+   }
+  },
+  {
+   "id": "E226",
+   "expected": "flag",
+   "A": {
+    "id": "E226",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 73,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-PARTIAL"
+    ]
+   },
+   "B": {
+    "id": "E226",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 72,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-PARTIAL"
+    ]
+   }
+  },
+  {
+   "id": "E227",
+   "expected": "flag",
+   "A": {
+    "id": "E227",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 86,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "管理费用-办公费",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-MAGNITUDE"
+    ]
+   },
+   "B": {
+    "id": "E227",
+    "decision": "flag",
+    "cost_yuan": 0.002358,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2550,
+    "llm_used": true,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "管理费用-维修费",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-MAGNITUDE"
+    ]
+   }
+  },
+  {
+   "id": "E228",
+   "expected": "flag",
+   "A": {
+    "id": "E228",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 92,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "固定资产",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-CAPEX"
+    ]
+   },
+   "B": {
+    "id": "E228",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 87,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "固定资产",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-CAPEX"
+    ]
+   }
+  },
+  {
+   "id": "E229",
+   "expected": "flag",
+   "A": {
+    "id": "E229",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 78,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-TEXTAMOUNT"
+    ]
+   },
+   "B": {
+    "id": "E229",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 75,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-TEXTAMOUNT"
+    ]
+   }
+  },
+  {
+   "id": "E230",
+   "expected": "flag",
+   "A": {
+    "id": "E230",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 77,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-DUPLINE"
+    ]
+   },
+   "B": {
+    "id": "E230",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 74,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-DUPLINE"
+    ]
+   }
+  },
+  {
+   "id": "E231",
+   "expected": "flag",
+   "A": {
+    "id": "E231",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 54,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-PERIOD"
+    ]
+   },
+   "B": {
+    "id": "E231",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 50,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-PERIOD"
+    ]
+   }
+  },
+  {
+   "id": "E232",
+   "expected": "flag",
+   "A": {
+    "id": "E232",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 75,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-NOREDOC",
+     "SEM-SIGN"
+    ]
+   },
+   "B": {
+    "id": "E232",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 72,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-办公费",
+     "管理费用-差旅费",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-NOREDOC",
+     "SEM-SIGN"
+    ]
+   }
+  },
+  {
+   "id": "E233",
+   "expected": "flag",
+   "A": {
+    "id": "E233",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 85,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "交通费",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-SUBYUAN"
+    ]
+   },
+   "B": {
+    "id": "E233",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 82,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "交通费",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-SUBYUAN"
+    ]
+   }
+  },
+  {
+   "id": "E234",
+   "expected": "reject",
+   "A": {
+    "id": "E234",
+    "decision": "reject",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 81,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "管理费用-办公费",
+     "其他应收款"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-CURRENCY",
+     "SEM-FX"
+    ]
+   },
+   "B": {
+    "id": "E234",
+    "decision": "reject",
+    "cost_yuan": 0.002274,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2285,
+    "llm_used": true,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-咨询费",
+     "管理费用-服务费",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-CURRENCY",
+     "SEM-FX"
+    ]
+   }
+  },
+  {
+   "id": "E235",
+   "expected": "flag",
+   "A": {
+    "id": "E235",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 60,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "原材料"
+    ],
+    "rule_hits": [
+     "SEM-NEARTOP"
+    ]
+   },
+   "B": {
+    "id": "E235",
+    "decision": "flag",
+    "cost_yuan": 0.00312,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2964,
+    "llm_used": true,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "在建工程",
+     "管理费用-修理费"
+    ],
+    "rule_hits": [
+     "SEM-NEARTOP"
+    ]
+   }
+  },
+  {
+   "id": "E236",
+   "expected": "flag",
+   "A": {
+    "id": "E236",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 21,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030",
+     "SEM-VAGUE"
+    ]
+   },
+   "B": {
+    "id": "E236",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 22,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030",
+     "SEM-VAGUE"
+    ]
+   }
+  },
+  {
+   "id": "E237",
+   "expected": "flag",
+   "A": {
+    "id": "E237",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 88,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "管理费用-办公费",
+     "低值易耗品"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-MAGNITUDE"
+    ]
+   },
+   "B": {
+    "id": "E237",
+    "decision": "flag",
+    "cost_yuan": 0.002462,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2273,
+    "llm_used": true,
+    "short_circuited": false,
+    "subject_candidates": [
+     "固定资产",
+     "管理费用-检测费",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-MAGNITUDE"
+    ]
+   }
+  },
+  {
+   "id": "E238",
+   "expected": "flag",
+   "A": {
+    "id": "E238",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 69,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "会议费",
+     "管理费用-办公费",
+     "管理费用-差旅费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-TEXTAMOUNT"
+    ]
+   },
+   "B": {
+    "id": "E238",
+    "decision": "flag",
+    "cost_yuan": 0.00232,
+    "llm_calls": 3,
+    "degraded_calls": 0,
+    "latency_ms": 2028,
+    "llm_used": true,
+    "short_circuited": false,
+    "subject_candidates": [
+     "会议费",
+     "管理费用-会议费",
+     "管理费用-办公费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-TEXTAMOUNT"
+    ]
+   }
+  },
+  {
+   "id": "E239",
+   "expected": "flag",
+   "A": {
+    "id": "E239",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 52,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-PERIOD"
+    ]
+   },
+   "B": {
+    "id": "E239",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 52,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [
+     "管理费用-差旅费",
+     "销售费用-差旅费",
+     "交通费"
+    ],
+    "rule_hits": [
+     "R030",
+     "SEM-PERIOD"
+    ]
+   }
+  },
+  {
+   "id": "E240",
+   "expected": "flag",
+   "A": {
+    "id": "E240",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 21,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030",
+     "SEM-PARTIAL"
+    ]
+   },
+   "B": {
+    "id": "E240",
+    "decision": "flag",
+    "cost_yuan": 0.0,
+    "llm_calls": 0,
+    "degraded_calls": 0,
+    "latency_ms": 20,
+    "llm_used": false,
+    "short_circuited": false,
+    "subject_candidates": [],
+    "rule_hits": [
+     "R030",
+     "SEM-PARTIAL"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,506 @@
+[
+  {
+    "index": 0,
+    "prev": "GENESIS",
+    "ts": 1793489758.0511777,
+    "entry": {
+      "session_id": "U_1793489757885",
+      "decision": "flag",
+      "reject": false,
+      "confidence": 0.59
+    },
+    "hash": "e469a074e6dd1348ea5d8965b9ed33dc223bdef0c986fc6b558602d9604344fe",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.988728,
+      "signature": "0fae6d4aa166134d70e6ccb454e637a525043eef6413cb88a5f16a07ebb82d82",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  },
+  {
+    "index": 1,
+    "prev": "e469a074e6dd1348ea5d8965b9ed33dc223bdef0c986fc6b558602d9604344fe",
+    "ts": 1793489962.014865,
+    "entry": {
+      "session_id": "U_1793489961837",
+      "decision": "flag",
+      "reject": false,
+      "confidence": 0.59
+    },
+    "hash": "4d738414296b6a129daaa1ce1bf0db2aaac6b2651569a5fdc5f3117b09df50fc",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.9888127,
+      "signature": "884f9aec4b9e268c9bb0d916a8e7c1f7b190d0312af0cef5ba7f9879765b64e4",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  },
+  {
+    "index": 2,
+    "prev": "4d738414296b6a129daaa1ce1bf0db2aaac6b2651569a5fdc5f3117b09df50fc",
+    "ts": 1793489988.9285922,
+    "entry": {
+      "session_id": "U_1793489988760",
+      "decision": "accept",
+      "reject": false,
+      "confidence": 0.831
+    },
+    "hash": "c0d267d53dbaf9bea6bf3b2970e33d555d3debbdb2bae1a9538d4491c8e12b84",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.9888964,
+      "signature": "525cf7c1e74cf4d3ee9a6cda27ce425bb6b301ffc1e0bbcc0f32acd58198015e",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  },
+  {
+    "index": 3,
+    "prev": "c0d267d53dbaf9bea6bf3b2970e33d555d3debbdb2bae1a9538d4491c8e12b84",
+    "ts": 1793489998.5858061,
+    "entry": {
+      "session_id": "U_1793489998403",
+      "decision": "reject",
+      "reject": true,
+      "confidence": 0.568
+    },
+    "hash": "2ac5d19fc2158d4f180e20cdc56d629762e438ec4432b4237f3dc41a3f352e5c",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.9889524,
+      "signature": "d27fc00e3b02764c5001a218fbbddc8f90f4090f8000152183f1d4b30e2e442b",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  },
+  {
+    "index": 4,
+    "prev": "2ac5d19fc2158d4f180e20cdc56d629762e438ec4432b4237f3dc41a3f352e5c",
+    "ts": 1793490143.6449463,
+    "entry": {
+      "session_id": "U_1793490143488",
+      "decision": "flag",
+      "reject": false,
+      "confidence": 0.59
+    },
+    "hash": "16a783e827b16a1fb67002f639f337ce7e3add98081009eec3aa49ef90a2d687",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.9890044,
+      "signature": "b8acee20ac0f34d95f62e1d5a561e4ca39ca5187b5ca5ef72fe5d67fe4c414e4",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  },
+  {
+    "index": 5,
+    "prev": "16a783e827b16a1fb67002f639f337ce7e3add98081009eec3aa49ef90a2d687",
+    "ts": 1793490176.027445,
+    "entry": {
+      "session_id": "U_1793490175868",
+      "decision": "accept",
+      "reject": false,
+      "confidence": 0.831
+    },
+    "hash": "63e424d03c88997c187de5092c393d03a861103ad65bc66953df53161f6891c8",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.989054,
+      "signature": "c735d082468173f1e382ad0a4fd1b35dabcfc19bdf00a1070783434e055fff49",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  },
+  {
+    "index": 6,
+    "prev": "63e424d03c88997c187de5092c393d03a861103ad65bc66953df53161f6891c8",
+    "ts": 1793490187.6624222,
+    "entry": {
+      "session_id": "U_1793490187502",
+      "decision": "reject",
+      "reject": true,
+      "confidence": 0.568
+    },
+    "hash": "8bfe4718521543c415c978a789c531998bf5d40e13c4ced334f219230fed83e0",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.9891012,
+      "signature": "0f6154d3192ade9b57e399706fa91f73221632c73f9227e2c75cb49bb029c070",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  },
+  {
+    "index": 7,
+    "prev": "8bfe4718521543c415c978a789c531998bf5d40e13c4ced334f219230fed83e0",
+    "ts": 1793490405.230703,
+    "entry": {
+      "session_id": "U_1793490405053",
+      "decision": "flag",
+      "reject": false,
+      "confidence": 0.59
+    },
+    "hash": "4321aea32ab37248fa5ae7926c43b5119dae39ae7ff9c01c604d109fa0f29b1f",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.989152,
+      "signature": "fe0f37e19baa4aa1c90d1ad2b9c928dc325af7cd4a9e53cda5d0b2b0f5741adb",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  },
+  {
+    "index": 8,
+    "prev": "4321aea32ab37248fa5ae7926c43b5119dae39ae7ff9c01c604d109fa0f29b1f",
+    "ts": 1793490552.748839,
+    "entry": {
+      "session_id": "U_1793490552586",
+      "decision": "flag",
+      "reject": false,
+      "confidence": 0.59
+    },
+    "hash": "910ff4b776fd6110b10b475183cdae382d3e55cde7f6d4a163d4edfe8dabe13b",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.9891987,
+      "signature": "f7b9bb2f25366a4668538df33f8faa41d93ffdf93ebca64a5514400d22edb522",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  },
+  {
+    "index": 9,
+    "prev": "910ff4b776fd6110b10b475183cdae382d3e55cde7f6d4a163d4edfe8dabe13b",
+    "ts": 1793490584.3440213,
+    "entry": {
+      "session_id": "U_1793490584168",
+      "decision": "flag",
+      "reject": false,
+      "confidence": 0.59
+    },
+    "hash": "2a408e3aba58dc706f1a7135d48f07f697abcff9e40ff2c352290aa0230a9593",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.98923,
+      "signature": "6df0f5eb61054f3d42fc58fc9c45714b674ff0a3513a9d638d30f469848b442c",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  },
+  {
+    "index": 10,
+    "prev": "2a408e3aba58dc706f1a7135d48f07f697abcff9e40ff2c352290aa0230a9593",
+    "ts": 1793490616.761145,
+    "entry": {
+      "session_id": "U_1793490616603",
+      "decision": "accept",
+      "reject": false,
+      "confidence": 0.831
+    },
+    "hash": "56a828c87d484caaed0f4a502da4ea9915b3af372c24d1624a828e442b875b8b",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.9892654,
+      "signature": "9ff982d4cb0e14b72dbe426bf94f9898683d933e7e9dfad88c747b655de600c4",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  },
+  {
+    "index": 11,
+    "prev": "56a828c87d484caaed0f4a502da4ea9915b3af372c24d1624a828e442b875b8b",
+    "ts": 1793490628.4244668,
+    "entry": {
+      "session_id": "U_1793490628244",
+      "decision": "reject",
+      "reject": true,
+      "confidence": 0.568
+    },
+    "hash": "37890c86a7716613651fca95d6b27971b7909527ac9246ef1b2b2853e19140d5",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.9892902,
+      "signature": "5bfbcf773e5630ee125c888d5658f063c93591944290f30c62d43eaaecd7c4e8",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  },
+  {
+    "index": 12,
+    "prev": "37890c86a7716613651fca95d6b27971b7909527ac9246ef1b2b2853e19140d5",
+    "ts": 1793490862.9811015,
+    "entry": {
+      "session_id": "U_1793490862793",
+      "decision": "flag",
+      "reject": false,
+      "confidence": 0.59
+    },
+    "hash": "ac76525f84fd04d1043df992ee15e45c24151799caf7b04e33c7b79c49dac11e",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.9893138,
+      "signature": "6bbbcb1d175f75e8c95eba43b4d728b8e9773759d76854afb48f6a0dcd2de5bc",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  },
+  {
+    "index": 13,
+    "prev": "ac76525f84fd04d1043df992ee15e45c24151799caf7b04e33c7b79c49dac11e",
+    "ts": 1793490894.0815673,
+    "entry": {
+      "session_id": "U_1793490893916",
+      "decision": "flag",
+      "reject": false,
+      "confidence": 0.59
+    },
+    "hash": "31f5c4af0b238629a8c62d41d5a3270f67325f99fffa4728975ad28cf15af732",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.9893367,
+      "signature": "f317c23d69c61e4a180a5bdbd52cd83e44e0302144a78300af9d6ee3dd6a0c81",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  },
+  {
+    "index": 14,
+    "prev": "31f5c4af0b238629a8c62d41d5a3270f67325f99fffa4728975ad28cf15af732",
+    "ts": 1793490926.4924645,
+    "entry": {
+      "session_id": "U_1793490926333",
+      "decision": "accept",
+      "reject": false,
+      "confidence": 0.831
+    },
+    "hash": "98d82e7b6d1f7c767880ae4f13accf1271d225d65b3ecf60905980e85abb11f5",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.9893665,
+      "signature": "bbe5b3785936f6b3e8275bae93ae81b93608f97340d9a5a48e3beae85c65eb3f",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  },
+  {
+    "index": 15,
+    "prev": "98d82e7b6d1f7c767880ae4f13accf1271d225d65b3ecf60905980e85abb11f5",
+    "ts": 1793490938.1406238,
+    "entry": {
+      "session_id": "U_1793490937977",
+      "decision": "reject",
+      "reject": true,
+      "confidence": 0.568
+    },
+    "hash": "10a5ce3c2f330e22633a3a2f613e45e6c31940c90f39f5fa41b34a5e565f9674",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.9893987,
+      "signature": "94bc3ddf542a3856e9d03003e604c89e41147f0ab85d33aa0c6ed58f77434722",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  },
+  {
+    "index": 16,
+    "prev": "10a5ce3c2f330e22633a3a2f613e45e6c31940c90f39f5fa41b34a5e565f9674",
+    "ts": 1793491164.7811146,
+    "entry": {
+      "session_id": "U_1793491164610",
+      "decision": "accept",
+      "reject": false,
+      "confidence": 0.818
+    },
+    "hash": "475ec1c3707d2bc419c232c76022491eb2bdba1b4a0ead3e9e00bb9e7bef4633",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.989423,
+      "signature": "56d9da652e17f662373fc49f4ccc37d452ec90022da2fe37d91089686840316e",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  },
+  {
+    "index": 17,
+    "prev": "475ec1c3707d2bc419c232c76022491eb2bdba1b4a0ead3e9e00bb9e7bef4633",
+    "ts": 1793491174.4190693,
+    "entry": {
+      "session_id": "U_1793491174247",
+      "decision": "accept",
+      "reject": false,
+      "confidence": 0.818
+    },
+    "hash": "607f887b11678339bae24a619f1fbecd270a9fd2d410a7210af62f682a125bc6",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.989456,
+      "signature": "afba04d46abb8ae8b2cc1ab1c5135cedb25745b859bdfd53cc6c7fe4306acfb9",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  },
+  {
+    "index": 18,
+    "prev": "607f887b11678339bae24a619f1fbecd270a9fd2d410a7210af62f682a125bc6",
+    "ts": 1793491184.0684116,
+    "entry": {
+      "session_id": "U_1793491183868",
+      "decision": "accept",
+      "reject": false,
+      "confidence": 0.818
+    },
+    "hash": "367e4af06b634c743270f0d783f3e75b3c9327c606d11b9616687b96c8bd803b",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.9894948,
+      "signature": "22fd468d90b276e0ae9d6f0b54ef967a79d2295011cb906eb38c13fbbcf8a842",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  },
+  {
+    "index": 19,
+    "prev": "367e4af06b634c743270f0d783f3e75b3c9327c606d11b9616687b96c8bd803b",
+    "ts": 1793491193.7056596,
+    "entry": {
+      "session_id": "U_1793491193499",
+      "decision": "flag",
+      "reject": false,
+      "confidence": 0.598
+    },
+    "hash": "ae3ceafcfb9c32bfcb7d3d82a724e8e53f92b9a1138ec56722d96ee8d871af45",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.989535,
+      "signature": "3ed4fb7c56aa8f133bdf0896ec1202073ca64f8f131af65e8bb1a3876fff7e05",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  },
+  {
+    "index": 20,
+    "prev": "ae3ceafcfb9c32bfcb7d3d82a724e8e53f92b9a1138ec56722d96ee8d871af45",
+    "ts": 1793513343.5261066,
+    "entry": {
+      "session_id": "U_1793513343382",
+      "decision": "flag",
+      "reject": false,
+      "confidence": 0.59
+    },
+    "hash": "dac7e690df2b359fcc14c1549ae3cffa7cc6a6350b6ed5a2e3569b9442f10648",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.9895759,
+      "signature": "b949d3d843740a12241d43052bf191beebf24584bfc33b56bc5f94ba5240c229",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  },
+  {
+    "index": 21,
+    "prev": "dac7e690df2b359fcc14c1549ae3cffa7cc6a6350b6ed5a2e3569b9442f10648",
+    "ts": 1793513727.6747465,
+    "entry": {
+      "session_id": "U_1793513727543",
+      "decision": "flag",
+      "reject": false,
+      "confidence": 0.59
+    },
+    "hash": "3b2274b5236ee834cdb0e841aff9a2e6c32b15dee80f8f82fa757d01b27121f1",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.989619,
+      "signature": "0ae2fd39786a5cc3f7135858eac7d1bfd622c290dce07ce0c001b79aed582f1f",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  },
+  {
+    "index": 22,
+    "prev": "3b2274b5236ee834cdb0e841aff9a2e6c32b15dee80f8f82fa757d01b27121f1",
+    "ts": 1793523270.5655756,
+    "entry": {
+      "session_id": "U_1793523270383",
+      "decision": "flag",
+      "reject": false,
+      "confidence": 0.598
+    },
+    "hash": "d9d3a2138ffd48a8059de388912561429d70a26110edd5597eb8752046a8a42c",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.989663,
+      "signature": "4cc8fd480edfda622d452e9f4bc4201322950fdcb1a242771b8e4b2bf40102bd",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  },
+  {
+    "index": 23,
+    "prev": "d9d3a2138ffd48a8059de388912561429d70a26110edd5597eb8752046a8a42c",
+    "ts": 1793523298.6234725,
+    "entry": {
+      "session_id": "U_1793523298431",
+      "decision": "flag",
+      "reject": false,
+      "confidence": 0.598
+    },
+    "hash": "a19ae2fd3e532c47692413a1cb06d9e6481aa68a590ab3ae40cde74a3403dbd2",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.9897077,
+      "signature": "9d2821095cb8b1e3a991d1b58059fca745f5464974de7b9da9bb644a799067fc",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  },
+  {
+    "index": 24,
+    "prev": "a19ae2fd3e532c47692413a1cb06d9e6481aa68a590ab3ae40cde74a3403dbd2",
+    "ts": 1793523511.8631709,
+    "entry": {
+      "session_id": "U_1793523509172",
+      "decision": "flag",
+      "reject": false,
+      "confidence": 0.824
+    },
+    "hash": "327050ced86ed34084c49484f922c787f06d74793026c51d78ada55fdca685fa",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.9897494,
+      "signature": "23394fad5830917303d36904091731430a303ef2f531375123e9c96e9f86aa52",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  },
+  {
+    "index": 25,
+    "prev": "327050ced86ed34084c49484f922c787f06d74793026c51d78ada55fdca685fa",
+    "ts": 1793532823.6955361,
+    "entry": {
+      "session_id": "U_1793532823447",
+      "decision": "flag",
+      "reject": false,
+      "confidence": 0.598
+    },
+    "hash": "bb53b212127556c07a09c2ab0d1abfe82a1fa38d2077a4b15ab2fef7bab28efe",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.9897907,
+      "signature": "70dd68aaf2017cd96c3a27b910952d465ebeff16d37b326bdf2f859a594a784d",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  },
+  {
+    "index": 26,
+    "prev": "bb53b212127556c07a09c2ab0d1abfe82a1fa38d2077a4b15ab2fef7bab28efe",
+    "ts": 1793542084.4191117,
+    "entry": {
+      "session_id": "U_1793542081754",
+      "decision": "reject",
+      "reject": true,
+      "confidence": 0.51
+    },
+    "hash": "b618c11cc2c0f897d018c4a835adfb525f2f02a6676e6ab1d0cf729e8a3e63ef",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.9898355,
+      "signature": "29fcfc06557ced3be989b9c8309ddf562cb302393c1571dd0e74eb12dac7337e",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  },
+  {
+    "index": 27,
+    "prev": "b618c11cc2c0f897d018c4a835adfb525f2f02a6676e6ab1d0cf729e8a3e63ef",
+    "ts": 1793542157.4141545,
+    "entry": {
+      "session_id": "U_1793542157134",
+      "decision": "accept",
+      "reject": false,
+      "confidence": 0.817
+    },
+    "hash": "6274e755ff1f4dd60ead4a77fe829a1af6adfb5bcb94006e622b8dc2df4f9e14",
+    "tsa": {
+      "type": "local-signed",
+      "ts": 1793543177.9899154,
+      "signature": "0c09969ab0133b6902e699c60573a020a25cd7549b153c387c635bc19b9a0178",
+      "note": "本地 HMAC 时间戳（可验证不可伪造）；法律级证据请配置 RFC3161 外部 TSA"
+    }
+  }
+]

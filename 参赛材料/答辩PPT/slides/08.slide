@@ -1,0 +1,88 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px', flexDirection: 'column' }} notes={`这两张是多智能体系统最该展示的两张票。
+
+左边是舞弊票：一张凭证里，同一个发票号 INV20240512001 被拆成两行重复入账，一共 4800 元。
+这种形态不需要模型来猜，它是确定性的重复报销证据。系统命中 SEM-DUP-INVOICE，block 级，直接拒识。60 毫秒，零成本。
+
+右边这张更有意思，是生产环境真实踩到的一次故障。
+会计上传了一张 1099 元的电子琴发票，但表单里残留着上一次差旅报销的摘要和金额。
+如果系统照着录入内容判，它会建议记差旅费，甚至可能放行一张完全错的凭证。
+
+我们的处理是：检测到票面和录入指向互斥的业务域，判定冲突，以票面为准重写分录 ——
+借方改成固定资产 1099，贷方银行存款 1099，原来的摘要和科目都留痕保存，然后强制转人工。
+
+这就是多智能体真正有价值的场景：不是七个角色投票，是不同角色分别守住不同的东西 ——
+规则角色抓住确定性舞弊，抽取角色把票面读准，仲裁角色发现冲突并让出决定权。
+整套流程 3 分钟能跑完五幕，每一幕都存档。`}>
+  <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '12px' }}>
+    <Box style={{ width: '36px', height: '4px', background: '#C7000B' }} />
+    <Text style={{ fontSize: 13, color: '#C7000B', fontWeight: 'bold', letterSpacing: 2 }}>06 · 现场演示（最有戏的两张）</Text>
+  </Box>
+  <Text style={{ fontSize: 32, color: '#1A1F29', fontWeight: 'bold', marginTop: '10px' }}>
+    确定性舞弊当场拒识；要素冲突让出决定权
+  </Text>
+  <Box style={{ height: '3px', background: '#C7000B', width: '1160px', marginTop: '14px', marginBottom: '20px' }} />
+
+  <Box style={{ flexDirection: 'row', gap: '24px', flex: 1 }}>
+    <Box style={{ flex: 1, background: '#FDF3F2', borderTop: '4px solid #C7000B', padding: '20px' }}>
+      <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Text style={{ fontSize: 19, color: '#1A1F29', fontWeight: 'bold' }}>舞弊票 · 同一发票号拆两行</Text>
+        <Box style={{ background: '#C7000B', padding: '5px 12px' }}>
+          <Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold' }}>reject</Text>
+        </Box>
+      </Box>
+      <Box style={{ background: '#FFFFFF', padding: '12px 14px', marginTop: '14px' }}>
+        <Text style={{ fontSize: 13, color: '#5A6472' }}>凭证内容</Text>
+        <Text style={{ fontSize: 14, color: '#1A1F29', lineHeight: 1.8, marginTop: '6px' }}>
+          摘要：差旅住宿 发票号 INV20240512001<br />
+          <span style={{ color: '#C7000B', fontWeight: 'bold' }}>借：管理费用-差旅费　2400</span><br />
+          <span style={{ color: '#C7000B', fontWeight: 'bold' }}>借：管理费用-差旅费　2400</span><br />
+          贷：银行存款　　　　4800
+        </Text>
+      </Box>
+      <Box style={{ background: '#FFFFFF', padding: '12px 14px', marginTop: '12px' }}>
+        <Text style={{ fontSize: 13, color: '#5A6472' }}>系统结论</Text>
+        <Text style={{ fontSize: 14, color: '#1A1F29', lineHeight: 1.7, marginTop: '6px' }}>
+          命中 <span style={{ color: '#C7000B', fontWeight: 'bold' }}>SEM-DUP-INVOICE（block）</span>：
+          同一凭证内发票号重复，必然虚增费用。<br />
+          <span style={{ color: '#5A6472' }}>60 ms ｜ ¥0 ｜ 不依赖任何大模型</span>
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ flex: 1, background: '#FFF8EC', borderTop: '4px solid #FF6A00', padding: '20px' }}>
+      <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Text style={{ fontSize: 19, color: '#1A1F29', fontWeight: 'bold' }}>冲突票 · 乐器票 + 残留差旅摘要</Text>
+        <Box style={{ background: '#FF6A00', padding: '5px 12px' }}>
+          <Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold' }}>flag · 转人工</Text>
+        </Box>
+      </Box>
+      <Box style={{ background: '#FFFFFF', padding: '12px 14px', marginTop: '14px' }}>
+        <Text style={{ fontSize: 13, color: '#5A6472' }}>生产环境真实故障</Text>
+        <Text style={{ fontSize: 14, color: '#1A1F29', lineHeight: 1.8, marginTop: '6px' }}>
+          票面：电子琴 ×1（真实华为云 OCR 识别）　1099 元<br />
+          <span style={{ color: '#FF6A00', fontWeight: 'bold' }}>录入残留：出差报销 北京-上海 机票住宿</span>
+        </Text>
+      </Box>
+      <Box style={{ background: '#FFFFFF', padding: '12px 14px', marginTop: '12px' }}>
+        <Text style={{ fontSize: 13, color: '#5A6472' }}>系统结论</Text>
+        <Text style={{ fontSize: 14, color: '#1A1F29', lineHeight: 1.7, marginTop: '6px' }}>
+          检测到票面与录入<span style={{ color: '#FF6A00', fontWeight: 'bold' }}>互斥</span> → 触发 P1.5 强制 flag：<br />
+          以票面为准重写分录：借 固定资产 1099 ／ 贷 银行存款 1099，<br />
+          <span style={{ color: '#5A6472' }}>原摘要与原科目全部留痕；建议科目 固定资产 0.465</span>
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+
+  <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '16px', background: '#151A22', padding: '15px 20px', marginTop: '20px' }}>
+    <Text style={{ fontSize: 15, color: '#FF6A00', fontWeight: 'bold' }}>多智能体的价值不在投票</Text>
+    <Text style={{ fontSize: 16, color: '#FFFFFF', lineHeight: 1.6, flex: 1 }}>
+      规则角色抓住确定性舞弊 · 抽取角色读准票面 · 仲裁角色发现冲突并<span style={{ color: '#FF6A00', fontWeight: 'bold' }}>让出决定权</span>
+    </Text>
+  </Box>
+
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: '18px' }}>
+    <Text style={{ fontSize: 14, color: '#8A97A8' }}>VoucherTutor · 华为 ICT 大赛创新赛 · 赛题二</Text>
+    <Text style={{ fontSize: 14, color: '#8A97A8' }}>08 / 15</Text>
+  </Box>
+</Slide>

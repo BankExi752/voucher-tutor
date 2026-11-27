@@ -1,0 +1,80 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px', flexDirection: 'column' }} notes={`这一页是我们最想守住的东西：每个角色的权力边界。
+
+这四条不是设计时就拍脑袋定的，是被真实故障逼出来的。
+
+第一条，安全门不可绕过，而且拦截之后必须短路，不再调模型。
+我们实测过：注入样本被拦截后，如果还继续调模型，就是把恶意内容送进了大模型。现在是 0 次调用。
+
+第二条，硬规则不接受投票推翻。
+借贷不平衡就是不平衡，五个角色说 accept 也没用。
+
+第三条，大模型不得改写 Top-1 科目。
+这条是我们这一轮刚刚改的。之前我们想放开让模型在决策树没把握时参与竞争，
+复测发现它一条都没纠错，反而把"员工工装"说成了体系里根本不存在的「制造费用」。所以我们把权力收回了。
+
+第四条，要素冲突必转人工。
+这是生产环境真实踩到的：上传一张 1099 元的乐器发票，但表单里残留着上次差旅的摘要，
+系统如果按录入内容判就会放行一张完全错的票。现在以票面为准重写分录，原值留痕，并强制转人工。
+
+这四条边界合起来，就是我们说的"规则算底线，模型讲人话，人工终负责"。`}>
+  <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '12px' }}>
+    <Box style={{ width: '36px', height: '4px', background: '#C7000B' }} />
+    <Text style={{ fontSize: 13, color: '#C7000B', fontWeight: 'bold', letterSpacing: 2 }}>05 · 核心创新②</Text>
+  </Box>
+  <Text style={{ fontSize: 32, color: '#1A1F29', fontWeight: 'bold', marginTop: '10px' }}>
+    用数据划清权力边界：四条硬约束
+  </Text>
+  <Box style={{ height: '3px', background: '#C7000B', width: '1160px', marginTop: '14px', marginBottom: '20px' }} />
+
+  <Box style={{ flexDirection: 'row', gap: '20px', flex: 1 }}>
+    <Box style={{ flex: 1, background: '#151A22', padding: '20px 18px' }}>
+      <Text style={{ fontSize: 15, color: '#FF6A00', fontWeight: 'bold' }}>① 安全门不可绕过</Text>
+      <Text style={{ fontSize: 14, color: '#C9D2DE', lineHeight: 1.7, marginTop: '10px' }}>
+        命中恶意载荷直接拒识，<span style={{ color: '#FFFFFF', fontWeight: 'bold' }}>拦截后短路，不再调模型</span>。
+      </Text>
+      <Text style={{ fontSize: 13, color: '#8A97A8', marginTop: '12px', lineHeight: 1.6 }}>
+        来源：实测发现拦截后仍触发 3 次模型调用 —— 等于把恶意内容送进大模型。修复后为 0 次。
+      </Text>
+    </Box>
+    <Box style={{ flex: 1, background: '#151A22', padding: '20px 18px' }}>
+      <Text style={{ fontSize: 15, color: '#FF6A00', fontWeight: 'bold' }}>② 硬规则不接受投票推翻</Text>
+      <Text style={{ fontSize: 14, color: '#C9D2DE', lineHeight: 1.7, marginTop: '10px' }}>
+        借贷不平就是不平，<span style={{ color: '#FFFFFF', fontWeight: 'bold' }}>五个角色都投 accept 也没用</span>。
+      </Text>
+      <Text style={{ fontSize: 13, color: '#8A97A8', marginTop: '12px', lineHeight: 1.6 }}>
+        来源：分层裁决的 P1 层先于 P2 角色加权，硬规则命中直接拒识。
+      </Text>
+    </Box>
+    <Box style={{ flex: 1, background: '#C7000B', padding: '20px 18px' }}>
+      <Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold' }}>③ 大模型不得改写 Top-1 科目</Text>
+      <Text style={{ fontSize: 14, color: '#FFE3E3', lineHeight: 1.7, marginTop: '10px' }}>
+        只能补充次选位并附理由，<span style={{ color: '#FFFFFF', fontWeight: 'bold' }}>不许改写决策树的主位</span>。
+      </Text>
+      <Text style={{ fontSize: 13, color: '#FFD9D9', marginTop: '12px', lineHeight: 1.6 }}>
+        来源：本轮盲区探针复测，LLM 纠错 0/8，还给出体系外科目 → 收回改写权。
+      </Text>
+    </Box>
+    <Box style={{ flex: 1, background: '#151A22', padding: '20px 18px' }}>
+      <Text style={{ fontSize: 15, color: '#FF6A00', fontWeight: 'bold' }}>④ 要素冲突必转人工</Text>
+      <Text style={{ fontSize: 14, color: '#C9D2DE', lineHeight: 1.7, marginTop: '10px' }}>
+        票面与录入矛盾，<span style={{ color: '#FFFFFF', fontWeight: 'bold' }}>以票面为准重写并强制 flag</span>。
+      </Text>
+      <Text style={{ fontSize: 13, color: '#8A97A8', marginTop: '12px', lineHeight: 1.6 }}>
+        来源：生产真实故障 —— 1099 元乐器票 + 残留差旅摘要，原值留痕后转人工。
+      </Text>
+    </Box>
+  </Box>
+
+  <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '16px', background: '#F7F8FA', padding: '16px 20px', marginTop: '20px' }}>
+    <Text style={{ fontSize: 15, color: '#C7000B', fontWeight: 'bold' }}>合起来</Text>
+    <Text style={{ fontSize: 17, color: '#1A1F29', fontWeight: 'bold', flex: 1 }}>
+      规则算底线，模型讲人话，人工终负责
+    </Text>
+    <Text style={{ fontSize: 13, color: '#5A6472' }}>每条边界都有可复现的故障与复测记录</Text>
+  </Box>
+
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: '18px' }}>
+    <Text style={{ fontSize: 14, color: '#8A97A8' }}>VoucherTutor · 华为 ICT 大赛创新赛 · 赛题二</Text>
+    <Text style={{ fontSize: 14, color: '#8A97A8' }}>06 / 15</Text>
+  </Box>
+</Slide>

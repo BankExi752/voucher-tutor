@@ -1,0 +1,84 @@
+{
+ "generated_at": "2026-11-03 22:35:19",
+ "note": "全部参数公开可改，评委可按自己认可的口径重算；结论随之变化。",
+ "measured_inputs": {
+  "per_ticket_yuan": 0.000861,
+  "naive_llm_per_ticket_yuan": 0.006,
+  "saved_ratio_vs_naive": 0.8565,
+  "total_240_yuan": 0.206706,
+  "naive_total_240_yuan": 1.44,
+  "holdout_accuracy": 0.96,
+  "holdout_n": 100
+ },
+ "assumptions": {
+  "monthly_vouchers": 8000,
+  "accountant_hourly_yuan": 40.0,
+  "manual_minutes_per_voucher": 2.5,
+  "auto_conclusion_rate": 0.7,
+  "manual_error_rate": 0.001,
+  "avg_voucher_amount_yuan": 1500.0,
+  "error_loss_coefficient": 0.05,
+  "infra_monthly_yuan": 100.0,
+  "note": "以上均为可调假设，不是实测值；实测值只有 per_ticket 与 naive_llm 两项单价。"
+ },
+ "baseline": {
+  "definition": "全人工复核（不用本方案）：每张票都由会计看一遍",
+  "labor_yuan_month": 13333.33,
+  "infra_yuan_month": 100.0,
+  "total_yuan_month": 13433.33
+ },
+ "cost_side": {
+  "model_cost_ours_yuan_month": 6.89,
+  "model_cost_naive_llm_yuan_month": 48.0,
+  "model_cost_saving_vs_naive_llm_yuan_month": 41.11,
+  "infra_yuan_month": 100.0,
+  "total_ours_yuan_month": 106.89,
+  "delta_vs_baseline_yuan_month": -13326.45
+ },
+ "benefit_side": {
+  "labor_hours_saved_month": 233.3,
+  "labor_saving_yuan_month": 9333.33,
+  "error_loss_avoided_yuan_month": 420.0,
+  "total_benefit_yuan_month": 9753.33
+ },
+ "roi": {
+  "net_gain_yuan_month": 13746.45,
+  "cost_ratio_vs_baseline": 0.008,
+  "payback_months": "即期（成本本就低于基线）"
+ },
+ "scale_note": "吞吐实测：单 ECS（2vCPU/1GB）饱和约 3.5 req/s。默认场景 8000 张/月 ≈ 0.009 req/s（按日均 8 小时计），单实例余量充足；若日均 10 万张（≈1.16 req/s 峰值 ×10）则需三步扩容：① 引擎无状态多副本 + 负载均衡；② Redis 会话外置；③ 规则库与记忆层独立成服务。",
+ "sensitivity_auto_rate": {
+  "why": "自动出结论比例是最大的不确定项。评测集里 accept 占 25%（刻意加权的评测集），真实业务正常票通常占 70%~90%。我们不假装知道真实分布，故给三档情景。",
+  "scenarios": [
+   {
+    "auto_rate": 0.25,
+    "manual_vouchers": 6000,
+    "labor_yuan_month": 10000.0,
+    "total_ours_yuan_month": 10106.89,
+    "baseline_yuan_month": 13433.33,
+    "net_gain_yuan_month": 3746.45,
+    "cost_ratio_vs_baseline": 0.7524
+   },
+   {
+    "auto_rate": 0.7,
+    "manual_vouchers": 2400,
+    "labor_yuan_month": 4000.0,
+    "total_ours_yuan_month": 4106.89,
+    "baseline_yuan_month": 13433.33,
+    "net_gain_yuan_month": 9746.45,
+    "cost_ratio_vs_baseline": 0.3057
+   },
+   {
+    "auto_rate": 0.9,
+    "manual_vouchers": 800,
+    "labor_yuan_month": 1333.33,
+    "total_ours_yuan_month": 1440.22,
+    "baseline_yuan_month": 13433.33,
+    "net_gain_yuan_month": 12413.11,
+    "cost_ratio_vs_baseline": 0.1072
+   }
+  ],
+  "conclusion": "三档情景下结论方向一致：本方案月成本显著低于全人工基线，净收益为正且随自动化率上升。**即使按最保守的 25%（直接用评测集口径），结论依然成立** —— 这是我们把保守情景也放进去的原因。"
+ },
+ "confidence_note": "本测算中**只有模型单价是实测值**；自动出结论比例、工时、时薪、差错率、金额、基础设施成本**均为可改假设**，参数已全部列在 assumptions 字段，评委可按自己认可的口径重算（python3 tools/commercial_model.py --vouchers N --hourly H ...）。**我们不提供没有参数说明的 ROI 数字。**"
+}

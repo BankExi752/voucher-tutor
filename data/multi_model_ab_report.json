@@ -1,0 +1,71 @@
+{
+ "generated_at": "2026-11-03 15:29:52",
+ "protocol": "同批样例 · 同引擎 · 同记忆种子 · 逐通道独立子进程隔离配置",
+ "cases": {
+  "subject": {
+   "file": "data/eval_subject.json",
+   "desc": "金标准科目集（36 条）：决策树与 LLM 通道的 Top-1 科目对照"
+  },
+  "probe": {
+   "file": "data/eval_llm_probe.json",
+   "desc": "规则盲区探针集（8 条）：检验大模型在决策树覆盖不到时是否有增益"
+  }
+ },
+ "channels": [
+  {
+   "id": "deepseek",
+   "name": "DeepSeek-Chat",
+   "vendor": "DeepSeek",
+   "status": "executed",
+   "note": "本轮实测通道：240 条主评测 A/B 准确率 100%、幻觉 0 条、单张 ¥0.000561",
+   "reason": null,
+   "env": {
+    "LLM_API_KEY": "***",
+    "LLM_BASE_URL": "https://api.deepseek.com/v1",
+    "LLM_MODEL": "deepseek-chat"
+   },
+   "cases": {
+    "subject": {
+     "summary": [
+      "决策树单独      Top-1 命中 36/36  (100.0%)",
+      "真实 LLM 通道   Top-1 命中 36/36  (100.0%)  | 15 次调用 ¥0.013042",
+      "LLM 引入的错误（幻觉）：0 条；LLM 修正的错误：0 条"
+     ],
+     "elapsed_sec": 27.0,
+     "stderr_tail": []
+    },
+    "probe": {
+     "summary": [
+      "决策树单独    Top-1 命中 5/8  (62.5%)",
+      "真实 LLM 通道 Top-1 命中 5/8  (62.5%)  | 15 次调用 ¥0.014478"
+     ],
+     "elapsed_sec": 23.5,
+     "stderr_tail": []
+    }
+   }
+  },
+  {
+   "id": "doubao",
+   "name": "豆包 Doubao-Pro",
+   "vendor": "字节火山引擎",
+   "status": "skipped",
+   "note": "同协议，换 endpoint 与 model 即可；填入火山引擎的 API Key 与推理接入点后即可运行",
+   "reason": "缺少密钥环境变量：DOUBAO_API_KEY, DOUBAO_MODEL",
+   "env": null,
+   "cases": {}
+  },
+  {
+   "id": "pangu_maas",
+   "name": "华为云盘古（Pangu）· MaaS / ModelArts Studio",
+   "vendor": "华为云",
+   "status": "skipped",
+   "note": "两条接入路径：① 已在用的 AgentArts 智能体运行时（盘古，作为工作流节点承载，见《AgentArts原生化落地指南》）；② 华为云 MaaS / ModelArts Studio 的 OpenAI 兼容推理端点 —— 若租户已开通推理服务，填 BASE_URL/MODEL/API_KEY 即可同口径对比。注意华为云 MaaS 走 AK/SK 签名而非 API Key 时，需要给 llm/client.py 增加一个签名适配器（当前客户端仅支持 Bearer Token），这属于平台侧接入工作，不是架构问题。",
+   "reason": "缺少密钥环境变量：PANGU_API_KEY",
+   "env": null,
+   "cases": {}
+  }
+ ],
+ "executed_count": 1,
+ "skipped_count": 2,
+ "conclusion": "通道 1 个已实测、2 个待配置密钥/平台侧接入。每个已实测通道的 Top-1 命中、幻觉数、成本与耗时均随报告落盘，可当场复现；未执行的通道标注为「未执行」，不以任何方式估算或伪造。"
+}

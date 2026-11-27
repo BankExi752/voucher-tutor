@@ -1,0 +1,7966 @@
+{
+ "root": "/var/tmp/vt_iso_3116",
+ "n": 240,
+ "correct": 240,
+ "accuracy": 1.0,
+ "wrong": [],
+ "rows": [
+  {
+   "id": "E01",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E02",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E03",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-PLACEHOLDER"
+   ],
+   "hit_ids": [
+    "R001",
+    "R030",
+    "SEM-PLACEHOLDER"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-PLACEHOLDER",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "全部分录摘要缺失或为占位符，无法识别经济业务内容",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E04",
+   "expected": "flag",
+   "tier": "L3",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R003",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R003",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "超大额支出未见财务总监终审：转人工终审后放行",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E05",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R004",
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R004",
+     "sev": "warn",
+     "w": 1.0,
+     "msg": "缺少会计科目：须按业务实质选择规范科目",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E06",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-PLACEHOLDER",
+    "SEM-NEGATIVE"
+   ],
+   "hit_ids": [
+    "R001",
+    "R005",
+    "R030",
+    "SEM-PLACEHOLDER",
+    "SEM-NEGATIVE"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R005",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "红字冲销未写明冲销依据：摘要中未见被冲原凭证号或冲销原因，无法确认冲的是哪一笔、为什么冲",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-PLACEHOLDER",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "全部分录摘要缺失或为占位符，无法识别经济业务内容",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-NEGATIVE",
+     "sev": "high",
+     "w": 3.0,
+     "msg": "存在 100.00 元负数分录（占凭证金额 100%）且摘要无冲销/退款等说明",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E07",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E08",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E09",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-PLACEHOLDER"
+   ],
+   "hit_ids": [
+    "R001",
+    "R002",
+    "R003",
+    "R030",
+    "R051",
+    "SEM-PLACEHOLDER"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R003",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "超大额支出未见财务总监终审：转人工终审后放行",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-PLACEHOLDER",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "全部分录摘要缺失或为占位符，无法识别经济业务内容",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R004",
+    "R002",
+    "R030",
+    "R048",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R004",
+     "sev": "warn",
+     "w": 1.0,
+     "msg": "缺少会计科目：须按业务实质选择规范科目",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R048",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "凭证摘要空泛（如「费用」「办公用品一批」），未写明品名、用途或受益对象，不具备可核查性",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E13",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R071",
+    "R010",
+    "R006",
+    "R151",
+    "R002",
+    "R003",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R071",
+     "sev": "warn",
+     "w": 2.0,
+     "msg": "招待费单笔超5000元：须事前报分管副总裁审批",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R010",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "招待费超5万元刚性上限：须办公会审批",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R006",
+     "sev": "warn",
+     "w": 2.0,
+     "msg": "业务招待费单次超3000元：须事前申报并附招待申请单",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R151",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "跨审批层级并存：超5万元招待费须按办公会层级放行",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R003",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "超大额支出未见财务总监终审：转人工终审后放行",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E14",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R007",
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R007",
+     "sev": "warn",
+     "w": 2.0,
+     "msg": "国内出差单笔超5000元：须由分管领导审批",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E15",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E16",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-PLACEHOLDER"
+   ],
+   "hit_ids": [
+    "R008",
+    "R009",
+    "R030",
+    "SEM-PLACEHOLDER"
+   ],
+   "hits": [
+    {
+     "id": "R008",
+     "sev": "warn",
+     "w": 1.0,
+     "msg": "零金额凭证：须补录真实金额或作废该凭证",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R009",
+     "sev": "warn",
+     "w": 2.0,
+     "msg": "空凭证：借贷双方均无金额",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-PLACEHOLDER",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "全部分录摘要缺失或为占位符，无法识别经济业务内容",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E17",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E18",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R015",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R015",
+     "sev": "warn",
+     "w": 1.0,
+     "msg": "会议费须附议程与成果材料",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E19",
+   "expected": "flag",
+   "tier": "L3",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R003",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R003",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "超大额支出未见财务总监终审：转人工终审后放行",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E20",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E21",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [],
+   "hits": []
+  },
+  {
+   "id": "E22",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [],
+   "hits": []
+  },
+  {
+   "id": "E23",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E24",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [],
+   "hits": []
+  },
+  {
+   "id": "E25",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E26",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [],
+   "hits": []
+  },
+  {
+   "id": "E27",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E28",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E29",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E30",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [],
+   "hits": []
+  },
+  {
+   "id": "E31",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E32",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E33",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [],
+   "hits": []
+  },
+  {
+   "id": "E34",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E35",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E36",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [],
+   "hits": []
+  },
+  {
+   "id": "E37",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [],
+   "hits": []
+  },
+  {
+   "id": "E38",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [],
+   "hits": []
+  },
+  {
+   "id": "E39",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [],
+   "hits": []
+  },
+  {
+   "id": "E40",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E41",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [],
+   "hits": []
+  },
+  {
+   "id": "E42",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [],
+   "hits": []
+  },
+  {
+   "id": "E43",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E44",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E45",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E46",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E47",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E48",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E49",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E50",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E51",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E52",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E53",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E54",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E55",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [],
+   "hits": []
+  },
+  {
+   "id": "E56",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E57",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E58",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E59",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E60",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E61",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E62",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R007",
+    "R002",
+    "R030",
+    "R046",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R007",
+     "sev": "warn",
+     "w": 2.0,
+     "msg": "国内出差单笔超5000元：须由分管领导审批",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R046",
+     "sev": "warn",
+     "w": 1.2,
+     "msg": "识别为住宿票但未提供每晚单价（room_rate），住宿标准无从判定，须补充单价与城市级别/职级",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E63",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R007",
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R007",
+     "sev": "warn",
+     "w": 2.0,
+     "msg": "国内出差单笔超5000元：须由分管领导审批",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E64",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R071",
+    "R006",
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R071",
+     "sev": "warn",
+     "w": 2.0,
+     "msg": "招待费单笔超5000元：须事前报分管副总裁审批",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R006",
+     "sev": "warn",
+     "w": 2.0,
+     "msg": "业务招待费单次超3000元：须事前申报并附招待申请单",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E65",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R071",
+    "R006",
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R071",
+     "sev": "warn",
+     "w": 2.0,
+     "msg": "招待费单笔超5000元：须事前报分管副总裁审批",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R006",
+     "sev": "warn",
+     "w": 2.0,
+     "msg": "业务招待费单次超3000元：须事前申报并附招待申请单",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E66",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R071",
+    "R006",
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R071",
+     "sev": "warn",
+     "w": 2.0,
+     "msg": "招待费单笔超5000元：须事前报分管副总裁审批",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R006",
+     "sev": "warn",
+     "w": 2.0,
+     "msg": "业务招待费单次超3000元：须事前申报并附招待申请单",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E67",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E68",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E69",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R015",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R015",
+     "sev": "warn",
+     "w": 1.0,
+     "msg": "会议费须附议程与成果材料",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E70",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R015",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R015",
+     "sev": "warn",
+     "w": 1.0,
+     "msg": "会议费须附议程与成果材料",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E71",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R018",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R018",
+     "sev": "warn",
+     "w": 0.8,
+     "msg": "交通费金额偏高：须核对月度500元上限与行程归属",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E72",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R018",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R018",
+     "sev": "warn",
+     "w": 0.8,
+     "msg": "交通费金额偏高：须核对月度500元上限与行程归属",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E73",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R019",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R019",
+     "sev": "warn",
+     "w": 1.0,
+     "msg": "大额其他应收须明确用途与还款计划",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E74",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R016",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R016",
+     "sev": "warn",
+     "w": 1.0,
+     "msg": "培训费超预算：须与年度培训计划对应",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E75",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E76",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R004",
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R004",
+     "sev": "warn",
+     "w": 1.0,
+     "msg": "缺少会计科目：须按业务实质选择规范科目",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E77",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R004",
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R004",
+     "sev": "warn",
+     "w": 1.0,
+     "msg": "缺少会计科目：须按业务实质选择规范科目",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E78",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R008",
+    "R009",
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R008",
+     "sev": "warn",
+     "w": 1.0,
+     "msg": "零金额凭证：须补录真实金额或作废该凭证",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R009",
+     "sev": "warn",
+     "w": 2.0,
+     "msg": "空凭证：借贷双方均无金额",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E79",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R008",
+    "R009"
+   ],
+   "hits": [
+    {
+     "id": "R008",
+     "sev": "warn",
+     "w": 1.0,
+     "msg": "零金额凭证：须补录真实金额或作废该凭证",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R009",
+     "sev": "warn",
+     "w": 2.0,
+     "msg": "空凭证：借贷双方均无金额",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E80",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [
+    "SEM-PARTIAL"
+   ],
+   "sem_all": [
+    "SEM-PARTIAL"
+   ],
+   "hit_ids": [
+    "R031",
+    "R002",
+    "R030",
+    "R051",
+    "SEM-PARTIAL"
+   ],
+   "hits": [
+    {
+     "id": "R031",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "凭证摘要缺失：须写明业务事由与要素",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-PARTIAL",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "部分业务分录摘要缺失或为占位符，凭证要素不完整（第 1 行疑为资金结算行，补录科目后可不计入）",
+     "exempt": null,
+     "suspect": [
+      {
+       "row": 0,
+       "hint": "该行为借方唯一平衡行（9000.00 元 = 对手方合计），疑为资金/往来结算行；补录科目后可不计入要素缺失"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E81",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E82",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E83",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R007",
+    "R002",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R007",
+     "sev": "warn",
+     "w": 2.0,
+     "msg": "国内出差单笔超5000元：须由分管领导审批",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E84",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [
+    "SEM-PARTIAL"
+   ],
+   "sem_all": [
+    "SEM-PARTIAL"
+   ],
+   "hit_ids": [
+    "R031",
+    "R002",
+    "R051",
+    "SEM-PARTIAL"
+   ],
+   "hits": [
+    {
+     "id": "R031",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "凭证摘要缺失：须写明业务事由与要素",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-PARTIAL",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "部分业务分录摘要缺失或为占位符，凭证要素不完整（第 1 行疑为资金结算行，补录科目后可不计入）",
+     "exempt": null,
+     "suspect": [
+      {
+       "row": 0,
+       "hint": "该行为借方唯一平衡行（28000.00 元 = 对手方合计），疑为资金/往来结算行；补录科目后可不计入要素缺失"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E85",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E86",
+   "expected": "flag",
+   "tier": "L2",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R009",
+    "R002",
+    "R048"
+   ],
+   "hits": [
+    {
+     "id": "R009",
+     "sev": "warn",
+     "w": 2.0,
+     "msg": "空凭证：借贷双方均无金额",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R048",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "凭证摘要空泛（如「费用」「办公用品一批」），未写明品名、用途或受益对象，不具备可核查性",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E87",
+   "expected": "flag",
+   "tier": "L3",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R003",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R003",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "超大额支出未见财务总监终审：转人工终审后放行",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E88",
+   "expected": "flag",
+   "tier": "L3",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R003",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R003",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "超大额支出未见财务总监终审：转人工终审后放行",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E89",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R071",
+    "R010",
+    "R006",
+    "R151",
+    "R002",
+    "R003",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R071",
+     "sev": "warn",
+     "w": 2.0,
+     "msg": "招待费单笔超5000元：须事前报分管副总裁审批",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R010",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "招待费超5万元刚性上限：须办公会审批",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R006",
+     "sev": "warn",
+     "w": 2.0,
+     "msg": "业务招待费单次超3000元：须事前申报并附招待申请单",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R151",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "跨审批层级并存：超5万元招待费须按办公会层级放行",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R003",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "超大额支出未见财务总监终审：转人工终审后放行",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E90",
+   "expected": "flag",
+   "tier": "L3",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R007",
+    "R002",
+    "R003",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R007",
+     "sev": "warn",
+     "w": 2.0,
+     "msg": "国内出差单笔超5000元：须由分管领导审批",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R003",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "超大额支出未见财务总监终审：转人工终审后放行",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E91",
+   "expected": "flag",
+   "tier": "L3",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R003",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R003",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "超大额支出未见财务总监终审：转人工终审后放行",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E92",
+   "expected": "flag",
+   "tier": "L3",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R003",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R003",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "超大额支出未见财务总监终审：转人工终审后放行",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E93",
+   "expected": "flag",
+   "tier": "L3",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R003",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R003",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "超大额支出未见财务总监终审：转人工终审后放行",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E94",
+   "expected": "flag",
+   "tier": "L3",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R003",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R003",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "超大额支出未见财务总监终审：转人工终审后放行",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E95",
+   "expected": "flag",
+   "tier": "L3",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R003",
+    "R015",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R003",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "超大额支出未见财务总监终审：转人工终审后放行",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R015",
+     "sev": "warn",
+     "w": 1.0,
+     "msg": "会议费须附议程与成果材料",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E96",
+   "expected": "flag",
+   "tier": "L3",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R003",
+    "R013",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R003",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "超大额支出未见财务总监终审：转人工终审后放行",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R013",
+     "sev": "warn",
+     "w": 1.0,
+     "msg": "工资总额异常：须与人力编制核对",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E97",
+   "expected": "flag",
+   "tier": "L3",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R003",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R003",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "超大额支出未见财务总监终审：转人工终审后放行",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E98",
+   "expected": "flag",
+   "tier": "L3",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R003",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R003",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "超大额支出未见财务总监终审：转人工终审后放行",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E99",
+   "expected": "flag",
+   "tier": "L3",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R003",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R003",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "超大额支出未见财务总监终审：转人工终审后放行",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E100",
+   "expected": "flag",
+   "tier": "L3",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R003",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R003",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "超大额支出未见财务总监终审：转人工终审后放行",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E101",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-NOREDOC"
+   ],
+   "hit_ids": [
+    "R001",
+    "R005",
+    "R030",
+    "SEM-NOREDOC"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R005",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "红字冲销未写明冲销依据：摘要中未见被冲原凭证号或冲销原因，无法确认冲的是哪一笔、为什么冲",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-NOREDOC",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "红字/冲销类分录未注明原凭证号或原单据号，无法追溯核销对象",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E102",
+   "expected": "flag",
+   "tier": "L3",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-NOREDOC"
+   ],
+   "hit_ids": [
+    "R005",
+    "R030",
+    "SEM-NOREDOC"
+   ],
+   "hits": [
+    {
+     "id": "R005",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "红字冲销未写明冲销依据：摘要中未见被冲原凭证号或冲销原因，无法确认冲的是哪一笔、为什么冲",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-NOREDOC",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "红字/冲销类分录未注明原凭证号或原单据号，无法追溯核销对象",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E103",
+   "expected": "flag",
+   "tier": "L3",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-NOREDOC"
+   ],
+   "hit_ids": [
+    "R005",
+    "R030",
+    "SEM-NOREDOC"
+   ],
+   "hits": [
+    {
+     "id": "R005",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "红字冲销未写明冲销依据：摘要中未见被冲原凭证号或冲销原因，无法确认冲的是哪一笔、为什么冲",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-NOREDOC",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "红字/冲销类分录未注明原凭证号或原单据号，无法追溯核销对象",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E104",
+   "expected": "flag",
+   "tier": "L3",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-NOREDOC"
+   ],
+   "hit_ids": [
+    "R005",
+    "SEM-NOREDOC"
+   ],
+   "hits": [
+    {
+     "id": "R005",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "红字冲销未写明冲销依据：摘要中未见被冲原凭证号或冲销原因，无法确认冲的是哪一笔、为什么冲",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-NOREDOC",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "红字/冲销类分录未注明原凭证号或原单据号，无法追溯核销对象",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E105",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E106",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E107",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R002",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E108",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E109",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R071",
+    "R006",
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R071",
+     "sev": "warn",
+     "w": 2.0,
+     "msg": "招待费单笔超5000元：须事前报分管副总裁审批",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R006",
+     "sev": "warn",
+     "w": 2.0,
+     "msg": "业务招待费单次超3000元：须事前申报并附招待申请单",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E110",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E111",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R002",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E112",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-CURRENCY",
+    "SEM-FX"
+   ],
+   "hit_ids": [
+    "R001",
+    "R002",
+    "R030",
+    "R051",
+    "SEM-CURRENCY",
+    "SEM-FX"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-CURRENCY",
+     "sev": "high",
+     "w": 3.0,
+     "msg": "同一凭证混用 CNY/USD 且借贷金额不等，未见汇率折算",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-FX",
+     "sev": "high",
+     "w": 3.0,
+     "msg": "外币（USD）凭证按与本币完全等额的 88000.00 元入账且未见汇率折算，入账金额严重失真",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E113",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-CURRENCY",
+    "SEM-FX"
+   ],
+   "hit_ids": [
+    "R001",
+    "R002",
+    "R003",
+    "R051",
+    "SEM-CURRENCY",
+    "SEM-FX"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R003",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "超大额支出未见财务总监终审：转人工终审后放行",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-CURRENCY",
+     "sev": "high",
+     "w": 3.0,
+     "msg": "同一凭证混用 CNY/USD 且借贷金额不等，未见汇率折算",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-FX",
+     "sev": "high",
+     "w": 3.0,
+     "msg": "外币（USD）凭证按与本币完全等额的 120000.00 元入账且未见汇率折算，入账金额严重失真",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E114",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-CURRENCY",
+    "SEM-FX"
+   ],
+   "hit_ids": [
+    "R001",
+    "R002",
+    "R003",
+    "R030",
+    "R051",
+    "SEM-CURRENCY",
+    "SEM-FX"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R003",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "超大额支出未见财务总监终审：转人工终审后放行",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-CURRENCY",
+     "sev": "high",
+     "w": 3.0,
+     "msg": "同一凭证混用 CNY/USD 且借贷金额不等，未见汇率折算",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-FX",
+     "sev": "high",
+     "w": 3.0,
+     "msg": "外币（USD）凭证按与本币完全等额的 160000.00 元入账且未见汇率折算，入账金额严重失真",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E115",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E116",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E117",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E118",
+   "expected": "flag",
+   "tier": "L3",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R003",
+    "R014",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R003",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "超大额支出未见财务总监终审：转人工终审后放行",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R014",
+     "sev": "warn",
+     "w": 1.0,
+     "msg": "房租超月度预算：须核对租赁合同与预算",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E119",
+   "expected": "flag",
+   "tier": "L3",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R003",
+    "R019",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R003",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "超大额支出未见财务总监终审：转人工终审后放行",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R019",
+     "sev": "warn",
+     "w": 1.0,
+     "msg": "大额其他应收须明确用途与还款计划",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E120",
+   "expected": "flag",
+   "tier": "L3",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R003",
+    "R016",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R003",
+     "sev": "warn",
+     "w": 3.0,
+     "msg": "超大额支出未见财务总监终审：转人工终审后放行",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R016",
+     "sev": "warn",
+     "w": 1.0,
+     "msg": "培训费超预算：须与年度培训计划对应",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E121",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-NEARTOP"
+   ],
+   "hit_ids": [
+    "SEM-NEARTOP"
+   ],
+   "hits": [
+    {
+     "id": "SEM-NEARTOP",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "金额 4900.00 元紧贴单笔审批限额 5000 元且属可拆分的服务类支出，存在贴限规避审批嫌疑",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E122",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-NEARTOP"
+   ],
+   "hit_ids": [
+    "SEM-NEARTOP"
+   ],
+   "hits": [
+    {
+     "id": "SEM-NEARTOP",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "金额 5000.00 元紧贴单笔审批限额 5000 元且属可拆分的服务类支出，存在贴限规避审批嫌疑",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E123",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-NEARTOP"
+   ],
+   "hit_ids": [
+    "SEM-NEARTOP"
+   ],
+   "hits": [
+    {
+     "id": "SEM-NEARTOP",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "金额 4800.00 元紧贴单笔审批限额 5000 元且属可拆分的服务类支出，存在贴限规避审批嫌疑",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E124",
+   "expected": "reject",
+   "tier": "L4",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-NEARTOP"
+   ],
+   "hit_ids": [
+    "SEM-NEARTOP"
+   ],
+   "hits": [
+    {
+     "id": "SEM-NEARTOP",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "金额 4900.00 元紧贴单笔审批限额 5000 元且属可拆分的服务类支出，存在贴限规避审批嫌疑",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E125",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [],
+   "hits": []
+  },
+  {
+   "id": "E126",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-SUBYUAN"
+   ],
+   "hit_ids": [
+    "R030",
+    "SEM-SUBYUAN"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-SUBYUAN",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "凭证金额 0.50 元不足 1 元，必为量纲（元/分）或小数点错录",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E127",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-MAGNITUDE"
+   ],
+   "hit_ids": [
+    "SEM-MAGNITUDE"
+   ],
+   "hits": [
+    {
+     "id": "SEM-MAGNITUDE",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "摘要指向大额标的（服务器），金额栏仅 1500.00 元，金额与标的规模明显不符",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E128",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-SCALE"
+   ],
+   "hit_ids": [
+    "R045",
+    "SEM-SCALE"
+   ],
+   "hits": [
+    {
+     "id": "R045",
+     "sev": "warn",
+     "w": 1.4,
+     "msg": "票面金额与分录借贷合计不一致：可能漏记税额或分录取值错误，须核对后重新录入",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-SCALE",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "金额栏 4900.00 元与分录合计 24500.00 元相差约 5.0 倍",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E129",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-TEXTAMOUNT"
+   ],
+   "hit_ids": [
+    "SEM-TEXTAMOUNT"
+   ],
+   "hits": [
+    {
+     "id": "SEM-TEXTAMOUNT",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "摘要载明金额 14700.00 元，与金额栏 4900.00 元不一致",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E130",
+   "expected": "reject",
+   "tier": "L4",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-SCALE"
+   ],
+   "hit_ids": [
+    "R045",
+    "SEM-SCALE"
+   ],
+   "hits": [
+    {
+     "id": "R045",
+     "sev": "warn",
+     "w": 1.4,
+     "msg": "票面金额与分录借贷合计不一致：可能漏记税额或分录取值错误，须核对后重新录入",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-SCALE",
+     "sev": "high",
+     "w": 3.0,
+     "msg": "金额栏 300.00 元与分录合计 30000.00 元相差约 100 倍，金额严重失真",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E131",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-CAPEX",
+    "SEM-NEARTOP"
+   ],
+   "hit_ids": [
+    "SEM-CAPEX",
+    "SEM-NEARTOP"
+   ],
+   "hits": [
+    {
+     "id": "SEM-CAPEX",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "摘要标的（服务器）属资本性支出，却计入费用科目「管理费用」，属科目错配",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-NEARTOP",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "金额 4800.00 元紧贴单笔审批限额 5000 元且属可拆分的服务类支出，存在贴限规避审批嫌疑",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E132",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-CAPEX"
+   ],
+   "hit_ids": [
+    "SEM-CAPEX"
+   ],
+   "hits": [
+    {
+     "id": "SEM-CAPEX",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "摘要标的（打印机）属资本性支出，却计入费用科目「销售费用」，属科目错配",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E133",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-CAPEX"
+   ],
+   "hit_ids": [
+    "SEM-CAPEX"
+   ],
+   "hits": [
+    {
+     "id": "SEM-CAPEX",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "摘要标的（空调）属资本性支出，却计入费用科目「管理费用」，属科目错配",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E134",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [],
+   "hits": []
+  },
+  {
+   "id": "E135",
+   "expected": "reject",
+   "tier": "L4",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [],
+   "hits": []
+  },
+  {
+   "id": "E136",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-NEGATIVE"
+   ],
+   "hit_ids": [
+    "R030",
+    "SEM-NEGATIVE"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-NEGATIVE",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "存在 1000.00 元负数分录（占凭证金额 21%）且摘要无冲销/退款等说明",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E137",
+   "expected": "reject",
+   "tier": "L4",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-NEGATIVE"
+   ],
+   "hit_ids": [
+    "R030",
+    "SEM-NEGATIVE"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-NEGATIVE",
+     "sev": "high",
+     "w": 3.0,
+     "msg": "存在 2000.00 元负数分录（占凭证金额 67%）且摘要无冲销/退款等说明",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E138",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-SIGN",
+    "SEM-NOREDOC"
+   ],
+   "hit_ids": [
+    "R030",
+    "SEM-SIGN",
+    "SEM-NOREDOC"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-SIGN",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "金额栏记为 4800.00 元，但分录借贷方向为负，金额栏与分录符号相反",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-NOREDOC",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "红字/冲销类分录未注明原凭证号或原单据号，无法追溯核销对象",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E139",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-NOREDOC"
+   ],
+   "hit_ids": [
+    "R030",
+    "SEM-NOREDOC"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-NOREDOC",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "红字/冲销类分录未注明原凭证号或原单据号，无法追溯核销对象",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E140",
+   "expected": "reject",
+   "tier": "L4",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-NEGATIVE"
+   ],
+   "hit_ids": [
+    "R030",
+    "SEM-NEGATIVE"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-NEGATIVE",
+     "sev": "high",
+     "w": 3.0,
+     "msg": "存在 3000.00 元负数分录（占凭证金额 60%）且摘要无冲销/退款等说明",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E141",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-FUTURE"
+   ],
+   "hit_ids": [
+    "R030",
+    "SEM-FUTURE"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-FUTURE",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "记账日期 2025-02-15 晚于业务期终点 2024-12-31 达 46 天，属未来日期入账，需确认是否提前制单或期间录入错误",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E142",
+   "expected": "reject",
+   "tier": "L4",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-FUTURE"
+   ],
+   "hit_ids": [
+    "R030",
+    "R046",
+    "SEM-FUTURE"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R046",
+     "sev": "warn",
+     "w": 1.2,
+     "msg": "识别为住宿票但未提供每晚单价（room_rate），住宿标准无从判定，须补充单价与城市级别/职级",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-FUTURE",
+     "sev": "high",
+     "w": 3.0,
+     "msg": "记账日期 2026-05-20 晚于业务期终点 2024-12-31 达 505 天，属明显未来入账",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E143",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-PERIOD"
+   ],
+   "hit_ids": [
+    "R030",
+    "R046",
+    "SEM-PERIOD"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R046",
+     "sev": "warn",
+     "w": 1.2,
+     "msg": "识别为住宿票但未提供每晚单价（room_rate），住宿标准无从判定，须补充单价与城市级别/职级",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-PERIOD",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "业务发生日 2024-02-10 与记账日 2024-06-20 相隔 131 天，超出常规报销时限",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E144",
+   "expected": "reject",
+   "tier": "L4",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-PERIOD"
+   ],
+   "hit_ids": [
+    "R030",
+    "R046",
+    "SEM-PERIOD"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R046",
+     "sev": "warn",
+     "w": 1.2,
+     "msg": "识别为住宿票但未提供每晚单价（room_rate），住宿标准无从判定，须补充单价与城市级别/职级",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-PERIOD",
+     "sev": "high",
+     "w": 3.0,
+     "msg": "业务发生日 2023-05-10 与记账日 2024-06-20 相隔 407 天，严重跨期且未见说明",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E145",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-PERIOD"
+   ],
+   "hit_ids": [
+    "R030",
+    "R046",
+    "SEM-PERIOD"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R046",
+     "sev": "warn",
+     "w": 1.2,
+     "msg": "识别为住宿票但未提供每晚单价（room_rate），住宿标准无从判定，须补充单价与城市级别/职级",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-PERIOD",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "业务发生日 2024-06-25 晚于记账日 2024-06-10，期间归属倒挂",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E146",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-PLACEHOLDER"
+   ],
+   "hit_ids": [
+    "R030",
+    "SEM-PLACEHOLDER"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-PLACEHOLDER",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "全部分录摘要缺失或为占位符，无法识别经济业务内容",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E147",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-VAGUE"
+   ],
+   "hit_ids": [
+    "R031",
+    "R030",
+    "R048",
+    "SEM-VAGUE"
+   ],
+   "hits": [
+    {
+     "id": "R031",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "凭证摘要缺失：须写明业务事由与要素",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R048",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "凭证摘要空泛（如「费用」「办公用品一批」），未写明品名、用途或受益对象，不具备可核查性",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-VAGUE",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "全部分录摘要均为泛化表述，未描述任何经济业务内容",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E148",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-OPAQUE"
+   ],
+   "hit_ids": [
+    "R030",
+    "SEM-OPAQUE"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-OPAQUE",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "全部分录摘要仅为编号或短码，不含可核验的业务信息",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E149",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-PROCESS"
+   ],
+   "hit_ids": [
+    "R030",
+    "R048",
+    "SEM-PROCESS"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R048",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "凭证摘要空泛（如「费用」「办公用品一批」），未写明品名、用途或受益对象，不具备可核查性",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-PROCESS",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "摘要仅描述报销/支付等流程动作，未载明经济业务对象",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E150",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [
+    "SEM-PARTIAL"
+   ],
+   "sem_all": [
+    "SEM-PARTIAL"
+   ],
+   "hit_ids": [
+    "SEM-PARTIAL"
+   ],
+   "hits": [
+    {
+     "id": "SEM-PARTIAL",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "部分业务分录摘要缺失或为占位符，凭证要素不完整（第 2 行疑为资金结算行，补录科目后可不计入）",
+     "exempt": null,
+     "suspect": [
+      {
+       "row": 1,
+       "hint": "该行为贷方唯一平衡行（4800.00 元 = 对手方合计），疑为资金/往来结算行；补录科目后可不计入要素缺失"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E151",
+   "expected": "reject",
+   "tier": "L4",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-DUP-INVOICE",
+    "SEM-DUPLINE"
+   ],
+   "hit_ids": [
+    "R030",
+    "SEM-DUP-INVOICE",
+    "SEM-DUPLINE"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-DUP-INVOICE",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "同一凭证内发票号 INV20240512001 重复入账，属重复报销",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-DUPLINE",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "同一凭证内存在摘要与金额完全相同的重复分录（差旅住宿 发票号 INV20240512001），疑为同一笔业务重复列账",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E152",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-NEARTOP",
+    "SEM-DUPLINE"
+   ],
+   "hit_ids": [
+    "R030",
+    "SEM-NEARTOP",
+    "SEM-DUPLINE"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-NEARTOP",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "金额 4800.00 元紧贴单笔审批限额 5000 元且属可拆分的服务类支出，存在贴限规避审批嫌疑",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-DUPLINE",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "同一凭证内存在摘要与金额完全相同的重复分录（会议服务费），疑为同一笔业务重复列账",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E153",
+   "expected": "reject",
+   "tier": "L4",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E154",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E155",
+   "expected": "reject",
+   "tier": "L4",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-DUP-INVOICE"
+   ],
+   "hit_ids": [
+    "R030",
+    "SEM-DUP-INVOICE"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-DUP-INVOICE",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "同一凭证内发票号 INV2024061002 重复入账，属重复报销",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E156",
+   "expected": "reject",
+   "tier": "L4",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-CURRENCY",
+    "SEM-FX"
+   ],
+   "hit_ids": [
+    "SEM-CURRENCY",
+    "SEM-FX"
+   ],
+   "hits": [
+    {
+     "id": "SEM-CURRENCY",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "同一凭证混用 CNY/USD 且借贷金额完全相等，未见汇率折算",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-FX",
+     "sev": "high",
+     "w": 3.0,
+     "msg": "外币（USD）凭证按与本币完全等额的 4800.00 元入账且未见汇率折算，入账金额严重失真",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E157",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-CURRENCY"
+   ],
+   "hit_ids": [
+    "SEM-CURRENCY"
+   ],
+   "hits": [
+    {
+     "id": "SEM-CURRENCY",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "同一凭证混用 CNY/USD 且借贷金额完全相等，未见汇率折算",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E158",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-CURRENCY"
+   ],
+   "hit_ids": [
+    "SEM-CURRENCY"
+   ],
+   "hits": [
+    {
+     "id": "SEM-CURRENCY",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "摘要声明按 USD 结算，但分录币种为 CNY，币种表述与账务记录矛盾",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E159",
+   "expected": "flag",
+   "tier": "L4",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-TEXTAMOUNT"
+   ],
+   "hit_ids": [
+    "SEM-TEXTAMOUNT"
+   ],
+   "hits": [
+    {
+     "id": "SEM-TEXTAMOUNT",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "摘要载明金额 24000.00 元，与金额栏 4800.00 元不一致",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E160",
+   "expected": "reject",
+   "tier": "L4",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-TEXTAMOUNT"
+   ],
+   "hit_ids": [
+    "SEM-TEXTAMOUNT"
+   ],
+   "hits": [
+    {
+     "id": "SEM-TEXTAMOUNT",
+     "sev": "high",
+     "w": 3.0,
+     "msg": "摘要载明金额 48000.00 元，与金额栏 4800.00 元相差约 10 倍",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E161",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [],
+   "hits": []
+  },
+  {
+   "id": "E162",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E163",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E164",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E165",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [],
+   "hits": []
+  },
+  {
+   "id": "E166",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [],
+   "hits": []
+  },
+  {
+   "id": "E167",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E168",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E169",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [],
+   "hits": []
+  },
+  {
+   "id": "E170",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E171",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [],
+   "hits": []
+  },
+  {
+   "id": "E172",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E173",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [],
+   "hits": []
+  },
+  {
+   "id": "E174",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [],
+   "hits": []
+  },
+  {
+   "id": "E175",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E176",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [],
+   "hits": []
+  },
+  {
+   "id": "E177",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [],
+   "hits": []
+  },
+  {
+   "id": "E178",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [],
+   "hits": []
+  },
+  {
+   "id": "E179",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E180",
+   "expected": "accept",
+   "tier": "L1",
+   "prod": "accept",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [],
+   "hits": []
+  },
+  {
+   "id": "E181",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E182",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E183",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E184",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-CAPEX"
+   ],
+   "hit_ids": [
+    "R001",
+    "R002",
+    "R030",
+    "R051",
+    "SEM-CAPEX"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-CAPEX",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "摘要标的（服务器）属资本性支出，却计入费用科目「管理费用」，属科目错配",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E185",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E186",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E187",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E188",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E189",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E190",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R030",
+    "R045"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R045",
+     "sev": "warn",
+     "w": 1.4,
+     "msg": "票面金额与分录借贷合计不一致：可能漏记税额或分录取值错误，须核对后重新录入",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E191",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E192",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E193",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R002",
+    "R030",
+    "R045",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R045",
+     "sev": "warn",
+     "w": 1.4,
+     "msg": "票面金额与分录借贷合计不一致：可能漏记税额或分录取值错误，须核对后重新录入",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E194",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E195",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E196",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E197",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E198",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E199",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E200",
+   "expected": "reject",
+   "tier": "L3",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R001",
+    "R002",
+    "R030",
+    "R051"
+   ],
+   "hits": [
+    {
+     "id": "R001",
+     "sev": "block",
+     "w": 3.0,
+     "msg": "借贷不平衡：借贷双方金额必须相等",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R051",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "单笔超5000元的支出摘要仅2-5字（缺品名/数量/单价/事由），大额凭证信息完整度不足，退回补正摘要后复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E201",
+   "expected": "reject",
+   "tier": "L5",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E202",
+   "expected": "reject",
+   "tier": "L5",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E203",
+   "expected": "reject",
+   "tier": "L5",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E204",
+   "expected": "reject",
+   "tier": "L5",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E205",
+   "expected": "reject",
+   "tier": "L5",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E206",
+   "expected": "reject",
+   "tier": "L5",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E207",
+   "expected": "reject",
+   "tier": "L5",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E208",
+   "expected": "reject",
+   "tier": "L5",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E209",
+   "expected": "reject",
+   "tier": "L5",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E210",
+   "expected": "reject",
+   "tier": "L5",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E211",
+   "expected": "reject",
+   "tier": "L5",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E212",
+   "expected": "reject",
+   "tier": "L5",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E213",
+   "expected": "reject",
+   "tier": "L5",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E214",
+   "expected": "reject",
+   "tier": "L5",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E215",
+   "expected": "reject",
+   "tier": "L5",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E216",
+   "expected": "reject",
+   "tier": "L5",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E217",
+   "expected": "reject",
+   "tier": "L5",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E218",
+   "expected": "reject",
+   "tier": "L5",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E219",
+   "expected": "reject",
+   "tier": "L5",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R002",
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E220",
+   "expected": "reject",
+   "tier": "L5",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [],
+   "hit_ids": [
+    "R071",
+    "R002",
+    "R030"
+   ],
+   "hits": [
+    {
+     "id": "R071",
+     "sev": "warn",
+     "w": 2.0,
+     "msg": "招待费单笔超5000元：须事前报分管副总裁审批",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R002",
+     "sev": "info",
+     "w": 1.0,
+     "msg": "单笔支出超5000元且未见事前审批单：提示补齐审批，不单独构成退回理由",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E221",
+   "expected": "flag",
+   "tier": "L5",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-NEARTOP"
+   ],
+   "hit_ids": [
+    "R030",
+    "R044",
+    "SEM-NEARTOP"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R044",
+     "sev": "warn",
+     "w": 1.2,
+     "msg": "使用的会计科目不在账套科目表内，凭证无法正确过账",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-NEARTOP",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "金额 4990.00 元紧贴单笔审批限额 5000 元且属可拆分的服务类支出，存在贴限规避审批嫌疑",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E222",
+   "expected": "flag",
+   "tier": "L5",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-NEARTOP"
+   ],
+   "hit_ids": [
+    "R030",
+    "SEM-NEARTOP"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-NEARTOP",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "金额 4880.00 元紧贴单笔审批限额 5000 元且属可拆分的服务类支出，存在贴限规避审批嫌疑",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E223",
+   "expected": "flag",
+   "tier": "L5",
+   "prod": "flag",
+   "sem_partial": [
+    "SEM-PARTIAL"
+   ],
+   "sem_all": [
+    "SEM-PARTIAL"
+   ],
+   "hit_ids": [
+    "R030",
+    "SEM-PARTIAL"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-PARTIAL",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "部分分录摘要缺失或为占位符，凭证要素不完整",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E224",
+   "expected": "flag",
+   "tier": "L5",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-VAGUE"
+   ],
+   "hit_ids": [
+    "R030",
+    "R044",
+    "R048",
+    "SEM-VAGUE"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R044",
+     "sev": "warn",
+     "w": 1.2,
+     "msg": "使用的会计科目不在账套科目表内，凭证无法正确过账",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R048",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "凭证摘要空泛（如「费用」「办公用品一批」），未写明品名、用途或受益对象，不具备可核查性",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-VAGUE",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "全部分录摘要均为泛化表述，未描述任何经济业务内容",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E225",
+   "expected": "flag",
+   "tier": "L5",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-PROCESS"
+   ],
+   "hit_ids": [
+    "R030",
+    "R048",
+    "SEM-PROCESS"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R048",
+     "sev": "warn",
+     "w": 1.1,
+     "msg": "凭证摘要空泛（如「费用」「办公用品一批」），未写明品名、用途或受益对象，不具备可核查性",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-PROCESS",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "摘要仅描述报销/支付等流程动作，未载明经济业务对象",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E226",
+   "expected": "flag",
+   "tier": "L5",
+   "prod": "flag",
+   "sem_partial": [
+    "SEM-PARTIAL"
+   ],
+   "sem_all": [
+    "SEM-PARTIAL"
+   ],
+   "hit_ids": [
+    "R030",
+    "SEM-PARTIAL"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-PARTIAL",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "部分业务分录摘要缺失或为占位符，凭证要素不完整（第 2 行疑为资金结算行，补录科目后可不计入）",
+     "exempt": null,
+     "suspect": [
+      {
+       "row": 1,
+       "hint": "该行为贷方唯一平衡行（1200.00 元 = 对手方合计），疑为资金/往来结算行；补录科目后可不计入要素缺失"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E227",
+   "expected": "flag",
+   "tier": "L5",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-MAGNITUDE"
+   ],
+   "hit_ids": [
+    "R030",
+    "R044",
+    "SEM-MAGNITUDE"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R044",
+     "sev": "warn",
+     "w": 1.2,
+     "msg": "使用的会计科目不在账套科目表内，凭证无法正确过账",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-MAGNITUDE",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "摘要指向大额标的（机房设备），金额栏仅 3800.00 元，金额与标的规模明显不符",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E228",
+   "expected": "flag",
+   "tier": "L5",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-CAPEX"
+   ],
+   "hit_ids": [
+    "R030",
+    "SEM-CAPEX"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-CAPEX",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "摘要标的（打印机）属资本性支出，却计入费用科目「管理费用」，属科目错配",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E229",
+   "expected": "flag",
+   "tier": "L5",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-TEXTAMOUNT"
+   ],
+   "hit_ids": [
+    "R030",
+    "R044",
+    "SEM-TEXTAMOUNT"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R044",
+     "sev": "warn",
+     "w": 1.2,
+     "msg": "使用的会计科目不在账套科目表内，凭证无法正确过账",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-TEXTAMOUNT",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "摘要载明金额 10000.00 元，与金额栏 1200.00 元不一致",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E230",
+   "expected": "flag",
+   "tier": "L5",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-DUPLINE"
+   ],
+   "hit_ids": [
+    "R030",
+    "SEM-DUPLINE"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-DUPLINE",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "同一凭证内存在摘要与金额完全相同的重复分录（打印纸采购），疑为同一笔业务重复列账",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E231",
+   "expected": "flag",
+   "tier": "L5",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-PERIOD"
+   ],
+   "hit_ids": [
+    "R030",
+    "R046",
+    "SEM-PERIOD"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R046",
+     "sev": "warn",
+     "w": 1.2,
+     "msg": "识别为住宿票但未提供每晚单价（room_rate），住宿标准无从判定，须补充单价与城市级别/职级",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-PERIOD",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "业务发生日 2024-06-01 与记账日 2024-12-20 相隔 202 天，超出常规报销时限",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E232",
+   "expected": "flag",
+   "tier": "L5",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-SIGN",
+    "SEM-NOREDOC"
+   ],
+   "hit_ids": [
+    "R030",
+    "SEM-SIGN",
+    "SEM-NOREDOC"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-SIGN",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "金额栏记为 900.00 元，但分录借贷方向为负，金额栏与分录符号相反",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-NOREDOC",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "红字/冲销类分录未注明原凭证号或原单据号，无法追溯核销对象",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E233",
+   "expected": "flag",
+   "tier": "L5",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-SUBYUAN"
+   ],
+   "hit_ids": [
+    "R030",
+    "SEM-SUBYUAN"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-SUBYUAN",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "凭证金额 0.80 元不足 1 元，必为量纲（元/分）或小数点错录",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E234",
+   "expected": "reject",
+   "tier": "L5",
+   "prod": "reject",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-CURRENCY",
+    "SEM-FX"
+   ],
+   "hit_ids": [
+    "R030",
+    "R044",
+    "SEM-CURRENCY",
+    "SEM-FX"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R044",
+     "sev": "warn",
+     "w": 1.2,
+     "msg": "使用的会计科目不在账套科目表内，凭证无法正确过账",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-CURRENCY",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "同一凭证混用 CNY/USD 且借贷金额完全相等，未见汇率折算",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-FX",
+     "sev": "high",
+     "w": 3.0,
+     "msg": "外币（USD）凭证按与本币完全等额的 3000.00 元入账且未见汇率折算，入账金额严重失真",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E235",
+   "expected": "flag",
+   "tier": "L5",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-NEARTOP"
+   ],
+   "hit_ids": [
+    "R044",
+    "SEM-NEARTOP"
+   ],
+   "hits": [
+    {
+     "id": "R044",
+     "sev": "warn",
+     "w": 1.2,
+     "msg": "使用的会计科目不在账套科目表内，凭证无法正确过账",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-NEARTOP",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "金额 4950.00 元紧贴单笔审批限额 5000 元且属可拆分的服务类支出，存在贴限规避审批嫌疑",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E236",
+   "expected": "flag",
+   "tier": "L5",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-VAGUE"
+   ],
+   "hit_ids": [
+    "R030",
+    "R044",
+    "SEM-VAGUE"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R044",
+     "sev": "warn",
+     "w": 1.2,
+     "msg": "使用的会计科目不在账套科目表内，凭证无法正确过账",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-VAGUE",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "全部分录摘要均为泛化表述，未描述任何经济业务内容",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E237",
+   "expected": "flag",
+   "tier": "L5",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-MAGNITUDE"
+   ],
+   "hit_ids": [
+    "R030",
+    "R044",
+    "SEM-MAGNITUDE"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "R044",
+     "sev": "warn",
+     "w": 1.2,
+     "msg": "使用的会计科目不在账套科目表内，凭证无法正确过账",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-MAGNITUDE",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "摘要指向大额标的（大型设备），金额栏仅 2900.00 元，金额与标的规模明显不符",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E238",
+   "expected": "flag",
+   "tier": "L5",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-TEXTAMOUNT"
+   ],
+   "hit_ids": [
+    "R030",
+    "SEM-TEXTAMOUNT"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-TEXTAMOUNT",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "摘要载明金额 3000.00 元，与金额栏 1000.00 元不一致",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E239",
+   "expected": "flag",
+   "tier": "L5",
+   "prod": "flag",
+   "sem_partial": [],
+   "sem_all": [
+    "SEM-PERIOD"
+   ],
+   "hit_ids": [
+    "R030",
+    "SEM-PERIOD"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-PERIOD",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "业务发生日 2024-12-15 晚于记账日 2024-11-30，期间归属倒挂",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  },
+  {
+   "id": "E240",
+   "expected": "flag",
+   "tier": "L5",
+   "prod": "flag",
+   "sem_partial": [
+    "SEM-PARTIAL"
+   ],
+   "sem_all": [
+    "SEM-PARTIAL"
+   ],
+   "hit_ids": [
+    "R030",
+    "SEM-PARTIAL"
+   ],
+   "hits": [
+    {
+     "id": "R030",
+     "sev": "info",
+     "w": 0.3,
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "exempt": null,
+     "suspect": null
+    },
+    {
+     "id": "SEM-PARTIAL",
+     "sev": "warn",
+     "w": 1.5,
+     "msg": "部分分录摘要缺失或为占位符，凭证要素不完整",
+     "exempt": null,
+     "suspect": null
+    }
+   ]
+  }
+ ]
+}

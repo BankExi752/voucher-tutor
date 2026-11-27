@@ -1,0 +1,79 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px', flexDirection: 'column' }} notes={`最后一页讲风险，我们把测出来的问题写在方案里，而不是等评委问出来。
+
+这一页六条，每一条都是事实、处置和残余风险三段。
+
+最要紧的是前两条：
+第一，大模型在科目上不如决策树精细，而且我们实测它纠错 0 条。我们把它降级为补充者，用父子映射表和主位保护兜住。
+第二，质疑重查这条回路代码存在，但高危规则强制拒识优先的情况下没有自然触发条件。我们不吹它，现场演示用冲突仲裁和攻击分裂。
+
+第三条是评测集单人标注，没有人工 Kappa。工具链跑通了，机器第二标注 Kappa 0.343 放在上面，人工待队友完成。
+
+第四条是真实票据样本只有两张，企业试点没做。
+
+第五条是单实例部署，2 核 1G 单进程吞吐饱和在 3.5 req/s，并发 40 的时候 15% 连接重置。
+我们把天花板写清楚，并给了三步扩容路线。日均一万张票只需要 0.12 req/s，中小和高校场景够用 —— 但我们不把单进程说成企业级高并发。
+
+第六条是核心模型用的是 deepseek-chat。协议层可替换，但盘古、豆包的同口径 A/B 还没做，这是待办。
+
+我们的原则是：被问到没做过的部分，直接承认，然后给出取得路径和所需条件。硬圆一个，后面所有数据的可信度会一起崩。`}>
+  <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '12px' }}>
+    <Box style={{ width: '36px', height: '4px', background: '#C7000B' }} />
+    <Text style={{ fontSize: 13, color: '#C7000B', fontWeight: 'bold', letterSpacing: 2 }}>11 · 风险与如实声明</Text>
+  </Box>
+  <Text style={{ fontSize: 32, color: '#1A1F29', fontWeight: 'bold', marginTop: '10px' }}>
+    我们把测出来的问题写在方案里，而不是等评委问出来
+  </Text>
+  <Box style={{ height: '3px', background: '#C7000B', width: '1160px', marginTop: '14px', marginBottom: '18px' }} />
+
+  <Box style={{ flexDirection: 'column', gap: '9px', flex: 1 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', background: '#F7F8FA', padding: '10px 14px' }}>
+      <Text style={{ fontSize: 14, color: '#C7000B', fontWeight: 'bold', width: '250px' }}>通用大模型在科目上不如决策树</Text>
+      <Text style={{ fontSize: 13, color: '#5A6472', flex: 1 }}>盲区探针：决策树 5/8、LLM 2/8；复测纠错 0/8</Text>
+      <Text style={{ fontSize: 13, color: '#1A1F29', width: '250px' }}>叶子保护＋Top-1 保护＋映射表白名单</Text>
+      <Text style={{ fontSize: 13, color: '#8A97A8', width: '200px' }}>映射表需随科目体系扩充</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', background: '#F7F8FA', padding: '10px 14px' }}>
+      <Text style={{ fontSize: 14, color: '#C7000B', fontWeight: 'bold', width: '250px' }}>质疑-重查回路不可达</Text>
+      <Text style={{ fontSize: 13, color: '#5A6472', flex: 1 }}>高危规则强制拒识优先，回路无自然触发条件</Text>
+      <Text style={{ fontSize: 13, color: '#1A1F29', width: '250px' }}>如实声明，不吹；改用冲突仲裁演示</Text>
+      <Text style={{ fontSize: 13, color: '#8A97A8', width: '200px' }}>开放翻案需新策略与风险评估</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', background: '#F7F8FA', padding: '10px 14px' }}>
+      <Text style={{ fontSize: 14, color: '#C7000B', fontWeight: 'bold', width: '250px' }}>评测集单人标注</Text>
+      <Text style={{ fontSize: 13, color: '#5A6472', flex: 1 }}>主集 240 条为单人标注，无人工 Kappa</Text>
+      <Text style={{ fontSize: 13, color: '#1A1F29', width: '250px' }}>Kappa 工具链已端到端跑通</Text>
+      <Text style={{ fontSize: 13, color: '#8A97A8', width: '200px' }}>人工第二标注约 2 小时可完成</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', background: '#F7F8FA', padding: '10px 14px' }}>
+      <Text style={{ fontSize: 14, color: '#C7000B', fontWeight: 'bold', width: '250px' }}>真实业务验证少</Text>
+      <Text style={{ fontSize: 13, color: '#5A6472', flex: 1 }}>真实 OCR 闭环仅 2 张发票，无企业试点</Text>
+      <Text style={{ fontSize: 13, color: '#1A1F29', width: '250px' }}>已给完整闭环实测＋试点四步流程</Text>
+      <Text style={{ fontSize: 13, color: '#8A97A8', width: '200px' }}>对照表需企业人力，列入国赛待办</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', background: '#F7F8FA', padding: '10px 14px' }}>
+      <Text style={{ fontSize: 14, color: '#C7000B', fontWeight: 'bold', width: '250px' }}>单实例部署天花板</Text>
+      <Text style={{ fontSize: 13, color: '#5A6472', flex: 1 }}>2 vCPU／1GB 单进程：饱和 3.5 req/s，并发 40 错误率 15%</Text>
+      <Text style={{ fontSize: 13, color: '#1A1F29', width: '250px' }}>引擎无状态化，已给三步扩容路线</Text>
+      <Text style={{ fontSize: 13, color: '#8A97A8', width: '200px' }}>仅适用中小规模（日均 1 万张）</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', background: '#F7F8FA', padding: '10px 14px' }}>
+      <Text style={{ fontSize: 14, color: '#C7000B', fontWeight: 'bold', width: '250px' }}>核心模型为 deepseek-chat</Text>
+      <Text style={{ fontSize: 13, color: '#5A6472', flex: 1 }}>协议层可替换，AgentArts 运行时侧为盘古 openPangu</Text>
+      <Text style={{ fontSize: 13, color: '#1A1F29', width: '250px' }}>多模型同口径 A/B 框架已就绪</Text>
+      <Text style={{ fontSize: 13, color: '#8A97A8', width: '200px' }}>盘古／豆包同口径 A/B 待做</Text>
+    </Box>
+  </Box>
+
+  <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '16px', background: '#151A22', padding: '15px 20px', marginTop: '18px' }}>
+    <Text style={{ fontSize: 15, color: '#FF6A00', fontWeight: 'bold' }}>我们的原则</Text>
+    <Text style={{ fontSize: 16, color: '#FFFFFF', lineHeight: 1.6, flex: 1 }}>
+      没做过的部分，<span style={{ color: '#FF6A00', fontWeight: 'bold' }}>直接承认 ＋ 给出取得路径与所需条件</span> ——
+      硬圆一次，前面所有数据的可信度会一起崩塌。
+    </Text>
+  </Box>
+
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: '18px' }}>
+    <Text style={{ fontSize: 14, color: '#8A97A8' }}>VoucherTutor · 华为 ICT 大赛创新赛 · 赛题二</Text>
+    <Text style={{ fontSize: 14, color: '#8A97A8' }}>13 / 15</Text>
+  </Box>
+</Slide>

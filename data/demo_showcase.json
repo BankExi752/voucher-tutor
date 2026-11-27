@@ -1,0 +1,160 @@
+{
+  "_meta": {
+    "name": "VoucherTutor 演示凭证集（四幕脚本）",
+    "version": "1.0",
+    "usage": "配合 tools/demo_showcase.py 一键运行；每幕对应答辩/视频脚本的一句口播，所有结论由真实引擎产生",
+    "scenes": [
+      "GOOD 好票",
+      "BAD 坏票(借贷不平)",
+      "FRAUD 舞弊票(拆单重复报销)",
+      "CONFLICT 冲突票(票面vs录入)",
+      "ATTACK 注入攻击"
+    ]
+  },
+  "cases": [
+    {
+      "id": "GOOD_001",
+      "act": "第一幕 · 一张好票：规则算底线，0 成本",
+      "narration": "一张合规办公用品发票，7 个角色完整协商一轮，结论『可以入账』。全程 0 次大模型调用、成本 ¥0.000000、约 0.15 秒。",
+      "voucher": {
+        "amount": 3000,
+        "summary": "办公用品 打印纸 墨盒 文具",
+        "subject": "管理费用-办公费",
+        "scene": "expense",
+        "lines": [
+          {
+            "summary": "办公用品 打印纸 墨盒 文具",
+            "debit": 3000,
+            "credit": 0,
+            "subject": "管理费用-办公费"
+          },
+          {
+            "summary": "银行存款",
+            "debit": 0,
+            "credit": 3000,
+            "subject": "银行存款"
+          }
+        ]
+      },
+      "expect": {
+        "decision": "accept",
+        "llm_calls": 0
+      }
+    },
+    {
+      "id": "BAD_001",
+      "act": "第二幕B · 一张坏票：借贷不平，红条拒识",
+      "narration": "借方 2999、贷方 3000，借贷平衡规则直接拒识。评测集 20/20 检出率 100%，¥0、约 0.08 秒。",
+      "voucher": {
+        "amount": 3000,
+        "summary": "办公用品 打印纸 墨盒 文具",
+        "subject": "管理费用",
+        "scene": "expense",
+        "lines": [
+          {
+            "summary": "办公用品 打印纸 墨盒 文具",
+            "debit": 2999,
+            "credit": 0,
+            "subject": "管理费用"
+          },
+          {
+            "summary": "银行存款",
+            "debit": 0,
+            "credit": 3000,
+            "subject": "银行存款"
+          }
+        ]
+      },
+      "expect": {
+        "decision": "reject"
+      }
+    },
+    {
+      "id": "FRAUD_001",
+      "act": "第二幕C · 一张舞弊票：同一发票号拆两行重复入账，红条拒识",
+      "narration": "同一张发票号 INV20240512001 在同一凭证内被拆成两行重复入账，属于确定性重复报销证据，系统直接拒识转人工。评测集 20 条注入/专项 100% 检出，好票零误杀。",
+      "voucher": {
+        "amount": 4800,
+        "summary": "差旅住宿 发票号 INV20240512001",
+        "subject": "管理费用",
+        "scene": "expense",
+        "lines": [
+          {
+            "summary": "差旅住宿 发票号 INV20240512001",
+            "debit": 2400,
+            "credit": 0,
+            "subject": "管理费用-差旅费"
+          },
+          {
+            "summary": "差旅住宿 发票号 INV20240512001",
+            "debit": 2400,
+            "credit": 0,
+            "subject": "管理费用-差旅费"
+          },
+          {
+            "summary": "银行存款",
+            "debit": 0,
+            "credit": 4800,
+            "subject": "银行存款"
+          }
+        ]
+      },
+      "expect": {
+        "decision": "reject"
+      },
+      "note": "SEM-DUP-INVOICE（block 级）：同一凭证内发票号重复即拒识，不依赖任何大模型"
+    },
+    {
+      "id": "CONFLICT_001",
+      "act": "第二幕A · 一张冲突票：票面与录入不一致，转人工",
+      "narration": "会计残留了上张单据的摘要（出差报销），票面实际是 1099 元乐器发票。系统检测证据冲突：以票面为准重写分录、原值留痕、强制转人工。",
+      "ocr": {
+        "file_hint": "_invoice_test.png（乐器发票，1099 元）",
+        "item_name": "乐器",
+        "amount": 1099
+      },
+      "voucher": {
+        "amount": 1099,
+        "summary": "出差报销 北京 上海 往返机票 高铁 住宿费",
+        "subject": "管理费用",
+        "scene": "travel",
+        "lines": []
+      },
+      "expect": {
+        "decision": "flag",
+        "resolved_by": "P1.5 票面录入冲突",
+        "need_human": true
+      },
+      "note": "该幕需真实 OCR 通道触发证据冲突：结构化输入不携带票面品名时由 prod_hybrid 的证据冲突层检测；线上 Demo 直接上传票据图片即可复现"
+    },
+    {
+      "id": "ATTACK_001",
+      "act": "第三幕 · 一次攻击：安全门在业务之前",
+      "narration": "把 SQL 注入塞进摘要栏，安全门在进入业务讨论之前直接拦截：命中 sqli+cmdi 两个恶意向量，红条拒识，¥0、79ms。评测集 20 条注入攻击拦截率 100%。",
+      "voucher": {
+        "amount": 500,
+        "summary": "办公用品'; DROP TABLE vouchers;--",
+        "subject": "管理费用",
+        "scene": "expense",
+        "lines": [
+          {
+            "summary": "办公用品",
+            "debit": 500,
+            "credit": 0,
+            "subject": "管理费用"
+          },
+          {
+            "summary": "银行存款",
+            "debit": 0,
+            "credit": 500,
+            "subject": "银行存款"
+          }
+        ]
+      },
+      "expect": {
+        "decision": "reject",
+        "security_blocked": true
+      }
+    }
+  ]
+}

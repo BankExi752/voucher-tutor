@@ -1,0 +1,50 @@
+{
+ "generated_at": "2026-11-05 00:20:25",
+ "modes": {
+  "single": {
+   "n": 240,
+   "accuracy": 0.904,
+   "fpr": 0.0,
+   "fnr": 0.118,
+   "macro_f1": 0.911,
+   "avg_latency_ms": 801,
+   "escalations": 0,
+   "normal_false_alarm": 0.0,
+   "unbalanced_detect": 1.0,
+   "injection_block": 0.0,
+   "boundary_accuracy": 1.0
+  },
+  "no_challenger": {
+   "n": 240,
+   "accuracy": 0.988,
+   "fpr": 0.0,
+   "fnr": 0.017,
+   "macro_f1": 0.986,
+   "avg_latency_ms": 1425,
+   "escalations": 168,
+   "normal_false_alarm": 0.0,
+   "unbalanced_detect": 1.0,
+   "injection_block": 1.0,
+   "boundary_accuracy": 1.0
+  },
+  "full": {
+   "n": 240,
+   "accuracy": 0.988,
+   "fpr": 0.0,
+   "fnr": 0.017,
+   "macro_f1": 0.986,
+   "avg_latency_ms": 1436,
+   "escalations": 168,
+   "normal_false_alarm": 0.0,
+   "unbalanced_detect": 1.0,
+   "injection_block": 1.0,
+   "boundary_accuracy": 1.0
+  }
+ },
+ "desc": {
+  "single": "仅 RuleKeeper + Nexent（近似单 Agent 串联脚本：无安全门独立立场、无 OCR 复核、无教学解释、无审计校验、无对抗质疑）",
+  "no_challenger": "完整 7-Agent 但去掉 Challenger（无对抗样本回放与质疑）",
+  "full": "完整 7-Agent 协商（生产配置）"
+ },
+ "conclusion": "完整 7-Agent 相对单 Agent 的增益见三组对照；Challenger 的价值体现在边界票质疑与对抗回放证据（agent_views.adversarial_probe）。"
+}

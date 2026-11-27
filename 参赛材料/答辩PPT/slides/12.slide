@@ -1,0 +1,114 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px', flexDirection: 'column' }} notes={`这一页讲真实业务验证和商业化。
+
+左边是真实闭环。我们用真实华为云 OCR 识别一张 1099 元的电子琴发票，全字段都识别出来了：
+品名、金额、销方、票号、开票日期、备注。
+但请注意第三步：系统判的是 flag，要转人工 —— 因为上传的时候我们没填科目，
+系统没有替会计拍板，而是给出 Top-3 建议，固定资产 0.465 排第一。
+第四步生成分录，借方固定资产 1099，贷方银行存款 1099，金额取自票面而不是人工输入。
+最后全程留痕可回放。
+
+我要如实说：目前完成的是 2 张真实发票的完整闭环，企业试点还没做。
+试点我们拆成四步：企业给 10 张真实票据、系统跑同 10 张、人工与系统逐票对照、分歧回流成规则。
+第 3 步需要企业侧人力，这是国赛前的待办项。我们不把设计论证说成实证。
+
+右边是商业化，三个台阶。
+第一台阶是 MCP 集成：用友、金蝶这些财务系统通过标准接口一键接入，输出结论和证据链。
+第二台阶是规则与知识订阅：把准则和制度做成可更新的订阅包。
+第三台阶是私有化部署，数据不出内网。
+
+成本结构是可算的：常规票零成本，边界票单张不到六厘，日均一万张票的模型开销不到十块钱。`}>
+  <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '12px' }}>
+    <Box style={{ width: '36px', height: '4px', background: '#C7000B' }} />
+    <Text style={{ fontSize: 13, color: '#C7000B', fontWeight: 'bold', letterSpacing: 2 }}>10 · 真实业务与商业化</Text>
+  </Box>
+  <Text style={{ fontSize: 32, color: '#1A1F29', fontWeight: 'bold', marginTop: '10px' }}>
+    真实 OCR 闭环已跑通；商业化三个台阶
+  </Text>
+  <Box style={{ height: '3px', background: '#C7000B', width: '1160px', marginTop: '14px', marginBottom: '18px' }} />
+
+  <Box style={{ flexDirection: 'row', gap: '22px', flex: 1 }}>
+    <Box style={{ width: '560px' }}>
+      <Text style={{ fontSize: 14, color: '#5A6472', letterSpacing: 1, marginBottom: '10px' }}>
+        真实闭环：1099 元电子琴发票（真实华为云 OCR）
+      </Text>
+      <Box style={{ background: '#F7F8FA', padding: '14px 16px' }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', marginBottom: '8px' }}>
+          <Text style={{ fontSize: 13, color: '#C7000B', fontWeight: 'bold', width: '78px' }}>① OCR</Text>
+          <Text style={{ fontSize: 14, color: '#1A1F29', flex: 1 }}>品名／金额／销方／票号／日期 全字段识别成功</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', marginBottom: '8px' }}>
+          <Text style={{ fontSize: 13, color: '#C7000B', fontWeight: 'bold', width: '78px' }}>② 抽取</Text>
+          <Text style={{ fontSize: 14, color: '#1A1F29', flex: 1 }}>摘要来源标记为「票面」而非人工录入</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', marginBottom: '8px' }}>
+          <Text style={{ fontSize: 13, color: '#C7000B', fontWeight: 'bold', width: '78px' }}>③ 判定</Text>
+          <Text style={{ fontSize: 14, color: '#1A1F29', flex: 1 }}>
+            <span style={{ color: '#C7000B', fontWeight: 'bold' }}>flag</span>（未填科目 → 不替会计拍板，转人工）
+          </Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', marginBottom: '8px' }}>
+          <Text style={{ fontSize: 13, color: '#C7000B', fontWeight: 'bold', width: '78px' }}>④ 建议</Text>
+          <Text style={{ fontSize: 14, color: '#1A1F29', flex: 1 }}>固定资产 0.465 ／ 低值易耗品 0.195 ／ 办公费 0.120</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', marginBottom: '8px' }}>
+          <Text style={{ fontSize: 13, color: '#C7000B', fontWeight: 'bold', width: '78px' }}>⑤ 分录</Text>
+          <Text style={{ fontSize: 14, color: '#1A1F29', flex: 1 }}>借 固定资产 1099 ／ 贷 银行存款 1099（金额取自票面）</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <Text style={{ fontSize: 13, color: '#C7000B', fontWeight: 'bold', width: '78px' }}>⑥ 留痕</Text>
+          <Text style={{ fontSize: 14, color: '#1A1F29', flex: 1 }}>OCR 文本、规则命中、建议来源与理由、仲裁轨迹</Text>
+        </Box>
+      </Box>
+      <Box style={{ background: '#FFF8EC', padding: '12px 14px', marginTop: '10px' }}>
+        <Text style={{ fontSize: 13, color: '#5A6472', lineHeight: 1.6 }}>
+          <span style={{ color: '#FF6A00', fontWeight: 'bold' }}>如实声明：</span>
+          目前完成 2 张真实发票的完整闭环；企业试点四步流程已拆好，
+          第 3 步「人工 vs 系统对照」需企业侧人力，列入国赛前待办。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ flex: 1, flexDirection: 'column', gap: '12px' }}>
+      <Box style={{ flexDirection: 'row', gap: '12px', alignItems: 'stretch' }}>
+        <Box style={{ width: '10px', background: '#C7000B' }} />
+        <Box style={{ flex: 1 }}>
+          <Text style={{ fontSize: 16, color: '#1A1F29', fontWeight: 'bold' }}>① MCP 集成</Text>
+          <Text style={{ fontSize: 13, color: '#5A6472', lineHeight: 1.6, marginTop: '4px' }}>
+            凭证 JSON 进、结论＋证据链出，用友／金蝶等财务系统一键接入
+          </Text>
+        </Box>
+      </Box>
+      <Box style={{ flexDirection: 'row', gap: '12px', alignItems: 'stretch' }}>
+        <Box style={{ width: '10px', background: '#E8534F' }} />
+        <Box style={{ flex: 1 }}>
+          <Text style={{ fontSize: 16, color: '#1A1F29', fontWeight: 'bold' }}>② 规则与知识订阅</Text>
+          <Text style={{ fontSize: 13, color: '#5A6472', lineHeight: 1.6, marginTop: '4px' }}>
+            准则与制度做成可更新订阅包，按企业侧口径热更新
+          </Text>
+        </Box>
+      </Box>
+      <Box style={{ flexDirection: 'row', gap: '12px', alignItems: 'stretch' }}>
+        <Box style={{ width: '10px', background: '#FF6A00' }} />
+        <Box style={{ flex: 1 }}>
+          <Text style={{ fontSize: 16, color: '#1A1F29', fontWeight: 'bold' }}>③ 私有化部署</Text>
+          <Text style={{ fontSize: 13, color: '#5A6472', lineHeight: 1.6, marginTop: '4px' }}>
+            引擎无状态化、记忆外置，数据不出内网
+          </Text>
+        </Box>
+      </Box>
+      <Box style={{ background: '#151A22', padding: '16px 18px', marginTop: '4px' }}>
+        <Text style={{ fontSize: 15, color: '#FF6A00', fontWeight: 'bold' }}>成本结构可算</Text>
+        <Text style={{ fontSize: 13, color: '#C9D2DE', lineHeight: 1.7, marginTop: '8px' }}>
+          常规票 ¥0　｜　边界票 ¥0.000561／张<br />
+          日均 1 万张票 ≈ 0.12 req/s，模型开销
+          <span style={{ color: '#FFFFFF', fontWeight: 'bold' }}>＜ 10 元／月</span>
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: '16px' }}>
+    <Text style={{ fontSize: 14, color: '#8A97A8' }}>VoucherTutor · 华为 ICT 大赛创新赛 · 赛题二</Text>
+    <Text style={{ fontSize: 14, color: '#8A97A8' }}>12 / 15</Text>
+  </Box>
+</Slide>

@@ -1,0 +1,46 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#151A22', padding: '60px', flexDirection: 'column', justifyContent: 'center' }}>
+  <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '12px', marginBottom: '28px' }}>
+    <Box style={{ width: '44px', height: '4px', background: '#C7000B' }} />
+    <Text style={{ fontSize: 15, color: '#FF6A00', fontWeight: 'bold', letterSpacing: 2 }}>
+      第十一届华为 ICT 大赛 · 创新赛 · 赛题二：基于华为云 AgentArts 的 Agent 设计和应用
+    </Text>
+  </Box>
+
+  <Text style={{ fontSize: 58, color: '#FFFFFF', fontWeight: 'bold', lineHeight: 1.15, letterSpacing: 1 }}>
+    VoucherTutor
+  </Text>
+  <Text style={{ fontSize: 32, color: '#C9D2DE', fontWeight: 'bold', lineHeight: 1.3, marginTop: '8px' }}>
+    财务凭证多智能体复核系统
+  </Text>
+
+  <Box style={{ flexDirection: 'row', gap: '20px', marginTop: '44px' }}>
+    <Box style={{ background: 'rgba(255,255,255,0.06)', borderLeft: '3px solid #C7000B', padding: '16px 20px', width: '340px' }}>
+      <Text style={{ fontSize: 13, color: '#8A97A8', letterSpacing: 1 }}>一句话</Text>
+      <Text style={{ fontSize: 18, color: '#FFFFFF', lineHeight: 1.55, marginTop: '8px' }}>
+        规则算底线，模型讲人话，<br />人工终负责
+      </Text>
+    </Box>
+    <Box style={{ background: 'rgba(255,255,255,0.06)', borderLeft: '3px solid #C7000B', padding: '16px 20px', width: '340px' }}>
+      <Text style={{ fontSize: 13, color: '#8A97A8', letterSpacing: 1 }}>做到什么程度</Text>
+      <Text style={{ fontSize: 18, color: '#FFFFFF', lineHeight: 1.55, marginTop: '8px' }}>
+        240 条评测全对，幻觉 0 条，<br />华为云在线常驻
+      </Text>
+    </Box>
+    <Box style={{ background: 'rgba(255,255,255,0.06)', borderLeft: '3px solid #C7000B', padding: '16px 20px', width: '340px' }}>
+      <Text style={{ fontSize: 13, color: '#8A97A8', letterSpacing: 1 }}>运行在哪</Text>
+      <Text style={{ fontSize: 18, color: '#FFFFFF', lineHeight: 1.55, marginTop: '8px' }}>
+        华为云 ECS + AgentArts<br />工作流节点承载编排
+      </Text>
+    </Box>
+  </Box>
+
+  <Box style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', marginTop: '48px' }}>
+    <Text style={{ fontSize: 15, color: '#8A97A8', lineHeight: 1.7 }}>
+      作品设计与答辩材料 · 财务会计智能复核助手<br />
+      参赛成员与指导教师：__________（提交前填写）
+    </Text>
+    <Text style={{ fontSize: 15, color: '#C7000B', fontWeight: 'bold' }}>
+      演示入口：http://1.95.116.232:5000/
+    </Text>
+  </Box>
+</Slide>

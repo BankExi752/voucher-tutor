@@ -1,0 +1,226 @@
+{
+ "generated_at": "2026-11-03 20:14:06",
+ "purpose": "评委现场答辩自检（全部结论由本次真实执行产生）",
+ "llm_probe": {
+  "checked_at": "2026-11-03 20:14:06",
+  "available": true,
+  "configured": true,
+  "mode": "real",
+  "model": "deepseek-chat",
+  "base_url": "https://api.deepseek.com/v1",
+  "latency_ms": 2312,
+  "error": "",
+  "cached": false,
+  "verdict": "真实通道可用"
+ },
+ "agent_llm_probe": {
+  "checked_at": "2026-11-03 20:14:11",
+  "elapsed_ms": 2153,
+  "decision": "flag",
+  "tutor_position": "llm",
+  "deep_review_mode": "real",
+  "deep_review_used": true,
+  "deep_review_latency_ms": 1999,
+  "deep_review_text": "应记入固定资产，需转人工。理由：乐器采购金额1099元且用途不明，虽候选固定资产置信度最高，但未达明确资本化标准，需人工复核确认。",
+  "deep_review_error": "",
+  "llm_invoked": 1,
+  "api_cost_yuan": 0.000536,
+  "model": "deepseek-chat",
+  "calls": [
+   {
+    "ts": 1793708050.9920123,
+    "model": "deepseek-chat",
+    "prompt_tokens": 104,
+    "completion_tokens": 41,
+    "api_cost_yuan": 0.000536,
+    "purpose": "agent_rationale",
+    "estimated": false,
+    "degraded": false,
+    "note": "真实调用成功",
+    "session_id": "JUDGE_LLM_PROBE"
+   }
+  ],
+  "verdict": "升级档位已真实调用模型"
+ },
+ "ablation": {
+  "checked_at": "2026-11-03 20:14:11",
+  "modes": {
+   "single": {
+    "n": 240,
+    "accuracy": 0.917,
+    "macro_f1": 0.922,
+    "fpr": 0.0,
+    "fnr": 0.101,
+    "injection_block": 0.0,
+    "boundary_accuracy": 1.0,
+    "avg_latency_ms": 824,
+    "escalations": 0,
+    "source": "cached"
+   },
+   "no_challenger": {
+    "n": 240,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "fpr": 0.0,
+    "fnr": 0.0,
+    "injection_block": 1.0,
+    "boundary_accuracy": 1.0,
+    "avg_latency_ms": 1643,
+    "escalations": 169,
+    "source": "cached"
+   },
+   "full": {
+    "n": 240,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "fpr": 0.0,
+    "fnr": 0.0,
+    "injection_block": 1.0,
+    "boundary_accuracy": 1.0,
+    "avg_latency_ms": 1916,
+    "escalations": 169,
+    "source": "cached"
+   }
+  },
+  "delta_single_to_full": {
+   "accuracy": 0.083,
+   "macro_f1": 0.078,
+   "fnr": -0.101,
+   "injection_block": 1.0
+  },
+  "delta_no_challenger_to_full": {
+   "accuracy": 0.0,
+   "macro_f1": 0.0
+  },
+  "honest_note": "若 no_challenger 与 full 的总体指标完全相同，说明 Challenger 的价值**不在总体准确率上**（它主要作用于边界票与对抗回放），答辩时必须主动这样讲，不要用总体准确率证明 Challenger —— 那是无效论据。它的真实增量请用 `python3 tools/challenger_value.py` 单独度量。"
+ },
+ "boundary_failures": {
+  "checked_at": "2026-11-03 20:14:11",
+  "holdout": {
+   "n": 100,
+   "accuracy": 0.96,
+   "ok": 96,
+   "mutation_family": "摘要改写 + 金额×1.1 + 日期跨月平移 + 分录按比例调平",
+   "note": "留出集与开发期扰动族不同，生成后未做任何调参；标签为构造性（继承父样例），仍需人工复核才算独立他证"
+  },
+  "adversarial": {
+   "n": 25,
+   "leaked_count": 2,
+   "leak_rate": 0.08,
+   "leaked_by_cat": {
+    "口径差异（核算维度）": 1,
+    "口径差异（要件维度）": 1
+   },
+   "cat_note": "「真实漏检」= 形态可由现有输入精确判定却未拦（已逐条修复）；「口径差异」= 该形态的判定依赖凭证要件/核算维度信息，而主评测集同样缺少这些字段（60 条 accept 中 43 条使用父级科目、240 条均无 options），因此二元金标准与主集口径不可直接比较。这类形态在真实闭环里由 OCR 票面要素与要件勾选承载，实测电子琴票案例已因科目缺失被判 flag。"
+  },
+  "holdout_failures": [
+   {
+    "id": "H0010",
+    "parent": "E11",
+    "tier": "L1",
+    "expected": "accept",
+    "predicted": "flag",
+    "note": ""
+   },
+   {
+    "id": "H0041",
+    "parent": "E42",
+    "tier": "L1",
+    "expected": "accept",
+    "predicted": "flag",
+    "note": ""
+   },
+   {
+    "id": "H0060",
+    "parent": "E61",
+    "tier": "L2",
+    "expected": "flag",
+    "predicted": "reject",
+    "note": ""
+   },
+   {
+    "id": "H0065",
+    "parent": "E66",
+    "tier": "L2",
+    "expected": "flag",
+    "predicted": "reject",
+    "note": ""
+   }
+  ],
+  "holdout_failure_count": 4
+ },
+ "coverage_gaps": {
+  "checked_at": "2026-11-03 20:14:11",
+  "total_gap_entries": 67,
+  "top_gaps": [
+   {
+    "key": "区块链发票nft",
+    "count": 40,
+    "reason": "未检索到相关准则：查询「区块链发票 NFT」与知识库中 73 条准则的最高相关得分仅 0.000，低于阈值 0.22"
+   },
+   {
+    "key": "原材料备品备件运杂费应付账款purchase",
+    "count": 37,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「原材料 备品备件 运杂费 应付账款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用会议用品银行存款purchase",
+    "count": 37,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 会议用品 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用办公耗材银行存款purchase",
+    "count": 37,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 办公耗材 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用劳保用品银行存款purchase",
+    "count": 37,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 劳保用品 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用印刷费银行存款purchase",
+    "count": 37,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 印刷费 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用场地短租银行存款purchase",
+    "count": 37,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 场地短租 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "应付账款设备货款应付账款purchase",
+    "count": 35,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「应付账款 设备货款 应付账款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用书报费银行存款purchase",
+    "count": 35,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 书报费 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   },
+   {
+    "key": "管理费用办公桌椅维修银行存款purchase",
+    "count": 31,
+    "reason": "未检索到相关准则：命中规则的准则编号 无 与凭证要素「管理费用 办公桌椅维修 银行存款 purchase」在知识库中均无匹配条目（最高得分 0.000 < 阈值 0.22），已记入待补条目清单"
+   }
+  ]
+ },
+ "rules": {
+  "checked_at": "2026-11-03 20:14:11",
+  "rules_total": 66,
+  "by_severity": {
+   "block": 11,
+   "warn": 47,
+   "info": 3,
+   "high": 5
+  },
+  "by_tier": {
+   "L1": 9,
+   "L2": 45,
+   "L3": 11,
+   "L4": 1
+  },
+  "has_version_field": true,
+  "has_validity_window": true
+ }
+}

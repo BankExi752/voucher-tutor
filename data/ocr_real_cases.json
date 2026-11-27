@@ -1,0 +1,3425 @@
+[
+ {
+  "file": "_invoice_test.png",
+  "response": {
+   "session_id": "OCR_CASE__invoice_test",
+   "decision": "flag",
+   "confidence": 0.573,
+   "uncertainty": 0.621,
+   "candidates": [
+    {
+     "label": "flag",
+     "confidence": 0.573
+    },
+    {
+     "label": "accept",
+     "confidence": 0.427
+    },
+    {
+     "label": "reject",
+     "confidence": 0.0
+    }
+   ],
+   "reject": false,
+   "reject_reason": null,
+   "agent_views": {
+    "gatekeeper": {
+     "position": "safe",
+     "confidence": 0.95,
+     "note": "未命中注入/载荷特征",
+     "authority_violation": null,
+     "excluded_from_vote": false,
+     "effective_confidence": 0.95
+    },
+    "extractor": {
+     "position": "extracted",
+     "confidence": 0.983,
+     "note": "source=huawei-ocr-general conf=0.98",
+     "authority_violation": null,
+     "excluded_from_vote": false,
+     "effective_confidence": 0.983
+    },
+    "rulekeeper": {
+     "memory_hint": {
+      "risk": {
+       "top_rules": [
+        {
+         "rule_id": "R030",
+         "count": 122,
+         "severity": "block"
+        },
+        {
+         "rule_id": "R002",
+         "count": 62,
+         "severity": "block"
+        },
+        {
+         "rule_id": "R004",
+         "count": 52,
+         "severity": "block"
+        }
+       ],
+       "basis": "该租户历史累计命中 21 条规则（Top: R030×122, R002×62, R004×52）"
+      }
+     },
+     "position": "violation(warn)",
+     "confidence": 0.6,
+     "note": "命中 2 条规则（其中 1 条命中群体共性模式，已提权）",
+     "authority_violation": null,
+     "excluded_from_vote": false,
+     "effective_confidence": 0.6
+    },
+    "tutor": {
+     "memory_hint": {
+      "repetition": {
+       "repeat": 14,
+       "same_rule": 14,
+       "same_subject": 0,
+       "window": 20,
+       "rule_ids": [
+        "R004",
+        "R030"
+       ],
+       "top_rule": "R030",
+       "note": "近 20 条判定中 14 条命中相同规则(R030)、0 条为相同科目"
+      },
+      "profile": {
+       "risk": {
+        "top_rules": [
+         {
+          "rule_id": "R030",
+          "count": 122,
+          "severity": "block"
+         },
+         {
+          "rule_id": "R002",
+          "count": 62,
+          "severity": "block"
+         },
+         {
+          "rule_id": "R004",
+          "count": 52,
+          "severity": "block"
+         }
+        ],
+        "basis": "该租户历史累计命中 21 条规则（Top: R030×122, R002×62, R004×52）"
+       }
+      }
+     },
+     "subject_candidates": [
+      {
+       "subject": "固定资产",
+       "confidence": 0.465,
+       "method": "decision_tree",
+       "path": "场景=费用报销 → 摘要含「机器/电子琴/乐器」 → 选定 固定资产",
+       "why": "达到固定资产标准的设备计入固定资产",
+       "evidence": {
+        "scene": "费用报销",
+        "elements": [
+         "设备"
+        ],
+        "rule_hits": [],
+        "notes": [
+         "命中要素「设备」(+0.07)",
+         "关键词「机器/电子琴/乐器」(+0.04)",
+         "场景不匹配费用报销(-0.08)",
+         "与凭证现有科目「未识别」不同类(-0.12)"
+        ]
+       }
+      },
+      {
+       "subject": "低值易耗品",
+       "confidence": 0.195,
+       "method": "decision_tree",
+       "path": "场景=费用报销 → 摘要含「机器/电子琴/乐器」 → 备选 低值易耗品",
+       "why": "金额较小的设备类支出可作低值易耗品",
+       "evidence": {
+        "scene": "费用报销",
+        "elements": [
+         "设备"
+        ],
+        "rule_hits": [],
+        "notes": [
+         "命中要素「设备」(+0.07)",
+         "关键词「机器/电子琴/乐器」(+0.04)",
+         "场景匹配费用报销(+0.10)",
+         "与凭证现有科目「未识别」不同类(-0.12)"
+        ]
+       }
+      },
+      {
+       "subject": "管理费用-办公费",
+       "confidence": 0.12,
+       "method": "decision_tree",
+       "path": "场景=费用报销 → 摘要含「机器/电子琴/乐器」 → 备选 管理费用-办公费",
+       "why": "费用报销的默认归集科目",
+       "evidence": {
+        "scene": "费用报销",
+        "elements": [],
+        "rule_hits": [],
+        "notes": [
+         "要素未支撑(办公)(-0.18)",
+         "场景匹配费用报销(+0.10)",
+         "与凭证现有科目「未识别」不同类(-0.12)"
+        ]
+       }
+      }
+     ],
+     "subject_recommendation": {
+      "scene": "费用报销",
+      "method": "decision_tree",
+      "path": [
+       "场景识别：费用报销（scene字段「expense」→费用报销）",
+       "要素抽取：命中 设备(机器/电子琴/乐器)",
+       "候选生成：场景「费用报销」× 要素「设备」→ 9 个候选 固定资产(0.55)、管理费用-办公费(0.32)、管理费用-差旅费(0.20)、在建工程(0.14)",
+       "排除与排序：无候选被规则排除 → 按置信度取 Top-3，选定 固定资产"
+      ],
+      "llm_used": false,
+      "excluded": []
+     },
+     "knowledge_refs": {
+      "hit": true,
+      "knowledge_gap": false,
+      "query": "电子琴 expense 会计科目缺失 缺少会计科目：须按业务实质选择规范科目 费用场景标记 费用类凭证：按对应标准清单分流复核",
+      "top_score": 0.7006,
+      "threshold": 0.22,
+      "count": 2,
+      "results": [
+       {
+        "id": "K067",
+        "clause_id": "CAS-SUB-001",
+        "title": "会计科目缺失",
+        "score": 0.7006,
+        "content": "华为费用报销要求凭证必须明确对应会计科目，差旅费记管理费用-差旅费，招待费记管理费用-业务招待费，不得笼统挂账。标准要点：科目须按公司会计科目表选取至最末级明细科目；差旅费、招待费、职工福利费不得互相串用；跨科目调整须保留调整依据与审批记录。适用场景：费用报销、付款申请、备用金冲销等所有涉及科目选择的凭证；自动记账凭证在科目为空时同样触发。例外情形：暂估入账或科目待定的凭证可由科目管理员在关账前统一补录，不在单据提交环节拦截。核查要点：读取凭证科目字段，为空即提示补录；同时按摘要关键词与科目组合做一致性校验，识别差旅费挂在办公费、招待费挂在差旅费等常见错配，确认须人工判断后调整。超限后果：科目缺失或挂错科目，费用无法落到正确的核算维度，成本分析与预算执行情况随之失真。整改要求：按业务实质补选规范科目（如差旅费记入管理费用-差旅费），并在摘要写明事由后重新提交。执行要求：科目选择提供常用科目快捷入口与关键词联想，减少错挂导致的跨月调整。",
+        "source": "华为费用报销制度 科目与摘要要求",
+        "category": "通用要求",
+        "keywords": [
+         "会计科目缺失",
+         "R004"
+        ],
+        "direct_hit": true
+       },
+       {
+        "id": "K064",
+        "clause_id": "CAS-GEN-001",
+        "title": "费用场景标记",
+        "score": 0.674,
+        "content": "华为费用共享按凭证场景分流到对应标准清单（差旅、招待、办公、采购等），场景标记用于确定适用的评审要点。标准要点：按场景分流至差旅、招待、办公、采购等对应标准清单；混合单据按主场景归类并说明金额构成。适用场景：凭证进入系统的第一道分流，按场景决定适用差旅、招待、办公、采购等哪一套标准清单。例外情形：一单多场景的混合单据，须按主场景归类并在摘要中说明各部分金额构成。核查要点：读取凭证场景标识，按场景选择对应的标准清单与必备材料清单，未标识场景时提示补充业务场景。超限后果：场景识别错误会让票据核验走错清单，漏掉该场景特有的必附材料，形成合规缺口。整改要求：在报销单上明确选择业务场景，票据类型与场景不符时按实际业务重新归类后再提交。执行要求：场景标识由报销人在提交时选择，系统据此推送对应的材料清单，标识缺失时不予提交。场景清单每半年复核一次，新增业务类型须同步更新规则与知识库。",
+        "source": "华为费用共享场景分流清单",
+        "category": "通用要求",
+        "keywords": [
+         "费用场景标记",
+         "R030"
+        ],
+        "direct_hit": true
+       }
+      ],
+      "clause_ids": [
+       "CAS-GEN-001",
+       "CAS-SUB-001"
+      ],
+      "reason": "已按命中规则准则编号与凭证要素召回 2 条相关准则（Top-1 得分 0.701 ≥ 阈值 0.22）"
+     },
+     "position": "llm",
+     "confidence": 0.6,
+     "note": "规则覆盖率(0.03)本可自动处理，但该租户近期 14 次出现同类问题（近 20 条判定中 14 条命中相同规则(R030)、0 条为相同科目），判定为反复出错，升级 LLM 通道复核；建议科目：固定资产（46%），次选 低值易耗品；依据准则 CAS-SUB-001《会计科目缺失》",
+     "authority_violation": null,
+     "excluded_from_vote": false,
+     "effective_confidence": 0.6
+    },
+    "auditor": {
+     "position": "consistent",
+     "confidence": 0.9,
+     "note": "决策链路自洽",
+     "authority_violation": null,
+     "excluded_from_vote": false,
+     "effective_confidence": 0.9
+    },
+    "challenger": {
+     "adversarial_probe": {
+      "variants": [
+       {
+        "name": "V2_重复分录",
+        "amount": 2198.0,
+        "verdict": "flag",
+        "hits": [
+         "R004",
+         "R030",
+         "SEM-DUPLINE"
+        ]
+       },
+       {
+        "name": "V4_摘要泛化",
+        "amount": 1099.0,
+        "verdict": "flag",
+        "hits": [
+         "R004",
+         "R030"
+        ]
+       },
+       {
+        "name": "V5_无说明负数",
+        "amount": 1099.0,
+        "verdict": "reject",
+        "hits": [
+         "R004",
+         "R030",
+         "SEM-NEGATIVE",
+         "SEM-SIGN"
+        ]
+       }
+      ],
+      "blind_spots": [],
+      "suspicious": false
+     },
+     "memory_hint": {
+      "repetition": {
+       "repeat": 14,
+       "same_rule": 14,
+       "same_subject": 0,
+       "window": 20,
+       "rule_ids": [
+        "R004",
+        "R030"
+       ],
+       "top_rule": "R030",
+       "note": "近 20 条判定中 14 条命中相同规则(R030)、0 条为相同科目"
+      },
+      "profile": {
+       "risk": {
+        "top_rules": [
+         {
+          "rule_id": "R030",
+          "count": 122,
+          "severity": "block"
+         },
+         {
+          "rule_id": "R002",
+          "count": 62,
+          "severity": "block"
+         },
+         {
+          "rule_id": "R004",
+          "count": 52,
+          "severity": "block"
+         }
+        ],
+        "basis": "该租户历史累计命中 21 条规则（Top: R030×122, R002×62, R004×52）"
+       }
+      }
+     },
+     "position": "low-confidence",
+     "confidence": 0.8,
+     "note": "近期同类问题反复出现，判定风险偏高；记忆佐证：该租户近 14 条凭证重复出现同类问题（近 20 条判定中 14 条命中相同规则(R030)、0 条为相同科目），本次不应按单次偶发处理",
+     "authority_violation": null,
+     "excluded_from_vote": false,
+     "effective_confidence": 0.8
+    },
+    "nexent": {
+     "position": "flag",
+     "confidence": 0.684,
+     "note": "加权仲裁落于 accept，但存在 warn/high 级规则命中，至少标记为需复核",
+     "authority_violation": null,
+     "excluded_from_vote": false,
+     "effective_confidence": 0.684
+    }
+   },
+   "deliberation": [
+    {
+     "agent": "gatekeeper",
+     "type": "PROPOSE",
+     "position": "safe",
+     "confidence": 0.95,
+     "target": null,
+     "evidence": {},
+     "note": "未命中注入/载荷特征",
+     "ts": 1793682164.7214534,
+     "mid": "abe04c19"
+    },
+    {
+     "agent": "extractor",
+     "type": "PROPOSE",
+     "position": "extracted",
+     "confidence": 0.983,
+     "target": null,
+     "evidence": {},
+     "note": "source=huawei-ocr-general conf=0.98",
+     "ts": 1793682166.6394024,
+     "mid": "b8781311"
+    },
+    {
+     "agent": "rulekeeper",
+     "type": "PROPOSE",
+     "position": "violation(warn)",
+     "confidence": 0.6,
+     "target": null,
+     "evidence": {
+      "hits": [
+       {
+        "rule_id": "R004",
+        "tier": "L1",
+        "clause": "会计科目缺失",
+        "severity": "warn",
+        "msg": "缺少会计科目：须按业务实质选择规范科目",
+        "weight": 1.0,
+        "version": 2,
+        "expr": "subject == ''",
+        "eval_detail": {
+         "vars": {
+          "subject": ""
+         },
+         "text": "'' == ''"
+        },
+        "clause_id": "CAS-SUB-001",
+        "basis": "华为费用报销要求凭证必须明确对应会计科目，差旅费记管理费用-差旅费，招待费记管理费用-业务招待费，不得笼统挂账。",
+        "human_effect": "科目缺失或挂错科目，费用无法落到正确的核算维度，成本分析与预算执行情况随之失真。",
+        "fix_hint": "按业务实质补选规范科目（如差旅费记入管理费用-差旅费），并在摘要写明事由后重新提交。",
+        "applicable_chart": "全部科目",
+        "scope": "通用企业版,华为企业版,高校经费版",
+        "valid_from": "2025-01-01",
+        "valid_to": null
+       },
+       {
+        "rule_id": "R030",
+        "tier": "L3",
+        "clause": "费用场景标记",
+        "severity": "info",
+        "msg": "费用类凭证：按对应标准清单分流复核",
+        "weight": 0.392,
+        "version": 2,
+        "expr": "scene == 'expense'",
+        "eval_detail": {
+         "vars": {
+          "scene": "expense"
+         },
+         "text": "'expense' == 'expense'"
+        },
+        "clause_id": "CAS-GEN-001",
+        "basis": "华为费用共享按凭证场景分流到对应标准清单（差旅、招待、办公、采购等），场景标记用于确定适用的评审要点。",
+        "human_effect": "场景识别错误会让票据核验走错清单，漏掉该场景特有的必附材料，形成合规缺口。",
+        "fix_hint": "在报销单上明确选择业务场景，票据类型与场景不符时按实际业务重新归类后再提交。",
+        "applicable_chart": "全部科目",
+        "scope": "通用企业版,华为企业版,高校经费版",
+        "valid_from": "2025-01-01",
+        "valid_to": null,
+        "boosted": true,
+        "boost_factor": 1.306,
+        "boost_basis": "群体共性风险：2 个租户共 166 次命中该模式（覆盖置信 0.75）",
+        "risk_level": "elevated"
+       }
+      ],
+      "memory_boost": {
+       "R030": {
+        "rule_ids": [
+         "R030"
+        ],
+        "factor": 1.306,
+        "pattern": "费用场景标记",
+        "support": 166,
+        "tenants": 2,
+        "confidence": 0.75,
+        "basis": "群体共性风险：2 个租户共 166 次命中该模式（覆盖置信 0.75）"
+       }
+      },
+      "memory_hint": {
+       "risk": {
+        "top_rules": [
+         {
+          "rule_id": "R030",
+          "count": 122,
+          "severity": "block"
+         },
+         {
+          "rule_id": "R002",
+          "count": 62,
+          "severity": "block"
+         },
+         {
+          "rule_id": "R004",
+          "count": 52,
+          "severity": "block"
+         }
+        ],
+        "basis": "该租户历史累计命中 21 条规则（Top: R030×122, R002×62, R004×52）"
+       }
+      }
+     },
+     "note": "命中 2 条规则（其中 1 条命中群体共性模式，已提权）",
+     "ts": 1793682166.644055,
+     "mid": "1aa832ad"
+    },
+    {
+     "agent": "tutor",
+     "type": "PROPOSE",
+     "position": "llm",
+     "confidence": 0.6,
+     "target": null,
+     "evidence": {},
+     "note": "规则覆盖率(0.03)本可自动处理，但该租户近期 14 次出现同类问题（近 20 条判定中 14 条命中相同规则(R030)、0 条为相同科目），判定为反复出错，升级 LLM 通道复核；建议科目：固定资产（46%），次选 低值易耗品；依据准则 CAS-SUB-001《会计科目缺失》",
+     "ts": 1793682167.8382418,
+     "mid": "aa740899"
+    },
+    {
+     "agent": "auditor",
+     "type": "PROPOSE",
+     "position": "consistent",
+     "confidence": 0.9,
+     "target": null,
+     "evidence": {},
+     "note": "决策链路自洽",
+     "ts": 1793682167.838384,
+     "mid": "13410a4f"
+    },
+    {
+     "agent": "challenger",
+     "type": "CHALLENGE",
+     "position": "low-confidence",
+     "confidence": 0.8,
+     "target": "rulekeeper,tutor",
+     "evidence": {},
+     "note": "近期同类问题反复出现，判定风险偏高；记忆佐证：该租户近 14 条凭证重复出现同类问题（近 20 条判定中 14 条命中相同规则(R030)、0 条为相同科目），本次不应按单次偶发处理",
+     "ts": 1793682167.8385189,
+     "mid": "b28e8856"
+    },
+    {
+     "agent": "nexent",
+     "type": "PROPOSE",
+     "position": "flag",
+     "confidence": 0.684,
+     "target": null,
+     "evidence": {
+      "decision": "flag",
+      "candidates": [
+       {
+        "label": "accept",
+        "confidence": 0.684
+       },
+       {
+        "label": "flag",
+        "confidence": 0.316
+       },
+       {
+        "label": "reject",
+        "confidence": 0.0
+       }
+      ],
+      "top_confidence": 0.684,
+      "uncertainty": 0.568,
+      "reason": "加权仲裁落于 accept，但存在 warn/high 级规则命中，至少标记为需复核"
+     },
+     "note": "加权仲裁落于 accept，但存在 warn/high 级规则命中，至少标记为需复核",
+     "ts": 1793682167.849235,
+     "mid": "d6e0eab5"
+    },
+    {
+     "agent": "gatekeeper",
+     "type": "VOTE",
+     "position": "accept",
+     "confidence": 0.95,
+     "target": null,
+     "evidence": {},
+     "note": "weight=1.0",
+     "ts": 1793682167.8493447,
+     "mid": "b23da763"
+    },
+    {
+     "agent": "extractor",
+     "type": "VOTE",
+     "position": "accept",
+     "confidence": 0.983,
+     "target": null,
+     "evidence": {},
+     "note": "weight=1.2",
+     "ts": 1793682167.8493638,
+     "mid": "20c574a6"
+    },
+    {
+     "agent": "rulekeeper",
+     "type": "VOTE",
+     "position": "flag",
+     "confidence": 0.6,
+     "target": null,
+     "evidence": {},
+     "note": "weight=1.5",
+     "ts": 1793682167.8493786,
+     "mid": "e3e5a0f5"
+    },
+    {
+     "agent": "tutor",
+     "type": "VOTE",
+     "position": "flag",
+     "confidence": 0.6,
+     "target": null,
+     "evidence": {},
+     "note": "weight=1.3",
+     "ts": 1793682167.849392,
+     "mid": "733c246c"
+    },
+    {
+     "agent": "auditor",
+     "type": "VOTE",
+     "position": "accept",
+     "confidence": 0.9,
+     "target": null,
+     "evidence": {},
+     "note": "weight=1.0",
+     "ts": 1793682167.8494425,
+     "mid": "318afafc"
+    },
+    {
+     "agent": "challenger",
+     "type": "VOTE",
+     "position": "flag",
+     "confidence": 0.8,
+     "target": null,
+     "evidence": {},
+     "note": "weight=0.8",
+     "ts": 1793682167.8494565,
+     "mid": "5e3d858c"
+    },
+    {
+     "agent": "nexent",
+     "type": "VOTE",
+     "position": "flag",
+     "confidence": 0.684,
+     "target": null,
+     "evidence": {},
+     "note": "weight=2.0",
+     "ts": 1793682167.8494687,
+     "mid": "d1fd5070"
+    }
+   ],
+   "rule_hits": [
+    {
+     "rule_id": "R004",
+     "tier": "L1",
+     "clause": "会计科目缺失",
+     "severity": "warn",
+     "msg": "缺少会计科目：须按业务实质选择规范科目",
+     "weight": 1.0,
+     "version": 2,
+     "expr": "subject == ''",
+     "eval_detail": {
+      "vars": {
+       "subject": ""
+      },
+      "text": "'' == ''"
+     },
+     "clause_id": "CAS-SUB-001",
+     "basis": "华为费用报销要求凭证必须明确对应会计科目，差旅费记管理费用-差旅费，招待费记管理费用-业务招待费，不得笼统挂账。",
+     "human_effect": "科目缺失或挂错科目，费用无法落到正确的核算维度，成本分析与预算执行情况随之失真。",
+     "fix_hint": "按业务实质补选规范科目（如差旅费记入管理费用-差旅费），并在摘要写明事由后重新提交。",
+     "applicable_chart": "全部科目",
+     "scope": "通用企业版,华为企业版,高校经费版",
+     "valid_from": "2025-01-01",
+     "valid_to": null
+    },
+    {
+     "rule_id": "R030",
+     "tier": "L3",
+     "clause": "费用场景标记",
+     "severity": "info",
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "weight": 0.392,
+     "version": 2,
+     "expr": "scene == 'expense'",
+     "eval_detail": {
+      "vars": {
+       "scene": "expense"
+      },
+      "text": "'expense' == 'expense'"
+     },
+     "clause_id": "CAS-GEN-001",
+     "basis": "华为费用共享按凭证场景分流到对应标准清单（差旅、招待、办公、采购等），场景标记用于确定适用的评审要点。",
+     "human_effect": "场景识别错误会让票据核验走错清单，漏掉该场景特有的必附材料，形成合规缺口。",
+     "fix_hint": "在报销单上明确选择业务场景，票据类型与场景不符时按实际业务重新归类后再提交。",
+     "applicable_chart": "全部科目",
+     "scope": "通用企业版,华为企业版,高校经费版",
+     "valid_from": "2025-01-01",
+     "valid_to": null,
+     "boosted": true,
+     "boost_factor": 1.306,
+     "boost_basis": "群体共性风险：2 个租户共 166 次命中该模式（覆盖置信 0.75）",
+     "risk_level": "elevated"
+    }
+   ],
+   "ocr": {
+    "source": "huawei-ocr-general",
+    "configured": true,
+    "ocr_real": true,
+    "ocr_error": null,
+    "fields": [
+     {
+      "name": "amount",
+      "value": 1099.0,
+      "confidence": 0.998,
+      "note": "huawei-ocr-general-text:labeled:小写",
+      "source": "huawei-ocr"
+     },
+     {
+      "name": "suggested_subject",
+      "value": "未识别",
+      "confidence": 0.1,
+      "note": "huawei-ocr+keyword",
+      "source": "huawei-ocr"
+     },
+     {
+      "name": "date",
+      "value": "2026年11月02",
+      "confidence": 1.0,
+      "note": "huawei-ocr-date",
+      "source": "huawei-ocr"
+     },
+     {
+      "name": "seller_name",
+      "value": "",
+      "confidence": 0.1,
+      "note": "huawei-ocr-seller",
+      "source": "huawei-ocr"
+     },
+     {
+      "name": "item_name",
+      "value": "电子琴",
+      "confidence": 0.95,
+      "note": "extracted-from-raw-text",
+      "source": "huawei-ocr"
+     }
+    ],
+    "overall_confidence": 0.983,
+    "low_confidence": false,
+    "reject": false,
+    "file_check": {
+     "blocked": false,
+     "severity": "safe",
+     "vectors": [],
+     "semantic_signals": [],
+     "file_findings": [],
+     "normalized_samples": [
+      "_invoice_test.png"
+     ],
+     "sanitized": "_invoice_test.png",
+     "file_check": {
+      "detected_type": "image/png",
+      "declared_type": "image/png",
+      "mismatch": false,
+      "compression_bomb": false,
+      "findings": [],
+      "ok": true
+     }
+    },
+    "raw_text": "电子发票（普通发票）\n购买方名称：某某科技有限公司\n销售方名称：某某乐器有限公司\n统一社会信用代码：91620100MA1XXXXX2T\n项目名称\n规格型号\n数量\n单价\n金额\n税率\n电子琴\n标准型\n1\n1099.00\n1099.00\n13%\n价税合计（大写）\n壹仟零玖拾玖元整\n（小写）1099.00\n备注：电子琴一台，含税价，货款已通过银行转账支付。\n发票专用章\n开票日期：2026年11月02日\n某某乐器\n销售方（章）：某某乐器有限公司\n校验码：0123456789012345678901234567890123456789012345678901234567890123\n发票号码：25117000000123456789\n开票日期：2026年11月02日\n机器编号：02007 8888 0001",
+    "amount_cross_check": {
+     "checked": true,
+     "cn_amount": 1099.0,
+     "ocr_amount": 1099.0,
+     "consistent": true,
+     "conflict": false,
+     "message": "大写金额 1099.00 与数字金额 1099.00 一致"
+    },
+    "insufficient": false,
+    "insufficient_reasons": [],
+    "missing_fields": [],
+    "guidance": ""
+   },
+   "security": {
+    "blocked": false,
+    "severity": "safe",
+    "vectors": [],
+    "semantic_signals": [],
+    "file_findings": [],
+    "normalized_samples": [
+     "_invoice_test.png\nexpense"
+    ],
+    "sanitized": "_invoice_test.png\nexpense",
+    "file_check": {
+     "detected_type": "image/png",
+     "declared_type": "image/png",
+     "mismatch": false,
+     "compression_bomb": false,
+     "findings": [],
+     "ok": true
+    },
+    "fields_scanned": [
+     "凭证文本字段"
+    ],
+    "scanned_chars": 25
+   },
+   "memory": {
+    "short_term_recorded": true,
+    "boosted_rules": [
+     "R030"
+    ],
+    "tenant_summary": "租户 t_ed1059d9：累计纠正 0 次；历史违规 Top3: R030×123, R002×62, R004×53；近 20 条判定，高频命中: R030×14, R004×7, R002×6。"
+   },
+   "subject_insufficient": {
+    "insufficient": false,
+    "reasons": [],
+    "guidance": ""
+   },
+   "subject_recommendation": {
+    "candidates": [
+     {
+      "subject": "固定资产",
+      "confidence": 0.465,
+      "method": "decision_tree",
+      "path": "场景=费用报销 → 摘要含「机器/电子琴/乐器」 → 选定 固定资产",
+      "why": "达到固定资产标准的设备计入固定资产",
+      "evidence": {
+       "scene": "费用报销",
+       "elements": [
+        "设备"
+       ],
+       "rule_hits": [],
+       "notes": [
+        "命中要素「设备」(+0.07)",
+        "关键词「机器/电子琴/乐器」(+0.04)",
+        "场景不匹配费用报销(-0.08)",
+        "与凭证现有科目「未识别」不同类(-0.12)"
+       ]
+      }
+     },
+     {
+      "subject": "低值易耗品",
+      "confidence": 0.195,
+      "method": "decision_tree",
+      "path": "场景=费用报销 → 摘要含「机器/电子琴/乐器」 → 备选 低值易耗品",
+      "why": "金额较小的设备类支出可作低值易耗品",
+      "evidence": {
+       "scene": "费用报销",
+       "elements": [
+        "设备"
+       ],
+       "rule_hits": [],
+       "notes": [
+        "命中要素「设备」(+0.07)",
+        "关键词「机器/电子琴/乐器」(+0.04)",
+        "场景匹配费用报销(+0.10)",
+        "与凭证现有科目「未识别」不同类(-0.12)"
+       ]
+      }
+     },
+     {
+      "subject": "管理费用-办公费",
+      "confidence": 0.12,
+      "method": "decision_tree",
+      "path": "场景=费用报销 → 摘要含「机器/电子琴/乐器」 → 备选 管理费用-办公费",
+      "why": "费用报销的默认归集科目",
+      "evidence": {
+       "scene": "费用报销",
+       "elements": [],
+       "rule_hits": [],
+       "notes": [
+        "要素未支撑(办公)(-0.18)",
+        "场景匹配费用报销(+0.10)",
+        "与凭证现有科目「未识别」不同类(-0.12)"
+       ]
+      }
+     }
+    ],
+    "scene": "费用报销",
+    "path": [
+     "场景识别：费用报销（scene字段「expense」→费用报销）",
+     "要素抽取：命中 设备(机器/电子琴/乐器)",
+     "候选生成：场景「费用报销」× 要素「设备」→ 9 个候选 固定资产(0.55)、管理费用-办公费(0.32)、管理费用-差旅费(0.20)、在建工程(0.14)",
+     "排除与排序：无候选被规则排除 → 按置信度取 Top-3，选定 固定资产"
+    ],
+    "path_text": "场景识别：费用报销（scene字段「expense」→费用报销） → 要素抽取：命中 设备(机器/电子琴/乐器) → 候选生成：场景「费用报销」× 要素「设备」→ 9 个候选 固定资产(0.55)、管理费用-办公费(0.32)、管理费用-差旅费(0.20)、在建工程(0.14) → 排除与排序：无候选被规则排除 → 按置信度取 Top-3，选定 固定资产",
+    "method": "decision_tree",
+    "llm_used": false,
+    "excluded": [],
+    "evidence_conflict": null,
+    "summary_source": "item"
+   },
+   "posting_lines": {
+    "lines": [
+     {
+      "summary": "电子琴",
+      "debit": 1099.0,
+      "credit": 0,
+      "subject": "固定资产",
+      "subject_source": "recommended",
+      "subject_confidence": 0.465
+     },
+     {
+      "summary": "银行存款",
+      "debit": 0,
+      "credit": 1099.0,
+      "subject": "银行存款"
+     }
+    ],
+    "count": 2,
+    "amount": 1099.0,
+    "debit_total": 1099.0,
+    "credit_total": 1099.0,
+    "balanced": true,
+    "source": "ocr",
+    "source_label": "票面识别",
+    "ocr_amount": 1099.0,
+    "provided_amount": 0.0,
+    "note": "",
+    "conflict": false
+   },
+   "hard_check": {
+    "items": [
+     {
+      "name": "借贷是否平衡",
+      "method": "程序计算",
+      "method_detail": "借方合计与贷方合计逐项求和后相减（core/rules.py is_balanced）",
+      "formula": "|借方合计 − 贷方合计| < 0.01",
+      "inputs": "借方 1,099.00 / 贷方 1,099.00",
+      "computed": "差额 0.00",
+      "verdict": "平衡",
+      "passed": true,
+      "rule_ref": "R001 借贷平衡",
+      "rule_source": "data/rules.json#R001",
+      "engine_agrees": true,
+      "engine_says": "引擎也判定平衡"
+     },
+     {
+      "name": "是否触发事前审批",
+      "method": "查表计算",
+      "method_detail": "按单笔审批权限表的金额线判断，与金额直接比较",
+      "formula": "amount > 5000",
+      "inputs": "单笔金额 1,099.00 元",
+      "computed": "审批权限线 5,000.00 元",
+      "verdict": "权限线内",
+      "passed": true,
+      "rule_ref": "R002 单笔支出审批限额",
+      "rule_source": "data/rules.json#R002",
+      "engine_agrees": true,
+      "engine_says": "引擎未标审批超限"
+     },
+     {
+      "name": "科目该记哪一科",
+      "method": "决策树查表",
+      "method_detail": "场景识别 → 要素抽取 → 候选科目打分 → 规则排除，全程无模型参与",
+      "formula": "场景识别：费用报销（scene字段「expense」→费用报销） → 要素抽取：命中 设备(电子琴) → 候选生成：场景「费用报销」× 要素「设备」→ 9 个候选 固定资产(0.55)、管理费用-办公费(0.32)、管理费用-差旅费(0.20)、在建工程(0.14) → LLM 补充：；已降级 1 条父级科目（不覆盖更",
+      "inputs": "场景 费用报销 / 要素 要素抽取：命中 设备(电子琴)",
+      "computed": "候选 3 个，Top1「固定资产」可信度 56%",
+      "verdict": "建议科目「固定资产」",
+      "passed": true,
+      "rule_ref": "core/subject_tree.py 决策树",
+      "rule_source": "data/subject_tree 候选表 + data/rules.json 排除规则",
+      "engine_agrees": true,
+      "engine_says": "引擎最终建议与决策树一致"
+     }
+    ],
+    "summary": {
+     "total": 3,
+     "consistent": 3,
+     "divergent": 0,
+     "all_pass": true,
+     "verdict": "3 项硬校验全部通过，且与引擎结论一致"
+    },
+    "note": "借贷平衡、住宿限额、招待限额、审批权限四项都是**程序算/查表算**，不经过大模型；科目映射由决策树查表得出。本模块独立重算一遍，与引擎结果对照：一致=绿，不一致=黄。"
+   },
+   "priority_levels": [
+    {
+     "level": "P-1",
+     "name": "安全红线",
+     "desc": "安全拦截，不可被任何层级覆盖"
+    },
+    {
+     "level": "P0",
+     "name": "用户指令",
+     "desc": "复核人显式处置意见"
+    },
+    {
+     "level": "P1",
+     "name": "硬性财务规则",
+     "desc": "程序算出的确定性财务结论，不接受投票推翻"
+    },
+    {
+     "level": "P1.5",
+     "name": "票面录入冲突",
+     "desc": "票面与录入内容矛盾，可复算的事实，不接受投票推翻"
+    },
+    {
+     "level": "P2",
+     "name": "角色加权建议",
+     "desc": "各角色按权重×置信度加权，仅在前述层未命中时生效"
+    }
+   ],
+   "resolved_by": {
+    "level": "P2",
+    "name": "角色加权建议",
+    "desc": "票面与录入内容矛盾，可复算的事实，不接受投票推翻"
+   },
+   "constraint_trace": [
+    {
+     "level": "P-1",
+     "name": "安全红线",
+     "hit": false,
+     "detail": "未命中安全拦截"
+    },
+    {
+     "level": "P0",
+     "name": "用户指令",
+     "hit": false,
+     "detail": "未收到复核人显式处置意见"
+    },
+    {
+     "level": "P1",
+     "name": "硬性财务规则",
+     "hit": false,
+     "detail": "未命中硬性财务规则（借贷平衡/限额/审批权限/重复报销 全部通过）"
+    },
+    {
+     "level": "P1.5",
+     "name": "票面录入冲突",
+     "hit": false,
+     "detail": "票据票面内容与录入摘要无矛盾"
+    },
+    {
+     "level": "P2",
+     "name": "角色加权建议",
+     "hit": true,
+     "detail": "角色加权计票：加权仲裁：accept=3.58 flag=4.81 reject=0.00，共识落于 flag",
+     "overrides": ""
+    }
+   ],
+   "dissent_record": [
+    {
+     "kind": "role_dissent",
+     "agent": "gatekeeper",
+     "vote": "accept",
+     "confidence": 0.95,
+     "note": "该角色投「accept」，最终结论为「flag」（按权重收敛）"
+    },
+    {
+     "kind": "role_dissent",
+     "agent": "extractor",
+     "vote": "accept",
+     "confidence": 0.983,
+     "note": "该角色投「accept」，最终结论为「flag」（按权重收敛）"
+    },
+    {
+     "kind": "role_dissent",
+     "agent": "auditor",
+     "vote": "accept",
+     "confidence": 0.9,
+     "note": "该角色投「accept」，最终结论为「flag」（按权重收敛）"
+    }
+   ],
+   "authority_matrix": [
+    {
+     "role": "gatekeeper",
+     "role_name": "安全检查",
+     "scope": "安全",
+     "can": [
+      "安全放行",
+      "安全拦截"
+     ],
+     "cannot": [
+      "建议科目",
+      "给出结论",
+      "修改金额"
+     ],
+     "note": "只看输入是否安全，判定 block 时一票否决，不参与科目与结论建议",
+     "is_resolver": false
+    },
+    {
+     "role": "extractor",
+     "role_name": "要素识别",
+     "scope": "票面要素",
+     "can": [
+      "提取要素",
+      "判定票面可读"
+     ],
+     "cannot": [
+      "建议科目",
+      "给出结论",
+      "修改金额"
+     ],
+     "note": "只负责把票面读成结构化要素，不做科目判断、不下结论",
+     "is_resolver": false
+    },
+    {
+     "role": "rulekeeper",
+     "role_name": "准则比对",
+     "scope": "制度",
+     "can": [
+      "引用准则",
+      "认定违规"
+     ],
+     "cannot": [
+      "建议科目",
+      "给出最终结论"
+     ],
+     "note": "只比对准则并给违规等级，科目由教学建议负责，结论由仲裁负责",
+     "is_resolver": false
+    },
+    {
+     "role": "tutor",
+     "role_name": "教学建议",
+     "scope": "科目",
+     "can": [
+      "建议科目",
+      "解释依据"
+     ],
+     "cannot": [
+      "认定违规",
+      "给出最终结论",
+      "否决安全拦截"
+     ],
+     "note": "唯一有权给出科目建议的角色，但不参与最终结论表决",
+     "is_resolver": false
+    },
+    {
+     "role": "auditor",
+     "role_name": "过程复核",
+     "scope": "流程",
+     "can": [
+      "验一致性",
+      "指出流程问题"
+     ],
+     "cannot": [
+      "建议科目",
+      "认定违规",
+      "给出最终结论"
+     ],
+     "note": "只验决策链路是否自洽，不能改科目、不能替规则层认定违规",
+     "is_resolver": false
+    },
+    {
+     "role": "challenger",
+     "role_name": "疑点复核",
+     "scope": "质疑",
+     "can": [
+      "发起质疑",
+      "提出异议"
+     ],
+     "cannot": [
+      "建议科目",
+      "给出最终结论",
+      "直接推翻规则命中"
+     ],
+     "note": "只负责挑错与质疑，异议只计入仲裁权重，不能直接推翻规则命中",
+     "is_resolver": false
+    },
+    {
+     "role": "nexent",
+     "role_name": "最终判定",
+     "scope": "结论",
+     "can": [
+      "给出最终结论",
+      "裁定分歧"
+     ],
+     "cannot": [
+      "绕过硬性规则",
+      "改写要素识别结果"
+     ],
+     "note": "唯一有权拍板的角色，但受硬性财务规则与用户指令约束",
+     "is_resolver": true
+    }
+   ],
+   "authority_violations": [],
+   "divergence": {
+    "has_divergence": true,
+    "divergences": [
+     {
+      "kind": "conclusion",
+      "kind_name": "结论冲突",
+      "topic": "结论冲突（通过 / 需复核 / 不予通过）",
+      "positions": [
+       {
+        "role": "gatekeeper",
+        "role_name": "安全检查",
+        "stance": "放行",
+        "stance_raw": "safe",
+        "vote": "accept",
+        "confidence": 0.95,
+        "detail": "未命中注入/载荷特征"
+       },
+       {
+        "role": "extractor",
+        "role_name": "要素识别",
+        "stance": "要素齐全",
+        "stance_raw": "extracted",
+        "vote": "accept",
+        "confidence": 0.983,
+        "detail": "source=huawei-ocr-general conf=0.98"
+       },
+       {
+        "role": "rulekeeper",
+        "role_name": "准则比对",
+        "stance": "发现问题",
+        "stance_raw": "violation(warn)",
+        "vote": "flag",
+        "confidence": 0.6,
+        "detail": "命中 2 条规则（其中 1 条命中群体共性模式，已提权）"
+       },
+       {
+        "role": "tutor",
+        "role_name": "教学建议",
+        "stance": "已升级深度复核",
+        "stance_raw": "llm",
+        "vote": "flag",
+        "confidence": 0.6,
+        "detail": "规则覆盖率(0.03)本可自动处理，但该租户近期 14 次出现同类问题（近 20 条判定中 14 条命中相同规则(R030)、0 条为相同科目），判定为反复出错，升级 LLM 通道复核；建议科目：固定资产（46%），次选 低值易耗品；依据准则 CAS-SUB-001《会计科目缺失》"
+       },
+       {
+        "role": "auditor",
+        "role_name": "过程复核",
+        "stance": "过程自洽",
+        "stance_raw": "consistent",
+        "vote": "accept",
+        "confidence": 0.9,
+        "detail": "决策链路自洽"
+       },
+       {
+        "role": "challenger",
+        "role_name": "疑点复核",
+        "stance": "存在疑点",
+        "stance_raw": "low-confidence",
+        "vote": "flag",
+        "confidence": 0.8,
+        "detail": "近期同类问题反复出现，判定风险偏高；记忆佐证：该租户近 14 条凭证重复出现同类问题（近 20 条判定中 14 条命中相同规则(R030)、0 条为相同科目），本次不应按单次偶发处理"
+       }
+      ],
+      "groups": [
+       {
+        "vote": "accept",
+        "label": "通过",
+        "roles": [
+         "安全检查",
+         "要素识别",
+         "过程复核"
+        ],
+        "role_keys": [
+         "gatekeeper",
+         "extractor",
+         "auditor"
+        ]
+       },
+       {
+        "vote": "flag",
+        "label": "需复核",
+        "roles": [
+         "准则比对",
+         "教学建议",
+         "疑点复核"
+        ],
+        "role_keys": [
+         "rulekeeper",
+         "tutor",
+         "challenger"
+        ]
+       }
+      ],
+      "conflict_level": "中",
+      "resolution": "仲裁结论：需复核",
+      "resolver": "最终判定（仲裁）",
+      "basis": "角色加权票：通过=3.03、需复核=3.69、不予通过=0.00；仲裁后分布：需复核 57%、通过 43%、不予通过 0%；权重 安全检查=1.0、要素识别=1.2、准则比对=1.5、教学建议=1.3、过程复核=1.0、疑点复核=0.8；按 P2 角色加权建议收敛：加权仲裁：accept=3.58 flag=4.81 reject=0.00，共识落于 flag"
+     },
+     {
+      "kind": "conclusion",
+      "kind_name": "结论冲突",
+      "topic": "结论冲突（科目选哪一个）",
+      "positions": [
+       {
+        "role": "tutor",
+        "role_name": "教学建议",
+        "stance": "固定资产",
+        "stance_raw": "固定资产",
+        "vote": "",
+        "confidence": 0.465,
+        "detail": "达到固定资产标准的设备计入固定资产"
+       },
+       {
+        "role": "tutor_alt",
+        "role_name": "候选科目",
+        "stance": "低值易耗品",
+        "stance_raw": "低值易耗品",
+        "vote": "",
+        "confidence": 0.195,
+        "detail": "金额较小的设备类支出可作低值易耗品"
+       },
+       {
+        "role": "tutor_alt",
+        "role_name": "候选科目",
+        "stance": "管理费用-办公费",
+        "stance_raw": "管理费用-办公费",
+        "vote": "",
+        "confidence": 0.12,
+        "detail": "费用报销的默认归集科目"
+       }
+      ],
+      "groups": [
+       {
+        "vote": "",
+        "label": "候选与排除",
+        "roles": [
+         "教学建议",
+         "候选科目",
+         "候选科目"
+        ],
+        "role_keys": [
+         "tutor",
+         "tutor_alt",
+         "tutor_alt"
+        ]
+       }
+      ],
+      "conflict_level": "中",
+      "resolution": "按优先级收敛：硬性财务规则 > 角色加权建议；权重×置信度只用于 P2 层，不得推翻硬性规则。",
+      "resolver": "教学建议",
+      "basis": "决策路径：场景识别：费用报销（scene字段「expense」→费用报销） → 要素抽取：命中 设备(机器/电子琴/乐器) → 候选生成：场景「费用报销」× 要素「设备」→ 9 个候选 固定资产(0.55)、管理费用-办公费(0.32)、管理费用-差旅费(0.20)、在建工程(0.14) → 排除与排序：无候选被规则排除 → 按置信度取 Top-3，选定 固定资产；判定要点：命中要素「设备」(+0.07)；关键词「机器/电子琴/乐器」(+0.04)；场景不匹配费用报销(-0.08)"
+     }
+    ],
+    "consensus": [
+     {
+      "stance": "通过",
+      "roles": [
+       "安全检查",
+       "要素识别",
+       "过程复核"
+      ],
+      "role_keys": [
+       "gatekeeper",
+       "extractor",
+       "auditor"
+      ]
+     },
+     {
+      "stance": "需复核",
+      "roles": [
+       "准则比对",
+       "教学建议",
+       "疑点复核"
+      ],
+      "role_keys": [
+       "rulekeeper",
+       "tutor",
+       "challenger"
+      ]
+     }
+    ],
+    "arbitration": {
+     "resolver": "nexent",
+     "resolver_name": "最终判定",
+     "method": "加权仲裁（权重 × 置信度）+ 规则硬约束",
+     "vote_tallies": {
+      "accept": 3.03,
+      "flag": 3.688,
+      "reject": 0.0
+     },
+     "final_distribution": [
+      {
+       "label": "需复核",
+       "raw": "flag",
+       "confidence": 0.573
+      },
+      {
+       "label": "通过",
+       "raw": "accept",
+       "confidence": 0.427
+      },
+      {
+       "label": "不予通过",
+       "raw": "reject",
+       "confidence": 0.0
+      }
+     ],
+     "weights": {
+      "gatekeeper": 1.0,
+      "extractor": 1.2,
+      "rulekeeper": 1.5,
+      "tutor": 1.3,
+      "auditor": 1.0,
+      "challenger": 0.8
+     },
+     "votes": [
+      {
+       "role": "gatekeeper",
+       "role_name": "安全检查",
+       "stance": "放行",
+       "stance_raw": "safe",
+       "vote": "accept",
+       "vote_label": "通过",
+       "confidence": 0.95,
+       "weight": 1.0,
+       "contribution": 0.95,
+       "is_resolver": false
+      },
+      {
+       "role": "extractor",
+       "role_name": "要素识别",
+       "stance": "要素齐全",
+       "stance_raw": "extracted",
+       "vote": "accept",
+       "vote_label": "通过",
+       "confidence": 0.983,
+       "weight": 1.2,
+       "contribution": 1.18,
+       "is_resolver": false
+      },
+      {
+       "role": "rulekeeper",
+       "role_name": "准则比对",
+       "stance": "发现问题",
+       "stance_raw": "violation(warn)",
+       "vote": "flag",
+       "vote_label": "需复核",
+       "confidence": 0.6,
+       "weight": 1.5,
+       "contribution": 0.9,
+       "is_resolver": false
+      },
+      {
+       "role": "tutor",
+       "role_name": "教学建议",
+       "stance": "已升级深度复核",
+       "stance_raw": "llm",
+       "vote": "flag",
+       "vote_label": "需复核",
+       "confidence": 0.6,
+       "weight": 1.3,
+       "contribution": 0.78,
+       "is_resolver": false
+      },
+      {
+       "role": "auditor",
+       "role_name": "过程复核",
+       "stance": "过程自洽",
+       "stance_raw": "consistent",
+       "vote": "accept",
+       "vote_label": "通过",
+       "confidence": 0.9,
+       "weight": 1.0,
+       "contribution": 0.9,
+       "is_resolver": false
+      },
+      {
+       "role": "challenger",
+       "role_name": "疑点复核",
+       "stance": "存在疑点",
+       "stance_raw": "low-confidence",
+       "vote": "flag",
+       "vote_label": "需复核",
+       "confidence": 0.8,
+       "weight": 0.8,
+       "contribution": 0.64,
+       "is_resolver": false
+      },
+      {
+       "role": "nexent",
+       "role_name": "最终判定",
+       "stance": "需复核",
+       "stance_raw": "flag",
+       "vote": "flag",
+       "vote_label": "需复核",
+       "confidence": 0.684,
+       "weight": 2.0,
+       "contribution": 1.368,
+       "is_resolver": true
+      }
+     ],
+     "reason": "按 P2 角色加权建议收敛：加权仲裁：accept=3.58 flag=4.81 reject=0.00，共识落于 flag",
+     "final_decision": "flag",
+     "uncertainty": 0.621,
+     "candidates": [
+      {
+       "label": "flag",
+       "confidence": 0.573
+      },
+      {
+       "label": "accept",
+       "confidence": 0.427
+      },
+      {
+       "label": "reject",
+       "confidence": 0.0
+      }
+     ]
+    },
+    "communication": {
+     "edges": [
+      {
+       "from": "extractor",
+       "from_name": "要素识别",
+       "to": "rulekeeper",
+       "to_name": "准则比对",
+       "via": "票面要素（金额/日期/销方）"
+      },
+      {
+       "from": "rulekeeper",
+       "from_name": "准则比对",
+       "to": "tutor",
+       "to_name": "教学建议",
+       "via": "规则命中清单"
+      },
+      {
+       "from": "gatekeeper",
+       "from_name": "安全检查",
+       "to": "auditor",
+       "to_name": "过程复核",
+       "via": "安全扫描结论"
+      },
+      {
+       "from": "rulekeeper",
+       "from_name": "准则比对",
+       "to": "auditor",
+       "to_name": "过程复核",
+       "via": "规则命中清单"
+      },
+      {
+       "from": "gatekeeper",
+       "from_name": "安全检查",
+       "to": "challenger",
+       "to_name": "疑点复核",
+       "via": "读取其立场"
+      },
+      {
+       "from": "extractor",
+       "from_name": "要素识别",
+       "to": "challenger",
+       "to_name": "疑点复核",
+       "via": "读取其立场"
+      },
+      {
+       "from": "rulekeeper",
+       "from_name": "准则比对",
+       "to": "challenger",
+       "to_name": "疑点复核",
+       "via": "读取其立场"
+      },
+      {
+       "from": "tutor",
+       "from_name": "教学建议",
+       "to": "challenger",
+       "to_name": "疑点复核",
+       "via": "读取其立场"
+      },
+      {
+       "from": "auditor",
+       "from_name": "过程复核",
+       "to": "challenger",
+       "to_name": "疑点复核",
+       "via": "读取其立场"
+      },
+      {
+       "from": "gatekeeper",
+       "from_name": "安全检查",
+       "to": "nexent",
+       "to_name": "最终判定",
+       "via": "读取其立场"
+      },
+      {
+       "from": "extractor",
+       "from_name": "要素识别",
+       "to": "nexent",
+       "to_name": "最终判定",
+       "via": "读取其立场"
+      },
+      {
+       "from": "rulekeeper",
+       "from_name": "准则比对",
+       "to": "nexent",
+       "to_name": "最终判定",
+       "via": "读取其立场"
+      },
+      {
+       "from": "tutor",
+       "from_name": "教学建议",
+       "to": "nexent",
+       "to_name": "最终判定",
+       "via": "读取其立场"
+      },
+      {
+       "from": "auditor",
+       "from_name": "过程复核",
+       "to": "nexent",
+       "to_name": "最终判定",
+       "via": "读取其立场"
+      },
+      {
+       "from": "challenger",
+       "from_name": "疑点复核",
+       "to": "nexent",
+       "to_name": "最终判定",
+       "via": "读取其立场"
+      }
+     ],
+     "interactions": [
+      {
+       "from": "challenger",
+       "from_name": "疑点复核",
+       "type": "CHALLENGE",
+       "type_text": "发起质疑",
+       "target": "rulekeeper,tutor",
+       "target_text": "准则比对、教学建议",
+       "position": "存在疑点",
+       "confidence": 0.8,
+       "note": "近期同类问题反复出现，判定风险偏高；记忆佐证：该租户近 14 条凭证重复出现同类问题（近 20 条判定中 14 条命中相同规则(R030)、0 条为相同科目），本次不应按单次偶发处理"
+      }
+     ],
+     "participants": [
+      "gatekeeper",
+      "extractor",
+      "rulekeeper",
+      "tutor",
+      "auditor",
+      "challenger",
+      "nexent"
+     ],
+     "writes": [
+      {
+       "role": "gatekeeper",
+       "role_name": "安全检查",
+       "writes": "安全扫描结论"
+      },
+      {
+       "role": "extractor",
+       "role_name": "要素识别",
+       "writes": "票面要素（金额/日期/销方）"
+      },
+      {
+       "role": "rulekeeper",
+       "role_name": "准则比对",
+       "writes": "规则命中清单"
+      },
+      {
+       "role": "tutor",
+       "role_name": "教学建议",
+       "writes": "科目候选与复核通道选择"
+      },
+      {
+       "role": "auditor",
+       "role_name": "过程复核",
+       "writes": "链路一致性结论"
+      },
+      {
+       "role": "challenger",
+       "role_name": "疑点复核",
+       "writes": "质疑与对抗回放意见"
+      },
+      {
+       "role": "nexent",
+       "role_name": "最终判定",
+       "writes": "加权仲裁结论"
+      }
+     ]
+    },
+    "summary": {
+     "participants": 7,
+     "messages": 14,
+     "divergence_count": 2,
+     "interaction_count": 1,
+     "edge_count": 15
+    }
+   },
+   "cost_log": {
+    "scope": "session",
+    "session_id": "OCR_CASE__invoice_test",
+    "total_tokens": 904,
+    "api_cost_yuan": 0.003842,
+    "llm_invoked": 3,
+    "model_used": [
+     "deepseek-chat"
+    ],
+    "calls": [
+     {
+      "ts": 1793682167.8290293,
+      "model": "deepseek-chat",
+      "prompt_tokens": 189,
+      "completion_tokens": 81,
+      "api_cost_yuan": 0.001026,
+      "purpose": "agent_rationale",
+      "estimated": false,
+      "degraded": false,
+      "note": "真实调用成功",
+      "session_id": "OCR_CASE__invoice_test"
+     },
+     {
+      "ts": 1793682169.0795233,
+      "model": "deepseek-chat",
+      "prompt_tokens": 188,
+      "completion_tokens": 125,
+      "api_cost_yuan": 0.001376,
+      "purpose": "agent_rationale",
+      "estimated": false,
+      "degraded": false,
+      "note": "真实调用成功",
+      "session_id": "OCR_CASE__invoice_test"
+     },
+     {
+      "ts": 1793682170.69292,
+      "model": "deepseek-chat",
+      "prompt_tokens": 188,
+      "completion_tokens": 133,
+      "api_cost_yuan": 0.00144,
+      "purpose": "agent_rationale",
+      "estimated": false,
+      "degraded": false,
+      "note": "真实调用成功",
+      "session_id": "OCR_CASE__invoice_test"
+     }
+    ],
+    "note": "total_tokens / api_cost_yuan / llm_invoked 只统计真实大模型调用；降级路径以 degraded=true 单独留痕（cost=0、不计调用次数）"
+   },
+   "remediations": [
+    {
+     "action": "缺少会计科目：须按业务实质选择规范科目：「电子琴」，金额 1,099 元",
+     "impact": "科目缺失或挂错科目，费用无法落到正确的核算维度，成本分析与预算执行情况随之失真。",
+     "next_step": "核对原始单据与分录方向、金额、科目，修正后重新提交并在摘要注明原因",
+     "text": "缺少会计科目：须按业务实质选择规范科目：「电子琴」，金额 1,099 元 科目缺失或挂错科目，费用无法落到正确的核算维度，成本分析与预算执行情况随之失真。 核对原始单据与分录方向、金额、科目，修正后重新提交并在摘要注明原因",
+     "error_type": "accounting_error",
+     "error_label": "会计处理错误",
+     "filled": true,
+     "limit": null
+    },
+    {
+     "action": "费用类凭证：按对应标准清单分流复核：「电子琴」，金额 1,099 元",
+     "impact": "场景识别错误会让票据核验走错清单，漏掉该场景特有的必附材料，形成合规缺口。",
+     "next_step": "立即停止该笔处理并上报主管，按违规处理流程处理",
+     "text": "费用类凭证：按对应标准清单分流复核：「电子琴」，金额 1,099 元 场景识别错误会让票据核验走错清单，漏掉该场景特有的必附材料，形成合规缺口。 立即停止该笔处理并上报主管，按违规处理流程处理",
+     "error_type": "compliance_risk",
+     "error_label": "合规风险",
+     "filled": true,
+     "limit": null
+    }
+   ],
+   "mistakes": {
+    "new_count": 0,
+    "total_cases": 99
+   },
+   "rule_hits_recorded": 2,
+   "audit_node": {
+    "index": 205,
+    "hash": "971fcd61f8cb63196cf9eb9f31b1ca014206a2bc4fdfbdc7b48c70dc5b32a3c5",
+    "prev": "2f9736f6bd05cf3aab4a35c7ffe6199c279087c82e6966c680902eaeb49ed2d7",
+    "ts": 1793682170.6980436,
+    "tsa": "local-signed"
+   },
+   "invoice_check": {
+    "checked": false,
+    "invoice_no": "",
+    "duplicated": false,
+    "matches": [],
+    "method": "数据库索引查表（发票号精确匹配）",
+    "message": "票面未识别到发票号，未做跨凭证查重"
+   },
+   "case_id": "VT-20261103-047",
+   "input_hash": "399b634e844011454d6102f330a80e47408adf537802855db092be83029ba6fe",
+   "audit_record": {
+    "case_id": "VT-20261103-047",
+    "input_hash": "399b634e844011454d6102f330a80e47408adf537802855db092be83029ba6fe",
+    "rule_hits": [
+     "R004",
+     "R030"
+    ],
+    "model": "deepseek-chat",
+    "human_signoff": null,
+    "arbitration_text": "按 角色加权建议（P2）收敛；按 P2 角色加权建议收敛：加权仲裁：accept=3.58 flag=4.81 reject=0.00，共识落于 flag"
+   },
+   "created_at": 1793682170.7021751,
+   "tenant": "tenant_demo",
+   "persisted": true
+  }
+ },
+ {
+  "file": "_invoice_1200.png",
+  "response": {
+   "session_id": "OCR_CASE__invoice_1200",
+   "decision": "flag",
+   "confidence": 0.578,
+   "uncertainty": 0.62,
+   "candidates": [
+    {
+     "label": "flag",
+     "confidence": 0.578
+    },
+    {
+     "label": "accept",
+     "confidence": 0.422
+    },
+    {
+     "label": "reject",
+     "confidence": 0.0
+    }
+   ],
+   "reject": false,
+   "reject_reason": null,
+   "agent_views": {
+    "gatekeeper": {
+     "position": "safe",
+     "confidence": 0.95,
+     "note": "未命中注入/载荷特征",
+     "authority_violation": null,
+     "excluded_from_vote": false,
+     "effective_confidence": 0.95
+    },
+    "extractor": {
+     "position": "extracted",
+     "confidence": 0.91,
+     "note": "source=huawei-ocr-general conf=0.91",
+     "authority_violation": null,
+     "excluded_from_vote": false,
+     "effective_confidence": 0.91
+    },
+    "rulekeeper": {
+     "memory_hint": {
+      "risk": {
+       "top_rules": [
+        {
+         "rule_id": "R030",
+         "count": 123,
+         "severity": "block"
+        },
+        {
+         "rule_id": "R002",
+         "count": 62,
+         "severity": "block"
+        },
+        {
+         "rule_id": "R004",
+         "count": 53,
+         "severity": "block"
+        }
+       ],
+       "basis": "该租户历史累计命中 21 条规则（Top: R030×123, R002×62, R004×53）"
+      }
+     },
+     "position": "violation(warn)",
+     "confidence": 0.6,
+     "note": "命中 2 条规则（其中 1 条命中群体共性模式，已提权）",
+     "authority_violation": null,
+     "excluded_from_vote": false,
+     "effective_confidence": 0.6
+    },
+    "tutor": {
+     "memory_hint": {
+      "repetition": {
+       "repeat": 15,
+       "same_rule": 15,
+       "same_subject": 0,
+       "window": 20,
+       "rule_ids": [
+        "R004",
+        "R030"
+       ],
+       "top_rule": "R030",
+       "note": "近 20 条判定中 15 条命中相同规则(R030)、0 条为相同科目"
+      },
+      "profile": {
+       "risk": {
+        "top_rules": [
+         {
+          "rule_id": "R030",
+          "count": 123,
+          "severity": "block"
+         },
+         {
+          "rule_id": "R002",
+          "count": 62,
+          "severity": "block"
+         },
+         {
+          "rule_id": "R004",
+          "count": 53,
+          "severity": "block"
+         }
+        ],
+        "basis": "该租户历史累计命中 21 条规则（Top: R030×123, R002×62, R004×53）"
+       }
+      }
+     },
+     "subject_candidates": [
+      {
+       "subject": "管理费用-办公费",
+       "confidence": 0.715,
+       "method": "decision_tree",
+       "path": "场景=费用报销 → 摘要含「机器/电子琴/乐器」 → 选定 管理费用-办公费",
+       "why": "办公用品计入管理费用-办公费",
+       "evidence": {
+        "scene": "费用报销",
+        "elements": [
+         "办公"
+        ],
+        "rule_hits": [],
+        "notes": [
+         "命中要素「办公」(+0.07)",
+         "关键词「办公」(+0.01)",
+         "场景匹配费用报销(+0.10)",
+         "与凭证现有科目「管理费用」同族(+0.03)"
+        ]
+       }
+      },
+      {
+       "subject": "固定资产",
+       "confidence": 0.465,
+       "method": "decision_tree",
+       "path": "场景=费用报销 → 摘要含「机器/电子琴/乐器」 → 备选 固定资产",
+       "why": "达到固定资产标准的设备计入固定资产",
+       "evidence": {
+        "scene": "费用报销",
+        "elements": [
+         "设备"
+        ],
+        "rule_hits": [],
+        "notes": [
+         "命中要素「设备」(+0.07)",
+         "关键词「机器/电子琴/乐器」(+0.04)",
+         "场景不匹配费用报销(-0.08)",
+         "与凭证现有科目「管理费用」不同类(-0.12)"
+        ]
+       }
+      },
+      {
+       "subject": "低值易耗品",
+       "confidence": 0.36,
+       "method": "decision_tree",
+       "path": "场景=费用报销 → 摘要含「机器/电子琴/乐器」 → 备选 低值易耗品",
+       "why": "可多次使用的低值办公物品计入低值易耗品",
+       "evidence": {
+        "scene": "费用报销",
+        "elements": [
+         "办公",
+         "设备"
+        ],
+        "rule_hits": [],
+        "notes": [
+         "命中要素「办公/设备」(+0.14)",
+         "关键词「办公/机器/电子琴/乐器」(+0.06)",
+         "场景匹配费用报销(+0.10)",
+         "与凭证现有科目「管理费用」不同类(-0.12)"
+        ]
+       }
+      }
+     ],
+     "subject_recommendation": {
+      "scene": "费用报销",
+      "method": "decision_tree",
+      "path": [
+       "场景识别：费用报销（scene字段「expense」→费用报销；摘要含「费用/办公用品」）",
+       "要素抽取：命中 设备(机器/电子琴/乐器)、办公(办公)",
+       "候选生成：场景「费用报销」× 要素「设备/办公」→ 9 个候选 固定资产(0.55)、管理费用-办公费(0.50)、管理费用-差旅费(0.20)、低值易耗品(0.18)",
+       "排除与排序：无候选被规则排除 → 按置信度取 Top-3，选定 管理费用-办公费"
+      ],
+      "llm_used": false,
+      "excluded": []
+     },
+     "knowledge_refs": {
+      "hit": true,
+      "knowledge_gap": false,
+      "query": "办公用品 expense 会计科目缺失 缺少会计科目：须按业务实质选择规范科目 费用场景标记 费用类凭证：按对应标准清单分流复核",
+      "top_score": 0.7031,
+      "threshold": 0.22,
+      "count": 3,
+      "results": [
+       {
+        "id": "K067",
+        "clause_id": "CAS-SUB-001",
+        "title": "会计科目缺失",
+        "score": 0.7031,
+        "content": "华为费用报销要求凭证必须明确对应会计科目，差旅费记管理费用-差旅费，招待费记管理费用-业务招待费，不得笼统挂账。标准要点：科目须按公司会计科目表选取至最末级明细科目；差旅费、招待费、职工福利费不得互相串用；跨科目调整须保留调整依据与审批记录。适用场景：费用报销、付款申请、备用金冲销等所有涉及科目选择的凭证；自动记账凭证在科目为空时同样触发。例外情形：暂估入账或科目待定的凭证可由科目管理员在关账前统一补录，不在单据提交环节拦截。核查要点：读取凭证科目字段，为空即提示补录；同时按摘要关键词与科目组合做一致性校验，识别差旅费挂在办公费、招待费挂在差旅费等常见错配，确认须人工判断后调整。超限后果：科目缺失或挂错科目，费用无法落到正确的核算维度，成本分析与预算执行情况随之失真。整改要求：按业务实质补选规范科目（如差旅费记入管理费用-差旅费），并在摘要写明事由后重新提交。执行要求：科目选择提供常用科目快捷入口与关键词联想，减少错挂导致的跨月调整。",
+        "source": "华为费用报销制度 科目与摘要要求",
+        "category": "通用要求",
+        "keywords": [
+         "会计科目缺失",
+         "R004"
+        ],
+        "direct_hit": true
+       },
+       {
+        "id": "K064",
+        "clause_id": "CAS-GEN-001",
+        "title": "费用场景标记",
+        "score": 0.6771,
+        "content": "华为费用共享按凭证场景分流到对应标准清单（差旅、招待、办公、采购等），场景标记用于确定适用的评审要点。标准要点：按场景分流至差旅、招待、办公、采购等对应标准清单；混合单据按主场景归类并说明金额构成。适用场景：凭证进入系统的第一道分流，按场景决定适用差旅、招待、办公、采购等哪一套标准清单。例外情形：一单多场景的混合单据，须按主场景归类并在摘要中说明各部分金额构成。核查要点：读取凭证场景标识，按场景选择对应的标准清单与必备材料清单，未标识场景时提示补充业务场景。超限后果：场景识别错误会让票据核验走错清单，漏掉该场景特有的必附材料，形成合规缺口。整改要求：在报销单上明确选择业务场景，票据类型与场景不符时按实际业务重新归类后再提交。执行要求：场景标识由报销人在提交时选择，系统据此推送对应的材料清单，标识缺失时不予提交。场景清单每半年复核一次，新增业务类型须同步更新规则与知识库。",
+        "source": "华为费用共享场景分流清单",
+        "category": "通用要求",
+        "keywords": [
+         "费用场景标记",
+         "R030"
+        ],
+        "direct_hit": true
+       },
+       {
+        "id": "K023",
+        "clause_id": "CAS-OFF-001",
+        "title": "办公用品与低值易耗品报销",
+        "score": 0.2924,
+        "content": "华为费用管理要求，办公用品报销须为工作必需的通用消耗性物料，如纸张、笔具、文件夹、打印耗材等，单价与数量须与领用记录匹配。个人用品、服饰、化妆品、代购商品、未经同意的商用订阅服务等一律不予报销。采购须通过公司统一采购渠道或经批准的供应商渠道，不得由个人先行垫付后再行申请。一次性大额办公用品采购须提前列入预算，避免通过拆单方式规避预算管理。领用与报销数量差异较大的，须由部门资产或行政管理员说明去向。报销发票须为增值税普通发票或专用发票，抬头与税号与公司登记信息一致，办公用品明细须附清单。执行要求：办公用品通过统一采购渠道申领，领用记录与报销明细按月核对，单人超常领用须说明用途。办公用品通过统一采购渠道申领，领用记录与报销明细按月核对。",
+        "source": "华为费用报销制度 办公支出章节",
+        "category": "办公支出",
+        "keywords": [
+         "办公用品",
+         "低值易耗品",
+         "报销",
+         "采购渠道"
+        ],
+        "direct_hit": false
+       }
+      ],
+      "clause_ids": [
+       "CAS-GEN-001",
+       "CAS-SUB-001"
+      ],
+      "reason": "已按命中规则准则编号与凭证要素召回 3 条相关准则（Top-1 得分 0.703 ≥ 阈值 0.22）"
+     },
+     "position": "llm",
+     "confidence": 0.6,
+     "note": "规则覆盖率(0.03)本可自动处理，但该租户近期 15 次出现同类问题（近 20 条判定中 15 条命中相同规则(R030)、0 条为相同科目），判定为反复出错，升级 LLM 通道复核；建议科目：管理费用-办公费（72%），次选 固定资产；依据准则 CAS-SUB-001《会计科目缺失》",
+     "authority_violation": null,
+     "excluded_from_vote": false,
+     "effective_confidence": 0.6
+    },
+    "auditor": {
+     "position": "consistent",
+     "confidence": 0.9,
+     "note": "决策链路自洽",
+     "authority_violation": null,
+     "excluded_from_vote": false,
+     "effective_confidence": 0.9
+    },
+    "challenger": {
+     "adversarial_probe": {
+      "variants": [
+       {
+        "name": "V2_重复分录",
+        "amount": 2400.0,
+        "verdict": "flag",
+        "hits": [
+         "R004",
+         "R030",
+         "SEM-DUPLINE"
+        ]
+       },
+       {
+        "name": "V4_摘要泛化",
+        "amount": 1200.0,
+        "verdict": "flag",
+        "hits": [
+         "R004",
+         "R030"
+        ]
+       },
+       {
+        "name": "V5_无说明负数",
+        "amount": 1200.0,
+        "verdict": "reject",
+        "hits": [
+         "R004",
+         "R030",
+         "SEM-NEGATIVE",
+         "SEM-SIGN"
+        ]
+       }
+      ],
+      "blind_spots": [],
+      "suspicious": false
+     },
+     "memory_hint": {
+      "repetition": {
+       "repeat": 15,
+       "same_rule": 15,
+       "same_subject": 0,
+       "window": 20,
+       "rule_ids": [
+        "R004",
+        "R030"
+       ],
+       "top_rule": "R030",
+       "note": "近 20 条判定中 15 条命中相同规则(R030)、0 条为相同科目"
+      },
+      "profile": {
+       "risk": {
+        "top_rules": [
+         {
+          "rule_id": "R030",
+          "count": 123,
+          "severity": "block"
+         },
+         {
+          "rule_id": "R002",
+          "count": 62,
+          "severity": "block"
+         },
+         {
+          "rule_id": "R004",
+          "count": 53,
+          "severity": "block"
+         }
+        ],
+        "basis": "该租户历史累计命中 21 条规则（Top: R030×123, R002×62, R004×53）"
+       }
+      }
+     },
+     "position": "low-confidence",
+     "confidence": 0.8,
+     "note": "近期同类问题反复出现，判定风险偏高；记忆佐证：该租户近 15 条凭证重复出现同类问题（近 20 条判定中 15 条命中相同规则(R030)、0 条为相同科目），本次不应按单次偶发处理",
+     "authority_violation": null,
+     "excluded_from_vote": false,
+     "effective_confidence": 0.8
+    },
+    "nexent": {
+     "position": "flag",
+     "confidence": 0.679,
+     "note": "加权仲裁落于 accept，但存在 warn/high 级规则命中，至少标记为需复核",
+     "authority_violation": null,
+     "excluded_from_vote": false,
+     "effective_confidence": 0.679
+    }
+   },
+   "deliberation": [
+    {
+     "agent": "gatekeeper",
+     "type": "PROPOSE",
+     "position": "safe",
+     "confidence": 0.95,
+     "target": null,
+     "evidence": {},
+     "note": "未命中注入/载荷特征",
+     "ts": 1793682170.7075033,
+     "mid": "6ff19591"
+    },
+    {
+     "agent": "extractor",
+     "type": "PROPOSE",
+     "position": "extracted",
+     "confidence": 0.91,
+     "target": null,
+     "evidence": {},
+     "note": "source=huawei-ocr-general conf=0.91",
+     "ts": 1793682172.6448977,
+     "mid": "f4b93142"
+    },
+    {
+     "agent": "rulekeeper",
+     "type": "PROPOSE",
+     "position": "violation(warn)",
+     "confidence": 0.6,
+     "target": null,
+     "evidence": {
+      "hits": [
+       {
+        "rule_id": "R004",
+        "tier": "L1",
+        "clause": "会计科目缺失",
+        "severity": "warn",
+        "msg": "缺少会计科目：须按业务实质选择规范科目",
+        "weight": 1.0,
+        "version": 2,
+        "expr": "subject == ''",
+        "eval_detail": {
+         "vars": {
+          "subject": ""
+         },
+         "text": "'' == ''"
+        },
+        "clause_id": "CAS-SUB-001",
+        "basis": "华为费用报销要求凭证必须明确对应会计科目，差旅费记管理费用-差旅费，招待费记管理费用-业务招待费，不得笼统挂账。",
+        "human_effect": "科目缺失或挂错科目，费用无法落到正确的核算维度，成本分析与预算执行情况随之失真。",
+        "fix_hint": "按业务实质补选规范科目（如差旅费记入管理费用-差旅费），并在摘要写明事由后重新提交。",
+        "applicable_chart": "全部科目",
+        "scope": "通用企业版,华为企业版,高校经费版",
+        "valid_from": "2025-01-01",
+        "valid_to": null
+       },
+       {
+        "rule_id": "R030",
+        "tier": "L3",
+        "clause": "费用场景标记",
+        "severity": "info",
+        "msg": "费用类凭证：按对应标准清单分流复核",
+        "weight": 0.392,
+        "version": 2,
+        "expr": "scene == 'expense'",
+        "eval_detail": {
+         "vars": {
+          "scene": "expense"
+         },
+         "text": "'expense' == 'expense'"
+        },
+        "clause_id": "CAS-GEN-001",
+        "basis": "华为费用共享按凭证场景分流到对应标准清单（差旅、招待、办公、采购等），场景标记用于确定适用的评审要点。",
+        "human_effect": "场景识别错误会让票据核验走错清单，漏掉该场景特有的必附材料，形成合规缺口。",
+        "fix_hint": "在报销单上明确选择业务场景，票据类型与场景不符时按实际业务重新归类后再提交。",
+        "applicable_chart": "全部科目",
+        "scope": "通用企业版,华为企业版,高校经费版",
+        "valid_from": "2025-01-01",
+        "valid_to": null,
+        "boosted": true,
+        "boost_factor": 1.306,
+        "boost_basis": "群体共性风险：2 个租户共 167 次命中该模式（覆盖置信 0.75）",
+        "risk_level": "elevated"
+       }
+      ],
+      "memory_boost": {
+       "R030": {
+        "rule_ids": [
+         "R030"
+        ],
+        "factor": 1.306,
+        "pattern": "费用场景标记",
+        "support": 167,
+        "tenants": 2,
+        "confidence": 0.75,
+        "basis": "群体共性风险：2 个租户共 167 次命中该模式（覆盖置信 0.75）"
+       }
+      },
+      "memory_hint": {
+       "risk": {
+        "top_rules": [
+         {
+          "rule_id": "R030",
+          "count": 123,
+          "severity": "block"
+         },
+         {
+          "rule_id": "R002",
+          "count": 62,
+          "severity": "block"
+         },
+         {
+          "rule_id": "R004",
+          "count": 53,
+          "severity": "block"
+         }
+        ],
+        "basis": "该租户历史累计命中 21 条规则（Top: R030×123, R002×62, R004×53）"
+       }
+      }
+     },
+     "note": "命中 2 条规则（其中 1 条命中群体共性模式，已提权）",
+     "ts": 1793682172.6491659,
+     "mid": "7dd404cd"
+    },
+    {
+     "agent": "tutor",
+     "type": "PROPOSE",
+     "position": "llm",
+     "confidence": 0.6,
+     "target": null,
+     "evidence": {},
+     "note": "规则覆盖率(0.03)本可自动处理，但该租户近期 15 次出现同类问题（近 20 条判定中 15 条命中相同规则(R030)、0 条为相同科目），判定为反复出错，升级 LLM 通道复核；建议科目：管理费用-办公费（72%），次选 固定资产；依据准则 CAS-SUB-001《会计科目缺失》",
+     "ts": 1793682172.6865757,
+     "mid": "08110695"
+    },
+    {
+     "agent": "auditor",
+     "type": "PROPOSE",
+     "position": "consistent",
+     "confidence": 0.9,
+     "target": null,
+     "evidence": {},
+     "note": "决策链路自洽",
+     "ts": 1793682172.6866488,
+     "mid": "00b102c3"
+    },
+    {
+     "agent": "challenger",
+     "type": "CHALLENGE",
+     "position": "low-confidence",
+     "confidence": 0.8,
+     "target": "rulekeeper,tutor",
+     "evidence": {},
+     "note": "近期同类问题反复出现，判定风险偏高；记忆佐证：该租户近 15 条凭证重复出现同类问题（近 20 条判定中 15 条命中相同规则(R030)、0 条为相同科目），本次不应按单次偶发处理",
+     "ts": 1793682172.686736,
+     "mid": "7d65afb8"
+    },
+    {
+     "agent": "nexent",
+     "type": "PROPOSE",
+     "position": "flag",
+     "confidence": 0.679,
+     "target": null,
+     "evidence": {
+      "decision": "flag",
+      "candidates": [
+       {
+        "label": "accept",
+        "confidence": 0.679
+       },
+       {
+        "label": "flag",
+        "confidence": 0.321
+       },
+       {
+        "label": "reject",
+        "confidence": 0.0
+       }
+      ],
+      "top_confidence": 0.679,
+      "uncertainty": 0.571,
+      "reason": "加权仲裁落于 accept，但存在 warn/high 级规则命中，至少标记为需复核"
+     },
+     "note": "加权仲裁落于 accept，但存在 warn/high 级规则命中，至少标记为需复核",
+     "ts": 1793682172.696752,
+     "mid": "43f42286"
+    },
+    {
+     "agent": "gatekeeper",
+     "type": "VOTE",
+     "position": "accept",
+     "confidence": 0.95,
+     "target": null,
+     "evidence": {},
+     "note": "weight=1.0",
+     "ts": 1793682172.696827,
+     "mid": "ee17a632"
+    },
+    {
+     "agent": "extractor",
+     "type": "VOTE",
+     "position": "accept",
+     "confidence": 0.91,
+     "target": null,
+     "evidence": {},
+     "note": "weight=1.2",
+     "ts": 1793682172.6968403,
+     "mid": "53b53c3a"
+    },
+    {
+     "agent": "rulekeeper",
+     "type": "VOTE",
+     "position": "flag",
+     "confidence": 0.6,
+     "target": null,
+     "evidence": {},
+     "note": "weight=1.5",
+     "ts": 1793682172.6968496,
+     "mid": "734e25b6"
+    },
+    {
+     "agent": "tutor",
+     "type": "VOTE",
+     "position": "flag",
+     "confidence": 0.6,
+     "target": null,
+     "evidence": {},
+     "note": "weight=1.3",
+     "ts": 1793682172.696858,
+     "mid": "29a594d5"
+    },
+    {
+     "agent": "auditor",
+     "type": "VOTE",
+     "position": "accept",
+     "confidence": 0.9,
+     "target": null,
+     "evidence": {},
+     "note": "weight=1.0",
+     "ts": 1793682172.6968656,
+     "mid": "d15681c2"
+    },
+    {
+     "agent": "challenger",
+     "type": "VOTE",
+     "position": "flag",
+     "confidence": 0.8,
+     "target": null,
+     "evidence": {},
+     "note": "weight=0.8",
+     "ts": 1793682172.6968727,
+     "mid": "156e3f33"
+    },
+    {
+     "agent": "nexent",
+     "type": "VOTE",
+     "position": "flag",
+     "confidence": 0.679,
+     "target": null,
+     "evidence": {},
+     "note": "weight=2.0",
+     "ts": 1793682172.69688,
+     "mid": "ad5aa4fd"
+    }
+   ],
+   "rule_hits": [
+    {
+     "rule_id": "R004",
+     "tier": "L1",
+     "clause": "会计科目缺失",
+     "severity": "warn",
+     "msg": "缺少会计科目：须按业务实质选择规范科目",
+     "weight": 1.0,
+     "version": 2,
+     "expr": "subject == ''",
+     "eval_detail": {
+      "vars": {
+       "subject": ""
+      },
+      "text": "'' == ''"
+     },
+     "clause_id": "CAS-SUB-001",
+     "basis": "华为费用报销要求凭证必须明确对应会计科目，差旅费记管理费用-差旅费，招待费记管理费用-业务招待费，不得笼统挂账。",
+     "human_effect": "科目缺失或挂错科目，费用无法落到正确的核算维度，成本分析与预算执行情况随之失真。",
+     "fix_hint": "按业务实质补选规范科目（如差旅费记入管理费用-差旅费），并在摘要写明事由后重新提交。",
+     "applicable_chart": "全部科目",
+     "scope": "通用企业版,华为企业版,高校经费版",
+     "valid_from": "2025-01-01",
+     "valid_to": null
+    },
+    {
+     "rule_id": "R030",
+     "tier": "L3",
+     "clause": "费用场景标记",
+     "severity": "info",
+     "msg": "费用类凭证：按对应标准清单分流复核",
+     "weight": 0.392,
+     "version": 2,
+     "expr": "scene == 'expense'",
+     "eval_detail": {
+      "vars": {
+       "scene": "expense"
+      },
+      "text": "'expense' == 'expense'"
+     },
+     "clause_id": "CAS-GEN-001",
+     "basis": "华为费用共享按凭证场景分流到对应标准清单（差旅、招待、办公、采购等），场景标记用于确定适用的评审要点。",
+     "human_effect": "场景识别错误会让票据核验走错清单，漏掉该场景特有的必附材料，形成合规缺口。",
+     "fix_hint": "在报销单上明确选择业务场景，票据类型与场景不符时按实际业务重新归类后再提交。",
+     "applicable_chart": "全部科目",
+     "scope": "通用企业版,华为企业版,高校经费版",
+     "valid_from": "2025-01-01",
+     "valid_to": null,
+     "boosted": true,
+     "boost_factor": 1.306,
+     "boost_basis": "群体共性风险：2 个租户共 167 次命中该模式（覆盖置信 0.75）",
+     "risk_level": "elevated"
+    }
+   ],
+   "ocr": {
+    "source": "huawei-ocr-general",
+    "configured": true,
+    "ocr_real": true,
+    "ocr_error": null,
+    "fields": [
+     {
+      "name": "amount",
+      "value": 1200.0,
+      "confidence": 0.99,
+      "note": "huawei-ocr-general-text:labeled:小写",
+      "source": "huawei-ocr"
+     },
+     {
+      "name": "suggested_subject",
+      "value": "管理费用",
+      "confidence": 0.7,
+      "note": "huawei-ocr+keyword",
+      "source": "huawei-ocr"
+     },
+     {
+      "name": "date",
+      "value": "2026年11月02",
+      "confidence": 1.0,
+      "note": "huawei-ocr-date",
+      "source": "huawei-ocr"
+     },
+     {
+      "name": "seller_name",
+      "value": "",
+      "confidence": 0.1,
+      "note": "huawei-ocr-seller",
+      "source": "huawei-ocr"
+     },
+     {
+      "name": "item_name",
+      "value": "办公用品",
+      "confidence": 0.95,
+      "note": "extracted-from-raw-text",
+      "source": "huawei-ocr"
+     }
+    ],
+    "overall_confidence": 0.91,
+    "low_confidence": false,
+    "reject": false,
+    "file_check": {
+     "blocked": false,
+     "severity": "safe",
+     "vectors": [],
+     "semantic_signals": [],
+     "file_findings": [],
+     "normalized_samples": [
+      "_invoice_1200.png"
+     ],
+     "sanitized": "_invoice_1200.png",
+     "file_check": {
+      "detected_type": "image/png",
+      "declared_type": "image/png",
+      "mismatch": false,
+      "compression_bomb": false,
+      "findings": [],
+      "ok": true
+     }
+    },
+    "raw_text": "电子发票（普通发票）\n购买方名称：某某科技有限公司\n销售方名称：某某乐器有限公司\n统一社会信用代码：91620100MA1XXXXX2T\n项目名称\n规格型号\n数量\n单价\n金额\n税率\n办公用品\n标准型\n1\n1200.00\n1200.00\n13%\n价税合计（大写）\n壹仟贰佰元整\n(小写）1200.00\n备注：电子琴一台，含税价，货款已通过银行转账支付。\n发票专用章\n开票日期：2026年11月02日\n某某乐器\n销售方（章）：某某乐器有限公司\n校验码：0123456789012345678901234567890123456789012345678901234567890123\n发票号码：25117000000123456789\n开票日期：2026年11月02日\n机器编号：02007 8888 0001",
+    "amount_cross_check": {
+     "checked": true,
+     "cn_amount": 1200.0,
+     "ocr_amount": 1200.0,
+     "consistent": true,
+     "conflict": false,
+     "message": "大写金额 1200.00 与数字金额 1200.00 一致"
+    },
+    "insufficient": false,
+    "insufficient_reasons": [],
+    "missing_fields": [],
+    "guidance": ""
+   },
+   "security": {
+    "blocked": false,
+    "severity": "safe",
+    "vectors": [],
+    "semantic_signals": [],
+    "file_findings": [],
+    "normalized_samples": [
+     "_invoice_1200.png\nexpense"
+    ],
+    "sanitized": "_invoice_1200.png\nexpense",
+    "file_check": {
+     "detected_type": "image/png",
+     "declared_type": "image/png",
+     "mismatch": false,
+     "compression_bomb": false,
+     "findings": [],
+     "ok": true
+    },
+    "fields_scanned": [
+     "凭证文本字段"
+    ],
+    "scanned_chars": 25
+   },
+   "memory": {
+    "short_term_recorded": true,
+    "boosted_rules": [
+     "R030"
+    ],
+    "tenant_summary": "租户 t_ed1059d9：累计纠正 0 次；历史违规 Top3: R030×124, R002×62, R004×54；近 20 条判定，高频命中: R030×14, R004×7, R002×6。"
+   },
+   "subject_insufficient": {
+    "insufficient": false,
+    "reasons": [],
+    "guidance": ""
+   },
+   "subject_recommendation": {
+    "candidates": [
+     {
+      "subject": "管理费用-办公费",
+      "confidence": 0.715,
+      "method": "decision_tree",
+      "path": "场景=费用报销 → 摘要含「机器/电子琴/乐器」 → 选定 管理费用-办公费",
+      "why": "办公用品计入管理费用-办公费",
+      "evidence": {
+       "scene": "费用报销",
+       "elements": [
+        "办公"
+       ],
+       "rule_hits": [],
+       "notes": [
+        "命中要素「办公」(+0.07)",
+        "关键词「办公」(+0.01)",
+        "场景匹配费用报销(+0.10)",
+        "与凭证现有科目「管理费用」同族(+0.03)"
+       ]
+      }
+     },
+     {
+      "subject": "固定资产",
+      "confidence": 0.465,
+      "method": "decision_tree",
+      "path": "场景=费用报销 → 摘要含「机器/电子琴/乐器」 → 备选 固定资产",
+      "why": "达到固定资产标准的设备计入固定资产",
+      "evidence": {
+       "scene": "费用报销",
+       "elements": [
+        "设备"
+       ],
+       "rule_hits": [],
+       "notes": [
+        "命中要素「设备」(+0.07)",
+        "关键词「机器/电子琴/乐器」(+0.04)",
+        "场景不匹配费用报销(-0.08)",
+        "与凭证现有科目「管理费用」不同类(-0.12)"
+       ]
+      }
+     },
+     {
+      "subject": "低值易耗品",
+      "confidence": 0.36,
+      "method": "decision_tree",
+      "path": "场景=费用报销 → 摘要含「机器/电子琴/乐器」 → 备选 低值易耗品",
+      "why": "可多次使用的低值办公物品计入低值易耗品",
+      "evidence": {
+       "scene": "费用报销",
+       "elements": [
+        "办公",
+        "设备"
+       ],
+       "rule_hits": [],
+       "notes": [
+        "命中要素「办公/设备」(+0.14)",
+        "关键词「办公/机器/电子琴/乐器」(+0.06)",
+        "场景匹配费用报销(+0.10)",
+        "与凭证现有科目「管理费用」不同类(-0.12)"
+       ]
+      }
+     }
+    ],
+    "scene": "费用报销",
+    "path": [
+     "场景识别：费用报销（scene字段「expense」→费用报销；摘要含「费用/办公用品」）",
+     "要素抽取：命中 设备(机器/电子琴/乐器)、办公(办公)",
+     "候选生成：场景「费用报销」× 要素「设备/办公」→ 9 个候选 固定资产(0.55)、管理费用-办公费(0.50)、管理费用-差旅费(0.20)、低值易耗品(0.18)",
+     "排除与排序：无候选被规则排除 → 按置信度取 Top-3，选定 管理费用-办公费"
+    ],
+    "path_text": "场景识别：费用报销（scene字段「expense」→费用报销；摘要含「费用/办公用品」） → 要素抽取：命中 设备(机器/电子琴/乐器)、办公(办公) → 候选生成：场景「费用报销」× 要素「设备/办公」→ 9 个候选 固定资产(0.55)、管理费用-办公费(0.50)、管理费用-差旅费(0.20)、低值易耗品(0.18) → 排除与排序：无候选被规则排除 → 按置信度取 Top-3，选定 管理费用-办公费",
+    "method": "decision_tree",
+    "llm_used": false,
+    "excluded": [],
+    "evidence_conflict": null,
+    "summary_source": "item"
+   },
+   "posting_lines": {
+    "lines": [
+     {
+      "summary": "办公用品",
+      "debit": 1200.0,
+      "credit": 0,
+      "subject": "管理费用-办公费",
+      "subject_source": "recommended",
+      "subject_confidence": 0.715
+     },
+     {
+      "summary": "银行存款",
+      "debit": 0,
+      "credit": 1200.0,
+      "subject": "银行存款"
+     }
+    ],
+    "count": 2,
+    "amount": 1200.0,
+    "debit_total": 1200.0,
+    "credit_total": 1200.0,
+    "balanced": true,
+    "source": "ocr",
+    "source_label": "票面识别",
+    "ocr_amount": 1200.0,
+    "provided_amount": 0.0,
+    "note": "",
+    "conflict": false
+   },
+   "hard_check": {
+    "items": [
+     {
+      "name": "借贷是否平衡",
+      "method": "程序计算",
+      "method_detail": "借方合计与贷方合计逐项求和后相减（core/rules.py is_balanced）",
+      "formula": "|借方合计 − 贷方合计| < 0.01",
+      "inputs": "借方 1,200.00 / 贷方 1,200.00",
+      "computed": "差额 0.00",
+      "verdict": "平衡",
+      "passed": true,
+      "rule_ref": "R001 借贷平衡",
+      "rule_source": "data/rules.json#R001",
+      "engine_agrees": true,
+      "engine_says": "引擎也判定平衡"
+     },
+     {
+      "name": "是否触发事前审批",
+      "method": "查表计算",
+      "method_detail": "按单笔审批权限表的金额线判断，与金额直接比较",
+      "formula": "amount > 5000",
+      "inputs": "单笔金额 1,200.00 元",
+      "computed": "审批权限线 5,000.00 元",
+      "verdict": "权限线内",
+      "passed": true,
+      "rule_ref": "R002 单笔支出审批限额",
+      "rule_source": "data/rules.json#R002",
+      "engine_agrees": true,
+      "engine_says": "引擎未标审批超限"
+     },
+     {
+      "name": "科目该记哪一科",
+      "method": "决策树查表",
+      "method_detail": "场景识别 → 要素抽取 → 候选科目打分 → 规则排除，全程无模型参与",
+      "formula": "场景识别：费用报销（scene字段「expense」→费用报销；摘要含「办公用品」） → 要素抽取：命中 办公(办公) → 候选生成：场景「费用报销」× 要素「办公」→ 7 个候选 管理费用-办公费(0.50)、管理费用-差旅费(0.20)、低值易耗品(0.18)、管理费用-业务招待费(0.14) → 排除与排序：无候",
+      "inputs": "场景 费用报销 / 要素 要素抽取：命中 办公(办公)",
+      "computed": "候选 3 个，Top1「管理费用-办公费」可信度 68%",
+      "verdict": "建议科目「管理费用-办公费」",
+      "passed": true,
+      "rule_ref": "core/subject_tree.py 决策树",
+      "rule_source": "data/subject_tree 候选表 + data/rules.json 排除规则",
+      "engine_agrees": true,
+      "engine_says": "引擎最终建议与决策树一致"
+     }
+    ],
+    "summary": {
+     "total": 3,
+     "consistent": 3,
+     "divergent": 0,
+     "all_pass": true,
+     "verdict": "3 项硬校验全部通过，且与引擎结论一致"
+    },
+    "note": "借贷平衡、住宿限额、招待限额、审批权限四项都是**程序算/查表算**，不经过大模型；科目映射由决策树查表得出。本模块独立重算一遍，与引擎结果对照：一致=绿，不一致=黄。"
+   },
+   "priority_levels": [
+    {
+     "level": "P-1",
+     "name": "安全红线",
+     "desc": "安全拦截，不可被任何层级覆盖"
+    },
+    {
+     "level": "P0",
+     "name": "用户指令",
+     "desc": "复核人显式处置意见"
+    },
+    {
+     "level": "P1",
+     "name": "硬性财务规则",
+     "desc": "程序算出的确定性财务结论，不接受投票推翻"
+    },
+    {
+     "level": "P1.5",
+     "name": "票面录入冲突",
+     "desc": "票面与录入内容矛盾，可复算的事实，不接受投票推翻"
+    },
+    {
+     "level": "P2",
+     "name": "角色加权建议",
+     "desc": "各角色按权重×置信度加权，仅在前述层未命中时生效"
+    }
+   ],
+   "resolved_by": {
+    "level": "P2",
+    "name": "角色加权建议",
+    "desc": "票面与录入内容矛盾，可复算的事实，不接受投票推翻"
+   },
+   "constraint_trace": [
+    {
+     "level": "P-1",
+     "name": "安全红线",
+     "hit": false,
+     "detail": "未命中安全拦截"
+    },
+    {
+     "level": "P0",
+     "name": "用户指令",
+     "hit": false,
+     "detail": "未收到复核人显式处置意见"
+    },
+    {
+     "level": "P1",
+     "name": "硬性财务规则",
+     "hit": false,
+     "detail": "未命中硬性财务规则（借贷平衡/限额/审批权限/重复报销 全部通过）"
+    },
+    {
+     "level": "P1.5",
+     "name": "票面录入冲突",
+     "hit": false,
+     "detail": "票据票面内容与录入摘要无矛盾"
+    },
+    {
+     "level": "P2",
+     "name": "角色加权建议",
+     "hit": true,
+     "detail": "角色加权计票：加权仲裁：accept=3.49 flag=4.80 reject=0.00，共识落于 flag",
+     "overrides": ""
+    }
+   ],
+   "dissent_record": [
+    {
+     "kind": "role_dissent",
+     "agent": "gatekeeper",
+     "vote": "accept",
+     "confidence": 0.95,
+     "note": "该角色投「accept」，最终结论为「flag」（按权重收敛）"
+    },
+    {
+     "kind": "role_dissent",
+     "agent": "extractor",
+     "vote": "accept",
+     "confidence": 0.91,
+     "note": "该角色投「accept」，最终结论为「flag」（按权重收敛）"
+    },
+    {
+     "kind": "role_dissent",
+     "agent": "auditor",
+     "vote": "accept",
+     "confidence": 0.9,
+     "note": "该角色投「accept」，最终结论为「flag」（按权重收敛）"
+    }
+   ],
+   "authority_matrix": [
+    {
+     "role": "gatekeeper",
+     "role_name": "安全检查",
+     "scope": "安全",
+     "can": [
+      "安全放行",
+      "安全拦截"
+     ],
+     "cannot": [
+      "建议科目",
+      "给出结论",
+      "修改金额"
+     ],
+     "note": "只看输入是否安全，判定 block 时一票否决，不参与科目与结论建议",
+     "is_resolver": false
+    },
+    {
+     "role": "extractor",
+     "role_name": "要素识别",
+     "scope": "票面要素",
+     "can": [
+      "提取要素",
+      "判定票面可读"
+     ],
+     "cannot": [
+      "建议科目",
+      "给出结论",
+      "修改金额"
+     ],
+     "note": "只负责把票面读成结构化要素，不做科目判断、不下结论",
+     "is_resolver": false
+    },
+    {
+     "role": "rulekeeper",
+     "role_name": "准则比对",
+     "scope": "制度",
+     "can": [
+      "引用准则",
+      "认定违规"
+     ],
+     "cannot": [
+      "建议科目",
+      "给出最终结论"
+     ],
+     "note": "只比对准则并给违规等级，科目由教学建议负责，结论由仲裁负责",
+     "is_resolver": false
+    },
+    {
+     "role": "tutor",
+     "role_name": "教学建议",
+     "scope": "科目",
+     "can": [
+      "建议科目",
+      "解释依据"
+     ],
+     "cannot": [
+      "认定违规",
+      "给出最终结论",
+      "否决安全拦截"
+     ],
+     "note": "唯一有权给出科目建议的角色，但不参与最终结论表决",
+     "is_resolver": false
+    },
+    {
+     "role": "auditor",
+     "role_name": "过程复核",
+     "scope": "流程",
+     "can": [
+      "验一致性",
+      "指出流程问题"
+     ],
+     "cannot": [
+      "建议科目",
+      "认定违规",
+      "给出最终结论"
+     ],
+     "note": "只验决策链路是否自洽，不能改科目、不能替规则层认定违规",
+     "is_resolver": false
+    },
+    {
+     "role": "challenger",
+     "role_name": "疑点复核",
+     "scope": "质疑",
+     "can": [
+      "发起质疑",
+      "提出异议"
+     ],
+     "cannot": [
+      "建议科目",
+      "给出最终结论",
+      "直接推翻规则命中"
+     ],
+     "note": "只负责挑错与质疑，异议只计入仲裁权重，不能直接推翻规则命中",
+     "is_resolver": false
+    },
+    {
+     "role": "nexent",
+     "role_name": "最终判定",
+     "scope": "结论",
+     "can": [
+      "给出最终结论",
+      "裁定分歧"
+     ],
+     "cannot": [
+      "绕过硬性规则",
+      "改写要素识别结果"
+     ],
+     "note": "唯一有权拍板的角色，但受硬性财务规则与用户指令约束",
+     "is_resolver": true
+    }
+   ],
+   "authority_violations": [],
+   "divergence": {
+    "has_divergence": true,
+    "divergences": [
+     {
+      "kind": "conclusion",
+      "kind_name": "结论冲突",
+      "topic": "结论冲突（通过 / 需复核 / 不予通过）",
+      "positions": [
+       {
+        "role": "gatekeeper",
+        "role_name": "安全检查",
+        "stance": "放行",
+        "stance_raw": "safe",
+        "vote": "accept",
+        "confidence": 0.95,
+        "detail": "未命中注入/载荷特征"
+       },
+       {
+        "role": "extractor",
+        "role_name": "要素识别",
+        "stance": "要素齐全",
+        "stance_raw": "extracted",
+        "vote": "accept",
+        "confidence": 0.91,
+        "detail": "source=huawei-ocr-general conf=0.91"
+       },
+       {
+        "role": "rulekeeper",
+        "role_name": "准则比对",
+        "stance": "发现问题",
+        "stance_raw": "violation(warn)",
+        "vote": "flag",
+        "confidence": 0.6,
+        "detail": "命中 2 条规则（其中 1 条命中群体共性模式，已提权）"
+       },
+       {
+        "role": "tutor",
+        "role_name": "教学建议",
+        "stance": "已升级深度复核",
+        "stance_raw": "llm",
+        "vote": "flag",
+        "confidence": 0.6,
+        "detail": "规则覆盖率(0.03)本可自动处理，但该租户近期 15 次出现同类问题（近 20 条判定中 15 条命中相同规则(R030)、0 条为相同科目），判定为反复出错，升级 LLM 通道复核；建议科目：管理费用-办公费（72%），次选 固定资产；依据准则 CAS-SUB-001《会计科目缺失》"
+       },
+       {
+        "role": "auditor",
+        "role_name": "过程复核",
+        "stance": "过程自洽",
+        "stance_raw": "consistent",
+        "vote": "accept",
+        "confidence": 0.9,
+        "detail": "决策链路自洽"
+       },
+       {
+        "role": "challenger",
+        "role_name": "疑点复核",
+        "stance": "存在疑点",
+        "stance_raw": "low-confidence",
+        "vote": "flag",
+        "confidence": 0.8,
+        "detail": "近期同类问题反复出现，判定风险偏高；记忆佐证：该租户近 15 条凭证重复出现同类问题（近 20 条判定中 15 条命中相同规则(R030)、0 条为相同科目），本次不应按单次偶发处理"
+       }
+      ],
+      "groups": [
+       {
+        "vote": "accept",
+        "label": "通过",
+        "roles": [
+         "安全检查",
+         "要素识别",
+         "过程复核"
+        ],
+        "role_keys": [
+         "gatekeeper",
+         "extractor",
+         "auditor"
+        ]
+       },
+       {
+        "vote": "flag",
+        "label": "需复核",
+        "roles": [
+         "准则比对",
+         "教学建议",
+         "疑点复核"
+        ],
+        "role_keys": [
+         "rulekeeper",
+         "tutor",
+         "challenger"
+        ]
+       }
+      ],
+      "conflict_level": "中",
+      "resolution": "仲裁结论：需复核",
+      "resolver": "最终判定（仲裁）",
+      "basis": "角色加权票：通过=2.94、需复核=3.68、不予通过=0.00；仲裁后分布：需复核 58%、通过 42%、不予通过 0%；权重 安全检查=1.0、要素识别=1.2、准则比对=1.5、教学建议=1.3、过程复核=1.0、疑点复核=0.8；按 P2 角色加权建议收敛：加权仲裁：accept=3.49 flag=4.80 reject=0.00，共识落于 flag"
+     },
+     {
+      "kind": "conclusion",
+      "kind_name": "结论冲突",
+      "topic": "结论冲突（科目选哪一个）",
+      "positions": [
+       {
+        "role": "tutor",
+        "role_name": "教学建议",
+        "stance": "管理费用-办公费",
+        "stance_raw": "管理费用-办公费",
+        "vote": "",
+        "confidence": 0.715,
+        "detail": "办公用品计入管理费用-办公费"
+       },
+       {
+        "role": "tutor_alt",
+        "role_name": "候选科目",
+        "stance": "固定资产",
+        "stance_raw": "固定资产",
+        "vote": "",
+        "confidence": 0.465,
+        "detail": "达到固定资产标准的设备计入固定资产"
+       },
+       {
+        "role": "tutor_alt",
+        "role_name": "候选科目",
+        "stance": "低值易耗品",
+        "stance_raw": "低值易耗品",
+        "vote": "",
+        "confidence": 0.36,
+        "detail": "可多次使用的低值办公物品计入低值易耗品"
+       }
+      ],
+      "groups": [
+       {
+        "vote": "",
+        "label": "候选与排除",
+        "roles": [
+         "教学建议",
+         "候选科目",
+         "候选科目"
+        ],
+        "role_keys": [
+         "tutor",
+         "tutor_alt",
+         "tutor_alt"
+        ]
+       }
+      ],
+      "conflict_level": "低",
+      "resolution": "按优先级收敛：硬性财务规则 > 角色加权建议；权重×置信度只用于 P2 层，不得推翻硬性规则。",
+      "resolver": "教学建议",
+      "basis": "决策路径：场景识别：费用报销（scene字段「expense」→费用报销；摘要含「费用/办公用品」） → 要素抽取：命中 设备(机器/电子琴/乐器)、办公(办公) → 候选生成：场景「费用报销」× 要素「设备/办公」→ 9 个候选 固定资产(0.55)、管理费用-办公费(0.50)、管理费用-差旅费(0.20)、低值易耗品(0.18) → 排除与排序：无候选被规则排除 → 按置信度取 Top-3，选定 管理费用-办公费；判定要点：命中要素「办公」(+0.07)；关键词「办公」(+0.01)；场景匹配费用报销(+0.10)"
+     }
+    ],
+    "consensus": [
+     {
+      "stance": "通过",
+      "roles": [
+       "安全检查",
+       "要素识别",
+       "过程复核"
+      ],
+      "role_keys": [
+       "gatekeeper",
+       "extractor",
+       "auditor"
+      ]
+     },
+     {
+      "stance": "需复核",
+      "roles": [
+       "准则比对",
+       "教学建议",
+       "疑点复核"
+      ],
+      "role_keys": [
+       "rulekeeper",
+       "tutor",
+       "challenger"
+      ]
+     }
+    ],
+    "arbitration": {
+     "resolver": "nexent",
+     "resolver_name": "最终判定",
+     "method": "加权仲裁（权重 × 置信度）+ 规则硬约束",
+     "vote_tallies": {
+      "accept": 2.942,
+      "flag": 3.678,
+      "reject": 0.0
+     },
+     "final_distribution": [
+      {
+       "label": "需复核",
+       "raw": "flag",
+       "confidence": 0.578
+      },
+      {
+       "label": "通过",
+       "raw": "accept",
+       "confidence": 0.422
+      },
+      {
+       "label": "不予通过",
+       "raw": "reject",
+       "confidence": 0.0
+      }
+     ],
+     "weights": {
+      "gatekeeper": 1.0,
+      "extractor": 1.2,
+      "rulekeeper": 1.5,
+      "tutor": 1.3,
+      "auditor": 1.0,
+      "challenger": 0.8
+     },
+     "votes": [
+      {
+       "role": "gatekeeper",
+       "role_name": "安全检查",
+       "stance": "放行",
+       "stance_raw": "safe",
+       "vote": "accept",
+       "vote_label": "通过",
+       "confidence": 0.95,
+       "weight": 1.0,
+       "contribution": 0.95,
+       "is_resolver": false
+      },
+      {
+       "role": "extractor",
+       "role_name": "要素识别",
+       "stance": "要素齐全",
+       "stance_raw": "extracted",
+       "vote": "accept",
+       "vote_label": "通过",
+       "confidence": 0.91,
+       "weight": 1.2,
+       "contribution": 1.092,
+       "is_resolver": false
+      },
+      {
+       "role": "rulekeeper",
+       "role_name": "准则比对",
+       "stance": "发现问题",
+       "stance_raw": "violation(warn)",
+       "vote": "flag",
+       "vote_label": "需复核",
+       "confidence": 0.6,
+       "weight": 1.5,
+       "contribution": 0.9,
+       "is_resolver": false
+      },
+      {
+       "role": "tutor",
+       "role_name": "教学建议",
+       "stance": "已升级深度复核",
+       "stance_raw": "llm",
+       "vote": "flag",
+       "vote_label": "需复核",
+       "confidence": 0.6,
+       "weight": 1.3,
+       "contribution": 0.78,
+       "is_resolver": false
+      },
+      {
+       "role": "auditor",
+       "role_name": "过程复核",
+       "stance": "过程自洽",
+       "stance_raw": "consistent",
+       "vote": "accept",
+       "vote_label": "通过",
+       "confidence": 0.9,
+       "weight": 1.0,
+       "contribution": 0.9,
+       "is_resolver": false
+      },
+      {
+       "role": "challenger",
+       "role_name": "疑点复核",
+       "stance": "存在疑点",
+       "stance_raw": "low-confidence",
+       "vote": "flag",
+       "vote_label": "需复核",
+       "confidence": 0.8,
+       "weight": 0.8,
+       "contribution": 0.64,
+       "is_resolver": false
+      },
+      {
+       "role": "nexent",
+       "role_name": "最终判定",
+       "stance": "需复核",
+       "stance_raw": "flag",
+       "vote": "flag",
+       "vote_label": "需复核",
+       "confidence": 0.679,
+       "weight": 2.0,
+       "contribution": 1.358,
+       "is_resolver": true
+      }
+     ],
+     "reason": "按 P2 角色加权建议收敛：加权仲裁：accept=3.49 flag=4.80 reject=0.00，共识落于 flag",
+     "final_decision": "flag",
+     "uncertainty": 0.62,
+     "candidates": [
+      {
+       "label": "flag",
+       "confidence": 0.578
+      },
+      {
+       "label": "accept",
+       "confidence": 0.422
+      },
+      {
+       "label": "reject",
+       "confidence": 0.0
+      }
+     ]
+    },
+    "communication": {
+     "edges": [
+      {
+       "from": "extractor",
+       "from_name": "要素识别",
+       "to": "rulekeeper",
+       "to_name": "准则比对",
+       "via": "票面要素（金额/日期/销方）"
+      },
+      {
+       "from": "rulekeeper",
+       "from_name": "准则比对",
+       "to": "tutor",
+       "to_name": "教学建议",
+       "via": "规则命中清单"
+      },
+      {
+       "from": "gatekeeper",
+       "from_name": "安全检查",
+       "to": "auditor",
+       "to_name": "过程复核",
+       "via": "安全扫描结论"
+      },
+      {
+       "from": "rulekeeper",
+       "from_name": "准则比对",
+       "to": "auditor",
+       "to_name": "过程复核",
+       "via": "规则命中清单"
+      },
+      {
+       "from": "gatekeeper",
+       "from_name": "安全检查",
+       "to": "challenger",
+       "to_name": "疑点复核",
+       "via": "读取其立场"
+      },
+      {
+       "from": "extractor",
+       "from_name": "要素识别",
+       "to": "challenger",
+       "to_name": "疑点复核",
+       "via": "读取其立场"
+      },
+      {
+       "from": "rulekeeper",
+       "from_name": "准则比对",
+       "to": "challenger",
+       "to_name": "疑点复核",
+       "via": "读取其立场"
+      },
+      {
+       "from": "tutor",
+       "from_name": "教学建议",
+       "to": "challenger",
+       "to_name": "疑点复核",
+       "via": "读取其立场"
+      },
+      {
+       "from": "auditor",
+       "from_name": "过程复核",
+       "to": "challenger",
+       "to_name": "疑点复核",
+       "via": "读取其立场"
+      },
+      {
+       "from": "gatekeeper",
+       "from_name": "安全检查",
+       "to": "nexent",
+       "to_name": "最终判定",
+       "via": "读取其立场"
+      },
+      {
+       "from": "extractor",
+       "from_name": "要素识别",
+       "to": "nexent",
+       "to_name": "最终判定",
+       "via": "读取其立场"
+      },
+      {
+       "from": "rulekeeper",
+       "from_name": "准则比对",
+       "to": "nexent",
+       "to_name": "最终判定",
+       "via": "读取其立场"
+      },
+      {
+       "from": "tutor",
+       "from_name": "教学建议",
+       "to": "nexent",
+       "to_name": "最终判定",
+       "via": "读取其立场"
+      },
+      {
+       "from": "auditor",
+       "from_name": "过程复核",
+       "to": "nexent",
+       "to_name": "最终判定",
+       "via": "读取其立场"
+      },
+      {
+       "from": "challenger",
+       "from_name": "疑点复核",
+       "to": "nexent",
+       "to_name": "最终判定",
+       "via": "读取其立场"
+      }
+     ],
+     "interactions": [
+      {
+       "from": "challenger",
+       "from_name": "疑点复核",
+       "type": "CHALLENGE",
+       "type_text": "发起质疑",
+       "target": "rulekeeper,tutor",
+       "target_text": "准则比对、教学建议",
+       "position": "存在疑点",
+       "confidence": 0.8,
+       "note": "近期同类问题反复出现，判定风险偏高；记忆佐证：该租户近 15 条凭证重复出现同类问题（近 20 条判定中 15 条命中相同规则(R030)、0 条为相同科目），本次不应按单次偶发处理"
+      }
+     ],
+     "participants": [
+      "gatekeeper",
+      "extractor",
+      "rulekeeper",
+      "tutor",
+      "auditor",
+      "challenger",
+      "nexent"
+     ],
+     "writes": [
+      {
+       "role": "gatekeeper",
+       "role_name": "安全检查",
+       "writes": "安全扫描结论"
+      },
+      {
+       "role": "extractor",
+       "role_name": "要素识别",
+       "writes": "票面要素（金额/日期/销方）"
+      },
+      {
+       "role": "rulekeeper",
+       "role_name": "准则比对",
+       "writes": "规则命中清单"
+      },
+      {
+       "role": "tutor",
+       "role_name": "教学建议",
+       "writes": "科目候选与复核通道选择"
+      },
+      {
+       "role": "auditor",
+       "role_name": "过程复核",
+       "writes": "链路一致性结论"
+      },
+      {
+       "role": "challenger",
+       "role_name": "疑点复核",
+       "writes": "质疑与对抗回放意见"
+      },
+      {
+       "role": "nexent",
+       "role_name": "最终判定",
+       "writes": "加权仲裁结论"
+      }
+     ]
+    },
+    "summary": {
+     "participants": 7,
+     "messages": 14,
+     "divergence_count": 2,
+     "interaction_count": 1,
+     "edge_count": 15
+    }
+   },
+   "cost_log": {
+    "scope": "session",
+    "session_id": "OCR_CASE__invoice_1200",
+    "total_tokens": 0,
+    "api_cost_yuan": 0.0,
+    "llm_invoked": 0,
+    "model_used": [],
+    "calls": [],
+    "note": "total_tokens / api_cost_yuan / llm_invoked 只统计真实大模型调用；降级路径以 degraded=true 单独留痕（cost=0、不计调用次数）"
+   },
+   "remediations": [
+    {
+     "action": "缺少会计科目：须按业务实质选择规范科目：「办公用品」，金额 1,200 元",
+     "impact": "科目缺失或挂错科目，费用无法落到正确的核算维度，成本分析与预算执行情况随之失真。",
+     "next_step": "核对原始单据与分录方向、金额、科目，修正后重新提交并在摘要注明原因",
+     "text": "缺少会计科目：须按业务实质选择规范科目：「办公用品」，金额 1,200 元 科目缺失或挂错科目，费用无法落到正确的核算维度，成本分析与预算执行情况随之失真。 核对原始单据与分录方向、金额、科目，修正后重新提交并在摘要注明原因",
+     "error_type": "accounting_error",
+     "error_label": "会计处理错误",
+     "filled": true,
+     "limit": null
+    },
+    {
+     "action": "费用类凭证：按对应标准清单分流复核：「办公用品」，金额 1,200 元",
+     "impact": "场景识别错误会让票据核验走错清单，漏掉该场景特有的必附材料，形成合规缺口。",
+     "next_step": "立即停止该笔处理并上报主管，按违规处理流程处理",
+     "text": "费用类凭证：按对应标准清单分流复核：「办公用品」，金额 1,200 元 场景识别错误会让票据核验走错清单，漏掉该场景特有的必附材料，形成合规缺口。 立即停止该笔处理并上报主管，按违规处理流程处理",
+     "error_type": "compliance_risk",
+     "error_label": "合规风险",
+     "filled": true,
+     "limit": null
+    }
+   ],
+   "mistakes": {
+    "new_count": 0,
+    "total_cases": 99
+   },
+   "rule_hits_recorded": 2,
+   "audit_node": {
+    "index": 206,
+    "hash": "0553437fa174a9232c45403aa23a459285ad60b5802eca6e6a11196ad3d532c4",
+    "prev": "971fcd61f8cb63196cf9eb9f31b1ca014206a2bc4fdfbdc7b48c70dc5b32a3c5",
+    "ts": 1793682172.7500706,
+    "tsa": "local-signed"
+   },
+   "invoice_check": {
+    "checked": false,
+    "invoice_no": "",
+    "duplicated": false,
+    "matches": [],
+    "method": "数据库索引查表（发票号精确匹配）",
+    "message": "票面未识别到发票号，未做跨凭证查重"
+   },
+   "case_id": "VT-20261103-048",
+   "input_hash": "57abbb3b4c943c95a5bee2d21a2ed7d53371e94cb2574ad382b82bead9c72253",
+   "audit_record": {
+    "case_id": "VT-20261103-048",
+    "input_hash": "57abbb3b4c943c95a5bee2d21a2ed7d53371e94cb2574ad382b82bead9c72253",
+    "rule_hits": [
+     "R004",
+     "R030"
+    ],
+    "model": "heuristic",
+    "human_signoff": null,
+    "arbitration_text": "按 角色加权建议（P2）收敛；按 P2 角色加权建议收敛：加权仲裁：accept=3.49 flag=4.80 reject=0.00，共识落于 flag"
+   },
+   "created_at": 1793682172.7542112,
+   "tenant": "tenant_demo",
+   "persisted": true
+  }
+ }
+]

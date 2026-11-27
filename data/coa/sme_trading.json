@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "profile_id": "sme_trading",
+  "name": "小企业会计准则·商贸流通",
+  "standard": "sme",
+  "standard_name": "小企业会计准则",
+  "industry": "trading",
+  "industry_name": "商贸流通",
+  "extends": "sme_general",
+  "currency": "CNY",
+  "code_style": "dotted",
+  "source": "在 sme_general 基础上按商品流通企业需要扩展（售价金额核算法、商品损耗）",
+  "notes": [
+    "小企业准则下销售费用是 5601、管理费用是 5602、财务费用是 5603；企业会计准则下分别是 6601、6602、6603。商贸企业最常用的「促销费/进场费」两套准则编码不同，导出给用友/金蝶时必须按账套准则取码。"
+  ],
+  "accounts": [
+    {
+      "code": "1405.01",
+      "name": "库存商品-外购商品",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "1405",
+      "account_type": "Stock",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1405.02",
+      "name": "库存商品-委托代销商品",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "1405",
+      "account_type": "Stock",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1407.01",
+      "name": "商品进销差价-售价与进价差额",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "1407",
+      "contra": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "5601.06",
+      "name": "销售费用-促销费",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5601",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "5601.07",
+      "name": "销售费用-进场费",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5601",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "5602.16",
+      "name": "管理费用-商品损耗",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5602",
+      "source_label": "小企业会计准则常用科目"
+    }
+  ]
+}

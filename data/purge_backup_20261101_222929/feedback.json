@@ -1,0 +1,105 @@
+{
+ "items": [
+  {
+   "session_id": "E2E_001",
+   "tenant": "tenant_demo",
+   "human": "王会计",
+   "action": "reject",
+   "action_text": "驳回（转人工处理）",
+   "reason": "已附特批单，须分管领导签字",
+   "machine_decision": "flag",
+   "correct_subject": "管理费用-业务招待费",
+   "ts": 1793488870.6075473,
+   "ts_text": "2026-11-01 07:21:10"
+  },
+  {
+   "session_id": "FIN_GREEN_1",
+   "tenant": "tenant_demo",
+   "human": "张会计",
+   "action": "adopt",
+   "action_text": "采纳",
+   "reason": "",
+   "machine_decision": "flag",
+   "correct_subject": "",
+   "ts": 1793491240.107635,
+   "ts_text": "2026-11-01 08:00:40"
+  },
+  {
+   "session_id": "FLOW01",
+   "tenant": "tenant_demo",
+   "human": "张会计",
+   "action": "adopt",
+   "action_text": "采纳",
+   "reason": "",
+   "machine_decision": "accept",
+   "correct_subject": "",
+   "ts": 1793512890.6622245,
+   "ts_text": "2026-11-01 14:01:30"
+  },
+  {
+   "session_id": "FLOW05",
+   "tenant": "tenant_demo",
+   "human": "李主管",
+   "action": "reject",
+   "action_text": "驳回（转人工处理）",
+   "reason": "",
+   "machine_decision": "flag",
+   "correct_subject": "固定资产",
+   "ts": 1793512890.6654558,
+   "ts_text": "2026-11-01 14:01:30"
+  },
+  {
+   "session_id": "FLOW09",
+   "tenant": "tenant_demo",
+   "human": "张会计",
+   "action": "adopt",
+   "action_text": "采纳",
+   "reason": "",
+   "machine_decision": "accept",
+   "correct_subject": "",
+   "ts": 1793512890.6699955,
+   "ts_text": "2026-11-01 14:01:30"
+  },
+  {
+   "session_id": "FLOWB08",
+   "tenant": "tenant_demo",
+   "human": "王总监",
+   "action": "reject",
+   "action_text": "驳回（转人工处理）",
+   "reason": "",
+   "machine_decision": "flag",
+   "correct_subject": "固定资产",
+   "ts": 1793513702.474685,
+   "ts_text": "2026-11-01 14:15:02"
+  },
+  {
+   "session_id": "FLOWB09",
+   "tenant": "tenant_demo",
+   "human": "张会计",
+   "action": "adopt",
+   "action_text": "采纳",
+   "reason": "",
+   "machine_decision": "flag",
+   "correct_subject": "",
+   "ts": 1793513702.4801078,
+   "ts_text": "2026-11-01 14:15:02"
+  },
+  {
+   "session_id": "FLOWB01",
+   "tenant": "tenant_demo",
+   "human": "李主管",
+   "action": "reject",
+   "action_text": "驳回（转人工处理）",
+   "reason": "",
+   "machine_decision": "flag",
+   "correct_subject": "",
+   "ts": 1793513702.4836102,
+   "ts_text": "2026-11-01 14:15:02"
+  }
+ ],
+ "stats": {
+  "adopt": 8,
+  "reject": 6,
+  "escalate": 0
+ }
+}

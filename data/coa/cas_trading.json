@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "profile_id": "cas_trading",
+  "name": "企业会计准则·商贸流通",
+  "standard": "cas",
+  "standard_name": "企业会计准则",
+  "industry": "trading",
+  "industry_name": "商贸流通",
+  "extends": "cas_general",
+  "currency": "CNY",
+  "code_style": "dotted",
+  "source": "在 cas_general 基础上按商品流通企业需要扩展（进销差价、商品损耗、促销费）",
+  "notes": [
+    "商贸企业的核心是「库存商品 + 商品进销差价」（售价金额核算法）与销售费用结构。",
+    "预付账款/应付账款 的供应商辅助核算在商贸场景是必填维度，否则无法对账。"
+  ],
+  "accounts": [
+    {"code": "1405.01", "name": "库存商品-外购商品", "element": "资产", "root_type": "Asset", "report": "balance_sheet", "direction": "debit", "parent": "1405", "account_type": "Stock", "source_label": "企业会计准则常用科目"},
+    {"code": "1405.02", "name": "库存商品-委托代销商品", "element": "资产", "root_type": "Asset", "report": "balance_sheet", "direction": "debit", "parent": "1405", "account_type": "Stock", "source_label": "企业会计准则常用科目"},
+    {"code": "1407.01", "name": "商品进销差价-售价与进价差额", "element": "资产", "root_type": "Asset", "report": "balance_sheet", "direction": "credit", "parent": "1407", "contra": true, "source_label": "企业会计准则常用科目"},
+    {"code": "6601.13", "name": "销售费用-促销费", "element": "损益", "root_type": "Expense", "report": "profit_loss", "direction": "debit", "parent": "6601", "source_label": "企业会计准则常用科目"},
+    {"code": "6601.14", "name": "销售费用-进场费", "element": "损益", "root_type": "Expense", "report": "profit_loss", "direction": "debit", "parent": "6601", "source_label": "企业会计准则常用科目"},
+    {"code": "6601.15", "name": "销售费用-商场管理费", "element": "损益", "root_type": "Expense", "report": "profit_loss", "direction": "debit", "parent": "6601", "source_label": "企业会计准则常用科目"},
+    {"code": "6602.27", "name": "管理费用-商品损耗", "element": "损益", "root_type": "Expense", "report": "profit_loss", "direction": "debit", "parent": "6602", "source_label": "企业会计准则常用科目"},
+    {"code": "6602.28", "name": "管理费用-存货盘盈盘亏", "element": "损益", "root_type": "Expense", "report": "profit_loss", "direction": "debit", "parent": "6602", "source_label": "企业会计准则常用科目"}
+  ]
+}

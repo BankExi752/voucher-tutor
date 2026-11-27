@@ -1,0 +1,1422 @@
+{
+  "schema_version": 1,
+  "profile_id": "sme_general",
+  "name": "小企业会计准则·通用",
+  "standard": "sme",
+  "standard_name": "小企业会计准则",
+  "industry": "general",
+  "industry_name": "通用",
+  "extends": null,
+  "currency": "CNY",
+  "code_style": "dotted",
+  "source": "《小企业会计准则》附录「会计科目、主要账务处理和财务报表」（财会[2011]17号）—— 资产类32、负债类12、所有者权益类5、成本类5、损益类12，共66个科目",
+  "notes": [
+    "小企业会计准则的编码体系与企业会计准则**不同**：所有者权益为 3xxx（企业准则为 4xxx），成本类为 4xxx（企业准则为 5xxx），损益类为 5xxx（企业准则为 6xxx）。同一串数字在两套准则下可能指向完全不同的科目，例如 5001 在企业会计准则下是「生产成本」，在小企业会计准则下是「主营业务收入」。因此按科目编码入账/导出时必须先确定账套适用的准则，不能按编码硬猜。",
+    "本准则不设以下科目（不是遗漏）：坏账准备、存货跌价准备、各类减值准备、递延所得税资产/负债、公允价值变动损益、资产处置损益、其他收益、信用减值损失、以前年度损益调整、合同负债、库存股、其他综合收益。小企业采用历史成本计量、应收款项直接转销法，故这些科目在小企业账套中传入即应判为「科目不属于该账套」。",
+    "《小企业会计准则》明确「对于明细科目，小企业可以比照本附录中的规定自行设置」，因此准则层面并不禁止自造明细。但本表把 5601/5602/5603 的 detail_policy 设为 closed（以本表所列明细为「已建账明细」白名单）——这是**产品选择**而非准则结论：不这么做，「管理费用-火星费」这类科目就拦不住，而这正是系统的核心能力。真实部署时应把 closed 的明细表替换成客户账套里实际已建账的明细；若客户坚持完全放开，改成 open 即可。",
+    "2211 等科目的编码与小企业一致的部分直接沿用；2221 应交税费的增值税专栏编码由财会[2016]22号《增值税会计处理规定》给出专栏名称，编号仍由企业自定。"
+  ],
+  "accounts": [
+    {
+      "code": "1001",
+      "name": "库存现金",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "account_type": "Cash",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1002",
+      "name": "银行存款",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "account_type": "Bank",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1012",
+      "name": "其他货币资金",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1101",
+      "name": "短期投资",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1121",
+      "name": "应收票据",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "account_type": "Receivable",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1122",
+      "name": "应收账款",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "account_type": "Receivable",
+      "top_level": true,
+      "aux": [
+        "客户"
+      ],
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1123",
+      "name": "预付账款",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "top_level": true,
+      "aux": [
+        "供应商"
+      ],
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1131",
+      "name": "应收股利",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1132",
+      "name": "应收利息",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1221",
+      "name": "其他应收款",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "top_level": true,
+      "aux": [
+        "个人",
+        "客户"
+      ],
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1401",
+      "name": "材料采购",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1402",
+      "name": "在途物资",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1403",
+      "name": "原材料",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "account_type": "Stock",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1404",
+      "name": "材料成本差异",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1405",
+      "name": "库存商品",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "account_type": "Stock",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1407",
+      "name": "商品进销差价",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "top_level": true,
+      "contra": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1408",
+      "name": "委托加工物资",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1411",
+      "name": "周转材料",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "top_level": true,
+      "detail_policy": "open",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1411.01",
+      "name": "周转材料-低值易耗品",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "1411",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1421",
+      "name": "消耗性生物资产",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1501",
+      "name": "长期债券投资",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1511",
+      "name": "长期股权投资",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1601",
+      "name": "固定资产",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "account_type": "FixedAsset",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1602",
+      "name": "累计折旧",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "account_type": "Depreciation",
+      "top_level": true,
+      "contra": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1604",
+      "name": "在建工程",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "top_level": true,
+      "aux": [
+        "项目"
+      ],
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1605",
+      "name": "工程物资",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1606",
+      "name": "固定资产清理",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1621",
+      "name": "生产性生物资产",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1622",
+      "name": "生产性生物资产累计折旧",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "top_level": true,
+      "contra": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1701",
+      "name": "无形资产",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1702",
+      "name": "累计摊销",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "top_level": true,
+      "contra": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1801",
+      "name": "长期待摊费用",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1901",
+      "name": "待处理财产损溢",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2001",
+      "name": "短期借款",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2201",
+      "name": "应付票据",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "account_type": "Payable",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2202",
+      "name": "应付账款",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "account_type": "Payable",
+      "top_level": true,
+      "aux": [
+        "供应商"
+      ],
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2203",
+      "name": "预收账款",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "top_level": true,
+      "aux": [
+        "客户"
+      ],
+      "note": "小企业会计准则未设「合同负债」科目（该科目出自《企业会计准则第14号——收入》），预收款仍记本科目。",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2211",
+      "name": "应付职工薪酬",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "top_level": true,
+      "detail_policy": "open",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2211.01",
+      "name": "应付职工薪酬-工资",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "2211",
+      "source_label": "subject_map.PARENT_MAP"
+    },
+    {
+      "code": "2211.02",
+      "name": "应付职工薪酬-职工福利",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "2211",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2211.03",
+      "name": "应付职工薪酬-社会保险费",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "2211",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2211.04",
+      "name": "应付职工薪酬-住房公积金",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "2211",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2211.05",
+      "name": "应付职工薪酬-工会经费",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "2211",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2211.06",
+      "name": "应付职工薪酬-职工教育经费",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "2211",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2221",
+      "name": "应交税费",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "account_type": "Tax",
+      "top_level": true,
+      "detail_policy": "open",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2221.01",
+      "name": "应交税费-应交增值税",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "2221",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2221.01.01",
+      "name": "应交税费-应交增值税-进项税额",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "2221.01",
+      "code_source": "convention",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2221.01.02",
+      "name": "应交税费-应交增值税-销项税额抵减",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "2221.01",
+      "code_source": "convention",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2221.01.03",
+      "name": "应交税费-应交增值税-已交税金",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "2221.01",
+      "code_source": "convention",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2221.01.04",
+      "name": "应交税费-应交增值税-转出未交增值税",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "2221.01",
+      "code_source": "convention",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2221.01.05",
+      "name": "应交税费-应交增值税-减免税款",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "2221.01",
+      "code_source": "convention",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2221.01.07",
+      "name": "应交税费-应交增值税-销项税额",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "2221.01",
+      "code_source": "convention",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2221.01.09",
+      "name": "应交税费-应交增值税-进项税额转出",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "2221.01",
+      "code_source": "convention",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2221.01.10",
+      "name": "应交税费-应交增值税-转出多交增值税",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "2221.01",
+      "code_source": "convention",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2221.02",
+      "name": "应交税费-未交增值税",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "2221",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2221.03",
+      "name": "应交税费-预交增值税",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "2221",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2221.08",
+      "name": "应交税费-简易计税",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "2221",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2221.11",
+      "name": "应交税费-应交消费税",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "2221",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2221.12",
+      "name": "应交税费-应交城市维护建设税",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "2221",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2221.13",
+      "name": "应交税费-应交教育费附加",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "2221",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2221.14",
+      "name": "应交税费-应交地方教育附加",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "2221",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2221.15",
+      "name": "应交税费-应交车船税",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "2221",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2221.16",
+      "name": "应交税费-应交房产税",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "2221",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2221.17",
+      "name": "应交税费-应交城镇土地使用税",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "2221",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2221.18",
+      "name": "应交税费-应交个人所得税",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "2221",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2221.19",
+      "name": "应交税费-应交企业所得税",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "2221",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2221.23",
+      "name": "应交税费-应交印花税",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "2221",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2221.99",
+      "name": "应交税费-其他税费",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "2221",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2231",
+      "name": "应付利息",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2232",
+      "name": "应付利润",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "top_level": true,
+      "note": "小企业准则称「应付利润」，企业准则称「应付股利」",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2241",
+      "name": "其他应付款",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "top_level": true,
+      "aux": [
+        "个人",
+        "客户"
+      ],
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2401",
+      "name": "递延收益",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2501",
+      "name": "长期借款",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2701",
+      "name": "长期应付款",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "3001",
+      "name": "实收资本",
+      "element": "所有者权益",
+      "root_type": "Equity",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "3002",
+      "name": "资本公积",
+      "element": "所有者权益",
+      "root_type": "Equity",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "3101",
+      "name": "盈余公积",
+      "element": "所有者权益",
+      "root_type": "Equity",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "3103",
+      "name": "本年利润",
+      "element": "所有者权益",
+      "root_type": "Equity",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "3104",
+      "name": "利润分配",
+      "element": "所有者权益",
+      "root_type": "Equity",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "4001",
+      "name": "生产成本",
+      "element": "成本",
+      "root_type": "Expense",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "top_level": true,
+      "note": "企业会计准则下 4001 是「实收资本」；小企业会计准则下 4001 是「生产成本」。",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "4101",
+      "name": "制造费用",
+      "element": "成本",
+      "root_type": "Expense",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "top_level": true,
+      "note": "企业会计准则下 4101 是「盈余公积」。",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "4301",
+      "name": "研发支出",
+      "element": "成本",
+      "root_type": "Expense",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "4401",
+      "name": "工程施工",
+      "element": "成本",
+      "root_type": "Expense",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "top_level": true,
+      "aux": [
+        "项目"
+      ],
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "4403",
+      "name": "机械作业",
+      "element": "成本",
+      "root_type": "Expense",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "5001",
+      "name": "主营业务收入",
+      "element": "损益",
+      "root_type": "Income",
+      "report": "profit_loss",
+      "direction": "credit",
+      "top_level": true,
+      "note": "企业会计准则下 5001 是「生产成本」（成本类，借方）；小企业会计准则下 5001 是「主营业务收入」（损益类，贷方）。同一编码方向与性质相反。",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "5051",
+      "name": "其他业务收入",
+      "element": "损益",
+      "root_type": "Income",
+      "report": "profit_loss",
+      "direction": "credit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "5111",
+      "name": "投资收益",
+      "element": "损益",
+      "root_type": "Income",
+      "report": "profit_loss",
+      "direction": "credit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "5301",
+      "name": "营业外收入",
+      "element": "损益",
+      "root_type": "Income",
+      "report": "profit_loss",
+      "direction": "credit",
+      "top_level": true,
+      "note": "企业会计准则下 5301 是「研发支出」（成本类）。",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "5401",
+      "name": "主营业务成本",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "account_type": "CostOfGoodsSold",
+      "top_level": true,
+      "note": "企业会计准则下 5401 是「工程施工」（成本类）。",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "5402",
+      "name": "其他业务成本",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "5403",
+      "name": "税金及附加",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "top_level": true,
+      "note": "准则原文旧称「营业税金及附加」；营改增后统一为「税金及附加」。企业会计准则下 5403 是「机械作业」（成本类）。",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "5601",
+      "name": "销售费用",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "account_type": "ExpenseAccount",
+      "top_level": true,
+      "detail_policy": "closed",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "5602",
+      "name": "管理费用",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "account_type": "ExpenseAccount",
+      "top_level": true,
+      "detail_policy": "closed",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "5603",
+      "name": "财务费用",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "account_type": "ExpenseAccount",
+      "top_level": true,
+      "detail_policy": "closed",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "5711",
+      "name": "营业外支出",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "5801",
+      "name": "所得税费用",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "top_level": true,
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "5602.01",
+      "name": "管理费用-办公费",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5602",
+      "source_label": "账套已建账的费用明细"
+    },
+    {
+      "code": "5602.02",
+      "name": "管理费用-差旅费",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5602",
+      "source_label": "账套已建账的费用明细"
+    },
+    {
+      "code": "5602.03",
+      "name": "管理费用-业务招待费",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5602",
+      "source_label": "账套已建账的费用明细"
+    },
+    {
+      "code": "5602.04",
+      "name": "管理费用-会议费",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5602",
+      "source_label": "账套已建账的费用明细"
+    },
+    {
+      "code": "5602.05",
+      "name": "管理费用-职工薪酬",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5602",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "5602.06",
+      "name": "管理费用-职工福利费",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5602",
+      "source_label": "账套已建账的费用明细"
+    },
+    {
+      "code": "5602.07",
+      "name": "管理费用-折旧费",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5602",
+      "source_label": "账套已建账的费用明细"
+    },
+    {
+      "code": "5602.08",
+      "name": "管理费用-摊销费",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5602",
+      "source_label": "账套已建账的费用明细"
+    },
+    {
+      "code": "5602.09",
+      "name": "管理费用-水电费",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5602",
+      "source_label": "账套已建账的费用明细"
+    },
+    {
+      "code": "5602.10",
+      "name": "管理费用-通讯费",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5602",
+      "source_label": "账套已建账的费用明细"
+    },
+    {
+      "code": "5602.11",
+      "name": "管理费用-车辆使用费",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5602",
+      "source_label": "账套已建账的费用明细"
+    },
+    {
+      "code": "5602.12",
+      "name": "管理费用-咨询费",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5602",
+      "source_label": "账套已建账的费用明细"
+    },
+    {
+      "code": "5602.13",
+      "name": "管理费用-租赁费",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5602",
+      "source_label": "账套已建账的费用明细"
+    },
+    {
+      "code": "5602.14",
+      "name": "管理费用-研究费用",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5602",
+      "source_label": "账套已建账的费用明细"
+    },
+    {
+      "code": "5602.15",
+      "name": "管理费用-劳动保护费",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5602",
+      "source_label": "账套已建账的费用明细"
+    },
+    {
+      "code": "5601.01",
+      "name": "销售费用-广告宣传费",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5601",
+      "source_label": "账套已建账的费用明细"
+    },
+    {
+      "code": "5601.02",
+      "name": "销售费用-运输费",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5601",
+      "source_label": "账套已建账的费用明细"
+    },
+    {
+      "code": "5601.03",
+      "name": "销售费用-装卸费",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5601",
+      "source_label": "账套已建账的费用明细"
+    },
+    {
+      "code": "5601.04",
+      "name": "销售费用-业务招待费",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5601",
+      "source_label": "账套已建账的费用明细"
+    },
+    {
+      "code": "5601.05",
+      "name": "销售费用-职工薪酬",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5601",
+      "source_label": "账套已建账的费用明细"
+    },
+    {
+      "code": "5603.01",
+      "name": "财务费用-手续费",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5603",
+      "source_label": "账套已建账的费用明细"
+    },
+    {
+      "code": "5603.02",
+      "name": "财务费用-利息支出",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5603",
+      "source_label": "账套已建账的费用明细"
+    },
+    {
+      "code": "5603.03",
+      "name": "财务费用-汇兑损益",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5603",
+      "source_label": "账套已建账的费用明细"
+    },
+    {
+      "code": null,
+      "name": "交通费",
+      "element": "损益",
+      "root_type": "Expense",
+      "code_source": "alias",
+      "alias_of": "5602.02",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": null,
+      "name": "差旅费",
+      "element": "损益",
+      "root_type": "Expense",
+      "code_source": "alias",
+      "alias_of": "5602.02",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": null,
+      "name": "办公费",
+      "element": "损益",
+      "root_type": "Expense",
+      "code_source": "alias",
+      "alias_of": "5602.01",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": null,
+      "name": "业务招待费",
+      "element": "损益",
+      "root_type": "Expense",
+      "code_source": "alias",
+      "alias_of": "5602.03",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": null,
+      "name": "职工福利费",
+      "element": "损益",
+      "root_type": "Expense",
+      "code_source": "alias",
+      "alias_of": "5602.06",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": null,
+      "name": "会议费",
+      "element": "损益",
+      "root_type": "Expense",
+      "code_source": "alias",
+      "alias_of": "5602.04",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": null,
+      "name": "培训费",
+      "element": "损益",
+      "root_type": "Expense",
+      "code_source": "alias",
+      "alias_of": "5602.05",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": null,
+      "name": "咨询费",
+      "element": "损益",
+      "root_type": "Expense",
+      "code_source": "alias",
+      "alias_of": "5602.12",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": null,
+      "name": "租赁费",
+      "element": "损益",
+      "root_type": "Expense",
+      "code_source": "alias",
+      "alias_of": "5602.13",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": null,
+      "name": "水电费",
+      "element": "损益",
+      "root_type": "Expense",
+      "code_source": "alias",
+      "alias_of": "5602.09",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": null,
+      "name": "通讯费",
+      "element": "损益",
+      "root_type": "Expense",
+      "code_source": "alias",
+      "alias_of": "5602.10",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": null,
+      "name": "折旧费",
+      "element": "损益",
+      "root_type": "Expense",
+      "code_source": "alias",
+      "alias_of": "5602.07",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": null,
+      "name": "摊销费",
+      "element": "损益",
+      "root_type": "Expense",
+      "code_source": "alias",
+      "alias_of": "5602.08",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": null,
+      "name": "车辆使用费",
+      "element": "损益",
+      "root_type": "Expense",
+      "code_source": "alias",
+      "alias_of": "5602.11",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": null,
+      "name": "运输费",
+      "element": "损益",
+      "root_type": "Expense",
+      "code_source": "alias",
+      "alias_of": "5601.02",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": null,
+      "name": "装卸费",
+      "element": "损益",
+      "root_type": "Expense",
+      "code_source": "alias",
+      "alias_of": "5601.03",
+      "source_label": "小企业会计准则常用科目"
+    }
+  ]
+}

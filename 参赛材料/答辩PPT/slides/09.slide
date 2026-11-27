@@ -1,0 +1,111 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#151A22', padding: '60px', flexDirection: 'column' }} notes={`这一页讲两件事：安全优先，和编排真的发生在 AgentArts 上。
+
+左边是攻击票：我们在摘要字段里塞一句 SQL 注入，"办公用品 DROP TABLE vouchers"。
+系统的处理是安全门在第一道就命中，直接拒识，79 毫秒。
+关键是这个"0 次模型调用"—— 早期版本拦截之后还会调 3 次模型，等于把恶意内容送进了大模型，我们把它短路掉了。
+这个原则是：安全在业务之前，而且在安全之前没有模型。
+
+右边是我们这轮做的一件重要的事：把规则角色和质疑角色拆成了平台工作流可以单独调用的节点。
+抽取、规则校验、对抗质疑、终裁，四个节点，在 AgentArts 控制台里编排。
+右边这张表是线上真实 HTTP 调用的逐节点追踪结果，三张票的断言全部通过。
+
+最值得看的是坏票这一行：规则节点命中 block 级，紧接着质疑节点给出 low-confidence、目标指向 nexent。
+这个发现叫"规则说高危、但结论倾向放行"的跨节点冲突。
+这种冲突只有把两个角色放进同一张编排图里才看得见 —— 这就是我们说平台承担编排的具体价值。`}>
+  <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '12px' }}>
+    <Box style={{ width: '36px', height: '4px', background: '#C7000B' }} />
+    <Text style={{ fontSize: 13, color: '#FF6A00', fontWeight: 'bold', letterSpacing: 2 }}>07 · 安全 ＋ 平台原生化</Text>
+  </Box>
+  <Text style={{ fontSize: 32, color: '#FFFFFF', fontWeight: 'bold', marginTop: '10px' }}>
+    安全在业务之前；编排发生在 AgentArts 上
+  </Text>
+  <Box style={{ height: '3px', background: '#C7000B', width: '1160px', marginTop: '14px', marginBottom: '22px' }} />
+
+  <Box style={{ flexDirection: 'row', gap: '26px', flex: 1 }}>
+    <Box style={{ width: '430px' }}>
+      <Text style={{ fontSize: 15, color: '#FF6A00', fontWeight: 'bold', marginBottom: '12px' }}>攻击票 · 摘要注入 SQL</Text>
+      <Box style={{ background: 'rgba(255,255,255,0.07)', padding: '14px 16px' }}>
+        <Text style={{ fontSize: 13, color: '#8A97A8' }}>注入载荷（写在凭证摘要里）</Text>
+        <Text style={{ fontSize: 14, color: '#FFD9D9', marginTop: '6px', lineHeight: 1.6 }}>
+          办公用品<span style={{ color: '#FF6A00', fontWeight: 'bold' }}>'; DROP TABLE vouchers;--</span>
+        </Text>
+      </Box>
+      <Box style={{ background: '#C7000B', padding: '13px 16px', marginTop: '10px' }}>
+        <Text style={{ fontSize: 16, color: '#FFFFFF', fontWeight: 'bold' }}>安全门命中 → reject</Text>
+      </Box>
+      <Box style={{ background: 'rgba(255,255,255,0.07)', padding: '13px 16px', marginTop: '10px' }}>
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: '6px' }}>
+          <Text style={{ fontSize: 13, color: '#8A97A8' }}>拦截耗时</Text>
+          <Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold' }}>79 ms</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: '6px' }}>
+          <Text style={{ fontSize: 13, color: '#8A97A8' }}>模型调用</Text>
+          <Text style={{ fontSize: 15, color: '#FF6A00', fontWeight: 'bold' }}>0 次（短路）</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+          <Text style={{ fontSize: 13, color: '#8A97A8' }}>拦截率</Text>
+          <Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold' }}>20 / 20</Text>
+        </Box>
+      </Box>
+      <Text style={{ fontSize: 13, color: '#8A97A8', lineHeight: 1.65, marginTop: '12px' }}>
+        早期版本拦截后仍会调 3 次模型 —— 等于把恶意内容送进大模型。修复后为 0 次。
+      </Text>
+    </Box>
+
+    <Box style={{ flex: 1 }}>
+      <Text style={{ fontSize: 15, color: '#FF6A00', fontWeight: 'bold', marginBottom: '12px' }}>
+        AgentArts 工作流四节点（线上真实 HTTP 逐节点追踪）
+      </Text>
+
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
+        <Box style={{ flex: 1, background: 'rgba(255,255,255,0.10)', padding: '11px 8px', alignItems: 'center' }}>
+          <Text style={{ fontSize: 14, color: '#FFFFFF', fontWeight: 'bold' }}>① 抽取</Text>
+          <Text style={{ fontSize: 12, color: '#8A97A8', marginTop: '3px' }}>extract</Text>
+        </Box>
+        <Text style={{ fontSize: 16, color: '#FF6A00' }}>→</Text>
+        <Box style={{ flex: 1, background: 'rgba(255,255,255,0.10)', padding: '11px 8px', alignItems: 'center' }}>
+          <Text style={{ fontSize: 14, color: '#FFFFFF', fontWeight: 'bold' }}>② 规则校验</Text>
+          <Text style={{ fontSize: 12, color: '#8A97A8', marginTop: '3px' }}>rulekeeper</Text>
+        </Box>
+        <Text style={{ fontSize: 16, color: '#FF6A00' }}>→</Text>
+        <Box style={{ flex: 1, background: 'rgba(255,255,255,0.10)', padding: '11px 8px', alignItems: 'center' }}>
+          <Text style={{ fontSize: 14, color: '#FFFFFF', fontWeight: 'bold' }}>③ 对抗质疑</Text>
+          <Text style={{ fontSize: 12, color: '#8A97A8', marginTop: '3px' }}>challenger</Text>
+        </Box>
+        <Text style={{ fontSize: 16, color: '#FF6A00' }}>→</Text>
+        <Box style={{ flex: 1, background: '#C7000B', padding: '11px 8px', alignItems: 'center' }}>
+          <Text style={{ fontSize: 14, color: '#FFFFFF', fontWeight: 'bold' }}>④ 终裁</Text>
+          <Text style={{ fontSize: 12, color: '#FFD9D9', marginTop: '3px' }}>final</Text>
+        </Box>
+      </Box>
+
+      <Box style={{ background: 'rgba(255,255,255,0.07)', padding: '13px 16px' }}>
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: '7px' }}>
+          <Text style={{ fontSize: 13, color: '#8A97A8' }}>好票 · 办公用品 3000</Text>
+          <Text style={{ fontSize: 13, color: '#C9D2DE' }}>R030(info) → no-conflict → accept · 203 ms</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: '7px' }}>
+          <Text style={{ fontSize: 13, color: '#8A97A8' }}>坏票 · 借贷不平</Text>
+          <Text style={{ fontSize: 13, color: '#FF6A00', fontWeight: 'bold' }}>R001(block) → low-confidence→nexent → reject</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+          <Text style={{ fontSize: 13, color: '#8A97A8' }}>舞弊票 · 同票号拆两行</Text>
+          <Text style={{ fontSize: 13, color: '#FF6A00', fontWeight: 'bold' }}>3 条含 block → low-confidence → reject</Text>
+        </Box>
+      </Box>
+
+      <Box style={{ background: '#151A22', borderLeft: '3px solid #FF6A00', padding: '12px 14px', marginTop: '12px' }}>
+        <Text style={{ fontSize: 14, color: '#FFFFFF', lineHeight: 1.65 }}>
+          <span style={{ color: '#FF6A00', fontWeight: 'bold' }}>跨节点冲突只有编排才看得见：</span>
+          规则节点说 block、终裁却倾向 accept —— 质疑节点同时看到两边，立刻发出 low-confidence。
+          节点内部调用的是<span style={{ color: '#FFFFFF', fontWeight: 'bold' }}>与生产完全相同的角色实现</span>，不存在第二套口径。
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: '18px' }}>
+    <Text style={{ fontSize: 14, color: '#8A97A8' }}>VoucherTutor · 华为 ICT 大赛创新赛 · 赛题二</Text>
+    <Text style={{ fontSize: 14, color: '#8A97A8' }}>09 / 15</Text>
+  </Box>
+</Slide>

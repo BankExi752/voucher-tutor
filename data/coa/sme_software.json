@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "profile_id": "sme_software",
+  "name": "小企业会计准则·软件与信息技术服务",
+  "standard": "sme",
+  "standard_name": "小企业会计准则",
+  "industry": "software",
+  "industry_name": "软件与信息技术服务",
+  "extends": "sme_general",
+  "currency": "CNY",
+  "code_style": "dotted",
+  "source": "在 sme_general 基础上按软件企业需要扩展；研发支出为 4301（企业会计准则下为 5301）",
+  "notes": [
+    "小企业准则下研发支出是 4301（成本类，借方），企业会计准则下是 5301（成本类，借方）——注意企业准则 5301 之下还有 5301.99 研发费用，而小企业准则里 5301 是营业外收入。数字相同含义完全相反，这正是「按编码硬猜必错」的典型。",
+    "小企业会计准则第四十条同样要求区分研究阶段（费用化）与开发阶段（满足条件资本化），因此两段式明细在小企业账套同样必要。",
+    "软件企业的收入明细在小企业准则下挂在 5001 主营业务收入之下（企业准则下是 6001），成本挂在 5401（企业准则下是 6401）。"
+  ],
+  "accounts": [
+    {
+      "code": "4301.01",
+      "name": "研发支出-费用化支出",
+      "element": "成本",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "4301",
+      "aux": [
+        "项目"
+      ],
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "4301.02",
+      "name": "研发支出-资本化支出",
+      "element": "成本",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "4301",
+      "aux": [
+        "项目"
+      ],
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "5001.01",
+      "name": "主营业务收入-软件产品销售",
+      "element": "损益",
+      "root_type": "Income",
+      "report": "profit_loss",
+      "direction": "credit",
+      "parent": "5001",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "5001.02",
+      "name": "主营业务收入-技术服务",
+      "element": "损益",
+      "root_type": "Income",
+      "report": "profit_loss",
+      "direction": "credit",
+      "parent": "5001",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "5001.03",
+      "name": "主营业务收入-定制开发",
+      "element": "损益",
+      "root_type": "Income",
+      "report": "profit_loss",
+      "direction": "credit",
+      "parent": "5001",
+      "aux": [
+        "项目"
+      ],
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "5401.01",
+      "name": "主营业务成本-软件产品销售",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5401",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "5401.02",
+      "name": "主营业务成本-技术服务",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5401",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "5401.03",
+      "name": "主营业务成本-定制开发",
+      "element": "损益",
+      "root_type": "Expense",
+      "report": "profit_loss",
+      "direction": "debit",
+      "parent": "5401",
+      "aux": [
+        "项目"
+      ],
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1701.01",
+      "name": "无形资产-软件著作权",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "1701",
+      "account_type": "FixedAsset",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1701.02",
+      "name": "无形资产-外购软件",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "1701",
+      "account_type": "FixedAsset",
+      "source_label": "小企业会计准则常用科目"
+    }
+  ]
+}

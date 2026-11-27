@@ -1,0 +1,72 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px', flexDirection: 'column' }} notes={`我们是 VoucherTutor，做的是财务凭证的智能复核。
+先给结论，再说怎么做到。
+
+一句话概括我们做的事：让一张报销凭证在几秒钟内被七个角色交叉看过一遍，给出能不能入账、错在哪、该改成什么科目，并且每一步都留痕可回放。
+
+右边四个数字，都是真实跑出来的，不是目标值。
+240 条人工标注评测集全对，幻觉 0 条；
+边界票升级到真实大模型，单张成本 0.00056 元；
+留出集 96%，失败的四条全部是更保守的方向；
+还有 500 条抗回归语料，防止我们改代码改坏旧判定。
+
+最上面三句话是我们的三条护城河：成本敏感分级调用、用数据划清权力边界、以及把不确定老实交给人。
+后面我按这个顺序展开。`}>
+  <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '12px' }}>
+    <Box style={{ width: '36px', height: '4px', background: '#C7000B' }} />
+    <Text style={{ fontSize: 13, color: '#C7000B', fontWeight: 'bold', letterSpacing: 2 }}>01 · 一页看懂</Text>
+  </Box>
+  <Text style={{ fontSize: 32, color: '#1A1F29', fontWeight: 'bold', marginTop: '10px' }}>
+    三个护城河，四个真实数字
+  </Text>
+  <Box style={{ height: '3px', background: '#C7000B', width: '1160px', marginTop: '14px', marginBottom: '24px' }} />
+
+  <Box style={{ flexDirection: 'row', gap: '20px' }}>
+    <Box style={{ width: '370px', background: '#F7F8FA', borderLeft: '4px solid #C7000B', padding: '18px 20px' }}>
+      <Text style={{ fontSize: 17, color: '#1A1F29', fontWeight: 'bold' }}>① 成本敏感分级调用</Text>
+      <Text style={{ fontSize: 14, color: '#5A6472', lineHeight: 1.65, marginTop: '8px' }}>
+        常见票走确定性通道，<span style={{ color: '#C7000B', fontWeight: 'bold' }}>0 元 0 次调用</span>；
+        只有 23.3% 的边界票才唤醒大模型。整票丢模型约 ¥0.006/张，
+        我们降到 ¥0.000561/张。
+      </Text>
+    </Box>
+    <Box style={{ width: '370px', background: '#F7F8FA', borderLeft: '4px solid #C7000B', padding: '18px 20px' }}>
+      <Text style={{ fontSize: 17, color: '#1A1F29', fontWeight: 'bold' }}>② 用数据划清权力边界</Text>
+      <Text style={{ fontSize: 14, color: '#5A6472', lineHeight: 1.65, marginTop: '8px' }}>
+        安全门不可绕过、硬规则不接受投票推翻、大模型<span style={{ color: '#C7000B', fontWeight: 'bold' }}>不得改写 Top-1 科目</span>、
+        要素冲突必转人工。这四条都是实测逼出来的。
+      </Text>
+    </Box>
+    <Box style={{ width: '370px', background: '#F7F8FA', borderLeft: '4px solid #C7000B', padding: '18px 20px' }}>
+      <Text style={{ fontSize: 17, color: '#1A1F29', fontWeight: 'bold' }}>③ 不确定就交给人</Text>
+      <Text style={{ fontSize: 14, color: '#5A6472', lineHeight: 1.65, marginTop: '8px' }}>
+        信息不足、要素冲突、规则未覆盖，系统一律挂黄条转人工，
+        <span style={{ color: '#C7000B', fontWeight: 'bold' }}>不猜、不自作主张</span>。
+        留出集 96% 的失败全部落在"更保守"一侧。
+      </Text>
+    </Box>
+  </Box>
+
+  <Box style={{ flexDirection: 'row', gap: '20px', marginTop: '24px', flex: 1 }}>
+    <Box style={{ flex: 1, background: '#151A22', padding: '20px 18px', justifyContent: 'center' }}>
+      <Text style={{ fontSize: 40, color: '#FF6A00', fontWeight: 'bold' }}>240 / 240</Text>
+      <Text style={{ fontSize: 13, color: '#8A97A8', marginTop: '6px' }}>主评测集全对 · macro-F1 1.000</Text>
+    </Box>
+    <Box style={{ flex: 1, background: '#151A22', padding: '20px 18px', justifyContent: 'center' }}>
+      <Text style={{ fontSize: 40, color: '#FF6A00', fontWeight: 'bold' }}>0 条</Text>
+      <Text style={{ fontSize: 13, color: '#8A97A8', marginTop: '6px' }}>LLM 引入的错误（幻觉）</Text>
+    </Box>
+    <Box style={{ flex: 1, background: '#151A22', padding: '20px 18px', justifyContent: 'center' }}>
+      <Text style={{ fontSize: 40, color: '#FF6A00', fontWeight: 'bold' }}>¥0.000561</Text>
+      <Text style={{ fontSize: 13, color: '#8A97A8', marginTop: '6px' }}>边界票单张真实成本</Text>
+    </Box>
+    <Box style={{ flex: 1, background: '#151A22', padding: '20px 18px', justifyContent: 'center' }}>
+      <Text style={{ fontSize: 40, color: '#FF6A00', fontWeight: 'bold' }}>96%</Text>
+      <Text style={{ fontSize: 13, color: '#8A97A8', marginTop: '6px' }}>留出集准确率（未调参）</Text>
+    </Box>
+  </Box>
+
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: '20px' }}>
+    <Text style={{ fontSize: 14, color: '#8A97A8' }}>VoucherTutor · 华为 ICT 大赛创新赛 · 赛题二</Text>
+    <Text style={{ fontSize: 14, color: '#8A97A8' }}>02 / 15</Text>
+  </Box>
+</Slide>

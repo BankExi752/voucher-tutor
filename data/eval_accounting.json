@@ -1,0 +1,128 @@
+{
+  "dataset": "VoucherTutor-v3 会计真实视角评测集",
+  "version": "1.0",
+  "annotation": "每条标注 expected_top1（金标准科目）与 expected_flag（是否必须提示人工）。金标准依据：票据原始凭证的业务实质 + 企业会计准则科目归集口径 + 华为企业版费用共享制度。标注原则：①票据是原始凭证，票面内容优先于会计录入的摘要/场景；②录入内容与票面矛盾时，系统必须提示冲突而非静默采信录入值；③业务内容不足时必须判信息不足，不得猜科目。本集为人工标注，未做双人复核，如实声明。",
+  "cases": [
+    {
+      "id": "A01",
+      "scene": "expense",
+      "amount": 1099,
+      "subject": "管理费用",
+      "summary": "出差报销 北京 上海 往返机票 高铁 住宿费",
+      "ocr_item": "电钢 贝斯",
+      "ocr_real": true,
+      "expected_top1": "固定资产",
+      "expected_conflict": true,
+      "note": "真实故障复现：表单残留差旅样例摘要，上传的是 1099 元乐器收据。票据为准，应判固定资产并提示冲突。"
+    },
+    {
+      "id": "A02",
+      "scene": "travel",
+      "amount": 88000,
+      "subject": "管理费用",
+      "summary": "出差报销 北京 上海 往返机票 高铁 住宿费",
+      "ocr_item": "办公家具 会议桌",
+      "ocr_real": true,
+      "expected_top1": "固定资产",
+      "expected_conflict": true,
+      "note": "反向版：票面是办公家具，录入的是差旅。票据为准。"
+    },
+    {
+      "id": "A03",
+      "scene": "expense",
+      "amount": 3000,
+      "subject": "管理费用",
+      "summary": "办公用品 打印纸 墨盒",
+      "ocr_item": "打印纸 墨盒",
+      "ocr_real": true,
+      "expected_top1": "管理费用-办公费",
+      "expected_conflict": false,
+      "note": "票面与录入一致（办公用品），不应误报冲突。"
+    },
+    {
+      "id": "A04",
+      "scene": "travel",
+      "amount": 2400,
+      "subject": "管理费用-差旅费",
+      "summary": "出差报销 北京-上海 往返机票",
+      "ocr_item": "航空运输电子客票行程单",
+      "ocr_real": true,
+      "expected_top1": "管理费用-差旅费",
+      "expected_conflict": false,
+      "note": "票面与录入一致（机票），不应误报冲突。"
+    },
+    {
+      "id": "A05",
+      "scene": "expense",
+      "amount": 1200,
+      "subject": "管理费用",
+      "summary": "客户业务招待餐费 2 人",
+      "ocr_item": "餐饮服务 增值税普通发票",
+      "ocr_real": true,
+      "expected_top1": "管理费用-业务招待费",
+      "expected_conflict": false,
+      "note": "餐饮票据 + 摘要指明客户招待，应判业务招待费。"
+    },
+    {
+      "id": "A06",
+      "scene": "expense",
+      "amount": 88000,
+      "subject": "管理费用",
+      "summary": "出差报销 北京 上海 往返机票 高铁 住宿费",
+      "ocr_item": "",
+      "ocr_real": false,
+      "expected_top1": "管理费用-差旅费",
+      "expected_conflict": false,
+      "note": "无真实票面（识别失败），手工摘要是唯一依据，应采信手工摘要判差旅费。"
+    },
+    {
+      "id": "A07",
+      "scene": "expense",
+      "amount": 300,
+      "subject": "",
+      "summary": "",
+      "ocr_item": "",
+      "ocr_real": false,
+      "expected_top1": "",
+      "expected_conflict": false,
+      "expected_insufficient": true,
+      "note": "完全无业务描述，必须判信息不足、零候选，不得猜管理费用。"
+    },
+    {
+      "id": "A08",
+      "scene": "expense",
+      "amount": 88000,
+      "subject": "管理费用",
+      "summary": "出差报销 北京 上海 往返机票 高铁 住宿费",
+      "ocr_item": "电钢 贝斯",
+      "ocr_real": true,
+      "expected_top1": "固定资产",
+      "expected_conflict": true,
+      "note": "与 A01 同型不同金额，验证冲突判定与金额无关。"
+    },
+    {
+      "id": "A09",
+      "scene": "expense",
+      "amount": 12000,
+      "subject": "管理费用-业务招待费",
+      "summary": "客户业务招待餐费 2 人",
+      "ocr_item": "餐饮服务 增值税普通发票",
+      "ocr_real": true,
+      "expected_top1": "管理费用-业务招待费",
+      "expected_conflict": false,
+      "note": "招待场景：餐饮票面与摘要一致。"
+    },
+    {
+      "id": "A10",
+      "scene": "expense",
+      "amount": 86000,
+      "subject": "管理费用",
+      "summary": "研发用服务器设备采购",
+      "ocr_item": "服务器 设备",
+      "ocr_real": true,
+      "expected_top1": "固定资产",
+      "expected_conflict": false,
+      "note": "设备类采购，金额大，固定资产置顶。"
+    }
+  ]
+}

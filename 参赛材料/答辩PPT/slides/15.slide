@@ -1,0 +1,54 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#151A22', padding: '60px', flexDirection: 'column', justifyContent: 'center' }} notes={`最后一句话。
+
+规则算底线，模型讲人话，人工终负责。
+
+这三个角色的顺序不是修辞，是我们用 240 条评测、8 条盲区探针、20 条表述抽检、
+250 张真实复核记录，一轮一轮测出来的边界。
+
+Demo 在线，作品开源，所有数字一条命令可复现。
+谢谢各位评委。`}>
+  <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '12px', marginBottom: '26px' }}>
+    <Box style={{ width: '44px', height: '4px', background: '#C7000B' }} />
+    <Text style={{ fontSize: 15, color: '#FF6A00', fontWeight: 'bold', letterSpacing: 2 }}>
+      VoucherTutor · 华为 ICT 大赛创新赛 · 赛题二
+    </Text>
+  </Box>
+
+  <Text style={{ fontSize: 44, color: '#FFFFFF', fontWeight: 'bold', lineHeight: 1.35 }}>
+    规则算底线，模型讲人话，<br />
+    <span style={{ color: '#FF6A00' }}>人工终负责</span>
+  </Text>
+
+  <Text style={{ fontSize: 16, color: '#8A97A8', lineHeight: 1.8, marginTop: '22px', maxWidth: '900px' }}>
+    这三个角色的顺序不是修辞 ——
+    是 240 条人工标注评测、8 条规则盲区探针、20 条表述抽检、250 张真实复核记录，一轮一轮测出来的边界。
+  </Text>
+
+  <Box style={{ flexDirection: 'row', gap: '18px', marginTop: '38px' }}>
+    <Box style={{ background: 'rgba(255,255,255,0.06)', padding: '16px 20px', width: '360px' }}>
+      <Text style={{ fontSize: 13, color: '#8A97A8', letterSpacing: 1 }}>在线 Demo</Text>
+      <Text style={{ fontSize: 16, color: '#FFFFFF', marginTop: '6px', lineHeight: 1.5 }}>
+        http://1.95.116.232:5000/<br />
+        <span style={{ color: '#8A97A8', fontSize: 13 }}>MCP 接口：/mcp</span>
+      </Text>
+    </Box>
+    <Box style={{ background: 'rgba(255,255,255,0.06)', padding: '16px 20px', width: '360px' }}>
+      <Text style={{ fontSize: 13, color: '#8A97A8', letterSpacing: 1 }}>作品开源 · 可复现</Text>
+      <Text style={{ fontSize: 16, color: '#FFFFFF', marginTop: '6px', lineHeight: 1.5 }}>
+        所有数字由脚本产出<br />
+        <span style={{ color: '#8A97A8', fontSize: 13 }}>tools/_check_consistency.py 一键核对</span>
+      </Text>
+    </Box>
+    <Box style={{ background: '#C7000B', padding: '16px 20px', width: '360px' }}>
+      <Text style={{ fontSize: 13, color: '#FFD9D9', letterSpacing: 1 }}>联系我们</Text>
+      <Text style={{ fontSize: 16, color: '#FFFFFF', marginTop: '6px', lineHeight: 1.5 }}>
+        指导教师与成员信息<br />
+        <span style={{ color: '#FFD9D9', fontSize: 13 }}>提交前填写</span>
+      </Text>
+    </Box>
+  </Box>
+
+  <Text style={{ fontSize: 15, color: '#5A6472', marginTop: '40px' }}>
+    规则算底线 · 模型讲人话 · 人工终负责
+  </Text>
+</Slide>

@@ -1,0 +1,202 @@
+[
+  {
+    "tag": "黄条-团建费归属",
+    "group": "yellow",
+    "amount": 8200,
+    "subject": "这个费用计入什么科目比较好",
+    "scene": "expense",
+    "summary": "跨部门团建费用 含餐饮住宿交通 不清楚怎么分摊",
+    "lines": [
+      {
+        "summary": "团建费待分摊",
+        "debit": 8200,
+        "credit": 0
+      },
+      {
+        "summary": "银行存款",
+        "debit": 0,
+        "credit": 8200
+      }
+    ]
+  },
+  {
+    "tag": "黄条-招待vs会议",
+    "group": "yellow",
+    "amount": 5000,
+    "subject": "业务招待费还是会议费",
+    "scene": "expense",
+    "summary": "客户来访座谈会 含用餐 性质介于招待与会议",
+    "lines": [
+      {
+        "summary": "会议相关",
+        "debit": 5000,
+        "credit": 0
+      },
+      {
+        "summary": "银行存款",
+        "debit": 0,
+        "credit": 5000
+      }
+    ]
+  },
+  {
+    "tag": "黄条-办公vs宣传",
+    "group": "yellow",
+    "amount": 3200,
+    "subject": "是办公费还是业务宣传费",
+    "scene": "expense",
+    "summary": "公司公众号推文制作含物料印刷 用途介于办公与宣传",
+    "lines": [
+      {
+        "summary": "宣传物料",
+        "debit": 3200,
+        "credit": 0
+      },
+      {
+        "summary": "银行存款",
+        "debit": 0,
+        "credit": 3200
+      }
+    ]
+  },
+  {
+    "tag": "黄条-研发费资本化",
+    "group": "yellow",
+    "amount": 26000,
+    "subject": "研发支出资本化还是费用化",
+    "scene": "expense",
+    "summary": "软件项目开发人员工资 是否满足资本化条件不明确",
+    "lines": [
+      {
+        "summary": "研发人工",
+        "debit": 26000,
+        "credit": 0
+      },
+      {
+        "summary": "银行存款",
+        "debit": 0,
+        "credit": 26000
+      }
+    ]
+  },
+  {
+    "tag": "黄条-差旅超标",
+    "group": "yellow",
+    "amount": 6800,
+    "subject": "差旅费",
+    "scene": "travel",
+    "summary": "一线城市出差住宿单晚超标 需确认是否事前审批",
+    "lines": [
+      {
+        "summary": "住宿超标",
+        "debit": 6800,
+        "credit": 0
+      },
+      {
+        "summary": "银行存款",
+        "debit": 0,
+        "credit": 6800
+      }
+    ]
+  },
+  {
+    "tag": "复杂-混合单据",
+    "group": "complex",
+    "amount": 9400,
+    "subject": "一张票里有差旅又有招待怎么分",
+    "scene": "expense",
+    "summary": "同一张报销单含机票与业务宴请 未说明金额构成",
+    "lines": [
+      {
+        "summary": "混合支出",
+        "debit": 9400,
+        "credit": 0
+      },
+      {
+        "summary": "库存现金",
+        "debit": 0,
+        "credit": 9400
+      }
+    ]
+  },
+  {
+    "tag": "复杂-跨期费用",
+    "group": "complex",
+    "amount": 12000,
+    "subject": "年底费用应该计入哪一期",
+    "scene": "expense",
+    "summary": "12月31日发生的大额咨询费 服务跨年至明年3月",
+    "lines": [
+      {
+        "summary": "咨询费跨期",
+        "debit": 12000,
+        "credit": 0
+      },
+      {
+        "summary": "应付账款",
+        "debit": 0,
+        "credit": 12000
+      }
+    ]
+  },
+  {
+    "tag": "复杂-进项税科目",
+    "group": "complex",
+    "amount": 11300,
+    "subject": "进项税该进哪个科目",
+    "scene": "purchase",
+    "summary": "采购设备含税 进项税抵扣科目与资产原值划分不清",
+    "lines": [
+      {
+        "summary": "设备采购",
+        "debit": 11300,
+        "credit": 0
+      },
+      {
+        "summary": "银行存款",
+        "debit": 0,
+        "credit": 11300
+      }
+    ]
+  },
+  {
+    "tag": "复杂-现金vs银行",
+    "group": "complex",
+    "amount": 4800,
+    "subject": "用现金还是银行付更合适",
+    "scene": "expense",
+    "summary": "小额办公采购 支付方式选择影响现金日记账与银行对账",
+    "lines": [
+      {
+        "summary": "办公采购",
+        "debit": 4800,
+        "credit": 0
+      },
+      {
+        "summary": "库存现金",
+        "debit": 0,
+        "credit": 4800
+      }
+    ]
+  },
+  {
+    "tag": "复杂-待摊分摊",
+    "group": "complex",
+    "amount": 36000,
+    "subject": "待摊费用按几个月摊",
+    "scene": "expense",
+    "summary": "一次性支付的年度软件订阅费 分摊周期不确定",
+    "lines": [
+      {
+        "summary": "订阅费",
+        "debit": 36000,
+        "credit": 0
+      },
+      {
+        "summary": "银行存款",
+        "debit": 0,
+        "credit": 36000
+      }
+    ]
+  }
+]

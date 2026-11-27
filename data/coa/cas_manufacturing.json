@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "profile_id": "cas_manufacturing",
+  "name": "企业会计准则·制造业",
+  "standard": "cas",
+  "standard_name": "企业会计准则",
+  "industry": "manufacturing",
+  "industry_name": "制造业",
+  "extends": "cas_general",
+  "currency": "CNY",
+  "code_style": "dotted",
+  "source": "在 cas_general 基础上按制造业成本核算需要扩展（成本归集与制造费用分摊）",
+  "notes": [
+    "只写与通用表的差异，未列出的科目全部继承 cas_general —— 这是「配置」而不是「复制一份科目表」。",
+    "制造业的核心是成本科目：5001 生产成本 按成本项目设明细，5101 制造费用 按费用性质设明细，分摊后转入 5001。"
+  ],
+  "accounts": [
+    {"code": "5001.01", "name": "生产成本-直接材料", "element": "成本", "root_type": "Expense", "report": "balance_sheet", "direction": "debit", "parent": "5001", "source_label": "企业会计准则常用科目"},
+    {"code": "5001.02", "name": "生产成本-直接人工", "element": "成本", "root_type": "Expense", "report": "balance_sheet", "direction": "debit", "parent": "5001", "source_label": "企业会计准则常用科目"},
+    {"code": "5001.03", "name": "生产成本-制造费用", "element": "成本", "root_type": "Expense", "report": "balance_sheet", "direction": "debit", "parent": "5001", "source_label": "企业会计准则常用科目"},
+    {"code": "5001.04", "name": "生产成本-燃料与动力", "element": "成本", "root_type": "Expense", "report": "balance_sheet", "direction": "debit", "parent": "5001", "source_label": "企业会计准则常用科目"},
+    {"code": "5001.05", "name": "生产成本-废品损失", "element": "成本", "root_type": "Expense", "report": "balance_sheet", "direction": "debit", "parent": "5001", "source_label": "企业会计准则常用科目"},
+    {"code": "5101.01", "name": "制造费用-折旧费", "element": "成本", "root_type": "Expense", "report": "balance_sheet", "direction": "debit", "parent": "5101", "source_label": "企业会计准则常用科目"},
+    {"code": "5101.02", "name": "制造费用-水电费", "element": "成本", "root_type": "Expense", "report": "balance_sheet", "direction": "debit", "parent": "5101", "source_label": "企业会计准则常用科目"},
+    {"code": "5101.03", "name": "制造费用-修理费", "element": "成本", "root_type": "Expense", "report": "balance_sheet", "direction": "debit", "parent": "5101", "source_label": "企业会计准则常用科目"},
+    {"code": "5101.04", "name": "制造费用-低值易耗品摊销", "element": "成本", "root_type": "Expense", "report": "balance_sheet", "direction": "debit", "parent": "5101", "source_label": "企业会计准则常用科目"},
+    {"code": "5101.05", "name": "制造费用-生产管理人员薪酬", "element": "成本", "root_type": "Expense", "report": "balance_sheet", "direction": "debit", "parent": "5101", "source_label": "企业会计准则常用科目"},
+    {"code": "5101.06", "name": "制造费用-劳动保护费", "element": "成本", "root_type": "Expense", "report": "balance_sheet", "direction": "debit", "parent": "5101", "source_label": "企业会计准则常用科目"},
+    {"code": "1403.01", "name": "原材料-主要材料", "element": "资产", "root_type": "Asset", "report": "balance_sheet", "direction": "debit", "parent": "1403", "account_type": "Stock", "source_label": "企业会计准则常用科目"},
+    {"code": "1403.02", "name": "原材料-辅助材料", "element": "资产", "root_type": "Asset", "report": "balance_sheet", "direction": "debit", "parent": "1403", "account_type": "Stock", "source_label": "企业会计准则常用科目"},
+    {"code": "1405.01", "name": "库存商品-产成品", "element": "资产", "root_type": "Asset", "report": "balance_sheet", "direction": "debit", "parent": "1405", "account_type": "Stock", "source_label": "企业会计准则常用科目"},
+    {"code": "1405.02", "name": "库存商品-半成品", "element": "资产", "root_type": "Asset", "report": "balance_sheet", "direction": "debit", "parent": "1405", "account_type": "Stock", "source_label": "企业会计准则常用科目"}
+  ]
+}

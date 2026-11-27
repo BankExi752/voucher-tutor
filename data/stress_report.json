@@ -1,0 +1,103 @@
+{
+ "generated_at": "2026-11-03 13:13:50",
+ "target": "http://127.0.0.1:5000",
+ "requests_per_level": 20,
+ "note": "全部请求走完整链路（安全门→七角色协商→分层仲裁→留痕）；机器为单 ECS 单进程，结论只对该规格成立，横向扩容方式见设计方案第 11 章",
+ "levels": [
+  {
+   "concurrency": 1,
+   "requests": 20,
+   "wall_s": 15.91,
+   "throughput_rps": 1.26,
+   "p50_ms": 137.2,
+   "p95_ms": 3563.0,
+   "p99_ms": 3663.9,
+   "max_ms": 3663.9,
+   "mean_ms": 795.3,
+   "error_rate": 0.0,
+   "errors_sample": [],
+   "decisions": {
+    "accept": 4,
+    "flag": 12,
+    "reject": 4
+   }
+  },
+  {
+   "concurrency": 5,
+   "requests": 20,
+   "wall_s": 5.73,
+   "throughput_rps": 3.49,
+   "p50_ms": 421.1,
+   "p95_ms": 3866.5,
+   "p99_ms": 4083.3,
+   "max_ms": 4083.3,
+   "mean_ms": 1036.5,
+   "error_rate": 0.0,
+   "errors_sample": [],
+   "decisions": {
+    "flag": 12,
+    "accept": 4,
+    "reject": 4
+   }
+  },
+  {
+   "concurrency": 10,
+   "requests": 20,
+   "wall_s": 5.66,
+   "throughput_rps": 3.53,
+   "p50_ms": 1047.1,
+   "p95_ms": 4323.6,
+   "p99_ms": 4425.0,
+   "max_ms": 4425.0,
+   "mean_ms": 1566.1,
+   "error_rate": 0.0,
+   "errors_sample": [],
+   "decisions": {
+    "accept": 4,
+    "flag": 12,
+    "reject": 4
+   }
+  },
+  {
+   "concurrency": 20,
+   "requests": 20,
+   "wall_s": 5.73,
+   "throughput_rps": 3.49,
+   "p50_ms": 2067.1,
+   "p95_ms": 5411.3,
+   "p99_ms": 5729.0,
+   "max_ms": 5729.0,
+   "mean_ms": 2181.7,
+   "error_rate": 0.0,
+   "errors_sample": [],
+   "decisions": {
+    "accept": 4,
+    "flag": 12,
+    "reject": 4
+   }
+  },
+  {
+   "concurrency": 40,
+   "requests": 20,
+   "wall_s": 5.03,
+   "throughput_rps": 3.97,
+   "p50_ms": 1896.7,
+   "p95_ms": 4991.9,
+   "p99_ms": 5031.1,
+   "max_ms": 5031.1,
+   "mean_ms": 1997.4,
+   "error_rate": 0.15,
+   "errors_sample": [
+    "[Errno 104] Connection reset by peer",
+    "[Errno 104] Connection reset by peer",
+    "[Errno 104] Connection reset by peer"
+   ],
+   "decisions": {
+    "flag": 10,
+    "accept": 3,
+    "reject": 4,
+    "ERR": 3
+   }
+  }
+ ]
+}

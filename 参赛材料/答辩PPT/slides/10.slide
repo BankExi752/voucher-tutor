@@ -1,0 +1,118 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px', flexDirection: 'column' }} notes={`讲完怎么做，现在讲凭什么可信。这一页是我们给自己的证据定级。
+
+L0 是自建评测集，240 条人工标注，全对。这是"自证"—— 口径是我们定的，标注也是我们做的。
+我们不回避这一点，因为评测集不可能凭空产生。
+
+往上一级是我们这轮补的 L1：留出集和极限形态反例集。
+留出集用和开发期完全不同的扰动族生成，生成之后不再调参，结果 96%，失败的 4 条全部是更保守的方向，误放行 0 条。
+反例集 25 条畸形票，初测揪出 4 条误放行，我们当场修了 2 条真漏检，剩下 2 条如实标注为口径差异。
+这解决的是"是不是对开发集过拟合到满分"。
+
+L2 是双人独立标注加 Kappa。工具链我们已经端到端跑通了 —— 用机器扮演第二标注者跑了一遍，Kappa 0.343。
+这个数字很低，我们照样放上来，因为它诚实，而且它恰恰证明"单人标注"是真风险。
+人工第二标注还没做，我们不虚构数值。
+
+L3 是 AgentArts 平台评估器的独立报告，L4 是公开数据集交叉验证，L5 是企业真实试点。
+这三级需要外部条件：登录平台、引入公开数据、企业配合。
+我们把取得路径和所需条件都写清楚了，等着对手来验，而不是含糊带过。
+
+所以这张图的意思是：我们知道自己站在哪一级。`}>
+  <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '12px' }}>
+    <Box style={{ width: '36px', height: '4px', background: '#C7000B' }} />
+    <Text style={{ fontSize: 13, color: '#C7000B', fontWeight: 'bold', letterSpacing: 2 }}>08 · 评估证据</Text>
+  </Box>
+  <Text style={{ fontSize: 32, color: '#1A1F29', fontWeight: 'bold', marginTop: '10px' }}>
+    我们给自己的证据定级：站在第几级，说清楚
+  </Text>
+  <Box style={{ height: '3px', background: '#C7000B', width: '1160px', marginTop: '14px', marginBottom: '20px' }} />
+
+  <Box style={{ flexDirection: 'row', gap: '22px', flex: 1 }}>
+    <Box style={{ width: '560px' }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '12px', marginBottom: '7px' }}>
+        <Box style={{ width: '46px', height: '46px', background: '#C7000B', alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ fontSize: 17, color: '#FFFFFF', fontWeight: 'bold' }}>L0</Text>
+        </Box>
+        <Box style={{ flex: 1 }}>
+          <Text style={{ fontSize: 16, color: '#1A1F29', fontWeight: 'bold' }}>自建集 ＋ 单人标注<span style={{ color: '#C7000B' }}>（自证）</span></Text>
+          <Text style={{ fontSize: 13, color: '#5A6472', marginTop: '3px' }}>240 条人工标注 · accuracy 100% · F1 1.000 · FPR 0</Text>
+        </Box>
+      </Box>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '12px', marginBottom: '7px' }}>
+        <Box style={{ width: '46px', height: '46px', background: '#E8534F', alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ fontSize: 17, color: '#FFFFFF', fontWeight: 'bold' }}>L1</Text>
+        </Box>
+        <Box style={{ flex: 1 }}>
+          <Text style={{ fontSize: 16, color: '#1A1F29', fontWeight: 'bold' }}>留出集 ＋ 极限形态反例集<span style={{ color: '#0E9F6E' }}>（本轮新增）</span></Text>
+          <Text style={{ fontSize: 13, color: '#5A6472', marginTop: '3px' }}>留出 100 条 96.0%（未调参）· 反例 25 条 92% 被拦</Text>
+        </Box>
+      </Box>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '12px', marginBottom: '7px' }}>
+        <Box style={{ width: '46px', height: '46px', background: '#FF6A00', alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ fontSize: 17, color: '#FFFFFF', fontWeight: 'bold' }}>L2</Text>
+        </Box>
+        <Box style={{ flex: 1 }}>
+          <Text style={{ fontSize: 16, color: '#1A1F29', fontWeight: 'bold' }}>双人独立标注 ＋ Cohen's Kappa</Text>
+          <Text style={{ fontSize: 13, color: '#5A6472', marginTop: '3px' }}>工具链已端到端跑通（机器第二标注 Kappa 0.343）· 人工待执行</Text>
+        </Box>
+      </Box>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '12px', marginBottom: '7px' }}>
+        <Box style={{ width: '46px', height: '46px', background: '#B9C2CE', alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ fontSize: 17, color: '#FFFFFF', fontWeight: 'bold' }}>L3</Text>
+        </Box>
+        <Box style={{ flex: 1 }}>
+          <Text style={{ fontSize: 16, color: '#1A1F29', fontWeight: 'bold' }}>AgentArts 平台评估器独立报告</Text>
+          <Text style={{ fontSize: 13, color: '#5A6472', marginTop: '3px' }}>正确性 / 工具参数 / 幻觉三件套 · 待登录平台执行</Text>
+        </Box>
+      </Box>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '12px', marginBottom: '7px' }}>
+        <Box style={{ width: '46px', height: '46px', background: '#B9C2CE', alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ fontSize: 17, color: '#FFFFFF', fontWeight: 'bold' }}>L4</Text>
+        </Box>
+        <Box style={{ flex: 1 }}>
+          <Text style={{ fontSize: 16, color: '#1A1F29', fontWeight: 'bold' }}>公开数据集交叉验证</Text>
+          <Text style={{ fontSize: 13, color: '#5A6472', marginTop: '3px' }}>检验规则与阈值在不同来源上的迁移性 · 待执行</Text>
+        </Box>
+      </Box>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '12px' }}>
+        <Box style={{ width: '46px', height: '46px', background: '#B9C2CE', alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ fontSize: 17, color: '#FFFFFF', fontWeight: 'bold' }}>L5</Text>
+        </Box>
+        <Box style={{ flex: 1 }}>
+          <Text style={{ fontSize: 16, color: '#1A1F29', fontWeight: 'bold' }}>企业真实试点</Text>
+          <Text style={{ fontSize: 13, color: '#5A6472', marginTop: '3px' }}>10 张真实票据"人工复核 vs 系统复核"对照表 · 商业前景的唯一硬证据</Text>
+        </Box>
+      </Box>
+    </Box>
+
+    <Box style={{ flex: 1, flexDirection: 'column', gap: '14px' }}>
+      <Box style={{ background: '#151A22', padding: '20px' }}>
+        <Text style={{ fontSize: 15, color: '#FF6A00', fontWeight: 'bold' }}>为什么主动交出低分</Text>
+        <Text style={{ fontSize: 14, color: '#C9D2DE', lineHeight: 1.7, marginTop: '10px' }}>
+          主集 100% 只是上限。我们另做了两份攻击自己的材料 ——
+          <span style={{ color: '#FFFFFF', fontWeight: 'bold' }}>留出集 96.0%</span>（不同扰动族、生成后不再调参，误放行 0 条）、
+          <span style={{ color: '#FFFFFF', fontWeight: 'bold' }}>反例集 25 条</span>（92% 被转人工或拒识）。
+        </Text>
+      </Box>
+      <Box style={{ background: '#F7F8FA', padding: '18px' }}>
+        <Text style={{ fontSize: 15, color: '#1A1F29', fontWeight: 'bold' }}>机器第二标注 Kappa 0.343 的用法</Text>
+        <Text style={{ fontSize: 14, color: '#5A6472', lineHeight: 1.7, marginTop: '8px' }}>
+          这个数字很低，我们照样放上来 —— 它<b style={{ color: '#C7000B' }}>不是人工一致性</b>，
+          但它把"单人标注"这个短板量化成了可讨论的数字：
+          分歧集中在 <span style={{ color: '#C7000B', fontWeight: 'bold' }}>accept↔flag（49 条）</span> 与
+          <span style={{ color: '#C7000B', fontWeight: 'bold' }}>reject↔flag（37 条）</span>，
+          而 reject→accept 只有 2 条 —— 说明分歧点是"<span style={{ fontWeight: 'bold' }}>该不该转人工</span>"的阈值，不是对错。
+        </Text>
+      </Box>
+      <Box style={{ background: '#C7000B', padding: '16px 18px' }}>
+        <Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold' }}>
+          我们不虚构人工 Kappa 数值 —— 工具就绪，等队友标完出报告
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: '18px' }}>
+    <Text style={{ fontSize: 14, color: '#8A97A8' }}>VoucherTutor · 华为 ICT 大赛创新赛 · 赛题二</Text>
+    <Text style={{ fontSize: 14, color: '#8A97A8' }}>10 / 15</Text>
+  </Box>
+</Slide>

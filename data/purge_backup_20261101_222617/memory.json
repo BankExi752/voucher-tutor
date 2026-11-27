@@ -1,0 +1,1232 @@
+{
+  "schema_version": 1,
+  "created_ts": 1793470126.6926272,
+  "updated_ts": 1793542157.408261,
+  "tenants": {
+    "t_ed1059d9838482c1": {
+      "tenant_key": "t_ed1059d9838482c1",
+      "created_ts": 1793470126.6984808,
+      "profile": {
+        "fields": {
+          "subject": {
+            "corrections": 5,
+            "targets": {
+              "管理费用-业务招待费": 1,
+              "固定资产": 4
+            },
+            "transitions": {},
+            "from_counts": {},
+            "last_ts": 1793513702.4775712
+          }
+        },
+        "violations": {
+          "R002": {
+            "count": 71,
+            "severity": "block",
+            "first_ts": 1793470126.6984951,
+            "last_ts": 1793542084.4132946
+          },
+          "R001": {
+            "count": 6,
+            "severity": "block",
+            "first_ts": 1793470249.336051,
+            "last_ts": 1793471075.8152945
+          },
+          "R030": {
+            "count": 79,
+            "severity": "block",
+            "first_ts": 1793470249.3360527,
+            "last_ts": 1793542157.4082577
+          },
+          "R006": {
+            "count": 18,
+            "severity": "warn",
+            "first_ts": 1793487062.755265,
+            "last_ts": 1793534171.9581513
+          },
+          "R071": {
+            "count": 18,
+            "severity": "warn",
+            "first_ts": 1793487062.755267,
+            "last_ts": 1793534171.9581537
+          },
+          "R076": {
+            "count": 2,
+            "severity": "warn",
+            "first_ts": 1793488869.8573153,
+            "last_ts": 1793513701.6976085
+          },
+          "R150": {
+            "count": 2,
+            "severity": "warn",
+            "first_ts": 1793488869.8573163,
+            "last_ts": 1793513701.697609
+          },
+          "R004": {
+            "count": 25,
+            "severity": "block",
+            "first_ts": 1793491133.9971848,
+            "last_ts": 1793542084.4132981
+          },
+          "R008": {
+            "count": 13,
+            "severity": "warn",
+            "first_ts": 1793491133.9971867,
+            "last_ts": 1793523511.8574047
+          },
+          "R009": {
+            "count": 23,
+            "severity": "block",
+            "first_ts": 1793491133.9971876,
+            "last_ts": 1793542084.4132998
+          },
+          "R031": {
+            "count": 21,
+            "severity": "block",
+            "first_ts": 1793491133.9971895,
+            "last_ts": 1793542084.4133017
+          },
+          "R007": {
+            "count": 2,
+            "severity": "warn",
+            "first_ts": 1793512861.243045,
+            "last_ts": 1793512889.9528859
+          },
+          "SEM-NEARTOP": {
+            "count": 3,
+            "severity": "warn",
+            "first_ts": 1793512861.3381133,
+            "last_ts": 1793513702.460239
+          },
+          "SEM-CAPEX": {
+            "count": 3,
+            "severity": "warn",
+            "first_ts": 1793512861.4271812,
+            "last_ts": 1793513702.2818105
+          },
+          "SEM-PROCESS": {
+            "count": 2,
+            "severity": "warn",
+            "first_ts": 1793512861.5155659,
+            "last_ts": 1793512890.2415035
+          },
+          "R005": {
+            "count": 2,
+            "severity": "block",
+            "first_ts": 1793512861.6630888,
+            "last_ts": 1793512890.400755
+          },
+          "SEM-NOREDOC": {
+            "count": 2,
+            "severity": "block",
+            "first_ts": 1793512861.663093,
+            "last_ts": 1793512890.4007587
+          },
+          "R040": {
+            "count": 1,
+            "severity": "warn",
+            "first_ts": 1793513701.5854778,
+            "last_ts": 1793513701.5854785
+          },
+          "R041": {
+            "count": 1,
+            "severity": "warn",
+            "first_ts": 1793513702.360443,
+            "last_ts": 1793513702.3604438
+          },
+          "R003": {
+            "count": 1,
+            "severity": "block",
+            "first_ts": 1793542084.4132962,
+            "last_ts": 1793542084.413297
+          }
+        },
+        "patterns": {
+          "R002": {
+            "count": 71,
+            "last_ts": 1793542084.413303
+          },
+          "R001": {
+            "count": 6,
+            "last_ts": 1793471075.815298
+          },
+          "R030": {
+            "count": 79,
+            "last_ts": 1793542157.4082596
+          },
+          "R006": {
+            "count": 18,
+            "last_ts": 1793534171.9581559
+          },
+          "R071": {
+            "count": 18,
+            "last_ts": 1793534171.95816
+          },
+          "R076": {
+            "count": 2,
+            "last_ts": 1793513701.6976128
+          },
+          "R150": {
+            "count": 2,
+            "last_ts": 1793513701.697613
+          },
+          "R004": {
+            "count": 25,
+            "last_ts": 1793542084.413304
+          },
+          "R008": {
+            "count": 13,
+            "last_ts": 1793523511.857408
+          },
+          "R009": {
+            "count": 23,
+            "last_ts": 1793542084.4133046
+          },
+          "R031": {
+            "count": 21,
+            "last_ts": 1793542084.4133055
+          },
+          "R007": {
+            "count": 2,
+            "last_ts": 1793512889.9528887
+          },
+          "SEM-NEARTOP": {
+            "count": 3,
+            "last_ts": 1793513702.4602413
+          },
+          "SEM-CAPEX": {
+            "count": 3,
+            "last_ts": 1793513702.281813
+          },
+          "SEM-PROCESS": {
+            "count": 2,
+            "last_ts": 1793512890.2415056
+          },
+          "R005": {
+            "count": 2,
+            "last_ts": 1793512890.4007607
+          },
+          "SEM-NOREDOC": {
+            "count": 2,
+            "last_ts": 1793512890.400762
+          },
+          "R040": {
+            "count": 1,
+            "last_ts": 1793513701.58548
+          },
+          "R041": {
+            "count": 1,
+            "last_ts": 1793513702.3604453
+          },
+          "R003": {
+            "count": 1,
+            "last_ts": 1793542084.4133034
+          }
+        }
+      },
+      "short_term": [
+        {
+          "ts": 1793529131.2043097,
+          "session": "s_776dff46585b6b36",
+          "rule_ids": [
+            "R002",
+            "R006",
+            "R030",
+            "R071"
+          ],
+          "subject": "管理费用-业务招待费",
+          "amount_bucket": "10k-100k",
+          "decision": "flag",
+          "severity": "warn"
+        },
+        {
+          "ts": 1793529376.1111565,
+          "session": "s_22c9b5cf7d2b9463",
+          "rule_ids": [
+            "R002",
+            "R006",
+            "R030",
+            "R071"
+          ],
+          "subject": "管理费用-业务招待费",
+          "amount_bucket": "10k-100k",
+          "decision": "flag",
+          "severity": "warn"
+        },
+        {
+          "ts": 1793529505.0221412,
+          "session": "s_a08d8174979e2e5b",
+          "rule_ids": [
+            "R002",
+            "R006",
+            "R030",
+            "R071"
+          ],
+          "subject": "管理费用-业务招待费",
+          "amount_bucket": "10k-100k",
+          "decision": "flag",
+          "severity": "warn"
+        },
+        {
+          "ts": 1793529695.9889443,
+          "session": "s_afa2e11d39a450d1",
+          "rule_ids": [
+            "R002",
+            "R006",
+            "R030",
+            "R071"
+          ],
+          "subject": "管理费用-业务招待费",
+          "amount_bucket": "10k-100k",
+          "decision": "flag",
+          "severity": "warn"
+        },
+        {
+          "ts": 1793532823.6903808,
+          "session": "s_4196ba48475a176d",
+          "rule_ids": [
+            "R002",
+            "R030"
+          ],
+          "subject": "管理费用",
+          "amount_bucket": "10k-100k",
+          "decision": "flag",
+          "severity": "warn"
+        },
+        {
+          "ts": 1793532835.9594727,
+          "session": "s_313ef116150b545d",
+          "rule_ids": [],
+          "subject": "管理费用",
+          "amount_bucket": "1k-10k",
+          "decision": "accept",
+          "severity": ""
+        },
+        {
+          "ts": 1793532836.0015442,
+          "session": "s_75a6109f99f2937e",
+          "rule_ids": [
+            "R002"
+          ],
+          "subject": "管理费用",
+          "amount_bucket": "10k-100k",
+          "decision": "flag",
+          "severity": "warn"
+        },
+        {
+          "ts": 1793532836.024041,
+          "session": "s_512a6a3f2a82e993",
+          "rule_ids": [
+            "R002",
+            "R004"
+          ],
+          "subject": "",
+          "amount_bucket": "10k-100k",
+          "decision": "flag",
+          "severity": "warn"
+        },
+        {
+          "ts": 1793532836.0288901,
+          "session": "s_ab94da6e60814591",
+          "rule_ids": [
+            "R030"
+          ],
+          "subject": "管理费用",
+          "amount_bucket": "1k-10k",
+          "decision": "accept",
+          "severity": "info"
+        },
+        {
+          "ts": 1793532837.268731,
+          "session": "s_17c7dcacf2031613",
+          "rule_ids": [
+            "R002",
+            "R006",
+            "R030",
+            "R071"
+          ],
+          "subject": "管理费用-业务招待费",
+          "amount_bucket": "10k-100k",
+          "decision": "flag",
+          "severity": "warn"
+        },
+        {
+          "ts": 1793534171.9581318,
+          "session": "s_b21874116373a39a",
+          "rule_ids": [
+            "R002",
+            "R006",
+            "R030",
+            "R071"
+          ],
+          "subject": "管理费用-业务招待费",
+          "amount_bucket": "10k-100k",
+          "decision": "flag",
+          "severity": "warn"
+        },
+        {
+          "ts": 1793534205.4545927,
+          "session": "s_1768b3ffec95990c",
+          "rule_ids": [
+            "R004",
+            "R009",
+            "R030",
+            "R031"
+          ],
+          "subject": "",
+          "amount_bucket": "1k-10k",
+          "decision": "flag",
+          "severity": "warn"
+        },
+        {
+          "ts": 1793534262.312955,
+          "session": "s_f544def47b594e36",
+          "rule_ids": [
+            "R004",
+            "R009",
+            "R030",
+            "R031"
+          ],
+          "subject": "",
+          "amount_bucket": "1k-10k",
+          "decision": "flag",
+          "severity": "warn"
+        },
+        {
+          "ts": 1793534265.4674745,
+          "session": "s_f544def47b594e36",
+          "rule_ids": [
+            "R004",
+            "R009",
+            "R030",
+            "R031"
+          ],
+          "subject": "",
+          "amount_bucket": "1k-10k",
+          "decision": "flag",
+          "severity": "warn"
+        },
+        {
+          "ts": 1793534268.8652065,
+          "session": "s_f544def47b594e36",
+          "rule_ids": [
+            "R004",
+            "R009",
+            "R030",
+            "R031"
+          ],
+          "subject": "",
+          "amount_bucket": "1k-10k",
+          "decision": "reject",
+          "severity": "warn"
+        },
+        {
+          "ts": 1793534343.587821,
+          "session": "s_fd4fe4efd0f6d870",
+          "rule_ids": [
+            "R004",
+            "R009",
+            "R030",
+            "R031"
+          ],
+          "subject": "",
+          "amount_bucket": "1k-10k",
+          "decision": "flag",
+          "severity": "warn"
+        },
+        {
+          "ts": 1793534455.5582376,
+          "session": "s_e5668324b8277366",
+          "rule_ids": [
+            "R004",
+            "R009",
+            "R030",
+            "R031"
+          ],
+          "subject": "",
+          "amount_bucket": "1k-10k",
+          "decision": "flag",
+          "severity": "warn"
+        },
+        {
+          "ts": 1793540914.8141837,
+          "session": "s_e1099d514e613044",
+          "rule_ids": [
+            "R004",
+            "R009",
+            "R030",
+            "R031"
+          ],
+          "subject": "",
+          "amount_bucket": "1k-10k",
+          "decision": "flag",
+          "severity": "warn"
+        },
+        {
+          "ts": 1793542084.4132729,
+          "session": "s_6afb34cf202a731d",
+          "rule_ids": [
+            "R002",
+            "R003",
+            "R004",
+            "R009",
+            "R030",
+            "R031"
+          ],
+          "subject": "",
+          "amount_bucket": ">=1e6",
+          "decision": "reject",
+          "severity": "block"
+        },
+        {
+          "ts": 1793542157.4082417,
+          "session": "s_75e10f43471bd758",
+          "rule_ids": [
+            "R030"
+          ],
+          "subject": "管理费用",
+          "amount_bucket": "1k-10k",
+          "decision": "accept",
+          "severity": "info"
+        }
+      ]
+    },
+    "t_fd91d2bb36ba75f3": {
+      "tenant_key": "t_fd91d2bb36ba75f3",
+      "created_ts": 1793485958.9558,
+      "profile": {
+        "fields": {},
+        "violations": {
+          "R030": {
+            "count": 305,
+            "severity": "block",
+            "first_ts": 1793485959.0004568,
+            "last_ts": 1793486364.9339547
+          },
+          "R002": {
+            "count": 166,
+            "severity": "block",
+            "first_ts": 1793486110.2498221,
+            "last_ts": 1793486364.9339538
+          },
+          "R001": {
+            "count": 74,
+            "severity": "block",
+            "first_ts": 1793486110.2755868,
+            "last_ts": 1793486364.4273794
+          },
+          "R003": {
+            "count": 46,
+            "severity": "block",
+            "first_ts": 1793486110.3066647,
+            "last_ts": 1793486361.990907
+          },
+          "R004": {
+            "count": 8,
+            "severity": "warn",
+            "first_ts": 1793486110.3327203,
+            "last_ts": 1793486360.9169886
+          },
+          "R005": {
+            "count": 10,
+            "severity": "block",
+            "first_ts": 1793486110.357254,
+            "last_ts": 1793486361.5553105
+          },
+          "R006": {
+            "count": 12,
+            "severity": "block",
+            "first_ts": 1793486110.5429156,
+            "last_ts": 1793486361.685509
+          },
+          "R010": {
+            "count": 4,
+            "severity": "block",
+            "first_ts": 1793486110.542916,
+            "last_ts": 1793486361.1996217
+          },
+          "R071": {
+            "count": 14,
+            "severity": "block",
+            "first_ts": 1793486110.5429175,
+            "last_ts": 1793486364.9339554
+          },
+          "R151": {
+            "count": 4,
+            "severity": "block",
+            "first_ts": 1793486110.542918,
+            "last_ts": 1793486361.1996229
+          },
+          "R007": {
+            "count": 10,
+            "severity": "block",
+            "first_ts": 1793486110.5642529,
+            "last_ts": 1793486361.225839
+          },
+          "R012": {
+            "count": 12,
+            "severity": "block",
+            "first_ts": 1793486110.583411,
+            "last_ts": 1793486364.2192547
+          },
+          "R008": {
+            "count": 6,
+            "severity": "warn",
+            "first_ts": 1793486110.6063778,
+            "last_ts": 1793486360.9626415
+          },
+          "R009": {
+            "count": 8,
+            "severity": "warn",
+            "first_ts": 1793486110.6063788,
+            "last_ts": 1793486361.111985
+          },
+          "R015": {
+            "count": 8,
+            "severity": "block",
+            "first_ts": 1793486110.6549978,
+            "last_ts": 1793486361.3404603
+          },
+          "R018": {
+            "count": 4,
+            "severity": "warn",
+            "first_ts": 1793486111.9876492,
+            "last_ts": 1793486360.799062
+          },
+          "R019": {
+            "count": 4,
+            "severity": "block",
+            "first_ts": 1793486112.0456934,
+            "last_ts": 1793486361.9617028
+          },
+          "R016": {
+            "count": 4,
+            "severity": "block",
+            "first_ts": 1793486112.0671403,
+            "last_ts": 1793486361.9909074
+          },
+          "R013": {
+            "count": 2,
+            "severity": "block",
+            "first_ts": 1793486112.5707605,
+            "last_ts": 1793486361.3592987
+          },
+          "R014": {
+            "count": 2,
+            "severity": "block",
+            "first_ts": 1793486113.1416197,
+            "last_ts": 1793486361.931608
+          },
+          "SEM-PLACEHOLDER": {
+            "count": 5,
+            "severity": "block",
+            "first_ts": 1793486358.9541934,
+            "last_ts": 1793486362.7959208
+          },
+          "SEM-NEGATIVE": {
+            "count": 4,
+            "severity": "high",
+            "first_ts": 1793486359.043638,
+            "last_ts": 1793486362.654226
+          },
+          "SEM-PARTIAL": {
+            "count": 3,
+            "severity": "warn",
+            "first_ts": 1793486360.990335,
+            "last_ts": 1793486362.8890977
+          },
+          "SEM-NOREDOC": {
+            "count": 6,
+            "severity": "block",
+            "first_ts": 1793486361.482208,
+            "last_ts": 1793486362.6280875
+          },
+          "SEM-CURRENCY": {
+            "count": 6,
+            "severity": "high",
+            "first_ts": 1793486361.7663639,
+            "last_ts": 1793486363.13082
+          },
+          "SEM-FX": {
+            "count": 4,
+            "severity": "high",
+            "first_ts": 1793486361.7663643,
+            "last_ts": 1793486363.0572832
+          },
+          "SEM-NEARTOP": {
+            "count": 6,
+            "severity": "warn",
+            "first_ts": 1793486362.0127442,
+            "last_ts": 1793486362.9468532
+          },
+          "SEM-SUBYUAN": {
+            "count": 1,
+            "severity": "warn",
+            "first_ts": 1793486362.1589792,
+            "last_ts": 1793486362.1589797
+          },
+          "SEM-MAGNITUDE": {
+            "count": 1,
+            "severity": "warn",
+            "first_ts": 1793486362.1827126,
+            "last_ts": 1793486362.1827133
+          },
+          "SEM-SCALE": {
+            "count": 2,
+            "severity": "high",
+            "first_ts": 1793486362.2283013,
+            "last_ts": 1793486362.33586
+          },
+          "SEM-TEXTAMOUNT": {
+            "count": 3,
+            "severity": "high",
+            "first_ts": 1793486362.284406,
+            "last_ts": 1793486363.2291803
+          },
+          "SEM-CAPEX": {
+            "count": 4,
+            "severity": "block",
+            "first_ts": 1793486362.3604014,
+            "last_ts": 1793486363.997533
+          },
+          "SEM-SIGN": {
+            "count": 1,
+            "severity": "warn",
+            "first_ts": 1793486362.6040108,
+            "last_ts": 1793486362.604011
+          },
+          "SEM-FUTURE": {
+            "count": 2,
+            "severity": "high",
+            "first_ts": 1793486362.684779,
+            "last_ts": 1793486362.7076766
+          },
+          "SEM-PERIOD": {
+            "count": 3,
+            "severity": "high",
+            "first_ts": 1793486362.730664,
+            "last_ts": 1793486362.7715764
+          },
+          "SEM-VAGUE": {
+            "count": 1,
+            "severity": "warn",
+            "first_ts": 1793486362.8193889,
+            "last_ts": 1793486362.819389
+          },
+          "SEM-OPAQUE": {
+            "count": 1,
+            "severity": "warn",
+            "first_ts": 1793486362.8460627,
+            "last_ts": 1793486362.846063
+          },
+          "SEM-PROCESS": {
+            "count": 1,
+            "severity": "warn",
+            "first_ts": 1793486362.869979,
+            "last_ts": 1793486362.8699794
+          },
+          "SEM-DUP-INVOICE": {
+            "count": 2,
+            "severity": "high",
+            "first_ts": 1793486362.915133,
+            "last_ts": 1793486363.034395
+          },
+          "SEM-DUPLINE": {
+            "count": 2,
+            "severity": "high",
+            "first_ts": 1793486362.915134,
+            "last_ts": 1793486362.946853
+          }
+        },
+        "patterns": {
+          "R030": {
+            "count": 305,
+            "last_ts": 1793486364.9339566
+          },
+          "R002": {
+            "count": 166,
+            "last_ts": 1793486364.9339561
+          },
+          "R001": {
+            "count": 74,
+            "last_ts": 1793486364.4273846
+          },
+          "R003": {
+            "count": 46,
+            "last_ts": 1793486361.990909
+          },
+          "R004": {
+            "count": 8,
+            "last_ts": 1793486360.916992
+          },
+          "R005": {
+            "count": 10,
+            "last_ts": 1793486361.5553124
+          },
+          "R006": {
+            "count": 12,
+            "last_ts": 1793486361.6855116
+          },
+          "R010": {
+            "count": 4,
+            "last_ts": 1793486361.199625
+          },
+          "R071": {
+            "count": 14,
+            "last_ts": 1793486364.933957
+          },
+          "R151": {
+            "count": 4,
+            "last_ts": 1793486361.1996257
+          },
+          "R007": {
+            "count": 10,
+            "last_ts": 1793486361.2258415
+          },
+          "R012": {
+            "count": 12,
+            "last_ts": 1793486364.2192574
+          },
+          "R008": {
+            "count": 6,
+            "last_ts": 1793486360.9626431
+          },
+          "R009": {
+            "count": 8,
+            "last_ts": 1793486361.1119864
+          },
+          "R015": {
+            "count": 8,
+            "last_ts": 1793486361.3404627
+          },
+          "R018": {
+            "count": 4,
+            "last_ts": 1793486360.7990644
+          },
+          "R019": {
+            "count": 4,
+            "last_ts": 1793486361.9617054
+          },
+          "R016": {
+            "count": 4,
+            "last_ts": 1793486361.9909098
+          },
+          "R013": {
+            "count": 2,
+            "last_ts": 1793486361.3593006
+          },
+          "R014": {
+            "count": 2,
+            "last_ts": 1793486361.9316108
+          },
+          "SEM-PLACEHOLDER": {
+            "count": 5,
+            "last_ts": 1793486362.7959228
+          },
+          "SEM-NEGATIVE": {
+            "count": 4,
+            "last_ts": 1793486362.6542277
+          },
+          "SEM-PARTIAL": {
+            "count": 3,
+            "last_ts": 1793486362.8890991
+          },
+          "SEM-NOREDOC": {
+            "count": 6,
+            "last_ts": 1793486362.6280892
+          },
+          "SEM-CURRENCY": {
+            "count": 6,
+            "last_ts": 1793486363.1308215
+          },
+          "SEM-FX": {
+            "count": 4,
+            "last_ts": 1793486363.0572846
+          },
+          "SEM-NEARTOP": {
+            "count": 6,
+            "last_ts": 1793486362.9468548
+          },
+          "SEM-SUBYUAN": {
+            "count": 1,
+            "last_ts": 1793486362.158981
+          },
+          "SEM-MAGNITUDE": {
+            "count": 1,
+            "last_ts": 1793486362.1827145
+          },
+          "SEM-SCALE": {
+            "count": 2,
+            "last_ts": 1793486362.3358614
+          },
+          "SEM-TEXTAMOUNT": {
+            "count": 3,
+            "last_ts": 1793486363.2291818
+          },
+          "SEM-CAPEX": {
+            "count": 4,
+            "last_ts": 1793486363.9975355
+          },
+          "SEM-SIGN": {
+            "count": 1,
+            "last_ts": 1793486362.604013
+          },
+          "SEM-FUTURE": {
+            "count": 2,
+            "last_ts": 1793486362.7076783
+          },
+          "SEM-PERIOD": {
+            "count": 3,
+            "last_ts": 1793486362.771578
+          },
+          "SEM-VAGUE": {
+            "count": 1,
+            "last_ts": 1793486362.8193905
+          },
+          "SEM-OPAQUE": {
+            "count": 1,
+            "last_ts": 1793486362.846064
+          },
+          "SEM-PROCESS": {
+            "count": 1,
+            "last_ts": 1793486362.8699808
+          },
+          "SEM-DUP-INVOICE": {
+            "count": 2,
+            "last_ts": 1793486363.0343964
+          },
+          "SEM-DUPLINE": {
+            "count": 2,
+            "last_ts": 1793486362.9468548
+          }
+        }
+      },
+      "short_term": [
+        {
+          "ts": 1793486364.4529676,
+          "session": "s_c5c82127c1f52dc5",
+          "rule_ids": [
+            "R030"
+          ],
+          "subject": "管理费用",
+          "amount_bucket": "1k-10k",
+          "decision": "reject",
+          "severity": "info"
+        },
+        {
+          "ts": 1793486364.4794316,
+          "session": "s_992ae6a1696957e5",
+          "rule_ids": [
+            "R030"
+          ],
+          "subject": "管理费用",
+          "amount_bucket": "1k-10k",
+          "decision": "reject",
+          "severity": "info"
+        },
+        {
+          "ts": 1793486364.503863,
+          "session": "s_8358d2f9ac1681fb",
+          "rule_ids": [
+            "R030"
+          ],
+          "subject": "管理费用",
+          "amount_bucket": "1k-10k",
+          "decision": "reject",
+          "severity": "info"
+        },
+        {
+          "ts": 1793486364.5270655,
+          "session": "s_4469549526485b86",
+          "rule_ids": [
+            "R030"
+          ],
+          "subject": "管理费用",
+          "amount_bucket": "1k-10k",
+          "decision": "reject",
+          "severity": "info"
+        },
+        {
+          "ts": 1793486364.5508337,
+          "session": "s_31131e8e5e060fef",
+          "rule_ids": [
+            "R030"
+          ],
+          "subject": "管理费用",
+          "amount_bucket": "1k-10k",
+          "decision": "reject",
+          "severity": "info"
+        },
+        {
+          "ts": 1793486364.576114,
+          "session": "s_1f70cbb2f3699741",
+          "rule_ids": [
+            "R030"
+          ],
+          "subject": "管理费用",
+          "amount_bucket": "1k-10k",
+          "decision": "reject",
+          "severity": "info"
+        },
+        {
+          "ts": 1793486364.6024625,
+          "session": "s_7d6e5efd9cb896d4",
+          "rule_ids": [
+            "R030"
+          ],
+          "subject": "管理费用",
+          "amount_bucket": "1k-10k",
+          "decision": "reject",
+          "severity": "info"
+        },
+        {
+          "ts": 1793486364.6254704,
+          "session": "s_d4bc2bace55c3ab4",
+          "rule_ids": [
+            "R030"
+          ],
+          "subject": "管理费用",
+          "amount_bucket": "1k-10k",
+          "decision": "reject",
+          "severity": "info"
+        },
+        {
+          "ts": 1793486364.652224,
+          "session": "s_1a0f39aeb45371a5",
+          "rule_ids": [
+            "R030"
+          ],
+          "subject": "管理费用",
+          "amount_bucket": "1k-10k",
+          "decision": "reject",
+          "severity": "info"
+        },
+        {
+          "ts": 1793486364.678799,
+          "session": "s_bb70e2d8ee66636d",
+          "rule_ids": [
+            "R030"
+          ],
+          "subject": "管理费用",
+          "amount_bucket": "1k-10k",
+          "decision": "reject",
+          "severity": "info"
+        },
+        {
+          "ts": 1793486364.7021332,
+          "session": "s_4221427530859307",
+          "rule_ids": [
+            "R030"
+          ],
+          "subject": "管理费用",
+          "amount_bucket": "1k-10k",
+          "decision": "reject",
+          "severity": "info"
+        },
+        {
+          "ts": 1793486364.725885,
+          "session": "s_3dd124df5beec93c",
+          "rule_ids": [
+            "R030"
+          ],
+          "subject": "管理费用",
+          "amount_bucket": "1k-10k",
+          "decision": "reject",
+          "severity": "info"
+        },
+        {
+          "ts": 1793486364.7499151,
+          "session": "s_c8e108c639f4826e",
+          "rule_ids": [
+            "R030"
+          ],
+          "subject": "管理费用",
+          "amount_bucket": "1k-10k",
+          "decision": "reject",
+          "severity": "info"
+        },
+        {
+          "ts": 1793486364.7741427,
+          "session": "s_461d474113891822",
+          "rule_ids": [
+            "R030"
+          ],
+          "subject": "管理费用",
+          "amount_bucket": "1k-10k",
+          "decision": "reject",
+          "severity": "info"
+        },
+        {
+          "ts": 1793486364.7984853,
+          "session": "s_ffb4d04a923eb160",
+          "rule_ids": [
+            "R030"
+          ],
+          "subject": "管理费用",
+          "amount_bucket": "1k-10k",
+          "decision": "reject",
+          "severity": "info"
+        },
+        {
+          "ts": 1793486364.822298,
+          "session": "s_da6f375aec1a879c",
+          "rule_ids": [
+            "R030"
+          ],
+          "subject": "管理费用",
+          "amount_bucket": "1k-10k",
+          "decision": "reject",
+          "severity": "info"
+        },
+        {
+          "ts": 1793486364.847939,
+          "session": "s_20fe6b501a3d7117",
+          "rule_ids": [
+            "R030"
+          ],
+          "subject": "管理费用",
+          "amount_bucket": "1k-10k",
+          "decision": "reject",
+          "severity": "info"
+        },
+        {
+          "ts": 1793486364.8754635,
+          "session": "s_f36e9c1c6df96bce",
+          "rule_ids": [
+            "R030"
+          ],
+          "subject": "管理费用",
+          "amount_bucket": "1k-10k",
+          "decision": "reject",
+          "severity": "info"
+        },
+        {
+          "ts": 1793486364.9045696,
+          "session": "s_5070264aca517763",
+          "rule_ids": [
+            "R002",
+            "R030"
+          ],
+          "subject": "管理费用",
+          "amount_bucket": "1k-10k",
+          "decision": "reject",
+          "severity": "warn"
+        },
+        {
+          "ts": 1793486364.9339435,
+          "session": "s_ca46928cdcd817dc",
+          "rule_ids": [
+            "R002",
+            "R030",
+            "R071"
+          ],
+          "subject": "管理费用",
+          "amount_bucket": "1k-10k",
+          "decision": "reject",
+          "severity": "warn"
+        }
+      ]
+    },
+    "t_7fafa32895fd451e": {
+      "tenant_key": "t_7fafa32895fd451e",
+      "created_ts": 1793485985.9936385,
+      "profile": {
+        "fields": {},
+        "violations": {
+          "R030": {
+            "count": 1,
+            "severity": "info",
+            "first_ts": 1793485985.9936516,
+            "last_ts": 1793485985.993652
+          }
+        },
+        "patterns": {
+          "R030": {
+            "count": 1,
+            "last_ts": 1793485985.9936533
+          }
+        }
+      },
+      "short_term": [
+        {
+          "ts": 1793485985.9936402,
+          "session": "s_1f00aa83c3b0f5c9",
+          "rule_ids": [
+            "R030"
+          ],
+          "subject": "管理费用",
+          "amount_bucket": "1k-10k",
+          "decision": "accept",
+          "severity": "info"
+        }
+      ]
+    },
+    "t_5f091f1baf24be20": {
+      "tenant_key": "t_5f091f1baf24be20",
+      "created_ts": 1793542107.0931551,
+      "profile": {
+        "fields": {},
+        "violations": {
+          "R002": {
+            "count": 1,
+            "severity": "warn",
+            "first_ts": 1793542107.0931723,
+            "last_ts": 1793542107.093173
+          },
+          "R006": {
+            "count": 1,
+            "severity": "warn",
+            "first_ts": 1793542107.0931735,
+            "last_ts": 1793542107.0931737
+          },
+          "R030": {
+            "count": 1,
+            "severity": "warn",
+            "first_ts": 1793542107.093174,
+            "last_ts": 1793542107.0931742
+          },
+          "R071": {
+            "count": 1,
+            "severity": "warn",
+            "first_ts": 1793542107.0931745,
+            "last_ts": 1793542107.0931747
+          }
+        },
+        "patterns": {
+          "R002": {
+            "count": 1,
+            "last_ts": 1793542107.0931756
+          },
+          "R006": {
+            "count": 1,
+            "last_ts": 1793542107.0931761
+          },
+          "R030": {
+            "count": 1,
+            "last_ts": 1793542107.0931764
+          },
+          "R071": {
+            "count": 1,
+            "last_ts": 1793542107.0931766
+          }
+        }
+      },
+      "short_term": [
+        {
+          "ts": 1793542107.0931575,
+          "session": "s_5fce0a7cf8332d86",
+          "rule_ids": [
+            "R002",
+            "R006",
+            "R030",
+            "R071"
+          ],
+          "subject": "管理费用-业务招待费",
+          "amount_bucket": "10k-100k",
+          "decision": "flag",
+          "severity": "warn"
+        }
+      ]
+    }
+  }
+}

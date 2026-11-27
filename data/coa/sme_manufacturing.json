@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "profile_id": "sme_manufacturing",
+  "name": "小企业会计准则·制造业",
+  "standard": "sme",
+  "standard_name": "小企业会计准则",
+  "industry": "manufacturing",
+  "industry_name": "制造业",
+  "extends": "sme_general",
+  "currency": "CNY",
+  "code_style": "dotted",
+  "source": "在 sme_general 基础上按工业企业成本归集需要扩展；成本类编码为 4xxx（企业会计准则下 4xxx 是所有者权益）",
+  "notes": [
+    "小企业会计准则的成本类科目编码从 4001 起（生产成本、制造费用、研发支出、工程施工、机械作业共 5 个），而企业会计准则下 4001 是实收资本、5001 才是生产成本。同一笔「结转生产成本」在两套准则下的科目编码完全不同，因此成本类分录必须由当前 profile 决定编码，不能写死。",
+    "本表只扩展明细，不改 4001/4101 本身的属性——它们在小企业准则下是成本类（借方），与企业准则下 4001 实收资本（权益类、贷方）方向相反。"
+  ],
+  "accounts": [
+    {
+      "code": "4001.01",
+      "name": "生产成本-基本生产成本",
+      "element": "成本",
+      "root_type": "Expense",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "4001",
+      "account_type": "Stock",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "4001.02",
+      "name": "生产成本-辅助生产成本",
+      "element": "成本",
+      "root_type": "Expense",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "4001",
+      "account_type": "Stock",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "4101.01",
+      "name": "制造费用-折旧费",
+      "element": "成本",
+      "root_type": "Expense",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "4101",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "4101.02",
+      "name": "制造费用-水电费",
+      "element": "成本",
+      "root_type": "Expense",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "4101",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "4101.03",
+      "name": "制造费用-修理费",
+      "element": "成本",
+      "root_type": "Expense",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "4101",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "4101.04",
+      "name": "制造费用-低值易耗品摊销",
+      "element": "成本",
+      "root_type": "Expense",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "4101",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "4101.05",
+      "name": "制造费用-生产管理人员薪酬",
+      "element": "成本",
+      "root_type": "Expense",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "4101",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "4101.06",
+      "name": "制造费用-劳动保护费",
+      "element": "成本",
+      "root_type": "Expense",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "4101",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1403.01",
+      "name": "原材料-主要材料",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "1403",
+      "account_type": "Stock",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1403.02",
+      "name": "原材料-辅助材料",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "1403",
+      "account_type": "Stock",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1405.01",
+      "name": "库存商品-产成品",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "1405",
+      "account_type": "Stock",
+      "source_label": "小企业会计准则常用科目"
+    }
+  ]
+}

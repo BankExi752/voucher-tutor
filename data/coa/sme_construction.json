@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "profile_id": "sme_construction",
+  "name": "小企业会计准则·建筑业",
+  "standard": "sme",
+  "standard_name": "小企业会计准则",
+  "industry": "construction",
+  "industry_name": "建筑业",
+  "extends": "sme_general",
+  "currency": "CNY",
+  "code_style": "dotted",
+  "source": "在 sme_general 基础上按建造合同需要扩展；小企业准则下工程施工为 4401（企业会计准则下为 5401）",
+  "notes": [
+    "小企业会计准则的成本类科目只有 5 个（4001 生产成本、4101 制造费用、4301 研发支出、4401 工程施工、4403 机械作业），不设独立的「工程结算」科目，工程结算作为工程施工下的明细核算。这与企业会计准则下设 5402 工程结算的做法不同——因此同一笔「结算工程价款」在两侧的科目完全不同。",
+    "建造合同的收入成本按完工百分比确认（小企业会计准则第五十九条），「工程施工-合同毛利」是这条确认路径的落点，不能省。",
+    "本 overlay 显式把 4401 的 detail_policy 设为 closed：一旦列了合同成本/合同毛利两类明细，就应以这两类为准，否则「工程施工-火星费」会混过去。这是产品选择，不是准则结论。"
+  ],
+  "accounts": [
+    {
+      "code": "4401",
+      "detail_policy": "closed",
+      "note": "见本文件 notes 第 3 条。",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "4401.01",
+      "name": "工程施工-合同成本",
+      "element": "成本",
+      "root_type": "Expense",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "4401",
+      "aux": [
+        "项目"
+      ],
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "4401.01.01",
+      "name": "工程施工-合同成本-人工费",
+      "element": "成本",
+      "root_type": "Expense",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "4401.01",
+      "aux": [
+        "项目"
+      ],
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "4401.01.02",
+      "name": "工程施工-合同成本-材料费",
+      "element": "成本",
+      "root_type": "Expense",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "4401.01",
+      "aux": [
+        "项目"
+      ],
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "4401.01.03",
+      "name": "工程施工-合同成本-机械使用费",
+      "element": "成本",
+      "root_type": "Expense",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "4401.01",
+      "aux": [
+        "项目"
+      ],
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "4401.01.04",
+      "name": "工程施工-合同成本-其他直接费",
+      "element": "成本",
+      "root_type": "Expense",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "4401.01",
+      "aux": [
+        "项目"
+      ],
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "4401.01.05",
+      "name": "工程施工-合同成本-分包成本",
+      "element": "成本",
+      "root_type": "Expense",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "4401.01",
+      "aux": [
+        "项目",
+        "供应商"
+      ],
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "4401.01.06",
+      "name": "工程施工-合同成本-间接费用",
+      "element": "成本",
+      "root_type": "Expense",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "4401.01",
+      "aux": [
+        "项目"
+      ],
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "4401.02",
+      "name": "工程施工-合同毛利",
+      "element": "成本",
+      "root_type": "Expense",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "4401",
+      "aux": [
+        "项目"
+      ],
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "4403.01",
+      "name": "机械作业-自有机械",
+      "element": "成本",
+      "root_type": "Expense",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "4403",
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "1122.01",
+      "name": "应收账款-应收工程款",
+      "element": "资产",
+      "root_type": "Asset",
+      "report": "balance_sheet",
+      "direction": "debit",
+      "parent": "1122",
+      "account_type": "Receivable",
+      "aux": [
+        "客户",
+        "项目"
+      ],
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2202.01",
+      "name": "应付账款-应付分包款",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "2202",
+      "account_type": "Payable",
+      "aux": [
+        "供应商",
+        "项目"
+      ],
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2202.02",
+      "name": "应付账款-应付材料款",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "2202",
+      "account_type": "Payable",
+      "aux": [
+        "供应商"
+      ],
+      "source_label": "小企业会计准则常用科目"
+    },
+    {
+      "code": "2203.01",
+      "name": "预收账款-预收工程款",
+      "element": "负债",
+      "root_type": "Liability",
+      "report": "balance_sheet",
+      "direction": "credit",
+      "parent": "2203",
+      "aux": [
+        "客户",
+        "项目"
+      ],
+      "note": "小企业准则不设「合同负债」科目，预收工程款在 2203 预收账款核算。",
+      "source_label": "小企业会计准则常用科目"
+    }
+  ]
+}

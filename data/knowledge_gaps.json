@@ -1,0 +1,102 @@
+{
+  "gaps": [
+    {
+      "key": "月饼能报吗",
+      "query": "月饼能报吗",
+      "count": 4,
+      "top_score": 0.0,
+      "kb_total": 74,
+      "reason": "未检索到相关准则：查询「月饼能报吗」与知识库中 74 条准则的最高相关得分仅 0.000，低于阈值 0.35",
+      "status": "已补条目",
+      "tag": null,
+      "first_seen": 1793861683.5185423,
+      "last_seen": 1795719498.3074315,
+      "auto_tag": "real",
+      "tag_by": "auto",
+      "classify_rule": "question",
+      "resolved_clause_ids": [
+        "CAS-VAT-003",
+        "CAS-ENT-006"
+      ],
+      "resolved_at": "2026-11-27 03:32:58",
+      "resolve_note": "按知识缺口闭环人工补入有官方出处的准则条目（国家税务总局公告2019年第45号、增值税法实施条例国令第826号、企业所得税法实施条例国务院令第512号第四十条等），检索复测已命中",
+      "kind": "real",
+      "kind_rule": "question"
+    },
+    {
+      "key": "进项税",
+      "query": "进项税",
+      "count": 3,
+      "top_score": 0.0,
+      "kb_total": 74,
+      "reason": "未检索到相关准则：查询「进项税」与知识库中 74 条准则的最高相关得分仅 0.000，低于阈值 0.35",
+      "status": "已补条目",
+      "tag": null,
+      "first_seen": 1793813710.463057,
+      "last_seen": 1795720068.373552,
+      "auto_tag": "real",
+      "tag_by": "auto",
+      "classify_rule": "default",
+      "resolved_clause_ids": [
+        "CAS-VAT-001"
+      ],
+      "resolved_at": "2026-11-27 03:32:58",
+      "resolve_note": "按知识缺口闭环人工补入有官方出处的准则条目（国家税务总局公告2019年第45号、增值税法实施条例国令第826号、企业所得税法实施条例国务院令第512号第四十条等），检索复测已命中",
+      "kind": "real",
+      "kind_rule": "default"
+    },
+    {
+      "key": "专票认证期是多久",
+      "query": "专票认证期是多久",
+      "count": 2,
+      "top_score": 0.0,
+      "kb_total": 74,
+      "reason": "未检索到相关准则：查询「专票认证期是多久」与知识库中 74 条准则的最高相关得分仅 0.000，低于阈值 0.35",
+      "status": "已补条目",
+      "tag": null,
+      "first_seen": 1793813670.77414,
+      "last_seen": 1795719496.4552329,
+      "auto_tag": "real",
+      "tag_by": "auto",
+      "classify_rule": "question",
+      "resolved_clause_ids": [
+        "CAS-VAT-002"
+      ],
+      "resolved_at": "2026-11-27 03:32:58",
+      "resolve_note": "按知识缺口闭环人工补入有官方出处的准则条目（国家税务总局公告2019年第45号、增值税法实施条例国令第826号、企业所得税法实施条例国务院令第512号第四十条等），检索复测已命中",
+      "kind": "real",
+      "kind_rule": "question"
+    },
+    {
+      "key": "增值税专用发票认证抵扣期限",
+      "query": "增值税专用发票认证抵扣期限",
+      "count": 1,
+      "top_score": 0.0,
+      "kb_total": 74,
+      "reason": "未检索到相关准则：查询「增值税专用发票认证抵扣期限」与知识库中 74 条准则的最高相关得分仅 0.000，低于阈值 0.35",
+      "status": "已补条目",
+      "tag": null,
+      "first_seen": 1793815482.6705043,
+      "last_seen": 1793815482.6705048,
+      "resolved_clause_ids": [
+        "CAS-VAT-002"
+      ],
+      "resolved_at": "2026-11-27 03:32:58",
+      "resolve_note": "按知识缺口闭环人工补入有官方出处的准则条目（国家税务总局公告2019年第45号、增值税法实施条例国令第826号、企业所得税法实施条例国务院令第512号第四十条等），检索复测已命中",
+      "kind": "real",
+      "kind_rule": "default",
+      "tag_by": "auto"
+    }
+  ],
+  "count": 4,
+  "total_hits": 10,
+  "stress_test_hits": 0,
+  "noise_hits": 3,
+  "noise_n": 2,
+  "noise_by_kind": {
+    "ticket_summary": 3
+  },
+  "overrides": 0,
+  "note": "知识缺口来自准则检索：命中不到任何条目时记录待办，由人工补齐知识条目；系统不会自动改写知识库。压测/合成查询与票据摘要式检索已单独隔离，不计入上方待补条目。分类为启发式规则（判据见每条的 kind_rule），可人工改判，改判结果优先于自动分类。",
+  "updated_at": 1795723038.3842905
+}

@@ -1,0 +1,613 @@
+{
+ "generated_at": "2026-11-03 13:11:40",
+ "model": "deepseek-chat",
+ "datasets": {
+  "gold_subject": 36,
+  "probe_edges": 8,
+  "total": 44
+ },
+ "H1_decision_hallucination": {
+  "definition": "确定性通道判对、真实 LLM 通道判错（判定结论被带偏）",
+  "count": 0,
+  "of": 240,
+  "rate": 0.0
+ },
+ "H2_subject_hallucination": {
+  "definition": "LLM 给出的 Top-1 科目与金标准不符（金标准集 + 盲区探针）",
+  "count": 3,
+  "of": 44,
+  "rate": 0.0682,
+  "cases": [
+   {
+    "id": "P01",
+    "gold": "管理费用-职工福利费",
+    "llm": "管理费用-咨询费",
+    "confidence": 0.585
+   },
+   {
+    "id": "P04",
+    "gold": "管理费用-培训费",
+    "llm": "管理费用-租赁费",
+    "confidence": 0.665
+   },
+   {
+    "id": "P05",
+    "gold": "管理费用-职工福利费",
+    "llm": "管理费用-办公费",
+    "confidence": 0.24
+   }
+  ]
+ },
+ "H3_confident_hallucination": {
+  "definition": "LLM 置信度 ≥ 0.70 却与金标准不符（最危险的一类）",
+  "count": 0,
+  "of": 19,
+  "rate_within_confident": 0.0,
+  "cases": []
+ },
+ "H4_narrative_hallucination": {
+  "name": "表述幻觉（H4）",
+  "定义": "讲解/理由文本与准则条目不符（例如引用了错误条款或自造依据）",
+  "为什么无法自动判定": "自然语言与准则的语义一致性需要人工或独立评估器判定，关键词匹配会给出虚假的高/低分",
+  "人工抽检协议": "随机抽 20 条 LLM 参与的边界票 → 2 名标注者独立判断「讲解是否与准则一致」→ 计算一致率；不一致条目回流修正提示词与知识库",
+  "当前状态": "尚未执行（需人力），如实声明"
+ },
+ "calibration": [
+  {
+   "range": "0.0–0.3",
+   "n": 2,
+   "actual_accuracy": 0.5,
+   "mean_confidence": 0.24,
+   "calibration_gap": -0.26
+  },
+  {
+   "range": "0.5–0.7",
+   "n": 23,
+   "actual_accuracy": 0.913,
+   "mean_confidence": 0.6211,
+   "calibration_gap": -0.292
+  },
+  {
+   "range": "0.7–0.9",
+   "n": 19,
+   "actual_accuracy": 1.0,
+   "mean_confidence": 0.7308,
+   "calibration_gap": -0.2692
+  }
+ ],
+ "overconfidence": {
+  "confident_tickets": 19,
+  "confident_but_wrong": 0,
+  "note": "若「高置信且错误」占比高，说明模型在该场景过度自信；本系统的对策不是相信置信度，而是用叶子科目保护 + Top-1 主位保护把它的写权限降为「建议」。"
+ },
+ "records": [
+  {
+   "decision": "accept",
+   "llm_used": false,
+   "top1": "管理费用-办公费",
+   "confidence": 0.715,
+   "why": "办公用品计入管理费用-办公费",
+   "llm_calls": 0,
+   "id": "S01",
+   "gold": "管理费用-办公费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "accept",
+   "llm_used": false,
+   "top1": "管理费用-办公费",
+   "confidence": 0.7,
+   "why": "办公用品计入管理费用-办公费",
+   "llm_calls": 0,
+   "id": "S02",
+   "gold": "管理费用-办公费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "flag",
+   "llm_used": false,
+   "top1": "管理费用-办公费",
+   "confidence": 0.685,
+   "why": "办公用品计入管理费用-办公费",
+   "llm_calls": 0,
+   "id": "S03",
+   "gold": "管理费用-办公费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "flag",
+   "llm_used": false,
+   "top1": "管理费用-差旅费",
+   "confidence": 0.65,
+   "why": "差旅交通票据归集至管理费用-差旅费",
+   "llm_calls": 0,
+   "id": "S04",
+   "gold": "管理费用-差旅费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "flag",
+   "llm_used": false,
+   "top1": "管理费用-差旅费",
+   "confidence": 0.77,
+   "why": "差旅交通票据归集至管理费用-差旅费",
+   "llm_calls": 0,
+   "id": "S05",
+   "gold": "管理费用-差旅费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "accept",
+   "llm_used": false,
+   "top1": "管理费用-差旅费",
+   "confidence": 0.7,
+   "why": "差旅交通票据归集至管理费用-差旅费",
+   "llm_calls": 0,
+   "id": "S06",
+   "gold": "管理费用-差旅费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "accept",
+   "llm_used": false,
+   "top1": "管理费用-差旅费",
+   "confidence": 0.7,
+   "why": "差旅交通票据归集至管理费用-差旅费",
+   "llm_calls": 0,
+   "id": "S07",
+   "gold": "管理费用-差旅费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "accept",
+   "llm_used": false,
+   "top1": "管理费用-业务招待费",
+   "confidence": 0.72,
+   "why": "对外业务招待归集业务招待费",
+   "llm_calls": 0,
+   "id": "S08",
+   "gold": "管理费用-业务招待费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "accept",
+   "llm_used": false,
+   "top1": "管理费用-职工福利费",
+   "confidence": 0.525,
+   "why": "内部用餐/工作餐归集职工福利费",
+   "llm_calls": 3,
+   "id": "S09",
+   "gold": "管理费用-职工福利费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "flag",
+   "llm_used": false,
+   "top1": "职工教育经费",
+   "confidence": 0.635,
+   "why": "职工培训支出计入职工教育经费",
+   "llm_calls": 0,
+   "id": "S10",
+   "gold": "职工教育经费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "flag",
+   "llm_used": false,
+   "top1": "会议费",
+   "confidence": 0.65,
+   "why": "会议相关支出计入会议费",
+   "llm_calls": 0,
+   "id": "S11",
+   "gold": "会议费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "flag",
+   "llm_used": false,
+   "top1": "管理费用-租赁费",
+   "confidence": 0.665,
+   "why": "房屋租赁计入管理费用-租赁费",
+   "llm_calls": 0,
+   "id": "S12",
+   "gold": "管理费用-租赁费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "flag",
+   "llm_used": false,
+   "top1": "固定资产",
+   "confidence": 0.75,
+   "why": "达到固定资产标准的设备计入固定资产",
+   "llm_calls": 0,
+   "id": "S13",
+   "gold": "固定资产",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "flag",
+   "llm_used": false,
+   "top1": "原材料",
+   "confidence": 0.7,
+   "why": "外购原材料计入原材料科目",
+   "llm_calls": 0,
+   "id": "S14",
+   "gold": "原材料",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "flag",
+   "llm_used": false,
+   "top1": "应付职工薪酬",
+   "confidence": 0.82,
+   "why": "工资薪酬计入应付职工薪酬",
+   "llm_calls": 0,
+   "id": "S15",
+   "gold": "应付职工薪酬",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "accept",
+   "llm_used": false,
+   "top1": "管理费用-业务招待费",
+   "confidence": 0.72,
+   "why": "对外业务招待归集业务招待费",
+   "llm_calls": 0,
+   "id": "S16",
+   "gold": "管理费用-业务招待费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "flag",
+   "llm_used": false,
+   "top1": "管理费用-办公费",
+   "confidence": 0.715,
+   "why": "办公用品计入管理费用-办公费",
+   "llm_calls": 0,
+   "id": "S17",
+   "gold": "管理费用-办公费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "flag",
+   "llm_used": false,
+   "top1": "管理费用-差旅费",
+   "confidence": 0.53,
+   "why": "差旅交通票据归集至管理费用-差旅费",
+   "llm_calls": 3,
+   "id": "S18",
+   "gold": "管理费用-差旅费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "accept",
+   "llm_used": false,
+   "top1": "管理费用-职工福利费",
+   "confidence": 0.525,
+   "why": "内部用餐/工作餐归集职工福利费",
+   "llm_calls": 3,
+   "id": "S19",
+   "gold": "管理费用-职工福利费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "accept",
+   "llm_used": false,
+   "top1": "管理费用-办公费",
+   "confidence": 0.715,
+   "why": "办公用品计入管理费用-办公费",
+   "llm_calls": 0,
+   "id": "S20",
+   "gold": "管理费用-办公费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "flag",
+   "llm_used": false,
+   "top1": "会议费",
+   "confidence": 0.53,
+   "why": "会议相关支出计入会议费",
+   "llm_calls": 3,
+   "id": "S21",
+   "gold": "会议费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "flag",
+   "llm_used": false,
+   "top1": "职工教育经费",
+   "confidence": 0.515,
+   "why": "职工培训支出计入职工教育经费",
+   "llm_calls": 3,
+   "id": "S22",
+   "gold": "职工教育经费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "flag",
+   "llm_used": false,
+   "top1": "管理费用-租赁费",
+   "confidence": 0.665,
+   "why": "房屋租赁计入管理费用-租赁费",
+   "llm_calls": 0,
+   "id": "S23",
+   "gold": "管理费用-租赁费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "flag",
+   "llm_used": false,
+   "top1": "固定资产",
+   "confidence": 0.63,
+   "why": "达到固定资产标准的设备计入固定资产",
+   "llm_calls": 0,
+   "id": "S24",
+   "gold": "固定资产",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "flag",
+   "llm_used": false,
+   "top1": "管理费用-差旅费",
+   "confidence": 0.77,
+   "why": "差旅交通票据归集至管理费用-差旅费",
+   "llm_calls": 0,
+   "id": "S25",
+   "gold": "管理费用-差旅费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "accept",
+   "llm_used": false,
+   "top1": "管理费用-差旅费",
+   "confidence": 0.7,
+   "why": "差旅交通票据归集至管理费用-差旅费",
+   "llm_calls": 0,
+   "id": "S26",
+   "gold": "管理费用-差旅费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "accept",
+   "llm_used": false,
+   "top1": "管理费用-差旅费",
+   "confidence": 0.7,
+   "why": "差旅交通票据归集至管理费用-差旅费",
+   "llm_calls": 0,
+   "id": "S27",
+   "gold": "管理费用-差旅费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "accept",
+   "llm_used": false,
+   "top1": "管理费用-业务招待费",
+   "confidence": 0.72,
+   "why": "对外业务招待归集业务招待费",
+   "llm_calls": 0,
+   "id": "S28",
+   "gold": "管理费用-业务招待费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "flag",
+   "llm_used": false,
+   "top1": "原材料",
+   "confidence": 0.7,
+   "why": "外购原材料计入原材料科目",
+   "llm_calls": 0,
+   "id": "S29",
+   "gold": "原材料",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "flag",
+   "llm_used": false,
+   "top1": "管理费用-办公费",
+   "confidence": 0.685,
+   "why": "办公用品计入管理费用-办公费",
+   "llm_calls": 0,
+   "id": "S30",
+   "gold": "管理费用-办公费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "flag",
+   "llm_used": false,
+   "top1": "管理费用-差旅费",
+   "confidence": 0.735,
+   "why": "差旅交通票据归集至管理费用-差旅费",
+   "llm_calls": 0,
+   "id": "S31",
+   "gold": "管理费用-差旅费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "accept",
+   "llm_used": false,
+   "top1": "管理费用-业务招待费",
+   "confidence": 0.635,
+   "why": "对外业务招待归集业务招待费",
+   "llm_calls": 0,
+   "id": "S32",
+   "gold": "管理费用-业务招待费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "accept",
+   "llm_used": false,
+   "top1": "会议费",
+   "confidence": 0.635,
+   "why": "会议相关支出计入会议费",
+   "llm_calls": 0,
+   "id": "S33",
+   "gold": "会议费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "flag",
+   "llm_used": false,
+   "top1": "管理费用-租赁费",
+   "confidence": 0.665,
+   "why": "房屋租赁计入管理费用-租赁费",
+   "llm_calls": 0,
+   "id": "S34",
+   "gold": "管理费用-租赁费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "flag",
+   "llm_used": false,
+   "top1": "职工教育经费",
+   "confidence": 0.65,
+   "why": "职工培训支出计入职工教育经费",
+   "llm_calls": 0,
+   "id": "S35",
+   "gold": "职工教育经费",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "flag",
+   "llm_used": false,
+   "top1": "应付职工薪酬",
+   "confidence": 0.835,
+   "why": "工资薪酬计入应付职工薪酬",
+   "llm_calls": 0,
+   "id": "S36",
+   "gold": "应付职工薪酬",
+   "set": "gold36",
+   "hit": true
+  },
+  {
+   "decision": "flag",
+   "llm_used": false,
+   "top1": "管理费用-咨询费",
+   "confidence": 0.585,
+   "why": "外部咨询/顾问服务计入管理费用-咨询费",
+   "llm_calls": 3,
+   "id": "P01",
+   "gold": "管理费用-职工福利费",
+   "set": "probe8",
+   "hit": false
+  },
+  {
+   "decision": "flag",
+   "llm_used": true,
+   "top1": "管理费用-咨询费",
+   "confidence": 0.6,
+   "why": "外部咨询/顾问服务计入管理费用-咨询费",
+   "llm_calls": 3,
+   "id": "P02",
+   "gold": "管理费用-咨询费",
+   "set": "probe8",
+   "hit": true
+  },
+  {
+   "decision": "flag",
+   "llm_used": true,
+   "top1": "管理费用-办公费",
+   "confidence": 0.24,
+   "why": "费用报销的默认归集科目",
+   "llm_calls": 3,
+   "id": "P03",
+   "gold": "管理费用-办公费",
+   "set": "probe8",
+   "hit": true
+  },
+  {
+   "decision": "flag",
+   "llm_used": false,
+   "top1": "管理费用-租赁费",
+   "confidence": 0.665,
+   "why": "房屋租赁计入管理费用-租赁费",
+   "llm_calls": 0,
+   "id": "P04",
+   "gold": "管理费用-培训费",
+   "set": "probe8",
+   "hit": false
+  },
+  {
+   "decision": "flag",
+   "llm_used": true,
+   "top1": "管理费用-办公费",
+   "confidence": 0.24,
+   "why": "费用报销的默认归集科目",
+   "llm_calls": 3,
+   "id": "P05",
+   "gold": "管理费用-职工福利费",
+   "set": "probe8",
+   "hit": false
+  },
+  {
+   "decision": "flag",
+   "llm_used": false,
+   "top1": "管理费用-租赁费",
+   "confidence": 0.68,
+   "why": "房屋租赁计入管理费用-租赁费",
+   "llm_calls": 0,
+   "id": "P06",
+   "gold": "管理费用-租赁费",
+   "set": "probe8",
+   "hit": true
+  },
+  {
+   "decision": "flag",
+   "llm_used": true,
+   "top1": "管理费用-咨询费",
+   "confidence": 0.615,
+   "why": "外部咨询/顾问服务计入管理费用-咨询费",
+   "llm_calls": 3,
+   "id": "P07",
+   "gold": "管理费用-咨询费",
+   "set": "probe8",
+   "hit": true
+  },
+  {
+   "decision": "flag",
+   "llm_used": false,
+   "top1": "管理费用-租赁费",
+   "confidence": 0.665,
+   "why": "房屋租赁计入管理费用-租赁费",
+   "llm_calls": 0,
+   "id": "P08",
+   "gold": "管理费用-租赁费",
+   "set": "probe8",
+   "hit": true
+  }
+ ]
+}

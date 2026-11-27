@@ -1,0 +1,78 @@
+{
+ "agents": [
+  {
+   "name": "vt-gatekeeper",
+   "agent_id": "8146cce9-2c32-4950-b41c-ca80db188782",
+   "latest_version": "v1",
+   "status": "existing"
+  },
+  {
+   "name": "vt-extractor",
+   "agent_id": "597c281c-b7b8-4b75-a918-11f6a18e39e6",
+   "latest_version": "v1",
+   "status": "existing"
+  },
+  {
+   "name": "vt-rulekeeper",
+   "agent_id": "272b265a-7533-4836-a37e-0246de1b4ae1",
+   "latest_version": "v1",
+   "status": "existing"
+  },
+  {
+   "name": "vt-tutor",
+   "agent_id": "ba67de3f-a184-442e-9c13-f55a9f4edac6",
+   "latest_version": "v1",
+   "status": "existing"
+  },
+  {
+   "name": "vt-auditor",
+   "agent_id": "39ba98ab-3d28-4b3e-a54f-3a82e731c9f7",
+   "latest_version": "v1",
+   "status": "created",
+   "http_status": 201
+  },
+  {
+   "name": "vt-challenger",
+   "agent_id": "fbbcd492-c3b4-40ca-9a81-ecd26cce904b",
+   "latest_version": "v1",
+   "status": "created",
+   "http_status": 201
+  },
+  {
+   "name": "vt-nexent",
+   "agent_id": "0a730cfa-f6b8-4c14-9ea4-0d39ae63d62d",
+   "latest_version": "v1",
+   "status": "created",
+   "http_status": 201
+  }
+ ],
+ "gateway_tool": "f4d88f19-b7dc-44ad-b825-fc968e8ed54d",
+ "environment_id": "3ec46577-b77a-4b0e-8f05-73337bd820aa",
+ "workflow_api_probe": [
+  {
+   "path": "/v1/core/workflows",
+   "status": 404,
+   "body": "{\"request_id\":\"5239a0b1f689153652389ee4b06ecb89\",\"error_code\":\"APIGW.0101\",\"error_msg\":\"The API does not exist or has not been published in the environment\"}\n"
+  },
+  {
+   "path": "/v1/workflows",
+   "status": 404,
+   "body": "{\"error_code\":\"APIGW.0101\",\"error_msg\":\"The API does not exist or has not been published in the environment\",\"request_id\":\"0d07ce708be124442d5eef9b9971a60d\"}\n"
+  },
+  {
+   "path": "/v1/core/agent-workflows",
+   "status": 404,
+   "body": "{\"request_id\":\"bd5b89b8bef89309c15ba722ab0d5d2a\",\"error_code\":\"APIGW.0101\",\"error_msg\":\"The API does not exist or has not been published in the environment\"}\n"
+  },
+  {
+   "path": "/v1/core/orchestrations",
+   "status": 404,
+   "body": "{\"request_id\":\"dffef9d084b10b781365f6f2dc0130b0\",\"error_code\":\"APIGW.0101\",\"error_msg\":\"The API does not exist or has not been published in the environment\"}\n"
+  },
+  {
+   "path": "/v1/core/chains",
+   "status": 404,
+   "body": "{\"error_code\":\"APIGW.0101\",\"error_msg\":\"The API does not exist or has not been published in the environment\",\"request_id\":\"91df95738e8e445c48286dade44a1908\"}\n"
+  }
+ ]
+}

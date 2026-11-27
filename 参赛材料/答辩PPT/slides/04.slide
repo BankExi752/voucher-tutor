@@ -1,0 +1,102 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px', flexDirection: 'column' }} notes={`系统由七个角色组成，左边是它们怎么走，右边是最后由谁拍板。
+
+七个角色不是七个模型，是一个多智能体架构，每个角色有自己的立场、权重和留痕。
+安全门在最前面，扫描注入和恶意载荷，命中就直接拒识，后面不再讨论；
+抽取角色把票据要素抽出来；
+规则角色跑 66 条规则加 23 条语义常识；
+教练角色负责给科目建议和讲人话；
+质疑角色专门找别人的错；
+审计角色检查流程有没有异常，比如安全层已经拦截了还在往下讨论，它会报出来；
+最后仲裁角色按优先级分层裁决。
+
+右边这五层是我们最想强调的设计：裁决不是投票，而是分层。
+安全红线在最上面，任何角色都推不翻；
+下面是用户明确指令、硬性财务规则、要素冲突，最后才是角色加权投票。
+硬规则不接受投票推翻 —— 这是财务场景和一般多智能体系统最大的区别。
+
+每一层的裁决过程和被覆盖的异议都会留痕，可以回放。`}>
+  <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '12px' }}>
+    <Box style={{ width: '36px', height: '4px', background: '#C7000B' }} />
+    <Text style={{ fontSize: 13, color: '#C7000B', fontWeight: 'bold', letterSpacing: 2 }}>03 · Agent 架构设计</Text>
+  </Box>
+  <Text style={{ fontSize: 32, color: '#1A1F29', fontWeight: 'bold', marginTop: '10px' }}>
+    七角色流水线 ＋ 五层裁决（不是投票）
+  </Text>
+  <Box style={{ height: '3px', background: '#C7000B', width: '1160px', marginTop: '14px', marginBottom: '20px' }} />
+
+  <Box style={{ flexDirection: 'row', gap: '24px', flex: 1 }}>
+    <Box style={{ width: '600px' }}>
+      <Text style={{ fontSize: 14, color: '#5A6472', letterSpacing: 1, marginBottom: '10px' }}>角色流水线（每个角色独立立场 · 权重 · 留痕）</Text>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '10px', background: '#F7F8FA', padding: '9px 12px', marginBottom: '6px' }}>
+        <Text style={{ fontSize: 15, color: '#C7000B', fontWeight: 'bold', width: '92px' }}>Gatekeeper</Text>
+        <Text style={{ fontSize: 14, color: '#1A1F29', flex: 1 }}>安全门：注入 / 载荷扫描，先于一切业务讨论</Text>
+        <Text style={{ fontSize: 13, color: '#8A97A8' }}>w=1.0</Text>
+      </Box>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '10px', background: '#F7F8FA', padding: '9px 12px', marginBottom: '6px' }}>
+        <Text style={{ fontSize: 15, color: '#C7000B', fontWeight: 'bold', width: '92px' }}>Extractor</Text>
+        <Text style={{ fontSize: 14, color: '#1A1F29', flex: 1 }}>票据要素抽取：OCR 品名 / 金额 / 日期 / 销方</Text>
+        <Text style={{ fontSize: 13, color: '#8A97A8' }}>w=1.2</Text>
+      </Box>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '10px', background: '#F7F8FA', padding: '9px 12px', marginBottom: '6px' }}>
+        <Text style={{ fontSize: 15, color: '#C7000B', fontWeight: 'bold', width: '92px' }}>RuleKeeper</Text>
+        <Text style={{ fontSize: 14, color: '#1A1F29', flex: 1 }}>规则校验：66 条规则 ＋ 23 条语义常识</Text>
+        <Text style={{ fontSize: 13, color: '#8A97A8' }}>w=1.5</Text>
+      </Box>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '10px', background: '#F7F8FA', padding: '9px 12px', marginBottom: '6px' }}>
+        <Text style={{ fontSize: 15, color: '#C7000B', fontWeight: 'bold', width: '92px' }}>Tutor</Text>
+        <Text style={{ fontSize: 14, color: '#1A1F29', flex: 1 }}>科目建议 ＋ 把结论讲成人话</Text>
+        <Text style={{ fontSize: 13, color: '#8A97A8' }}>w=1.3</Text>
+      </Box>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '10px', background: '#F7F8FA', padding: '9px 12px', marginBottom: '6px' }}>
+        <Text style={{ fontSize: 15, color: '#C7000B', fontWeight: 'bold', width: '92px' }}>Challenger</Text>
+        <Text style={{ fontSize: 14, color: '#1A1F29', flex: 1 }}>对抗质疑：低置信否决权、冲突检测</Text>
+        <Text style={{ fontSize: 13, color: '#8A97A8' }}>w=0.8</Text>
+      </Box>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '10px', background: '#F7F8FA', padding: '9px 12px', marginBottom: '6px' }}>
+        <Text style={{ fontSize: 15, color: '#C7000B', fontWeight: 'bold', width: '92px' }}>Auditor</Text>
+        <Text style={{ fontSize: 14, color: '#1A1F29', flex: 1 }}>一致性审计：链路异常即报 inconsistent</Text>
+        <Text style={{ fontSize: 13, color: '#8A97A8' }}>w=1.0</Text>
+      </Box>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '10px', background: '#151A22', padding: '9px 12px' }}>
+        <Text style={{ fontSize: 15, color: '#FF6A00', fontWeight: 'bold', width: '92px' }}>Nexent</Text>
+        <Text style={{ fontSize: 14, color: '#FFFFFF', flex: 1 }}>加权仲裁 ＋ 不确定性量化 ＋ 拒识</Text>
+        <Text style={{ fontSize: 13, color: '#8A97A8' }}>w=2.0</Text>
+      </Box>
+    </Box>
+
+    <Box style={{ flex: 1 }}>
+      <Text style={{ fontSize: 14, color: '#5A6472', letterSpacing: 1, marginBottom: '10px' }}>分层裁决优先级（上层推不翻下层）</Text>
+      <Box style={{ background: '#C7000B', padding: '11px 14px', marginBottom: '6px' }}>
+        <Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold' }}>P-1　安全红线</Text>
+        <Text style={{ fontSize: 13, color: '#FFD9D9', marginTop: '3px' }}>命中恶意载荷 → 直接拒识，不进入讨论</Text>
+      </Box>
+      <Box style={{ background: '#E8534F', padding: '11px 14px', marginBottom: '6px' }}>
+        <Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold' }}>P0　用户明确指令</Text>
+        <Text style={{ fontSize: 13, color: '#FFE3E3', marginTop: '3px' }}>会计的显式要求优先于系统默认</Text>
+      </Box>
+      <Box style={{ background: '#EEF1F5', padding: '11px 14px', marginBottom: '6px' }}>
+        <Text style={{ fontSize: 15, color: '#1A1F29', fontWeight: 'bold' }}>P1　硬性财务规则</Text>
+        <Text style={{ fontSize: 13, color: '#5A6472', marginTop: '3px' }}>借贷平衡、限额、权限 —— 不接受投票推翻</Text>
+      </Box>
+      <Box style={{ background: '#EEF1F5', padding: '11px 14px', marginBottom: '6px' }}>
+        <Text style={{ fontSize: 15, color: '#1A1F29', fontWeight: 'bold' }}>P1.5　要素冲突</Text>
+        <Text style={{ fontSize: 13, color: '#5A6472', marginTop: '3px' }}>票面与录入矛盾 → 强制 flag 转人工</Text>
+      </Box>
+      <Box style={{ background: '#151A22', padding: '11px 14px' }}>
+        <Text style={{ fontSize: 15, color: '#FF6A00', fontWeight: 'bold' }}>P2　角色加权投票</Text>
+        <Text style={{ fontSize: 13, color: '#8A97A8', marginTop: '3px' }}>前四层都没说话时，角色按公开权重表态</Text>
+      </Box>
+      <Box style={{ background: '#F7F8FA', padding: '11px 14px', marginTop: '10px' }}>
+        <Text style={{ fontSize: 13, color: '#5A6472', lineHeight: 1.6 }}>
+          每层裁决输出<span style={{ color: '#C7000B', fontWeight: 'bold' }}>约束轨迹</span>与
+          <span style={{ color: '#C7000B', fontWeight: 'bold' }}>被覆盖的异议留痕</span>，可逐票回放。
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: '16px' }}>
+    <Text style={{ fontSize: 14, color: '#8A97A8' }}>VoucherTutor · 华为 ICT 大赛创新赛 · 赛题二</Text>
+    <Text style={{ fontSize: 14, color: '#8A97A8' }}>04 / 15</Text>
+  </Box>
+</Slide>

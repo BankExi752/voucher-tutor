@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "profile_id": "cas_construction",
+  "name": "企业会计准则·建筑业",
+  "standard": "cas",
+  "standard_name": "企业会计准则",
+  "industry": "construction",
+  "industry_name": "建筑业",
+  "extends": "cas_general",
+  "currency": "CNY",
+  "code_style": "dotted",
+  "source": "在 cas_general 基础上按建造合同核算需要扩展（工程施工/工程结算、异地项目预缴增值税）",
+  "notes": [
+    "建筑业的两条主线：成本按项目归集（工程施工-合同成本），收入按履约进度确认并同时记工程结算，二者对冲后反映合同资产/负债。",
+    "异地项目按 2%/3% 预缴增值税，走 2221.03 预交增值税；项目维度（aux=项目）在建筑业是必填，否则无法按项目结算。",
+    "5402 工程结算 在《企业会计准则——应用指南》中属成本类（建造承包商专用），编码 5402。"
+  ],
+  "accounts": [
+    {"code": "5402", "name": "工程结算", "element": "成本", "root_type": "Expense", "report": "balance_sheet", "direction": "credit", "top_level": true, "aux": ["项目"], "note": "建造承包商专用，与 5401 工程施工 对冲", "source_label": "企业会计准则常用科目"},
+    {"code": "5401.01", "name": "工程施工-合同成本", "element": "成本", "root_type": "Expense", "report": "balance_sheet", "direction": "debit", "parent": "5401", "aux": ["项目"], "source_label": "企业会计准则常用科目"},
+    {"code": "5401.01.01", "name": "工程施工-合同成本-人工费", "element": "成本", "root_type": "Expense", "report": "balance_sheet", "direction": "debit", "parent": "5401.01", "aux": ["项目"], "source_label": "企业会计准则常用科目"},
+    {"code": "5401.01.02", "name": "工程施工-合同成本-材料费", "element": "成本", "root_type": "Expense", "report": "balance_sheet", "direction": "debit", "parent": "5401.01", "aux": ["项目"], "source_label": "企业会计准则常用科目"},
+    {"code": "5401.01.03", "name": "工程施工-合同成本-机械使用费", "element": "成本", "root_type": "Expense", "report": "balance_sheet", "direction": "debit", "parent": "5401.01", "aux": ["项目"], "source_label": "企业会计准则常用科目"},
+    {"code": "5401.01.04", "name": "工程施工-合同成本-其他直接费", "element": "成本", "root_type": "Expense", "report": "balance_sheet", "direction": "debit", "parent": "5401.01", "aux": ["项目"], "source_label": "企业会计准则常用科目"},
+    {"code": "5401.01.05", "name": "工程施工-合同成本-分包成本", "element": "成本", "root_type": "Expense", "report": "balance_sheet", "direction": "debit", "parent": "5401.01", "aux": ["项目", "供应商"], "source_label": "企业会计准则常用科目"},
+    {"code": "5401.01.06", "name": "工程施工-合同成本-间接费用", "element": "成本", "root_type": "Expense", "report": "balance_sheet", "direction": "debit", "parent": "5401.01", "aux": ["项目"], "source_label": "企业会计准则常用科目"},
+    {"code": "5401.02", "name": "工程施工-合同毛利", "element": "成本", "root_type": "Expense", "report": "balance_sheet", "direction": "debit", "parent": "5401", "aux": ["项目"], "source_label": "企业会计准则常用科目"},
+    {"code": "2202.01", "name": "应付账款-应付分包款", "element": "负债", "root_type": "Liability", "report": "balance_sheet", "direction": "credit", "parent": "2202", "aux": ["供应商", "项目"], "source_label": "企业会计准则常用科目"},
+    {"code": "2202.02", "name": "应付账款-应付材料款", "element": "负债", "root_type": "Liability", "report": "balance_sheet", "direction": "credit", "parent": "2202", "aux": ["供应商", "项目"], "source_label": "企业会计准则常用科目"},
+    {"code": "1122.01", "name": "应收账款-应收工程款", "element": "资产", "root_type": "Asset", "report": "balance_sheet", "direction": "debit", "parent": "1122", "aux": ["客户", "项目"], "source_label": "企业会计准则常用科目"}
+  ]
+}

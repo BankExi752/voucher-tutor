@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "profile_id": "cas_software",
+  "name": "企业会计准则·软件与信息技术服务",
+  "standard": "cas",
+  "standard_name": "企业会计准则",
+  "industry": "software",
+  "industry_name": "软件与信息技术服务",
+  "extends": "cas_general",
+  "currency": "CNY",
+  "code_style": "dotted",
+  "source": "在 cas_general 基础上按软件/信息技术服务企业需要扩展（研发支出两段式、收入按交付形态拆分、无形资产著作权）",
+  "notes": [
+    "软件企业的成本结构与制造业不同：主要成本是人工，不经过「生产成本」归集，而是按项目归集到「合同履约成本」或直接结转「主营业务成本」。",
+    "研发支出必须区分费用化与资本化两条线（《企业会计准则第6号——无形资产》第七条至第九条）：研究阶段全部费用化，开发阶段满足五个条件才可资本化。这个区分直接决定当期利润，因此两段式明细是必设而非可选。",
+    "收入的交付形态（软件产品销售 / 技术服务 / 定制开发）对应不同的收入确认时点（《企业会计准则第14号——收入》），拆分收入明细是为了让分录能表达「按哪个履约义务确认」。",
+    "研发支出、合同履约成本在实务中普遍要求按「项目」辅助核算，否则无法做研发费用加计扣除的辅助账（财税[2015]119号）。此处 aux 标注为建议维度，未填不阻断。"
+  ],
+  "accounts": [
+    {"code": "1701.01", "name": "无形资产-软件著作权", "element": "资产", "root_type": "Asset", "report": "balance_sheet", "direction": "debit", "parent": "1701", "account_type": "FixedAsset", "source_label": "企业会计准则常用科目"},
+    {"code": "1701.02", "name": "无形资产-专利权", "element": "资产", "root_type": "Asset", "report": "balance_sheet", "direction": "debit", "parent": "1701", "account_type": "FixedAsset", "source_label": "企业会计准则常用科目"},
+    {"code": "1701.03", "name": "无形资产-外购软件", "element": "资产", "root_type": "Asset", "report": "balance_sheet", "direction": "debit", "parent": "1701", "account_type": "FixedAsset", "source_label": "企业会计准则常用科目"},
+    {"code": "5301.01", "name": "研发支出-费用化支出", "element": "成本", "root_type": "Expense", "report": "profit_loss", "direction": "debit", "parent": "5301", "aux": ["项目"], "note": "研究阶段支出与不满足资本化条件的开发阶段支出，期末转入管理费用。", "source_label": "企业会计准则常用科目"},
+    {"code": "5301.02", "name": "研发支出-资本化支出", "element": "成本", "root_type": "Asset", "report": "balance_sheet", "direction": "debit", "parent": "5301", "aux": ["项目"], "note": "开发阶段同时满足准则第九条五个条件的支出，达到预定用途时转入无形资产。", "source_label": "企业会计准则常用科目"},
+    {"code": "6001.01", "name": "主营业务收入-软件产品销售", "element": "损益", "root_type": "Income", "report": "profit_loss", "direction": "credit", "parent": "6001", "source_label": "企业会计准则常用科目"},
+    {"code": "6001.02", "name": "主营业务收入-技术服务", "element": "损益", "root_type": "Income", "report": "profit_loss", "direction": "credit", "parent": "6001", "source_label": "企业会计准则常用科目"},
+    {"code": "6001.03", "name": "主营业务收入-定制开发", "element": "损益", "root_type": "Income", "report": "profit_loss", "direction": "credit", "parent": "6001", "aux": ["项目"], "source_label": "企业会计准则常用科目"},
+    {"code": "6401.01", "name": "主营业务成本-软件产品销售", "element": "损益", "root_type": "Expense", "report": "profit_loss", "direction": "debit", "parent": "6401", "source_label": "企业会计准则常用科目"},
+    {"code": "6401.02", "name": "主营业务成本-技术服务", "element": "损益", "root_type": "Expense", "report": "profit_loss", "direction": "debit", "parent": "6401", "source_label": "企业会计准则常用科目"},
+    {"code": "6401.03", "name": "主营业务成本-定制开发", "element": "损益", "root_type": "Expense", "report": "profit_loss", "direction": "debit", "parent": "6401", "aux": ["项目"], "source_label": "企业会计准则常用科目"},
+    {"code": "6601.16", "name": "销售费用-软件产品推广费", "element": "损益", "root_type": "Expense", "report": "profit_loss", "direction": "debit", "parent": "6601", "source_label": "企业会计准则常用科目"},
+    {"code": "6602.29", "name": "管理费用-研发费", "element": "损益", "root_type": "Expense", "report": "profit_loss", "direction": "debit", "parent": "6602", "source_label": "企业会计准则常用科目"}
+  ]
+}

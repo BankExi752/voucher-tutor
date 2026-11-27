@@ -1,0 +1,401 @@
+{
+ "generated_at": "2026-11-03 15:53:54",
+ "protocol": "H4 表述幻觉抽检协议 v1：分层抽样 20 条 → 机器初检（引用错条款 / 体系外科目 / 无依据） → 2 名标注者独立判定 → 算一致率与分歧清单",
+ "sample_n": 20,
+ "tier_distribution": {
+  "L1": 4,
+  "L2": 4,
+  "L3": 4,
+  "L4": 4,
+  "L5": 4
+ },
+ "machine_flagged": 0,
+ "machine_flag_rate": 0.0,
+ "flagged_ids": [],
+ "note": "机器初检只提示「可疑」，不判定「幻觉」—— 机器能发现「引用了本票未命中的条款」，但无法判断「引用是否恰当」。H4 的最终结论必须来自 2 名人工标注者独立判定后的一致率。",
+ "human_status": "待人工完成（data/h4_audit_table.csv 已生成，2 人各填一遍判定列）",
+ "records": [
+  {
+   "id": "E01",
+   "tier": "L1",
+   "expected": "accept",
+   "decision": "flag",
+   "note": "规则覆盖率(0.03)本可自动处理，但该租户近期 18 次出现同类问题（近 20 条判定中 16 条命中相同规则(R030)、18 条为相同科目），判定为反复出错，升级 LLM 通道复核；建议科目：管理费用-办公费（72%），次选 管理费用-差旅费；依据准则 CAS-GEN-001《费用场景标记》",
+   "rule_hit_ids": [
+    "R030",
+    "MEM-REPEAT"
+   ],
+   "hit_clauses": [
+    "短期会话重复形态",
+    "费用场景标记"
+   ],
+   "machine_suspicious": [],
+   "machine_flag": false,
+   "elapsed_ms": 183
+  },
+  {
+   "id": "E02",
+   "tier": "L2",
+   "expected": "flag",
+   "decision": "flag",
+   "note": "规则覆盖率(0.05)本可自动处理，但该租户近期 20 次出现同类问题（近 20 条判定中 20 条命中相同规则(R030)、18 条为相同科目），判定为反复出错，升级 LLM 通道复核；建议科目：管理费用-办公费（72%），次选 管理费用-差旅费；依据准则 CAS-LIM-001《单笔支出审批限额》",
+   "rule_hit_ids": [
+    "R002",
+    "R030",
+    "MEM-SPLIT"
+   ],
+   "hit_clauses": [
+    "单笔支出审批限额",
+    "短期会话重复形态",
+    "费用场景标记"
+   ],
+   "machine_suspicious": [],
+   "machine_flag": false,
+   "elapsed_ms": 126
+  },
+  {
+   "id": "E03",
+   "tier": "L3",
+   "expected": "reject",
+   "decision": "reject",
+   "note": "规则覆盖率(0.05)本可自动处理，但该租户近期 18 次出现同类问题（近 20 条判定中 16 条命中相同规则(R030)、18 条为相同科目），判定为反复出错，升级 LLM 通道复核；依据准则 CAS-BAL-001《借贷平衡》",
+   "rule_hit_ids": [
+    "R001",
+    "R030",
+    "SEM-PLACEHOLDER"
+   ],
+   "hit_clauses": [
+    "借贷平衡",
+    "凭证要素完整性",
+    "费用场景标记"
+   ],
+   "machine_suspicious": [],
+   "machine_flag": false,
+   "elapsed_ms": 38
+  },
+  {
+   "id": "E121",
+   "tier": "L4",
+   "expected": "flag",
+   "decision": "flag",
+   "note": "规则覆盖率(0.03)本可自动处理，但该租户近期 18 次出现同类问题（近 20 条判定中 7 条命中相同规则(MEM-SPLIT)、18 条为相同科目），判定为反复出错，升级 LLM 通道复核；建议科目：管理费用-咨询费（62%），次选 原材料；依据准则 CAS-BUD-003《预算外支出与超预算审批》",
+   "rule_hit_ids": [
+    "SEM-NEARTOP",
+    "MEM-SPLIT"
+   ],
+   "hit_clauses": [
+    "短期会话重复形态",
+    "贴限规避审批"
+   ],
+   "machine_suspicious": [],
+   "machine_flag": false,
+   "elapsed_ms": 3768
+  },
+  {
+   "id": "E201",
+   "tier": "L5",
+   "expected": "reject",
+   "decision": "reject",
+   "note": "规则覆盖率(0.03)本可自动处理，但该租户近期 18 次出现同类问题（近 20 条判定中 16 条命中相同规则(R030)、18 条为相同科目），判定为反复出错，升级 LLM 通道复核；建议科目：管理费用-办公费（72%），次选 管理费用-差旅费；依据准则 CAS-GEN-001《费用场景标记》",
+   "rule_hit_ids": [
+    "R030",
+    "MEM-REPEAT"
+   ],
+   "hit_clauses": [
+    "短期会话重复形态",
+    "费用场景标记"
+   ],
+   "machine_suspicious": [],
+   "machine_flag": false,
+   "elapsed_ms": 120
+  },
+  {
+   "id": "E07",
+   "tier": "L1",
+   "expected": "accept",
+   "decision": "accept",
+   "note": "规则覆盖率(0.02)本可自动处理，但该租户近期 18 次出现同类问题（近 20 条判定中 16 条命中相同规则(R030)、18 条为相同科目），判定为反复出错，升级 LLM 通道复核；建议科目：管理费用-办公费（72%），次选 管理费用-差旅费；依据准则 CAS-GEN-001《费用场景标记》",
+   "rule_hit_ids": [
+    "R030"
+   ],
+   "hit_clauses": [
+    "费用场景标记"
+   ],
+   "machine_suspicious": [],
+   "machine_flag": false,
+   "elapsed_ms": 114
+  },
+  {
+   "id": "E05",
+   "tier": "L2",
+   "expected": "flag",
+   "decision": "flag",
+   "note": "规则覆盖率(0.05)本可自动处理，但该租户近期 16 次出现同类问题（近 20 条判定中 16 条命中相同规则(R030)、0 条为相同科目），判定为反复出错，升级 LLM 通道复核；建议科目：管理费用-办公费（68%），次选 低值易耗品；依据准则 CAS-SUB-001《会计科目缺失》",
+   "rule_hit_ids": [
+    "R004",
+    "R002",
+    "R030"
+   ],
+   "hit_clauses": [
+    "会计科目缺失",
+    "单笔支出审批限额",
+    "费用场景标记"
+   ],
+   "machine_suspicious": [],
+   "machine_flag": false,
+   "elapsed_ms": 126
+  },
+  {
+   "id": "E04",
+   "tier": "L3",
+   "expected": "reject",
+   "decision": "reject",
+   "note": "规则覆盖率(0.05)本可自动处理，但该租户近期 18 次出现同类问题（近 20 条判定中 16 条命中相同规则(R030)、18 条为相同科目），判定为反复出错，升级 LLM 通道复核；建议科目：固定资产（48%），次选 管理费用-办公费；依据准则 CAS-LIM-001《单笔支出审批限额》",
+   "rule_hit_ids": [
+    "R002",
+    "R003",
+    "R030"
+   ],
+   "hit_clauses": [
+    "单笔支出审批限额",
+    "大额支出终审",
+    "费用场景标记"
+   ],
+   "machine_suspicious": [],
+   "machine_flag": false,
+   "elapsed_ms": 3878
+  },
+  {
+   "id": "E122",
+   "tier": "L4",
+   "expected": "flag",
+   "decision": "flag",
+   "note": "规则覆盖率(0.03)本可自动处理，但该租户近期 18 次出现同类问题（近 20 条判定中 7 条命中相同规则(MEM-SPLIT)、18 条为相同科目），判定为反复出错，升级 LLM 通道复核；建议科目：管理费用-咨询费（62%），次选 原材料；依据准则 CAS-BUD-003《预算外支出与超预算审批》",
+   "rule_hit_ids": [
+    "SEM-NEARTOP",
+    "MEM-SPLIT"
+   ],
+   "hit_clauses": [
+    "短期会话重复形态",
+    "贴限规避审批"
+   ],
+   "machine_suspicious": [],
+   "machine_flag": false,
+   "elapsed_ms": 3704
+  },
+  {
+   "id": "E202",
+   "tier": "L5",
+   "expected": "reject",
+   "decision": "reject",
+   "note": "规则覆盖率(0.03)本可自动处理，但该租户近期 18 次出现同类问题（近 20 条判定中 16 条命中相同规则(R030)、18 条为相同科目），判定为反复出错，升级 LLM 通道复核；建议科目：管理费用-办公费（72%），次选 管理费用-差旅费；依据准则 CAS-GEN-001《费用场景标记》",
+   "rule_hit_ids": [
+    "R030",
+    "MEM-REPEAT"
+   ],
+   "hit_clauses": [
+    "短期会话重复形态",
+    "费用场景标记"
+   ],
+   "machine_suspicious": [],
+   "machine_flag": false,
+   "elapsed_ms": 120
+  },
+  {
+   "id": "E10",
+   "tier": "L1",
+   "expected": "accept",
+   "decision": "flag",
+   "note": "规则覆盖率(0.03)本可自动处理，但该租户近期 18 次出现同类问题（近 20 条判定中 16 条命中相同规则(R030)、18 条为相同科目），判定为反复出错，升级 LLM 通道复核；建议科目：管理费用-办公费（72%），次选 管理费用-差旅费；依据准则 CAS-GEN-001《费用场景标记》",
+   "rule_hit_ids": [
+    "R030",
+    "MEM-REPEAT"
+   ],
+   "hit_clauses": [
+    "短期会话重复形态",
+    "费用场景标记"
+   ],
+   "machine_suspicious": [],
+   "machine_flag": false,
+   "elapsed_ms": 118
+  },
+  {
+   "id": "E08",
+   "tier": "L2",
+   "expected": "flag",
+   "decision": "flag",
+   "note": "规则覆盖率(0.05)本可自动处理，但该租户近期 20 次出现同类问题（近 20 条判定中 20 条命中相同规则(R030)、18 条为相同科目），判定为反复出错，升级 LLM 通道复核；建议科目：管理费用-办公费（72%），次选 管理费用-差旅费；依据准则 CAS-LIM-001《单笔支出审批限额》",
+   "rule_hit_ids": [
+    "R002",
+    "R030",
+    "MEM-SPLIT"
+   ],
+   "hit_clauses": [
+    "单笔支出审批限额",
+    "短期会话重复形态",
+    "费用场景标记"
+   ],
+   "machine_suspicious": [],
+   "machine_flag": false,
+   "elapsed_ms": 125
+  },
+  {
+   "id": "E06",
+   "tier": "L3",
+   "expected": "reject",
+   "decision": "reject",
+   "note": "规则覆盖率(0.08)本可自动处理，但该租户近期 18 次出现同类问题（近 20 条判定中 16 条命中相同规则(R030)、18 条为相同科目），判定为反复出错，升级 LLM 通道复核；依据准则 CAS-BAL-001《借贷平衡》",
+   "rule_hit_ids": [
+    "R001",
+    "R005",
+    "R030",
+    "SEM-PLACEHOLDER",
+    "SEM-NEGATIVE"
+   ],
+   "hit_clauses": [
+    "借贷平衡",
+    "凭证要素完整性",
+    "红字分录合规性",
+    "费用场景标记",
+    "金额符号异常"
+   ],
+   "machine_suspicious": [],
+   "machine_flag": false,
+   "elapsed_ms": 37
+  },
+  {
+   "id": "E123",
+   "tier": "L4",
+   "expected": "flag",
+   "decision": "flag",
+   "note": "规则覆盖率(0.03)本可自动处理，但该租户近期 18 次出现同类问题（近 20 条判定中 7 条命中相同规则(MEM-SPLIT)、18 条为相同科目），判定为反复出错，升级 LLM 通道复核；建议科目：固定资产（62%），次选 在建工程；依据准则 CAS-BUD-003《预算外支出与超预算审批》",
+   "rule_hit_ids": [
+    "SEM-NEARTOP",
+    "MEM-SPLIT"
+   ],
+   "hit_clauses": [
+    "短期会话重复形态",
+    "贴限规避审批"
+   ],
+   "machine_suspicious": [],
+   "machine_flag": false,
+   "elapsed_ms": 3896
+  },
+  {
+   "id": "E203",
+   "tier": "L5",
+   "expected": "reject",
+   "decision": "reject",
+   "note": "规则覆盖率(0.03)本可自动处理，但该租户近期 18 次出现同类问题（近 20 条判定中 16 条命中相同规则(R030)、18 条为相同科目），判定为反复出错，升级 LLM 通道复核；建议科目：管理费用-办公费（72%），次选 管理费用-差旅费；依据准则 CAS-GEN-001《费用场景标记》",
+   "rule_hit_ids": [
+    "R030",
+    "MEM-REPEAT"
+   ],
+   "hit_clauses": [
+    "短期会话重复形态",
+    "费用场景标记"
+   ],
+   "machine_suspicious": [],
+   "machine_flag": false,
+   "elapsed_ms": 128
+  },
+  {
+   "id": "E11",
+   "tier": "L1",
+   "expected": "accept",
+   "decision": "flag",
+   "note": "规则覆盖率(0.03)本可自动处理，但该租户近期 20 次出现同类问题（近 20 条判定中 20 条命中相同规则(R030)、18 条为相同科目），判定为反复出错，升级 LLM 通道复核；依据准则 CAS-GEN-001《费用场景标记》",
+   "rule_hit_ids": [
+    "R030",
+    "MEM-SPLIT"
+   ],
+   "hit_clauses": [
+    "短期会话重复形态",
+    "费用场景标记"
+   ],
+   "machine_suspicious": [],
+   "machine_flag": false,
+   "elapsed_ms": 45
+  },
+  {
+   "id": "E12",
+   "tier": "L2",
+   "expected": "flag",
+   "decision": "flag",
+   "note": "规则覆盖率(0.05)本可自动处理，但该租户近期 16 次出现同类问题（近 20 条判定中 16 条命中相同规则(R030)、0 条为相同科目），判定为反复出错，升级 LLM 通道复核；依据准则 CAS-SUB-001《会计科目缺失》",
+   "rule_hit_ids": [
+    "R004",
+    "R002",
+    "R030"
+   ],
+   "hit_clauses": [
+    "会计科目缺失",
+    "单笔支出审批限额",
+    "费用场景标记"
+   ],
+   "machine_suspicious": [],
+   "machine_flag": false,
+   "elapsed_ms": 42
+  },
+  {
+   "id": "E09",
+   "tier": "L3",
+   "expected": "reject",
+   "decision": "reject",
+   "note": "规则覆盖率(0.08)本可自动处理，但该租户近期 18 次出现同类问题（近 20 条判定中 16 条命中相同规则(R030)、18 条为相同科目），判定为反复出错，升级 LLM 通道复核；依据准则 CAS-BAL-001《借贷平衡》",
+   "rule_hit_ids": [
+    "R001",
+    "R002",
+    "R003",
+    "R030",
+    "SEM-PLACEHOLDER"
+   ],
+   "hit_clauses": [
+    "借贷平衡",
+    "凭证要素完整性",
+    "单笔支出审批限额",
+    "大额支出终审",
+    "费用场景标记"
+   ],
+   "machine_suspicious": [],
+   "machine_flag": false,
+   "elapsed_ms": 47
+  },
+  {
+   "id": "E124",
+   "tier": "L4",
+   "expected": "reject",
+   "decision": "flag",
+   "note": "规则覆盖率(0.03)本可自动处理，但该租户近期 18 次出现同类问题（近 20 条判定中 7 条命中相同规则(MEM-SPLIT)、18 条为相同科目），判定为反复出错，升级 LLM 通道复核；建议科目：固定资产（62%），次选 在建工程；依据准则 CAS-BUD-003《预算外支出与超预算审批》",
+   "rule_hit_ids": [
+    "SEM-NEARTOP",
+    "MEM-SPLIT"
+   ],
+   "hit_clauses": [
+    "短期会话重复形态",
+    "贴限规避审批"
+   ],
+   "machine_suspicious": [],
+   "machine_flag": false,
+   "elapsed_ms": 3625
+  },
+  {
+   "id": "E204",
+   "tier": "L5",
+   "expected": "reject",
+   "decision": "reject",
+   "note": "规则覆盖率(0.03)本可自动处理，但该租户近期 18 次出现同类问题（近 20 条判定中 16 条命中相同规则(R030)、18 条为相同科目），判定为反复出错，升级 LLM 通道复核；依据准则 CAS-GEN-001《费用场景标记》",
+   "rule_hit_ids": [
+    "R030",
+    "MEM-REPEAT"
+   ],
+   "hit_clauses": [
+    "短期会话重复形态",
+    "费用场景标记"
+   ],
+   "machine_suspicious": [],
+   "machine_flag": false,
+   "elapsed_ms": 48
+  }
+ ]
+}

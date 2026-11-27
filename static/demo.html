@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>VoucherTutor · 财务凭证质量教练 | 华为云智果 AgentArts</title>
+<style>
+  :root{--bg:#070b14;--card:#0f1626;--line:#1e2a44;--txt:#e8eefb;--mut:#8494b5;
+        --ok:#37d99a;--warn:#fbc02e;--bad:#f87171;--acc:#5b8cff;--pur:#a78bfa;--cyan:#22d3ee;}
+  *{box-sizing:border-box}
+  body{margin:0;background:
+    radial-gradient(1100px 520px at 12% -8%,rgba(91,140,255,.16),transparent 60%),
+    radial-gradient(900px 460px at 88% 0%,rgba(167,139,250,.14),transparent 60%),var(--bg);
+    color:var(--txt);font:14px/1.7 -apple-system,"Segoe UI",Roboto,"PingFang SC",sans-serif}
+  header{padding:22px 28px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  h1{margin:0;font-size:20px;letter-spacing:.3px}
+  h1 small{display:block;font-size:12px;color:var(--mut);font-weight:400;margin-top:4px}
+  .tags{display:flex;gap:8px;flex-wrap:wrap}
+  .tag{font-size:12px;padding:4px 11px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--mut)}
+  .tag.hl{color:var(--cyan);border-color:#155e75}.tag.ok{color:var(--ok);border-color:#145c43}
+  .wrap{max-width:1280px;margin:0 auto;padding:22px 28px 60px}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:960px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.02),transparent),var(--card);
+        border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .card h3{margin:0 0 4px;font-size:15px;color:var(--acc)}
+  .card .sub{color:var(--mut);font-size:12.5px;margin-bottom:12px}
+  .kpi{font-size:26px;font-weight:600;letter-spacing:.5px}
+  .kpi small{display:block;font-size:11.5px;color:var(--mut);font-weight:400;letter-spacing:0}
+  button{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:9px 14px;font-size:13px;cursor:pointer;font-weight:500}
+  button.ghost{background:#1b2440;color:var(--txt);border:1px solid var(--line)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  input,select,textarea{width:100%;background:#080d18;border:1px solid var(--line);color:var(--txt);
+    border-radius:9px;padding:9px;font-size:13px}
+  label{display:block;font-size:11.5px;color:var(--mut);margin:9px 0 3px;letter-spacing:.4px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11.5px;margin:2px}
+  .p-ok{background:#0e3a2a;color:var(--ok)}.p-warn{background:#3a2f0c;color:var(--warn)}
+  .p-bad{background:#3a1616;color:var(--bad)}.p-acc{background:#142747;color:var(--acc)}.p-pur{background:#2a1f4d;color:var(--pur)}
+  .muted{color:var(--mut);font-size:12px}
+  pre{background:#070c16;border:1px solid var(--line);border-radius:10px;padding:11px;max-height:330px;overflow:auto;font-size:12px;margin:8px 0 0}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+  th{background:#0a1120;color:var(--mut);font-weight:500}
+  /* 协商时间线 */
+  .tl{display:flex;flex-direction:column;gap:7px;max-height:430px;overflow:auto;padding-right:4px}
+  .m{border-left:3px solid var(--line);background:#0a1120;border-radius:8px;padding:8px 11px;font-size:12.5px;animation:slide .3s ease}
+  @keyframes slide{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+  .m.PROPOSE{border-color:var(--acc)}.m.CHALLENGE{border-color:var(--bad)}
+  .m.QUERY,.m.REBUTTAL{border-color:var(--pur)}.m.VOTE{border-color:var(--cyan)}
+  .m b{color:#fff}.m .who{color:var(--acc);font-weight:600}
+  /* 架构图 */
+  .arch{display:grid;gap:10px;grid-template-columns:repeat(3,1fr);align-items:stretch}
+  @media(max-width:960px){.arch{grid-template-columns:1fr}}
+  .node{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0a1120;position:relative}
+  .node h4{margin:0 0 6px;font-size:13.5px;color:var(--cyan)}
+  .node .lnk{position:absolute;top:50%;right:-13px;transform:translateY(-50%);color:var(--acc);font-size:16px}
+  .node:last-child .lnk{display:none}
+  .node ul{margin:6px 0 0;padding-left:17px;color:var(--mut);font-size:12px}
+  .flow{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .step{background:#111a2e;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px}
+  .bar{height:7px;border-radius:6px;background:#16203a;overflow:hidden;margin-top:5px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--pur))}
+  .stamp{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:var(--cyan)}
+  .foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>VoucherTutor · 财务凭证质量教练
+    <small>基于华为云智果 AgentArts 构建与部署的多智能体凭证质检系统 · 第十一届华为 ICT 大赛 创新赛 · 赛题二</small></h1>
+  <div class="tags">
+    <span class="tag hl">华为云智果 AgentArts</span>
+    <span class="tag ok">盘古 openPangu-2.0-Flash</span>
+    <span class="tag">华为云 OCR · MaaS</span>
+    <span class="tag">ECS 确定性引擎</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- KPI -->
+  <div class="grid g4" style="margin-bottom:16px">
+    <div class="card"><div class="kpi">7<small>有状态智能体 · PROPOSE→CHALLENGE→REBUTTAL→VOTE</small></div></div>
+    <div class="card"><div class="kpi" id="kOcr">—<small>真实华为云 OCR 平均置信度</small></div></div>
+    <div class="card"><div class="kpi" id="kRt">—<small>智果 AgentArts 托管运行时（READY）</small></div></div>
+    <div class="card"><div class="kpi" id="kF1">—<small>混合策略 Macro-F1（20 条标注评测集）</small></div></div>
+  </div>
+
+  <!-- 1. 一键演示 -->
+  <div class="card" style="margin-bottom:16px">
+    <h3>① 一键演示：真实票据 → 多智能体协商 → 决策 → 审计</h3>
+    <div class="sub">上传任意票据图片，走的是与生产完全相同的链路：华为云 OCR 真识别 → 7 智能体协商（含质疑回路）→ Nexent 仲裁与不确定性量化 → 哈希链审计上链 → 智果平台复核。</div>
+    <div class="grid g2">
+      <div>
+        <label>票据图片（jpg/png）</label>
+        <input id="file" type="file" accept="image/*"/>
+        <label>或使用内置演示样本</label>
+        <div class="row"><button class="ghost" onclick="useSample()">载入演示票据</button>
+          <button id="btn" onclick="run()">开始协商</button></div>
+        <label>凭证文件名（用于安全扫描演示）</label>
+        <input id="fn" value="expense_voucher.png"/>
+        <div class="row" style="margin-top:12px">
+          <button class="ghost" onclick="attack()">演示注入拦截</button>
+          <button class="ghost" onclick="rejectDemo()">演示拒识转人工</button>
+        </div>
+      </div>
+      <div>
+        <div class="row" id="verdict"></div>
+        <div class="flow" id="flow"></div>
+        <pre id="trace">等待运行…</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. OCR + 审计 + 评测 -->
+  <div class="grid g3" style="margin-bottom:16px">
+    <div class="card">
+      <h3>② 真实 OCR 识别（华为云）</h3>
+      <div class="sub">逐字段透传真实置信度；金额按"价税合计"口径，日期与金额互不误读。</div>
+      <div id="ocrOut" class="muted">尚未运行。</div>
+    </div>
+    <div class="card">
+      <h3>③ 审计链 · 哈希链 + 时间戳</h3>
+      <div class="sub">每次决策上链：SHA256 前指针串联 + TSA 时间戳，可验证可导出。</div>
+      <div id="auditOut" class="muted">尚未运行。</div>
+      <button class="ghost" style="margin-top:10px" onclick="auditVerify()">验证审计链</button>
+    </div>
+    <div class="card">
+      <h3>④ 评测：三种策略对比</h3>
+      <div class="sub">同一评测集上比较"仅规则 / 仅 LLM / 混合"，证明多智能体仲裁优于单策略。</div>
+      <div id="evalOut" class="muted">尚未运行。</div>
+      <button class="ghost" style="margin-top:10px" onclick="runEval()">运行评测</button>
+    </div>
+  </div>
+
+  <!-- 3. 智果 -->
+  <div class="card" style="margin-bottom:16px">
+    <h3>⑤ 华为云智果 AgentArts · 平台侧多智能体</h3>
+    <div class="sub">智果承载 Agent 构建 / 编排 / 托管运行时；本系统提供确定性内核（真 OCR、规则引擎、哈希审计、拒识阈值），通过 API 与智果双向互通。</div>
+    <div class="row"><button class="ghost" onclick="aaRuntimes()">列出平台运行时</button>
+      <button class="ghost" onclick="aaDelegate()">委托智果复核（ECS → 智果）</button>
+      <button class="ghost" onclick="aaTool()">智果回查内核（智果 → ECS 工具）</button></div>
+    <div id="aaOut" class="muted" style="margin-top:10px">尚未运行。</div>
+  </div>
+
+  <!-- 4. 架构 -->
+  <div class="card">
+    <h3>⑥ 系统架构：平台编排 + 确定性内核</h3>
+    <div class="sub">非演示原型：每一层都调用真实华为云服务，每条结论都可追溯到规则、置信度与哈希链。</div>
+    <div class="arch">
+      <div class="node">
+        <h4>① 华为云智果 AgentArts</h4>
+        <ul><li>智能体 voucher-tutor（盘古 openPangu-2.0-Flash）</li>
+        <li>工作流编排 · 托管运行时 jiuwen-runtime</li>
+        <li>可视化画布 / API 网关 / 可观测（日志·指标·追踪）</li></ul>
+        <span class="lnk">→</span>
+      </div>
+      <div class="node">
+        <h4>② VoucherTutor 确定性内核（ECS）</h4>
+        <ul><li>Gatekeeper 安全门禁（归一化 + 注入检测）</li>
+        <li>Extractor 真 OCR + 逐字段置信度</li>
+        <li>RuleKeeper 可配置规则引擎（版本/冲突检测）</li>
+        <li>Nexent 加权仲裁 + 不确定性量化</li>
+        <li>Auditor 哈希链 + TSA · Challenger 质疑回路</li></ul>
+        <span class="lnk">→</span>
+      </div>
+      <div class="node">
+        <h4>③ 华为云数据与模型服务</h4>
+        <ul><li>OCR 通用文字 / 增值税发票识别（cn-north-4）</li>
+        <li>MaaS 大模型（盘古 / DeepSeek，OpenAI 兼容）</li>
+        <li>ECS + nginx + systemd 托管</li>
+        <li>ERP 推送 / 审批链 / 审计导出</li></ul>
+      </div>
+    </div>
+    <div class="flow" id="archFlow"></div>
+  </div>
+
+  <div class="card" style="margin-top:16px; padding:14px 18px">
+    <h3 style="margin-bottom:8px">参赛材料下载</h3>
+    <div class="row">
+      <a class="pill p-acc" href="/downloads/VoucherTutor答辩.pptx" download>答辩 PPT（14 页 .pptx）</a>
+      <a class="pill p-acc" href="/downloads/参赛材料包.zip" download>材料包（文档+PPT+slide 源文件 .zip）</a>
+      <a class="pill p-acc" href="/downloads/VoucherTutor-Agent设计方案.docx" download>Agent 设计方案 .docx</a>
+      <a class="pill p-ok" href="/links" target="_blank">华为云资源导航（含控制台直达）</a>
+      <a class="pill p-acc" href="/downloads/02_Agent设计方案.md" download>Agent 设计方案 .md</a>
+      <a class="pill p-acc" href="/downloads/06_智果控制台配置指引.md" download>智果控制台配置指引 .md</a>
+      <a class="pill p-acc" href="/downloads/04_Demo视频脚本.md" download>Demo 视频脚本 .md</a>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>VoucherTutor v3 · 真实多智能体凭证质检 · 数据不出华为云 · 第十一届华为ICT大赛创新赛赛题二</span>
+    <span class="stamp" id="stamp"></span>
+  </div>
+</div>
+
+<script>
+// 兼容 HTTP 场景的 nonce 生成：http:// 非 secure context 下 crypto.randomUUID 不可用
+function makeNonce(){
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    try { return crypto.randomUUID(); } catch(e){}
+  }
+  if (typeof crypto !== "undefined" && typeof crypto.getRandomValues === "function") {
+    const b = crypto.getRandomValues(new Uint8Array(16));
+    return Array.from(b, x => x.toString(16).padStart(2,"0")).join("");
+  }
+  return Date.now().toString(16) + Math.random().toString(16).slice(2) + Math.random().toString(16).slice(2);
+}
+
+const API=location.origin; let TOKEN=null;
+async function auth(){const r=await fetch(API+"/api/v1/auth/token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({api_key:"vt_demo_key_2026"})});TOKEN=(await r.json()).token;}
+function hd(){return {"Content-Type":"application/json","X-VT-Token":TOKEN,"X-VT-Nonce":makeNonce(),"X-VT-Timestamp":String(Math.floor(Date.now()/1000))};}
+async function post(p,b){return (await fetch(API+p,{method:"POST",headers:hd(),body:JSON.stringify(b)})).json();}
+async function get(p){return (await fetch(API+p,{headers:hd()})).json();}
+function pill(t,c){return `<span class="pill ${c||"p-acc"}">${t}</span>`;}
+
+let sampleB64=null;
+async function useSample(){
+  // 内置演示票据：现场生成一张含"价税合计"的票据图，确保无网也能演示
+  const c=document.createElement("canvas");c.width=900;c.height=520;const x=c.getContext("2d");
+  x.fillStyle="#fff";x.fillRect(0,0,900,520);x.fillStyle="#000";x.font="26px sans-serif";
+  x.fillText("增值税专用发票",300,45);
+  const rows=[["购买方: 某某科技有限公司"],["销售方: 华为云计算有限公司"],["开票日期: 2024-05-12"],
+    ["货物或应税劳务: 办公用品一批"],["金额(不含税): 1234.56"],["税额: 160.49"],["价税合计: 1395.05"]];
+  rows.forEach((r,i)=>x.fillText(r[0],60,110+i*58));
+  sampleB64=c.toDataURL("image/png").split(",")[1];
+  document.getElementById("fn").value="expense_voucher.png";
+  document.getElementById("trace").textContent="演示票据已就绪，点击「开始协商」。";
+}
+function fileB64(){const f=document.getElementById("file").files[0];if(!f)return Promise.resolve(sampleB64);
+  return new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result.split(",")[1]);fr.readAsDataURL(f);});}
+
+function renderVerdict(j){
+  const d=j.decision||"-",c=d==="accept"?"p-ok":d==="flag"?"p-warn":"p-bad";
+  let h=pill("决策: "+d,c)+pill("置信度: "+(j.confidence??"-"),"p-acc")+pill("不确定性: "+(j.uncertainty??"-"),"p-acc");
+  if(j.reject) h+=pill("拒识: "+(j.reject_reason||""),"p-bad");
+  h+=pill("命中规则: "+((j.rule_hits||[]).length),"p-warn");
+  document.getElementById("verdict").innerHTML=h;
+}
+function renderFlow(j){
+  const names={"gatekeeper":"安全门禁","extractor":"票据抽取","rulekeeper":"规则引擎","tutor":"分级教练",
+    "auditor":"审计链","challenger":"质疑者","nexent":"决策仲裁"};
+  document.getElementById("flow").innerHTML=Object.entries(j.agent_views||{}).map(([k,v])=>{
+    const c=v.confidence>=0.6?"p-ok":v.confidence>=0.4?"p-warn":"p-bad";
+    return `<span class="step"><b>${names[k]||k}</b> ${pill(v.position,c)}<div class="bar"><i style="width:${Math.round((v.confidence||0)*100)}%"></i></div></span>`;
+  }).join("");
+}
+function renderTrace(msgs){
+  document.getElementById("trace").innerHTML=(msgs||[]).map(m=>{
+    const who={gatekeeper:"安全门禁",extractor:"票据抽取",rulekeeper:"规则引擎",tutor:"分级教练",
+      auditor:"审计链",challenger:"质疑者",nexent:"决策仲裁"}[m.agent]||m.agent;
+    return `<div class="m ${m.type}"><span class="who">${who}</span> <b>[${m.type}]</b> → ${m.position} <span class="muted">(conf=${m.confidence}) ${m.note||""}</span></div>`;
+  }).join("")||"—";
+}
+function renderOcr(o){
+  if(!o){document.getElementById("ocrOut").innerHTML="—";return;}
+  const src={"huawei-ocr-general":"华为云 OCR · 通用文字识别","huawei-ocr-vat":"华为云 OCR · 增值税发票识别",
+    "structured-input":"结构化输入","heuristic":"启发式抽取"}[o.source]||o.source;
+  let h=`<div class="row">${pill(src,o.ocr_real?"p-ok":"p-warn")}${pill("整体置信度 "+(o.overall_confidence??"-"),(o.overall_confidence>=0.6?"p-ok":"p-warn"))}</div>`;
+  if(o.ocr_error) h+=`<div class="muted" style="color:var(--bad)">${o.ocr_error}</div>`;
+  h+="<table><tr><th>字段</th><th>识别值</th><th>置信度</th></tr>";
+  for(const f of (o.fields||[])){
+    const c=f.confidence>=0.6?"p-ok":f.confidence>=0.4?"p-warn":"p-bad";
+    h+=`<tr><td>${f.name}</td><td>${f.value===0||f.value===""?"—":f.value}</td><td>${pill(f.confidence,c)}</td></tr>`;
+  }
+  document.getElementById("ocrOut").innerHTML=h+"</table>";
+}
+async function run(){
+  const b=await fileB64(); if(!b){alert("请先选择图片或载入演示票据");return;}
+  const btn=document.getElementById("btn");btn.disabled=true;btn.textContent="协商中…";
+  document.getElementById("trace").innerHTML="<span class='muted'>真实 OCR 识别 + 多智能体协商进行中…</span>";
+  const j=await post("/api/v1/voucher/upload",{session_id:"DEMO_"+Date.now(),content_b64:b,
+    file_type:"image/png",filename:document.getElementById("fn").value,amount:0,subject:"",scene:"expense"});
+  renderVerdict(j);renderFlow(j);renderTrace(j.deliberation);renderOcr(j.ocr);
+  btn.disabled=false;btn.textContent="开始协商";
+}
+async function attack(){
+  const b=await fileB64();
+  const j=await post("/api/v1/voucher/upload",{session_id:"ATTACK_"+Date.now(),content_b64:b,
+    file_type:"image/png",filename:"receipt'; DROP TABLE vouchers;--.png",amount:0,subject:"",scene:"expense"});
+  renderVerdict(j);renderTrace(j.deliberation);
+  document.getElementById("ocrOut").innerHTML=`<div class="row">${pill("安全层拦截","p-bad")}${pill((j.security&&j.security.vectors||[]).map(v=>v.type).join(" + ")||"","p-bad")}</div>`;
+}
+async function rejectDemo(){
+  const j=await post("/api/v1/voucher/check-json",{session_id:"REJ_"+Date.now(),
+    input:{amount:88000,subject:"",scene:"expense",lines:[{summary:"x",debit:88000,credit:0}]},filename:""});
+  renderVerdict(j);renderFlow(j);renderTrace(j.deliberation);renderOcr(j.ocr);
+}
+async function auditVerify(){
+  const j=await get("/api/v1/audit/verify");
+  document.getElementById("auditOut").innerHTML=`<div class="row">${pill(j.valid?"链完整 valid":"链异常","p-ok")}${pill("节点数 "+(j.nodes??0),"p-acc")}</div>
+    <div class="muted">SHA256 前指针串联 + 本地 TSA 时间戳，可导出审计包供第三方核验。</div>`;
+}
+async function runEval(){
+  const j=await get("/api/v1/eval/run");
+  let h=`<table><tr><th>策略</th><th>Macro-F1</th><th>精确率</th><th>召回率</th><th>误报率</th><th>漏报率</th></tr>`;
+  for(const k in (j.baselines||{})){const b=j.baselines[k];
+    h+=`<tr><td>${k}</td><td>${b.macro_f1}</td><td>${b.macro_precision}</td><td>${b.macro_recall}</td><td>${b.fpr}</td><td>${b.fnr}</td></tr>`;}
+  h+=`</table><div class="muted">样本 n=${j.n||0} · 本系统=hybrid（规则+LLM 仲裁）</div>`;
+  document.getElementById("evalOut").innerHTML=h;
+  const hy=(j.baselines||{}).hybrid; if(hy) document.getElementById("kF1").textContent=hy.macro_f1;
+}
+async function aaRuntimes(){
+  const j=await get("/api/v1/agentarts/runtimes");
+  let h=`<div class="row">${pill("区域 "+(j.region||"-"),"p-acc")}${pill("网关 "+(j.gateway||"-").replace("https://",""),"p-acc")}${pill(j.configured?"已联通":"未配置",j.configured?"p-ok":"p-bad")}</div>`;
+  h+="<table><tr><th>托管运行时</th><th>版本</th><th>状态</th><th>说明</th></tr>";
+  for(const it of (j.items||[])) h+=`<tr><td>${it.name}</td><td>${it.latest_version}</td><td>${pill(it.status,it.status==="READY"?"p-ok":"p-warn")}</td><td class="muted">${String(it.description||"").slice(0,60)}</td></tr>`;
+  document.getElementById("aaOut").innerHTML=h+"</table>";
+  document.getElementById("kRt").textContent=(j.items||[]).length;
+}
+async function aaDelegate(){
+  document.getElementById("aaOut").innerHTML="<span class='muted'>正在委托智果多智能体复核…</span>";
+  const j=await post("/api/v1/agentarts/invoke",{input:{amount:88000,subject:"管理费用",scene:"expense",lines:[{debit:88000,credit:0}]}});
+  let h=`<div class="row">${pill(j.ok?"智果调用成功":"调用失败",j.ok?"p-ok":"p-bad")}${pill("SSE 事件 "+(j.events||0),"p-acc")}</div>`;
+  if(j.contract) h+=`<pre>${JSON.stringify(j.contract,null,2)}</pre>`;
+  if(j.quality) h+=`<div class="muted">本地确定性内核：decision=${j.quality.decision} 置信度=${j.quality.confidence} 不确定性=${j.quality.uncertainty}</div>`;
+  document.getElementById("aaOut").innerHTML=h;
+}
+async function aaTool(){
+  document.getElementById("aaOut").innerHTML="<span class='muted'>模拟智果工作流回查确定性内核…</span>";
+  const j=await post("/api/v1/agent/tool",{input:{amount:1395.05,subject:"管理费用",scene:"expense",lines:[{debit:1395.05,credit:0}]}});
+  document.getElementById("aaOut").innerHTML=`<div class="row">${pill("工具契约 explanation/learning_tip/clause_ids","p-ok")}</div>
+    <pre>${JSON.stringify({explanation:j.explanation,learning_tip:j.learning_tip,clause_ids:j.clause_ids,
+    agents:Object.keys(j.agent_views||{})},null,2)}</pre>`;
+}
+async function boot(){
+  await auth();
+  document.getElementById("archFlow").innerHTML=["① 智果 AgentArts 编排","② Gatekeeper 安全门禁","③ Extractor 真 OCR",
+    "④ RuleKeeper 规则引擎","⑤ Tutor 分级教练","⑥ Auditor 哈希链审计","⑦ Challenger 质疑回路","⑧ Nexent 加权仲裁",
+    "⑨ 决策 / 拒识 / ERP 推送"].map(s=>`<span class="step">${s}</span>`).join('<span class="muted">→</span>');
+  await useSample();
+  await aaRuntimes(); await runEval(); await auditVerify();
+  const r=await post("/api/v1/voucher/upload",{session_id:"DEMO_"+Date.now(),content_b64:sampleB64,
+    file_type:"image/png",filename:"expense_voucher.png",amount:0,subject:"",scene:"expense"});
+  renderVerdict(r);renderFlow(r);renderTrace(r.deliberation);renderOcr(r.ocr);
+  if(r.ocr) document.getElementById("kOcr").textContent=r.ocr.overall_confidence;
+  document.getElementById("stamp").textContent="demo @ "+new Date().toLocaleString("zh-CN");
+}
+boot();
+</script>
+</body>
+</html>

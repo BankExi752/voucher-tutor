@@ -1,0 +1,965 @@
+{
+ "generated_at": "2026-11-05 20:45:06",
+ "mode": "http",
+ "base_url": "http://127.0.0.1:5000",
+ "workflow": [
+  {
+   "node": "extract",
+   "platform_role": "票据要素抽取",
+   "consumes": "工作流入参（凭证 + 图片）",
+   "produces": "elements（票面要素）"
+  },
+  {
+   "node": "rulekeeper",
+   "platform_role": "确定性规则校验",
+   "consumes": "elements + voucher",
+   "produces": "rule_hits（含严重级）/ hard_check"
+  },
+  {
+   "node": "challenger",
+   "platform_role": "对抗质疑",
+   "consumes": "rule_hits + 各角色立场 views",
+   "produces": "质疑结论 / target / 是否建议否决"
+  },
+  {
+   "node": "final",
+   "platform_role": "终裁与结论",
+   "consumes": "rule_hits + 质疑结论",
+   "produces": "decision / confidence / 转人工标记"
+  }
+ ],
+ "node_count": 4,
+ "cases": [
+  {
+   "case_id": "WF_GOOD",
+   "title": "好票：办公用品 3000 元",
+   "expect": {
+    "challenger_raised": false
+   },
+   "nodes": [
+    {
+     "node_id": "extract",
+     "platform_role": "平台 OCR / 要素抽取节点",
+     "input_from": "工作流入参",
+     "output_keys": [
+      "blocked",
+      "confidence",
+      "elapsed_ms",
+      "extracted",
+      "node",
+      "node_id",
+      "position",
+      "security",
+      "session_id"
+     ],
+     "elapsed_ms": 0,
+     "asserts": [
+      {
+       "assert": "要素已抽取",
+       "ok": true
+      }
+     ],
+     "raw": {
+      "node": "extract",
+      "blocked": false,
+      "position": "extracted",
+      "confidence": 0.9,
+      "extracted": {
+       "fields": [
+        {
+         "name": "amount",
+         "value": 3000.0,
+         "confidence": 0.9,
+         "note": "structured-input",
+         "source": "structured-input"
+        },
+        {
+         "name": "suggested_subject",
+         "value": "管理费用-办公费",
+         "confidence": 0.9,
+         "note": "structured-input",
+         "source": "structured-input"
+        },
+        {
+         "name": "date",
+         "value": "",
+         "confidence": 0.1,
+         "note": "structured-input",
+         "source": "structured-input"
+        }
+       ],
+       "overall_confidence": 0.9,
+       "source": "structured-input",
+       "reject": false
+      },
+      "security": {
+       "blocked": false,
+       "vectors": []
+      },
+      "elapsed_ms": 0,
+      "node_id": "extract",
+      "session_id": "WF_GOOD"
+     }
+    },
+    {
+     "node_id": "rulekeeper",
+     "platform_role": "确定性规则节点（66 规则 + 23 语义）",
+     "input_from": "节点1.elements",
+     "output_keys": [
+      "blocked",
+      "confidence",
+      "elapsed_ms",
+      "extracted_used",
+      "hard_check",
+      "has_block",
+      "node",
+      "node_id",
+      "note",
+      "position",
+      "rule_hit_ids",
+      "rule_hits",
+      "session_id",
+      "severities",
+      "source"
+     ],
+     "elapsed_ms": 30,
+     "asserts": [
+      {
+       "assert": "规则命中可结构化传递",
+       "ok": true
+      },
+      {
+       "assert": "严重级已标注",
+       "ok": true
+      }
+     ],
+     "raw": {
+      "node": "rulekeeper",
+      "blocked": false,
+      "position": "compliant(info)",
+      "confidence": 0.7,
+      "note": "命中 1 条规则",
+      "rule_hits": [
+       {
+        "rule_id": "R030",
+        "tier": "L3",
+        "clause": "费用场景标记",
+        "severity": "info",
+        "msg": "费用类凭证：按对应标准清单分流复核",
+        "weight": 0.3,
+        "version": 2,
+        "expr": "scene == 'expense'",
+        "eval_detail": {
+         "vars": {
+          "scene": "expense"
+         },
+         "text": "'expense' == 'expense'"
+        },
+        "clause_id": "CAS-GEN-001",
+        "basis": "华为费用共享按凭证场景分流到对应标准清单（差旅、招待、办公、采购等），场景标记用于确定适用的评审要点。",
+        "human_effect": "场景识别错误会让票据核验走错清单，漏掉该场景特有的必附材料，形成合规缺口。",
+        "fix_hint": "在报销单上明确选择业务场景，票据类型与场景不符时按实际业务重新归类后再提交。",
+        "applicable_chart": "全部科目",
+        "scope": "通用企业版,华为企业版,高校经费版",
+        "valid_from": "2025-01-01",
+        "valid_to": null
+       }
+      ],
+      "rule_hit_ids": [
+       "R030"
+      ],
+      "severities": [
+       "info"
+      ],
+      "has_block": false,
+      "hard_check": {
+       "items": [
+        {
+         "name": "借贷是否平衡",
+         "method": "程序计算",
+         "method_detail": "借方合计与贷方合计逐项求和后相减（core/rules.py is_balanced）",
+         "formula": "|借方合计 − 贷方合计| < 0.01",
+         "inputs": "借方 3,000.00 / 贷方 3,000.00",
+         "computed": "差额 0.00",
+         "verdict": "平衡",
+         "passed": true,
+         "rule_ref": "R001 借贷平衡",
+         "rule_source": "data/rules.json#R001",
+         "engine_agrees": true,
+         "engine_says": "引擎也判定平衡"
+        },
+        {
+         "name": "是否触发事前审批",
+         "method": "查表计算",
+         "method_detail": "按单笔审批权限表的金额线判断，与金额直接比较",
+         "formula": "amount > 5000",
+         "inputs": "单笔金额 3,000.00 元",
+         "computed": "审批权限线 5,000.00 元",
+         "verdict": "权限线内",
+         "passed": true,
+         "rule_ref": "R002 单笔支出审批限额",
+         "rule_source": "data/rules.json#R002",
+         "engine_agrees": true,
+         "engine_says": "引擎未标审批超限"
+        },
+        {
+         "name": "科目该记哪一科",
+         "method": "决策树查表",
+         "method_detail": "场景识别 → 要素抽取 → 候选科目打分 → 规则排除，全程无模型参与",
+         "formula": "场景识别：费用报销（scene字段「expense」→费用报销；文本线索：录入科目「费用」、票面摘要/分录1摘要「办公用品」、票面摘要/分录1摘要「文具」） → 要素抽取：命中 办公(办公/文具/打印) → 候选生成：场景「费用报销」× 要素「办公」→ 7 个候选 管理费用-办公费(0.50)、管理费用-差旅费(0.2",
+         "inputs": "场景 费用报销 / 要素 要素抽取：命中 办公(办公/文具/打印)",
+         "computed": "候选 3 个，Top1「管理费用-办公费」可信度 73%",
+         "verdict": "建议科目「管理费用-办公费」",
+         "passed": true,
+         "rule_ref": "core/subject_tree.py 决策树",
+         "rule_source": "data/subject_tree 候选表 + data/rules.json 排除规则",
+         "engine_agrees": true,
+         "engine_says": "引擎最终建议与决策树一致"
+        }
+       ],
+       "summary": {
+        "total": 3,
+        "consistent": 3,
+        "divergent": 0,
+        "all_pass": true,
+        "verdict": "3 项硬校验全部通过，且与引擎结论一致"
+       },
+       "note": "借贷平衡、住宿限额、招待限额、审批权限四项都是**程序算/查表算**，不经过大模型；科目映射由决策树查表得出。本模块独立重算一遍，与引擎结果对照：一致=绿，不一致=黄。"
+      },
+      "extracted_used": false,
+      "elapsed_ms": 29,
+      "source": "vouchertutor-deterministic-core",
+      "node_id": "rulekeeper",
+      "session_id": "WF_GOOD"
+     }
+    },
+    {
+     "node_id": "challenger",
+     "platform_role": "对抗质疑节点（Challenger）",
+     "input_from": "节点2.rule_hits + 节点4.views",
+     "output_keys": [
+      "blocked",
+      "confidence",
+      "elapsed_ms",
+      "input_views",
+      "node",
+      "node_id",
+      "note",
+      "position",
+      "raised",
+      "rule_hit_ids",
+      "session_id",
+      "source",
+      "target",
+      "veto_suggested"
+     ],
+     "elapsed_ms": 11,
+     "asserts": [
+      {
+       "assert": "质疑结论可判定",
+       "ok": true
+      },
+      {
+       "assert": "与预期一致",
+       "ok": true
+      }
+     ],
+     "raw": {
+      "node": "challenger",
+      "blocked": false,
+      "position": "no-conflict",
+      "confidence": 0.6,
+      "note": "未发现明显冲突",
+      "target": null,
+      "raised": false,
+      "veto_suggested": false,
+      "input_views": [
+       "challenger",
+       "gatekeeper",
+       "nexent",
+       "rulekeeper"
+      ],
+      "rule_hit_ids": [
+       "R030"
+      ],
+      "elapsed_ms": 11,
+      "source": "vouchertutor-deterministic-core",
+      "node_id": "challenger",
+      "session_id": "WF_GOOD"
+     }
+    },
+    {
+     "node_id": "final",
+     "platform_role": "终裁与结论节点（Nexent 分层仲裁）",
+     "input_from": "节点2.rule_hits + 节点3.challenge",
+     "output_keys": [
+      "confidence",
+      "decision",
+      "need_human",
+      "resolved_by",
+      "rule_hit_ids"
+     ],
+     "elapsed_ms": 1436,
+     "asserts": [
+      {
+       "assert": "结论已产生",
+       "ok": true
+      }
+     ],
+     "raw": {
+      "decision": "accept",
+      "confidence": 0.926,
+      "resolved_by": null,
+      "rule_hit_ids": [
+       "R030"
+      ],
+      "need_human": null
+     }
+    }
+   ],
+   "total_ms": 1477,
+   "all_asserts_passed": true
+  },
+  {
+   "case_id": "WF_BAD",
+   "title": "坏票：借 2999 / 贷 3000（借贷不平）",
+   "expect": {
+    "challenger_raised": true
+   },
+   "nodes": [
+    {
+     "node_id": "extract",
+     "platform_role": "平台 OCR / 要素抽取节点",
+     "input_from": "工作流入参",
+     "output_keys": [
+      "blocked",
+      "confidence",
+      "elapsed_ms",
+      "extracted",
+      "node",
+      "node_id",
+      "position",
+      "security",
+      "session_id"
+     ],
+     "elapsed_ms": 1,
+     "asserts": [
+      {
+       "assert": "要素已抽取",
+       "ok": true
+      }
+     ],
+     "raw": {
+      "node": "extract",
+      "blocked": false,
+      "position": "extracted",
+      "confidence": 0.9,
+      "extracted": {
+       "fields": [
+        {
+         "name": "amount",
+         "value": 3000.0,
+         "confidence": 0.9,
+         "note": "structured-input",
+         "source": "structured-input"
+        },
+        {
+         "name": "suggested_subject",
+         "value": "管理费用",
+         "confidence": 0.9,
+         "note": "structured-input",
+         "source": "structured-input"
+        },
+        {
+         "name": "date",
+         "value": "",
+         "confidence": 0.1,
+         "note": "structured-input",
+         "source": "structured-input"
+        }
+       ],
+       "overall_confidence": 0.9,
+       "source": "structured-input",
+       "reject": false
+      },
+      "security": {
+       "blocked": false,
+       "vectors": []
+      },
+      "elapsed_ms": 0,
+      "node_id": "extract",
+      "session_id": "WF_BAD"
+     }
+    },
+    {
+     "node_id": "rulekeeper",
+     "platform_role": "确定性规则节点（66 规则 + 23 语义）",
+     "input_from": "节点1.elements",
+     "output_keys": [
+      "blocked",
+      "confidence",
+      "elapsed_ms",
+      "extracted_used",
+      "hard_check",
+      "has_block",
+      "node",
+      "node_id",
+      "note",
+      "position",
+      "rule_hit_ids",
+      "rule_hits",
+      "session_id",
+      "severities",
+      "source"
+     ],
+     "elapsed_ms": 29,
+     "asserts": [
+      {
+       "assert": "规则命中可结构化传递",
+       "ok": true
+      },
+      {
+       "assert": "严重级已标注",
+       "ok": true
+      }
+     ],
+     "raw": {
+      "node": "rulekeeper",
+      "blocked": false,
+      "position": "violation(block)",
+      "confidence": 0.9,
+      "note": "命中 2 条规则",
+      "rule_hits": [
+       {
+        "rule_id": "R001",
+        "tier": "L1",
+        "clause": "借贷平衡",
+        "severity": "block",
+        "msg": "借贷不平衡：借贷双方金额必须相等",
+        "weight": 3.0,
+        "version": 2,
+        "expr": "not balanced",
+        "eval_detail": {
+         "vars": {
+          "balanced": false
+         },
+         "text": "not False"
+        },
+        "clause_id": "CAS-BAL-001",
+        "basis": "华为财务共享要求所有凭证按复式记账编制，借贷双方金额必须相等，月结前借贷不平衡的凭证一律退回。",
+        "human_effect": "借贷不平衡会导致科目余额表与总账无法对账，月结无法完成，审计问询时无法定位差异分录。",
+        "fix_hint": "逐条核对分录的借贷方向与金额，补齐或冲回差额分录后重新提交，并在摘要中注明差异原因。",
+        "applicable_chart": "全部科目",
+        "scope": "通用企业版,华为企业版,高校经费版",
+        "valid_from": "2025-01-01",
+        "valid_to": null
+       },
+       {
+        "rule_id": "R030",
+        "tier": "L3",
+        "clause": "费用场景标记",
+        "severity": "info",
+        "msg": "费用类凭证：按对应标准清单分流复核",
+        "weight": 0.3,
+        "version": 2,
+        "expr": "scene == 'expense'",
+        "eval_detail": {
+         "vars": {
+          "scene": "expense"
+         },
+         "text": "'expense' == 'expense'"
+        },
+        "clause_id": "CAS-GEN-001",
+        "basis": "华为费用共享按凭证场景分流到对应标准清单（差旅、招待、办公、采购等），场景标记用于确定适用的评审要点。",
+        "human_effect": "场景识别错误会让票据核验走错清单，漏掉该场景特有的必附材料，形成合规缺口。",
+        "fix_hint": "在报销单上明确选择业务场景，票据类型与场景不符时按实际业务重新归类后再提交。",
+        "applicable_chart": "全部科目",
+        "scope": "通用企业版,华为企业版,高校经费版",
+        "valid_from": "2025-01-01",
+        "valid_to": null
+       }
+      ],
+      "rule_hit_ids": [
+       "R001",
+       "R030"
+      ],
+      "severities": [
+       "block",
+       "info"
+      ],
+      "has_block": true,
+      "hard_check": {
+       "items": [
+        {
+         "name": "借贷是否平衡",
+         "method": "程序计算",
+         "method_detail": "借方合计与贷方合计逐项求和后相减（core/rules.py is_balanced）",
+         "formula": "|借方合计 − 贷方合计| < 0.01",
+         "inputs": "借方 2,999.00 / 贷方 3,000.00",
+         "computed": "差额 -1.00",
+         "verdict": "不平衡（差 -1.00）",
+         "passed": false,
+         "rule_ref": "R001 借贷平衡",
+         "rule_source": "data/rules.json#R001",
+         "engine_agrees": true,
+         "engine_says": "引擎也判定不平衡"
+        },
+        {
+         "name": "是否触发事前审批",
+         "method": "查表计算",
+         "method_detail": "按单笔审批权限表的金额线判断，与金额直接比较",
+         "formula": "amount > 5000",
+         "inputs": "单笔金额 3,000.00 元",
+         "computed": "审批权限线 5,000.00 元",
+         "verdict": "权限线内",
+         "passed": true,
+         "rule_ref": "R002 单笔支出审批限额",
+         "rule_source": "data/rules.json#R002",
+         "engine_agrees": true,
+         "engine_says": "引擎未标审批超限"
+        },
+        {
+         "name": "科目该记哪一科",
+         "method": "决策树查表",
+         "method_detail": "场景识别 → 要素抽取 → 候选科目打分 → 规则排除，全程无模型参与",
+         "formula": "场景识别：费用报销（scene字段「expense」→费用报销；文本线索：录入科目「费用」、票面摘要/分录1摘要「办公用品」、票面摘要/分录1摘要「文具」） → 要素抽取：命中 办公(办公/文具/打印) → 候选生成：场景「费用报销」× 要素「办公」→ 7 个候选 管理费用-办公费(0.50)、管理费用-差旅费(0.2",
+         "inputs": "场景 费用报销 / 要素 要素抽取：命中 办公(办公/文具/打印)",
+         "computed": "候选 3 个，Top1「管理费用-办公费」可信度 76%",
+         "verdict": "建议科目「管理费用-办公费」",
+         "passed": true,
+         "rule_ref": "core/subject_tree.py 决策树",
+         "rule_source": "data/subject_tree 候选表 + data/rules.json 排除规则",
+         "engine_agrees": true,
+         "engine_says": "引擎最终建议与决策树一致"
+        }
+       ],
+       "summary": {
+        "total": 3,
+        "consistent": 3,
+        "divergent": 0,
+        "all_pass": false,
+        "verdict": "2 项硬校验通过，0 项与引擎结论分歧，需人工介入"
+       },
+       "note": "借贷平衡、住宿限额、招待限额、审批权限四项都是**程序算/查表算**，不经过大模型；科目映射由决策树查表得出。本模块独立重算一遍，与引擎结果对照：一致=绿，不一致=黄。"
+      },
+      "extracted_used": false,
+      "elapsed_ms": 29,
+      "source": "vouchertutor-deterministic-core",
+      "node_id": "rulekeeper",
+      "session_id": "WF_BAD"
+     }
+    },
+    {
+     "node_id": "challenger",
+     "platform_role": "对抗质疑节点（Challenger）",
+     "input_from": "节点2.rule_hits + 节点4.views",
+     "output_keys": [
+      "blocked",
+      "confidence",
+      "elapsed_ms",
+      "input_views",
+      "node",
+      "node_id",
+      "note",
+      "position",
+      "raised",
+      "rule_hit_ids",
+      "session_id",
+      "source",
+      "target",
+      "veto_suggested"
+     ],
+     "elapsed_ms": 11,
+     "asserts": [
+      {
+       "assert": "质疑结论可判定",
+       "ok": true
+      },
+      {
+       "assert": "与预期一致",
+       "ok": true
+      }
+     ],
+     "raw": {
+      "node": "challenger",
+      "blocked": false,
+      "position": "low-confidence",
+      "confidence": 0.7,
+      "note": "存在立场冲突：规则层判定高危但结论为 accept",
+      "target": "nexent",
+      "raised": true,
+      "veto_suggested": true,
+      "input_views": [
+       "challenger",
+       "gatekeeper",
+       "nexent",
+       "rulekeeper"
+      ],
+      "rule_hit_ids": [
+       "R001",
+       "R030"
+      ],
+      "elapsed_ms": 10,
+      "source": "vouchertutor-deterministic-core",
+      "node_id": "challenger",
+      "session_id": "WF_BAD"
+     }
+    },
+    {
+     "node_id": "final",
+     "platform_role": "终裁与结论节点（Nexent 分层仲裁）",
+     "input_from": "节点2.rule_hits + 节点3.challenge",
+     "output_keys": [
+      "confidence",
+      "decision",
+      "need_human",
+      "resolved_by",
+      "rule_hit_ids"
+     ],
+     "elapsed_ms": 140,
+     "asserts": [
+      {
+       "assert": "结论已产生",
+       "ok": true
+      }
+     ],
+     "raw": {
+      "decision": "reject",
+      "confidence": 0.985,
+      "resolved_by": null,
+      "rule_hit_ids": [
+       "R001",
+       "R030"
+      ],
+      "need_human": null
+     }
+    }
+   ],
+   "total_ms": 181,
+   "all_asserts_passed": true
+  },
+  {
+   "case_id": "WF_FRAUD",
+   "title": "舞弊票：同一发票号拆两行重复入账",
+   "expect": {
+    "challenger_raised": true
+   },
+   "nodes": [
+    {
+     "node_id": "extract",
+     "platform_role": "平台 OCR / 要素抽取节点",
+     "input_from": "工作流入参",
+     "output_keys": [
+      "blocked",
+      "confidence",
+      "elapsed_ms",
+      "extracted",
+      "node",
+      "node_id",
+      "position",
+      "security",
+      "session_id"
+     ],
+     "elapsed_ms": 1,
+     "asserts": [
+      {
+       "assert": "要素已抽取",
+       "ok": true
+      }
+     ],
+     "raw": {
+      "node": "extract",
+      "blocked": false,
+      "position": "extracted",
+      "confidence": 0.9,
+      "extracted": {
+       "fields": [
+        {
+         "name": "amount",
+         "value": 4800.0,
+         "confidence": 0.9,
+         "note": "structured-input",
+         "source": "structured-input"
+        },
+        {
+         "name": "suggested_subject",
+         "value": "管理费用",
+         "confidence": 0.9,
+         "note": "structured-input",
+         "source": "structured-input"
+        },
+        {
+         "name": "date",
+         "value": "",
+         "confidence": 0.1,
+         "note": "structured-input",
+         "source": "structured-input"
+        }
+       ],
+       "overall_confidence": 0.9,
+       "source": "structured-input",
+       "reject": false
+      },
+      "security": {
+       "blocked": false,
+       "vectors": []
+      },
+      "elapsed_ms": 0,
+      "node_id": "extract",
+      "session_id": "WF_FRAUD"
+     }
+    },
+    {
+     "node_id": "rulekeeper",
+     "platform_role": "确定性规则节点（66 规则 + 23 语义）",
+     "input_from": "节点1.elements",
+     "output_keys": [
+      "blocked",
+      "confidence",
+      "elapsed_ms",
+      "extracted_used",
+      "hard_check",
+      "has_block",
+      "node",
+      "node_id",
+      "note",
+      "position",
+      "rule_hit_ids",
+      "rule_hits",
+      "session_id",
+      "severities",
+      "source"
+     ],
+     "elapsed_ms": 22,
+     "asserts": [
+      {
+       "assert": "规则命中可结构化传递",
+       "ok": true
+      },
+      {
+       "assert": "严重级已标注",
+       "ok": true
+      }
+     ],
+     "raw": {
+      "node": "rulekeeper",
+      "blocked": false,
+      "position": "violation(block)",
+      "confidence": 0.9,
+      "note": "命中 3 条规则",
+      "rule_hits": [
+       {
+        "rule_id": "R030",
+        "tier": "L3",
+        "clause": "费用场景标记",
+        "severity": "info",
+        "msg": "费用类凭证：按对应标准清单分流复核",
+        "weight": 0.3,
+        "version": 2,
+        "expr": "scene == 'expense'",
+        "eval_detail": {
+         "vars": {
+          "scene": "expense"
+         },
+         "text": "'expense' == 'expense'"
+        },
+        "clause_id": "CAS-GEN-001",
+        "basis": "华为费用共享按凭证场景分流到对应标准清单（差旅、招待、办公、采购等），场景标记用于确定适用的评审要点。",
+        "human_effect": "场景识别错误会让票据核验走错清单，漏掉该场景特有的必附材料，形成合规缺口。",
+        "fix_hint": "在报销单上明确选择业务场景，票据类型与场景不符时按实际业务重新归类后再提交。",
+        "applicable_chart": "全部科目",
+        "scope": "通用企业版,华为企业版,高校经费版",
+        "valid_from": "2025-01-01",
+        "valid_to": null
+       },
+       {
+        "rule_id": "SEM-DUP-INVOICE",
+        "tier": "L4",
+        "clause": "重复报销",
+        "clause_id": "CAS-INV-003",
+        "severity": "block",
+        "msg": "同一凭证内发票号 INV20240512001 重复入账，属重复报销",
+        "weight": 3.0,
+        "version": 1,
+        "derived": true
+       },
+       {
+        "rule_id": "SEM-DUPLINE",
+        "tier": "L4",
+        "clause": "重复报销",
+        "clause_id": "",
+        "severity": "warn",
+        "msg": "同一凭证内存在摘要与金额完全相同的重复分录（差旅住宿 发票号 INV20240512001），疑为同一笔业务重复列账",
+        "weight": 1.5,
+        "version": 1,
+        "derived": true
+       }
+      ],
+      "rule_hit_ids": [
+       "R030",
+       "SEM-DUP-INVOICE",
+       "SEM-DUPLINE"
+      ],
+      "severities": [
+       "block",
+       "info",
+       "warn"
+      ],
+      "has_block": true,
+      "hard_check": {
+       "items": [
+        {
+         "name": "借贷是否平衡",
+         "method": "程序计算",
+         "method_detail": "借方合计与贷方合计逐项求和后相减（core/rules.py is_balanced）",
+         "formula": "|借方合计 − 贷方合计| < 0.01",
+         "inputs": "借方 4,800.00 / 贷方 4,800.00",
+         "computed": "差额 0.00",
+         "verdict": "平衡",
+         "passed": true,
+         "rule_ref": "R001 借贷平衡",
+         "rule_source": "data/rules.json#R001",
+         "engine_agrees": true,
+         "engine_says": "引擎也判定平衡"
+        },
+        {
+         "name": "是否触发事前审批",
+         "method": "查表计算",
+         "method_detail": "按单笔审批权限表的金额线判断，与金额直接比较",
+         "formula": "amount > 5000",
+         "inputs": "单笔金额 4,800.00 元",
+         "computed": "审批权限线 5,000.00 元",
+         "verdict": "权限线内",
+         "passed": true,
+         "rule_ref": "R002 单笔支出审批限额",
+         "rule_source": "data/rules.json#R002",
+         "engine_agrees": true,
+         "engine_says": "引擎未标审批超限"
+        },
+        {
+         "name": "科目该记哪一科",
+         "method": "决策树查表",
+         "method_detail": "场景识别 → 要素抽取 → 候选科目打分 → 规则排除，全程无模型参与",
+         "formula": "场景识别：差旅报销（scene字段「expense」→费用报销；文本线索：票面摘要/分录1摘要「差旅」、票面摘要/分录1摘要「住宿」；但场景词证据更强，判定为差旅报销） → 要素抽取：命中 交通(差旅)、住宿(住宿) → 候选生成：场景「差旅报销」× 要素「交通/住宿」→ 4 个候选 管理费用-差旅费(0.50)、交通",
+         "inputs": "场景 差旅报销 / 要素 要素抽取：命中 交通(差旅)、住宿(住宿)",
+         "computed": "候选 3 个，Top1「管理费用-差旅费」可信度 80%",
+         "verdict": "建议科目「管理费用-差旅费」",
+         "passed": true,
+         "rule_ref": "core/subject_tree.py 决策树",
+         "rule_source": "data/subject_tree 候选表 + data/rules.json 排除规则",
+         "engine_agrees": true,
+         "engine_says": "引擎最终建议与决策树一致"
+        }
+       ],
+       "summary": {
+        "total": 3,
+        "consistent": 3,
+        "divergent": 0,
+        "all_pass": true,
+        "verdict": "3 项硬校验全部通过，且与引擎结论一致"
+       },
+       "note": "借贷平衡、住宿限额、招待限额、审批权限四项都是**程序算/查表算**，不经过大模型；科目映射由决策树查表得出。本模块独立重算一遍，与引擎结果对照：一致=绿，不一致=黄。"
+      },
+      "extracted_used": false,
+      "elapsed_ms": 21,
+      "source": "vouchertutor-deterministic-core",
+      "node_id": "rulekeeper",
+      "session_id": "WF_FRAUD"
+     }
+    },
+    {
+     "node_id": "challenger",
+     "platform_role": "对抗质疑节点（Challenger）",
+     "input_from": "节点2.rule_hits + 节点4.views",
+     "output_keys": [
+      "blocked",
+      "confidence",
+      "elapsed_ms",
+      "input_views",
+      "node",
+      "node_id",
+      "note",
+      "position",
+      "raised",
+      "rule_hit_ids",
+      "session_id",
+      "source",
+      "target",
+      "veto_suggested"
+     ],
+     "elapsed_ms": 15,
+     "asserts": [
+      {
+       "assert": "质疑结论可判定",
+       "ok": true
+      },
+      {
+       "assert": "与预期一致",
+       "ok": true
+      }
+     ],
+     "raw": {
+      "node": "challenger",
+      "blocked": false,
+      "position": "low-confidence",
+      "confidence": 0.7,
+      "note": "存在立场冲突：规则层判定高危但结论为 accept；对抗回补充证据：变体 V1_拆单x2 同样逃逸",
+      "target": "nexent",
+      "raised": true,
+      "veto_suggested": true,
+      "input_views": [
+       "challenger",
+       "gatekeeper",
+       "nexent",
+       "rulekeeper"
+      ],
+      "rule_hit_ids": [
+       "R030",
+       "SEM-DUP-INVOICE",
+       "SEM-DUPLINE"
+      ],
+      "elapsed_ms": 14,
+      "source": "vouchertutor-deterministic-core",
+      "node_id": "challenger",
+      "session_id": "WF_FRAUD"
+     }
+    },
+    {
+     "node_id": "final",
+     "platform_role": "终裁与结论节点（Nexent 分层仲裁）",
+     "input_from": "节点2.rule_hits + 节点3.challenge",
+     "output_keys": [
+      "confidence",
+      "decision",
+      "need_human",
+      "resolved_by",
+      "rule_hit_ids"
+     ],
+     "elapsed_ms": 116,
+     "asserts": [
+      {
+       "assert": "结论已产生",
+       "ok": true
+      }
+     ],
+     "raw": {
+      "decision": "reject",
+      "confidence": 0.985,
+      "resolved_by": null,
+      "rule_hit_ids": [
+       "R030",
+       "SEM-DUP-INVOICE",
+       "SEM-DUPLINE",
+       "R102-X"
+      ],
+      "need_human": null
+     }
+    }
+   ],
+   "total_ms": 154,
+   "all_asserts_passed": true
+  }
+ ],
+ "all_asserts_passed": true,
+ "note": "本追踪演示的是平台工作流**编排**的节点序列；节点内部调用的是与生产复核完全相同的角色实现，不存在第二套口径。在 AgentArts 控制台用同一组节点建工作流后，平台侧调用链追踪可逐节点看到与本文件一致的输入输出与耗时。"
+}

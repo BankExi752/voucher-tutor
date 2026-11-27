@@ -1,0 +1,534 @@
+{
+ "n": 240,
+ "agree": 139,
+ "po": 0.5792,
+ "pe": 0.3594,
+ "kappa": 0.3431,
+ "level": "弱一致（口径需重新对齐）",
+ "per_label": {
+  "accept": {
+   "support_a": 60,
+   "support_b": 20,
+   "f1": 0.275
+  },
+  "flag": {
+   "support_a": 87,
+   "support_b": 160,
+   "f1": 0.5992
+  },
+  "reject": {
+   "support_a": 93,
+   "support_b": 60,
+   "f1": 0.7059
+  }
+ },
+ "disagreements": [
+  {
+   "id": "E01",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E03",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E04",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E06",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E07",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E10",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E100",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E101",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E102",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E103",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E104",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E105",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E106",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E107",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E11",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E118",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E119",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E120",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E124",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E128",
+   "A": "flag",
+   "B": "reject"
+  },
+  {
+   "id": "E13",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E135",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E136",
+   "A": "flag",
+   "B": "reject"
+  },
+  {
+   "id": "E139",
+   "A": "flag",
+   "B": "reject"
+  },
+  {
+   "id": "E142",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E144",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E153",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E155",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E156",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E16",
+   "A": "flag",
+   "B": "reject"
+  },
+  {
+   "id": "E160",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E161",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E162",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E163",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E164",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E165",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E166",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E167",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E168",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E169",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E171",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E173",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E174",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E175",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E176",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E177",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E178",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E179",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E180",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E19",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E20",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E202",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E21",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E22",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E221",
+   "A": "flag",
+   "B": "accept"
+  },
+  {
+   "id": "E222",
+   "A": "flag",
+   "B": "accept"
+  },
+  {
+   "id": "E227",
+   "A": "flag",
+   "B": "accept"
+  },
+  {
+   "id": "E228",
+   "A": "flag",
+   "B": "accept"
+  },
+  {
+   "id": "E231",
+   "A": "flag",
+   "B": "accept"
+  },
+  {
+   "id": "E234",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E239",
+   "A": "flag",
+   "B": "accept"
+  },
+  {
+   "id": "E24",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E25",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E26",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E27",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E28",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E30",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E32",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E33",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E34",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E35",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E36",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E37",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E39",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E41",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E42",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E43",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E44",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E45",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E46",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E47",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E48",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E49",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E50",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E53",
+   "A": "accept",
+   "B": "flag"
+  },
+  {
+   "id": "E78",
+   "A": "flag",
+   "B": "reject"
+  },
+  {
+   "id": "E85",
+   "A": "flag",
+   "B": "accept"
+  },
+  {
+   "id": "E86",
+   "A": "flag",
+   "B": "reject"
+  },
+  {
+   "id": "E87",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E88",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E89",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E90",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E91",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E92",
+   "A": "reject",
+   "B": "accept"
+  },
+  {
+   "id": "E93",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E94",
+   "A": "reject",
+   "B": "accept"
+  },
+  {
+   "id": "E95",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E96",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E97",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E98",
+   "A": "reject",
+   "B": "flag"
+  },
+  {
+   "id": "E99",
+   "A": "reject",
+   "B": "flag"
+  }
+ ],
+ "annotator_B": "machine (deepseek-chat)，非人工第二标注者",
+ "disclaimer": "本报告用于演示『双人标注 + Kappa』工具链可跑通；数值不能当作人工一致性对外宣称。真正的 L2 他证需队友独立人工标注。"
+}

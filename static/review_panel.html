@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>凭证复核说明 · VoucherTutor</title>
+<style>
+  :root{
+    --blue:#2f6bff; --blue-soft:#eaf1ff; --ink:#1f2329; --sub:#646a73;
+    --line:#e5e6eb; --card:#ffffff; --bg:#f5f7fa;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",
+                "Hiragino Sans GB",sans-serif;
+    background:var(--bg); color:var(--ink);
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px; margin:0 auto; padding:32px 20px 56px;}
+  h1.page-title{font-size:22px; font-weight:700; margin:0 0 6px; letter-spacing:.5px;}
+  .page-sub{color:var(--sub); font-size:13px; margin:0 0 24px;}
+
+  /* —— 主面板：左说明 + 右信息块 —— */
+  .panel{
+    display:grid; grid-template-columns:300px 1fr; gap:20px;
+    align-items:start;
+  }
+  @media (max-width:720px){ .panel{grid-template-columns:1fr;} }
+
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:22px 22px; box-shadow:0 1px 3px rgba(0,0,0,.04);
+  }
+  .card-title{
+    display:flex; align-items:center; gap:10px;
+    font-size:16px; font-weight:700; margin:0 0 12px;
+  }
+  .bar{width:4px; height:18px; border-radius:3px; background:var(--blue);}
+  .card-desc{color:var(--sub); font-size:13.5px; margin:0;}
+
+  .info-list{display:flex; flex-direction:column; gap:14px;}
+  .info-item{
+    display:flex; align-items:flex-start; gap:12px;
+    background:var(--bg); border:1px solid var(--line); border-radius:12px;
+    padding:14px 16px;
+  }
+  .dot{flex:0 0 auto; width:10px; height:10px; border-radius:50%; margin-top:7px;}
+  .dot.pink{background:#ff7d6e; box-shadow:0 0 0 4px rgba(255,125,110,.15);}
+  .dot.dark{background:#3a3f47; box-shadow:0 0 0 4px rgba(58,63,71,.12);}
+  .info-text{font-size:14px;}
+  .info-text b{font-weight:600;}
+  .info-text span{color:var(--sub);}
+
+  /* —— 分录表示例：科目来源标签 —— */
+  .section{margin-top:28px;}
+  .section h2{font-size:16px; margin:0 0 12px;}
+  table.ledger{
+    width:100%; border-collapse:collapse; background:var(--card);
+    border:1px solid var(--line); border-radius:12px; overflow:hidden;
+    font-size:14px;
+  }
+  table.ledger th, table.ledger td{
+    text-align:left; padding:12px 14px; border-bottom:1px solid var(--line);
+  }
+  table.ledger th{background:var(--blue-soft); color:#28408a; font-weight:600; font-size:13px;}
+  table.ledger tr:last-child td{border-bottom:none;}
+
+  /* 科目来源标签 —— 建议 / 待人工指定（来自设计稿色值） */
+  .pl-tag-rec{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:8px;font-size:11px;line-height:16px;background:#ff7e6;color:#a15c00;border:1px solid #ffd591;white-space:nowrap;}
+  .pl-tag-todo{display:inline-block;padding:1px 6px;border-radius:8px;font-size:11px;line-height:16px;background:#f5f5f5;color:#595959;border:1px solid #d9d9d9;white-space:nowrap;}
+
+  .note{margin-top:14px; font-size:12.5px; color:var(--sub);}
+  .footer{margin-top:30px; text-align:center; color:#9aa0a8; font-size:12px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 class="page-title">凭证复核说明</h1>
+  <p class="page-sub">VoucherTutor 财务凭证智能复核 · 结果解读面板</p>
+
+  <div class="panel">
+    <!-- 左侧说明卡片 -->
+    <div class="card">
+      <div class="card-title"><span class="bar"></span>本次复核说明</div>
+      <p class="card-desc">录入凭证后，这里显示这次复核用了哪些角色、发现了几处问题、科目建议是什么。</p>
+    </div>
+
+    <!-- 右侧两条信息块 -->
+    <div class="info-list">
+      <div class="info-item">
+        <span class="dot pink"></span>
+        <div class="info-text"><b>技术详情：</b>这张票走了哪几步、花了多少钱<span>（点开查看）</span></div>
+      </div>
+      <div class="info-item">
+        <span class="dot dark"></span>
+        <div class="info-text"><b>归档与留痕</b><span>（管理用）</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 分录表示例：科目来源标签 -->
+  <div class="section">
+    <h2>记账分录 · 科目来源标识</h2>
+    <table class="ledger">
+      <thead>
+        <tr><th style="width:42%">摘要</th><th style="width:22%">借方科目</th><th>金额（元）</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>购买贝琪 B353Pro 电子琴及乐谱架</td>
+          <td>固定资产<span class="pl-tag-rec">建议</span></td>
+          <td>1,099.00</td>
+        </tr>
+        <tr>
+          <td>报销办公用品一批</td>
+          <td>管理费用-办公费<span class="pl-tag-rec">建议</span></td>
+          <td>320.00</td>
+        </tr>
+        <tr>
+          <td>上传的手写收据（OCR 未识别到品名）</td>
+          <td>待定<span class="pl-tag-todo">待人工指定</span></td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">
+      标签说明：<span class="pl-tag-rec">建议</span> 表示系统依据票面内容给出的科目建议，最终仍需人工确认；
+      <span class="pl-tag-todo">待人工指定</span> 表示票据识别信息不足，系统已暂停科目建议，须由会计补充品名/摘要后判定。
+    </p>
+  </div>
+
+  <div class="footer">VoucherTutor · 凭证智能复核 · 科目建议以人工确认为准</div>
+</div>
+</body>
+</html>

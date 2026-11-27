@@ -1,0 +1,63 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px', flexDirection: 'column' }} notes={`财务凭证复核为什么难？因为它同时踩了三个雷。
+
+第一，高频。每月成百上千张，人工初审的成本压不住。
+第二，高错。同一个错反复发生：科目填错、拆分报销、贴限额、白条无票。
+第三，高责任。一张票被放行，出了事签字的是会计，不是系统。
+
+更麻烦的是这三个特征叠在一起：如果按"每张票都丢给大模型"来做，成本和安全都撑不住 —— 所以行业里常见的是两种极端，
+要么退回纯规则，要么全靠人工。
+
+我们的判断是：这三件事必须分开处理。
+确定的部分用规则算死，不确定的部分才请模型帮忙，而且模型只负责解释和补充，不负责拍板。
+这就是整个系统的出发点。`}>
+  <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '12px' }}>
+    <Box style={{ width: '36px', height: '4px', background: '#C7000B' }} />
+    <Text style={{ fontSize: 13, color: '#C7000B', fontWeight: 'bold', letterSpacing: 2 }}>02 · 场景识别</Text>
+  </Box>
+  <Text style={{ fontSize: 32, color: '#1A1F29', fontWeight: 'bold', marginTop: '10px' }}>
+    高频 · 高错 · 高责任：三个特征叠在一起
+  </Text>
+  <Box style={{ height: '3px', background: '#C7000B', width: '1160px', marginTop: '14px', marginBottom: '24px' }} />
+
+  <Box style={{ flexDirection: 'row', gap: '20px', flex: 1 }}>
+    <Box style={{ flex: 1, background: '#F7F8FA', padding: '22px 20px' }}>
+      <Text style={{ fontSize: 44, color: '#C7000B', fontWeight: 'bold' }}>高频</Text>
+      <Text style={{ fontSize: 16, color: '#1A1F29', fontWeight: 'bold', marginTop: '8px' }}>成百上千张／月</Text>
+      <Text style={{ fontSize: 14, color: '#5A6472', lineHeight: 1.7, marginTop: '10px' }}>
+        人工初审成本压不住；但更贵的做法是"每张票都丢给大模型"——
+        整票丢模型约 <span style={{ color: '#C7000B', fontWeight: 'bold' }}>¥0.006／张</span>，
+        一万张就是 60 元，还不算出错时的返工。
+      </Text>
+    </Box>
+    <Box style={{ flex: 1, background: '#F7F8FA', padding: '22px 20px' }}>
+      <Text style={{ fontSize: 44, color: '#C7000B', fontWeight: 'bold' }}>高错</Text>
+      <Text style={{ fontSize: 16, color: '#1A1F29', fontWeight: 'bold', marginTop: '8px' }}>同一个错反复发生</Text>
+      <Text style={{ fontSize: 14, color: '#5A6472', lineHeight: 1.7, marginTop: '10px' }}>
+        科目填到父级、拆分报销绕过审批、金额紧贴限额、白条无票号、
+        同一张发票重复入账 —— 这些形态高度重复，<span style={{ color: '#C7000B', fontWeight: 'bold' }}>恰恰最适合用规则和统计去抓</span>。
+      </Text>
+    </Box>
+    <Box style={{ flex: 1, background: '#F7F8FA', padding: '22px 20px' }}>
+      <Text style={{ fontSize: 44, color: '#C7000B', fontWeight: 'bold' }}>高责任</Text>
+      <Text style={{ fontSize: 16, color: '#1A1F29', fontWeight: 'bold', marginTop: '8px' }}>签字的是会计</Text>
+      <Text style={{ fontSize: 14, color: '#5A6472', lineHeight: 1.7, marginTop: '10px' }}>
+        凭证放行之后，出了问题签字的是会计而不是系统。
+        所以财务场景<span style={{ color: '#C7000B', fontWeight: 'bold' }}>最不允许幻觉</span>——
+        一个"看起来很聪明"的错误结论，比一句"我不确定"危险得多。
+      </Text>
+    </Box>
+  </Box>
+
+  <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '16px', background: '#151A22', padding: '18px 22px', marginTop: '20px' }}>
+    <Text style={{ fontSize: 15, color: '#FF6A00', fontWeight: 'bold' }}>我们的判断</Text>
+    <Text style={{ fontSize: 16, color: '#FFFFFF', lineHeight: 1.6, flex: 1 }}>
+      三件事必须分开处理：<span style={{ color: '#FF6A00', fontWeight: 'bold' }}>确定的用规则算死</span>，
+      不确定的才请模型帮忙，而且模型只负责<span style={{ color: '#FF6A00', fontWeight: 'bold' }}>解释与补充</span>，不负责拍板。
+    </Text>
+  </Box>
+
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: '18px' }}>
+    <Text style={{ fontSize: 14, color: '#8A97A8' }}>VoucherTutor · 华为 ICT 大赛创新赛 · 赛题二</Text>
+    <Text style={{ fontSize: 14, color: '#8A97A8' }}>03 / 15</Text>
+  </Box>
+</Slide>

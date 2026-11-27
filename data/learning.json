@@ -1,0 +1,189 @@
+{
+  "corrections": [
+    {
+      "ts": 1793812399.003654,
+      "session": "learn_1793812396",
+      "field": "subject",
+      "old": "",
+      "new": "管理费用-职工福利费",
+      "by": "测试会计"
+    },
+    {
+      "ts": 1793812432.8102956,
+      "session": "learn_1793812430",
+      "field": "subject",
+      "old": "",
+      "new": "管理费用-职工福利费",
+      "by": "测试会计"
+    },
+    {
+      "ts": 1793812453.1313848,
+      "session": "lc_1793812451_0",
+      "field": "subject",
+      "old": "",
+      "new": "管理费用-职工福利费",
+      "by": "测试会计"
+    },
+    {
+      "ts": 1793812455.4714465,
+      "session": "lc_1793812454_1",
+      "field": "subject",
+      "old": "",
+      "new": "管理费用-职工福利费",
+      "by": "测试会计"
+    },
+    {
+      "ts": 1793812457.8249292,
+      "session": "lc_1793812456_2",
+      "field": "subject",
+      "old": "",
+      "new": "管理费用-职工福利费",
+      "by": "测试会计"
+    },
+    {
+      "ts": 1793812499.7827392,
+      "session": "lc_1793812498_0",
+      "field": "subject",
+      "old": "",
+      "new": "管理费用-职工福利费",
+      "by": "测试会计"
+    },
+    {
+      "ts": 1793812502.0414734,
+      "session": "lc_1793812500_1",
+      "field": "subject",
+      "old": "",
+      "new": "管理费用-职工福利费",
+      "by": "测试会计"
+    },
+    {
+      "ts": 1793812504.2858074,
+      "session": "lc_1793812503_2",
+      "field": "subject",
+      "old": "",
+      "new": "管理费用-职工福利费",
+      "by": "测试会计"
+    }
+  ],
+  "rule_weights": {
+    "subject": 0.6
+  },
+  "drafts": [
+    {
+      "key": "subject:管理费用-职工福利费",
+      "count": 8,
+      "expr": "subject == \"\\u7ba1\\u7406\\u8d39\\u7528-\\u804c\\u5de5\\u798f\\u5229\\u8d39\"",
+      "suggested_subject": "管理费用-职工福利费"
+    }
+  ],
+  "knowledge_gaps": [
+    {
+      "key": "专票认证期是多久",
+      "query": "专票认证期是多久",
+      "count": 2,
+      "top_score": 0.0,
+      "kb_total": 74,
+      "reason": "未检索到相关准则：查询「专票认证期是多久」与知识库中 74 条准则的最高相关得分仅 0.000，低于阈值 0.35",
+      "status": "已补条目",
+      "tag": null,
+      "first_seen": 1793813670.77414,
+      "last_seen": 1795719496.4552329,
+      "auto_tag": "real",
+      "tag_by": "auto",
+      "classify_rule": "question",
+      "resolved_clause_ids": [
+        "CAS-VAT-002"
+      ],
+      "resolved_at": "2026-11-27 03:32:58",
+      "resolve_note": "按知识缺口闭环人工补入有官方出处的准则条目（国家税务总局公告2019年第45号、增值税法实施条例国令第826号、企业所得税法实施条例国务院令第512号第四十条等），检索复测已命中"
+    },
+    {
+      "key": "进项税",
+      "query": "进项税",
+      "count": 3,
+      "top_score": 0.0,
+      "kb_total": 74,
+      "reason": "未检索到相关准则：查询「进项税」与知识库中 74 条准则的最高相关得分仅 0.000，低于阈值 0.35",
+      "status": "已补条目",
+      "tag": null,
+      "first_seen": 1793813710.463057,
+      "last_seen": 1795720068.373552,
+      "auto_tag": "real",
+      "tag_by": "auto",
+      "classify_rule": "default",
+      "resolved_clause_ids": [
+        "CAS-VAT-001"
+      ],
+      "resolved_at": "2026-11-27 03:32:58",
+      "resolve_note": "按知识缺口闭环人工补入有官方出处的准则条目（国家税务总局公告2019年第45号、增值税法实施条例国令第826号、企业所得税法实施条例国务院令第512号第四十条等），检索复测已命中"
+    },
+    {
+      "key": "增值税专用发票认证抵扣期限",
+      "query": "增值税专用发票认证抵扣期限",
+      "count": 1,
+      "top_score": 0.0,
+      "kb_total": 74,
+      "reason": "未检索到相关准则：查询「增值税专用发票认证抵扣期限」与知识库中 74 条准则的最高相关得分仅 0.000，低于阈值 0.35",
+      "status": "已补条目",
+      "tag": null,
+      "first_seen": 1793815482.6705043,
+      "last_seen": 1793815482.6705048,
+      "resolved_clause_ids": [
+        "CAS-VAT-002"
+      ],
+      "resolved_at": "2026-11-27 03:32:58",
+      "resolve_note": "按知识缺口闭环人工补入有官方出处的准则条目（国家税务总局公告2019年第45号、增值税法实施条例国令第826号、企业所得税法实施条例国务院令第512号第四十条等），检索复测已命中"
+    },
+    {
+      "key": "月饼能报吗",
+      "query": "月饼能报吗",
+      "count": 4,
+      "top_score": 0.0,
+      "kb_total": 74,
+      "reason": "未检索到相关准则：查询「月饼能报吗」与知识库中 74 条准则的最高相关得分仅 0.000，低于阈值 0.35",
+      "status": "已补条目",
+      "tag": null,
+      "first_seen": 1793861683.5185423,
+      "last_seen": 1795719498.3074315,
+      "auto_tag": "real",
+      "tag_by": "auto",
+      "classify_rule": "question",
+      "resolved_clause_ids": [
+        "CAS-VAT-003",
+        "CAS-ENT-006"
+      ],
+      "resolved_at": "2026-11-27 03:32:58",
+      "resolve_note": "按知识缺口闭环人工补入有官方出处的准则条目（国家税务总局公告2019年第45号、增值税法实施条例国令第826号、企业所得税法实施条例国务院令第512号第四十条等），检索复测已命中"
+    },
+    {
+      "key": "完全无关的查询词组xyz",
+      "query": "完全无关的查询词组xyz",
+      "count": 1,
+      "top_score": 0.0,
+      "kb_total": 78,
+      "reason": "未检索到相关准则：查询「完全无关的查询词组xyz」与知识库中 78 条准则的最高相关得分仅 0.000，低于阈值 0.35",
+      "status": "票据摘要（凭证驱动检索，不计入待补条目）",
+      "tag": "ticket_summary",
+      "auto_tag": "ticket_summary",
+      "tag_by": "auto",
+      "classify_rule": "latin_tail",
+      "first_seen": 1795721280.548086,
+      "last_seen": 1795721280.5480866
+    },
+    {
+      "key": "无关查询xyzabc",
+      "query": "无关查询xyzabc",
+      "count": 2,
+      "top_score": 0.0,
+      "kb_total": 78,
+      "reason": "未检索到相关准则：查询「无关查询xyzabc」与知识库中 78 条准则的最高相关得分仅 0.000，低于阈值 0.35",
+      "status": "票据摘要（凭证驱动检索，不计入待补条目）",
+      "tag": "ticket_summary",
+      "auto_tag": "ticket_summary",
+      "tag_by": "auto",
+      "classify_rule": "latin_tail",
+      "first_seen": 1795721611.0124197,
+      "last_seen": 1795723038.3822753
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+ "desc": "采购场景回归测试票：覆盖R020/R021/R017与基线，用于演示与自检（2026-11-27 工程化补丁生成）",
+ "version": "1.0",
+ "cases": [
+  {
+   "id": "TC-PUR-001",
+   "desc": "无采购订单付款（R020 reject 路径）",
+   "scene": "purchase",
+   "amount": 56500,
+   "subject": "原材料",
+   "summary": "采购原材料一批，未附采购订单",
+   "po_exists": false,
+   "po_matched": false,
+   "lines": [
+    [
+     "原材料",
+     50000,
+     0
+    ],
+    [
+     "应交税费-应交增值税（进项税额）",
+     6500,
+     0
+    ],
+    [
+     "应付账款",
+     0,
+     56500
+    ]
+   ],
+   "expect": [
+    "R020"
+   ],
+   "decision_expect": "reject"
+  },
+  {
+   "id": "TC-PUR-002",
+   "desc": "货物未验收先付款（R021 reject 路径）",
+   "scene": "purchase",
+   "amount": 90400,
+   "subject": "固定资产",
+   "summary": "购置设备，货物未验收先付款",
+   "po_exists": true,
+   "po_matched": true,
+   "goods_received": false,
+   "lines": [
+    [
+     "固定资产",
+     80000,
+     0
+    ],
+    [
+     "应交税费-应交增值税（进项税额）",
+     10400,
+     0
+    ],
+    [
+     "应付账款",
+     0,
+     90400
+    ]
+   ],
+   "expect": [
+    "R021"
+   ],
+   "decision_expect": "reject"
+  },
+  {
+   "id": "TC-PUR-003",
+   "desc": "无订单且未验收双缺失（R020+R021）",
+   "scene": "purchase",
+   "amount": 33900,
+   "subject": "库存商品",
+   "summary": "采购辅材，无订单无验收",
+   "po_exists": false,
+   "po_matched": false,
+   "goods_received": false,
+   "lines": [
+    [
+     "库存商品",
+     30000,
+     0
+    ],
+    [
+     "应交税费-应交增值税（进项税额）",
+     3900,
+     0
+    ],
+    [
+     "应付账款",
+     0,
+     33900
+    ]
+   ],
+   "expect": [
+    "R020",
+    "R021"
+   ],
+   "decision_expect": "reject"
+  },
+  {
+   "id": "TC-PUR-004",
+   "desc": "金额精度非分位（R017 flag 路径）",
+   "scene": "purchase",
+   "amount": 11300.555,
+   "subject": "原材料",
+   "summary": "采购辅材，金额带厘",
+   "po_exists": true,
+   "po_matched": true,
+   "goods_received": true,
+   "lines": [
+    [
+     "原材料",
+     10000.5,
+     0
+    ],
+    [
+     "应付账款",
+     0,
+     10000.5
+    ]
+   ],
+   "expect": [
+    "R017"
+   ],
+   "decision_expect": "flag"
+  },
+  {
+   "id": "TC-PUR-005",
+   "desc": "正常采购三单匹配（基线，不应命中R020/R021）",
+   "scene": "purchase",
+   "amount": 113000,
+   "subject": "原材料",
+   "summary": "采购铝材一批，增值税专用发票已验真，三单匹配",
+   "po_exists": true,
+   "po_matched": true,
+   "goods_received": true,
+   "lines": [
+    [
+     "原材料",
+     100000,
+     0
+    ],
+    [
+     "应交税费-应交增值税（进项税额）",
+     13000,
+     0
+    ],
+    [
+     "应付账款",
+     0,
+     113000
+    ]
+   ],
+   "expect": [],
+   "decision_expect": "flag"
+  }
+ ]
+}

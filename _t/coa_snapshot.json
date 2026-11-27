@@ -1,0 +1,541 @@
+{
+ "load_error": "",
+ "probes": {
+  "主营业务成本": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "主营业务收入": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "主营业务收入-商品销售": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "主营业务收入-空气": {
+   "aliased": false,
+   "canonical": "",
+   "known": false,
+   "nonsense_hit": "空气"
+  },
+  "其他应收款-备用金-行政部": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "其他应收款-外星人": {
+   "aliased": false,
+   "canonical": "",
+   "known": false,
+   "nonsense_hit": "外星人"
+  },
+  "制造费用-许愿池": {
+   "aliased": false,
+   "canonical": "",
+   "known": false,
+   "nonsense_hit": "许愿池"
+  },
+  "原材料": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "原材料-钢材": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "固定资产": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "固定资产-电子设备-笔记本电脑": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "固定资产-飞碟": {
+   "aliased": false,
+   "canonical": "",
+   "known": false,
+   "nonsense_hit": "飞碟"
+  },
+  "库存商品": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "库存商品-办公用品": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "库存现金": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "库存现金-平行宇宙": {
+   "aliased": false,
+   "canonical": "",
+   "known": false,
+   "nonsense_hit": "平行宇宙"
+  },
+  "应交税费": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "应交税费-应交增值税-进项税额": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "应交税费-应交增值税-进项税额转出": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "应交税费-应交增值税-销项税额": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "应交税费-火星税": {
+   "aliased": false,
+   "canonical": "",
+   "known": false,
+   "nonsense_hit": "火星"
+  },
+  "应付职工薪酬": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "应付职工薪酬-工资": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "应付职工薪酬-星际补贴": {
+   "aliased": false,
+   "canonical": "",
+   "known": false,
+   "nonsense_hit": "星际"
+  },
+  "应收账款-客户A": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "无形资产-永动机专利": {
+   "aliased": false,
+   "canonical": "",
+   "known": false,
+   "nonsense_hit": "永动机"
+  },
+  "火星费用-星际差旅": {
+   "aliased": false,
+   "canonical": "",
+   "known": false,
+   "nonsense_hit": "火星"
+  },
+  "研发支出-长生不老": {
+   "aliased": false,
+   "canonical": "",
+   "known": false,
+   "nonsense_hit": "长生不老"
+  },
+  "研发费用-占卜费": {
+   "aliased": false,
+   "canonical": "",
+   "known": false,
+   "nonsense_hit": "占卜"
+  },
+  "税金及附加-银河税": {
+   "aliased": false,
+   "canonical": "",
+   "known": false,
+   "nonsense_hit": "银河"
+  },
+  "管理费用": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-业务招待费": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-业务招待费-客户餐费": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-会议费": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-住房公积金": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-修理费": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-其他": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-办公费": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-办公费-打印纸": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-办公费-火星文具": {
+   "aliased": false,
+   "canonical": "",
+   "known": false,
+   "nonsense_hit": "火星"
+  },
+  "管理费用-加班零食费": {
+   "aliased": false,
+   "canonical": "",
+   "known": false,
+   "nonsense_hit": "零食"
+  },
+  "管理费用-咨询费": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-培训费": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-差旅费": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-差旅费-住宿": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-差旅费-市内交通": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-技术转让费": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-折旧费": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-摊销费": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-星际旅费": {
+   "aliased": false,
+   "canonical": "",
+   "known": false,
+   "nonsense_hit": "星际"
+  },
+  "管理费用-服务费": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-检测费": {
+   "aliased": false,
+   "canonical": "",
+   "known": false,
+   "nonsense_hit": ""
+  },
+  "管理费用-水电费": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-火星费": {
+   "aliased": false,
+   "canonical": "",
+   "known": false,
+   "nonsense_hit": "火星"
+  },
+  "管理费用-研究费用": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-社会保险费": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-租赁费": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-维修费": {
+   "aliased": true,
+   "canonical": "管理费用-修理费",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-职工福利费": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-职工薪酬-工资": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-职工薪酬-社保": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-聘请中介机构费": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-董事会费": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-装修费": {
+   "aliased": false,
+   "canonical": "",
+   "known": false,
+   "nonsense_hit": ""
+  },
+  "管理费用-诉讼费": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-车辆使用费": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "管理费用-通讯费": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "营业外支出-宇宙射线": {
+   "aliased": false,
+   "canonical": "",
+   "known": false,
+   "nonsense_hit": "宇宙射线"
+  },
+  "财务费用": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "财务费用-利息支出": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "财务费用-手续费": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "财务费用-汇兑损益": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "财务费用-现金折扣": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "财务费用-香火钱": {
+   "aliased": false,
+   "canonical": "",
+   "known": false,
+   "nonsense_hit": "香火"
+  },
+  "银行存款": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "银行存款-工商银行-基本户": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "银行存款-招商银行-一般户": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "银行存款-月球分行": {
+   "aliased": false,
+   "canonical": "",
+   "known": false,
+   "nonsense_hit": "月球"
+  },
+  "销售费用": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "销售费用-客户陪玩费": {
+   "aliased": false,
+   "canonical": "",
+   "known": false,
+   "nonsense_hit": "陪玩"
+  },
+  "销售费用-广告宣传费": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "销售费用-广告宣传费-月球投放": {
+   "aliased": false,
+   "canonical": "",
+   "known": false,
+   "nonsense_hit": "月球"
+  },
+  "销售费用-火箭燃料": {
+   "aliased": false,
+   "canonical": "",
+   "known": false,
+   "nonsense_hit": "火箭"
+  },
+  "销售费用-职工薪酬": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "销售费用-运输费": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "长期待摊费用-时空隧道": {
+   "aliased": false,
+   "canonical": "",
+   "known": false,
+   "nonsense_hit": "时空隧道"
+  },
+  "预付账款-房租": {
+   "aliased": false,
+   "canonical": "",
+   "known": true,
+   "nonsense_hit": ""
+  },
+  "预付账款-时间机器": {
+   "aliased": false,
+   "canonical": "",
+   "known": false,
+   "nonsense_hit": "时间机器"
+  }
+ },
+ "profile_arg": "",
+ "reload": {},
+ "root": "/opt/vouchertutor-v3",
+ "sources": {
+  "n": 214,
+  "sha256": "bdf0e52c038a0b95cac427be18d3b25f3f63e27f12bd253632b98dcb5c2baf7b",
+  "var": "_SOURCES"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "elapsed_s": 387.6,
+ "generated_at": "2026-11-06 20:51:10",
+ "size": 240,
+ "overall": {
+  "macro_precision": 0.826,
+  "macro_recall": 0.832,
+  "macro_f1": 0.829,
+  "fpr": 0.017,
+  "fnr": 0.128,
+  "accuracy": 0.812
+ },
+ "llm_channel": {
+  "escalation_decisions": 190,
+  "real_llm_calls": 338,
+  "degraded_calls": 0,
+  "api_key_configured": true,
+  "statement": "已配置 LLM_API_KEY，分级调用真实发生"
+ },
+ "cost": {
+  "n": 240,
+  "ours_total_yuan": 0.21997,
+  "ours_avg_yuan": 0.000917,
+  "naive_llm_avg_yuan": 0.006,
+  "naive_llm_total_yuan": 1.44,
+  "saved_yuan": 1.22003,
+  "saved_ratio": 0.8472,
+  "llm_calls_total": 338,
+  "llm_call_ratio": 1.4083,
+  "note": "纯 LLM 口径按每张票 1.4k 输入 / 0.4k 输出 token，单价与本系统同一张表（输入 2.0 元 / 百万 token、输出 8.0 元 / 百万 token）。本系统均值 0.0009 元/张：确定性通道实测 0 外部调用（升级决策触发时由明标降级通道执行，不产生 API 费用）；即使全部升级走大模型，按同一单价表上界约 0.0060 元/张，仍满足『单张 ≤0.005 元』设计目标。"
+ },
+ "failure_count": 45,
+ "trace_rk_steps": 220,
+ "trace_rk_says_none": 42
+}

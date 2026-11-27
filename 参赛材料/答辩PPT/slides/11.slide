@@ -1,0 +1,77 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#151A22', padding: '60px', flexDirection: 'column' }} notes={`这一页是这一轮我们做的事：四个自己测出来、自己改掉的问题。
+
+第一个最关键。我们上一轮说"大模型能补规则盲区"，这轮用 8 条探针逐条复测，推翻了这个说法：
+LLM 纠错 0 条。8 条里 7 条模型输出和决策树候选完全重合，被去重规则丢弃，零增量；
+唯一新增的一条还给了体系里根本不存在的科目，把"员工工装"说成「制造费用」。
+所以我们把"允许模型参与 Top-1 竞争"这个改动撤回了，并新增父子映射表兼做候选白名单。
+这就是我们说的：用数据划边界，而不是喊口号。
+
+第二个，H4 表述幻觉。上一轮我们说这个"无法自动判定"，这轮做成了抽检协议，
+分层抽 20 条，机器检查"有没有引用本票没命中的准则"。当场揪出 4 条：
+"金额紧贴审批限额"的票，讲解却引用《预算外支出与超预算审批》，依据和问题文不对题。
+根因是直接引用了检索相似度只有 0.265 的第一条知识。三处修复之后复检 0 条。
+
+第三个，0.01 元的零星支出原本被拦，这是过度保守，改了三档阈值豁免，现在正常放行。
+
+第四个，本轮遇到过两个密钥都余额不足、HTTP 402 的情况，而健康检查还报"大模型已联通"——
+这正是我们最在意的"口径与事实不符"。现在改成真实探测：发一个最小请求看是不是真响应，
+页面显示实测延迟；不可用时如实标注原因。
+
+这四件事的共同点是：都是我们自己测出来、然后自己改掉的。`}>
+  <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '12px' }}>
+    <Box style={{ width: '36px', height: '4px', background: '#C7000B' }} />
+    <Text style={{ fontSize: 13, color: '#FF6A00', fontWeight: 'bold', letterSpacing: 2 }}>09 · 本轮实测修正</Text>
+  </Box>
+  <Text style={{ fontSize: 32, color: '#FFFFFF', fontWeight: 'bold', marginTop: '10px' }}>
+    四个自己测出来、自己改掉的问题
+  </Text>
+  <Box style={{ height: '3px', background: '#C7000B', width: '1160px', marginTop: '14px', marginBottom: '22px' }} />
+
+  <Box style={{ flexDirection: 'row', gap: '20px', flex: 1 }}>
+    <Box style={{ flex: 1, background: 'rgba(255,255,255,0.07)', borderTop: '3px solid #FF6A00', padding: '18px 16px' }}>
+      <Text style={{ fontSize: 34, color: '#FF6A00', fontWeight: 'bold' }}>0 / 8</Text>
+      <Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold', marginTop: '6px' }}>大模型纠错数</Text>
+      <Text style={{ fontSize: 13, color: '#8A97A8', lineHeight: 1.65, marginTop: '8px' }}>
+        复测推翻了上一轮结论：7 条与决策树重合（零增量），1 条给出体系外科目。
+        撤回"模型可改写 Top-1"，新增父子映射表兼做候选白名单。
+      </Text>
+    </Box>
+    <Box style={{ flex: 1, background: 'rgba(255,255,255,0.07)', borderTop: '3px solid #FF6A00', padding: '18px 16px' }}>
+      <Text style={{ fontSize: 34, color: '#FF6A00', fontWeight: 'bold' }}>4 → 0</Text>
+      <Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold', marginTop: '6px' }}>H4 表述幻觉（20 条抽检）</Text>
+      <Text style={{ fontSize: 13, color: '#8A97A8', lineHeight: 1.65, marginTop: '8px' }}>
+        机器初检揪出"贴限规避审批的票引用《预算外支出》"这类文不对题。
+        讲解改为命中优先、语义规则补准则编号映射，复检 0 条。
+      </Text>
+    </Box>
+    <Box style={{ flex: 1, background: 'rgba(255,255,255,0.07)', borderTop: '3px solid #FF6A00', padding: '18px 16px' }}>
+      <Text style={{ fontSize: 34, color: '#FF6A00', fontWeight: 'bold' }}>flag → accept</Text>
+      <Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold', marginTop: '6px' }}>极小金额不再被拦</Text>
+      <Text style={{ fontSize: 13, color: '#8A97A8', lineHeight: 1.65, marginTop: '8px' }}>
+        0.01 元办公零星支出原本被拦，是我们自己标注的过度保守。
+        改为三档阈值豁免；误放行数与留出集准确率均未变。
+      </Text>
+    </Box>
+    <Box style={{ flex: 1, background: 'rgba(255,255,255,0.07)', borderTop: '3px solid #FF6A00', padding: '18px 16px' }}>
+      <Text style={{ fontSize: 34, color: '#FF6A00', fontWeight: 'bold' }}>402 → 探测</Text>
+      <Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold', marginTop: '6px' }}>通道自检取代"看有没有 Key"</Text>
+      <Text style={{ fontSize: 13, color: '#8A97A8', lineHeight: 1.65, marginTop: '8px' }}>
+        密钥余额不足时曾仍报"已联通"，属口径与事实不符。
+        改为发最小请求真实探测，页面显示实测延迟或不可用原因。
+      </Text>
+    </Box>
+  </Box>
+
+  <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '16px', background: '#C7000B', padding: '16px 20px', marginTop: '22px' }}>
+    <Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold' }}>共同点</Text>
+    <Text style={{ fontSize: 16, color: '#FFFFFF', lineHeight: 1.6, flex: 1 }}>
+      四件都是<span style={{ color: '#FFD9D9', fontWeight: 'bold' }}>我们自己测出来、然后自己改掉</span>的 ——
+      其中一件还是<span style={{ color: '#FFD9D9', fontWeight: 'bold' }}>推翻我们上一轮自己的结论</span>。
+    </Text>
+  </Box>
+
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: '18px' }}>
+    <Text style={{ fontSize: 14, color: '#8A97A8' }}>VoucherTutor · 华为 ICT 大赛创新赛 · 赛题二</Text>
+    <Text style={{ fontSize: 14, color: '#8A97A8' }}>11 / 15</Text>
+  </Box>
+</Slide>
