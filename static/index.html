@@ -4117,8 +4117,8 @@ async function loadApprovals(){
   for(const k in bs){ const x=bs[k];
     hs+=chip("待"+x.name+" "+x.pending, x.pending>0?"c-warn":"c-mut")
        +chip(x.name+"通过 "+x.approved,"c-ok"); }
-  hs+=chip("复核通过自动放行 "+st.auto_approved,"c-blue")
-     +chip("退回补正 "+st.returned,"c-bad")
+  hs+=chip("复核通过自动放行 "+(st.auto_approved??0),"c-blue")
+     +chip("退回补正 "+(st.returned??0),"c-bad")
      +chip("在办单据 "+(all.count||0),"c-blue");
   // 演示快照标注：审批台账为批量导入的演示数据，如实说明避免被误读为真实业务统计
   hs+='<div class="dim" style="margin-top:8px;font-size:12px">说明：审批台账为演示快照（批量导入的样例单据，含待办积压），用于展示三级审批流转与 SLA 计时；非某真实单位的在办业务统计。真实落地以试点单位审批系统为准。</div>';
