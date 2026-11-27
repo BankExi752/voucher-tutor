@@ -1,6 +1,6 @@
 # VoucherTutor v3 —— 部署到华为云 ECS (1.95.116.232)
 
-代码已在本机 `D:/新建文件夹/VoucherTutor-v3/`，纯 Python 标准库、无第三方依赖（用 `http.server` 起服务），可直接上云。
+代码位于本仓库（VoucherTutor v3），纯 Python 标准库、无第三方依赖（用 `http.server` 起服务），可直接上云。
 
 ## 方式 A：把密码给我，我直接部署（推荐，最省事）
 1. 华为云控制台 → 弹性云服务器 ECS → 选中 `1.95.116.232` → **更多 → 重置密码**（约 1 分钟）。
@@ -20,7 +20,7 @@ python3 deploy_to_ecs.py --host 1.95.116.232 --user <你给的用户名> --pass 
 
 ## 方式 B：不给我密码，你自己 1 分钟上线
 1. 华为云控制台 → 进入该 ECS → **远程登录**（VNC 网页终端，用控制台鉴权，无需 SSH 密码）。
-2. 在终端里用工具栏「上传文件」把本机 `D:/新建文件夹/VoucherTutor-v3` 整个文件夹传上去（落到实例里，如 `/home/<用户>/vouchertutor-v3`）。
+2. 在终端里用工具栏「上传文件」把本仓库整个文件夹上传（落到实例里，如 `/home/<用户>/vouchertutor-v3`）。
 3. 执行一行启动命令：
 ```bash
 cd ~/vouchertutor-v3 && pkill -f 'app.py' 2>/dev/null; nohup python3 app.py > v3.log 2>&1 &
