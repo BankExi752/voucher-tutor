@@ -138,7 +138,8 @@ API（均带鉴权网关：POST 需 `X-VT-Token` + `X-VT-Nonce` + `X-VT-Timestam
 | `python3 tools/_llm_subject_ab.py --probe`                                               | 规则盲区探针（8 条）—— 发现并修复大模型退化                       | `data/llm_probe_report.json`                     |
 | `python3 tools/expand_eval.py --target 260`                                              | 评测集扩容 240 → 500（双通道校验变体）                       | `data/eval_expanded.json`                        |
 | `python3 tools/annotation_kappa.py template` / `kappa --a ... --b ...`                   | 双人标注表生成 / Cohen's Kappa 与分歧清单                  | `data/annotation_*.csv`、`data/kappa_report.json` |
-| `python3 tools/_kappa_demo_llm.py`                                                       | **机器第二标注实测**（大模型扮演独立第二标注者，240 条 247 秒）         | `data/kappa_report_llm.json`（Kappa 0.343）        |
+| `python3 tools/annotation_kappa.py kappa --a data/annotation_A.csv --b data/annotation_C_human_independent.csv` | **双人工独立标注一致性**（人工 A × 人工 C 独立盲标）        | `data/annotation_C_human_independent.csv`（Kappa 0.6291）        |
+| `python3 tools/_kappa_demo_llm.py`                                                       | 机器第二标注实测（工程审计记录，大模型扮演独立第二标注者）         | `data/kappa_report_llm.json`（Kappa 0.343，非人工他证）        |
 | `python3 tools/_holdout_eval.py`                                                         | 留出集 100 条 + 极限形态反例集 25 条                       | `data/holdout_report.json`                       |
 | `python3 tools/_llm_hallucination.py`                                                    | 幻觉四分类（H1–H4）+ 置信度校准                            | `data/llm_hallucination_report.json`             |
 | `python3 tools/_stress_test.py`                                                          | 并发压测（1/5/10/20/40）                             | `data/stress_report.json`                        |
@@ -164,7 +165,8 @@ API（均带鉴权网关：POST 需 `X-VT-Token` + `X-VT-Nonce` + `X-VT-Timestam
 | 留出集（未调参，不同扰动族）       | 准确率 **96.0%**，4 条失败全部为"更保守"方向，**误放行 0 条**                                             |
 | 极限形态反例集              | 25 条畸形票，92% 被转人工或拒识；初测 4 条误放行 → **真漏检 2 条已修**（SEM-PERSONAL / SEM-TAXMODE），剩余 2 条为口径差异 |
 | 幻觉四分类                | H1 判定幻觉 0/240、H2 科目幻觉 3/44、**H3 自信幻觉 0/19**；校准差全负 → 模型偏保守                             |
-| 机器第二标注 Kappa         | **0.343**（240 条 / 247 秒）—— 证明工具链端到端可跑，并把"单人标注"风险量化（**非人工他证**）                         |
+| 双人工独立标注 Kappa       | **0.6291**（人工 A × 人工 C，240 条独立盲标，中等一致）—— 可对外宣称的人工一致性                             |
+| 机器第二标注 Kappa（审计） | 0.343（240 条 / 247 秒）—— 工程审计记录：证明工具链端到端可跑，并把"单人标注"风险量化（**非人工他证**）                         |
 | 压测（2 vCPU/1GB 单进程）   | 吞吐饱和 **3.5 req/s**，p95 3.9–5.4s，并发 40 错误率 15%（连接重置）                                   |
 | 真实 OCR 闭环            | 电子琴发票 1099：识别全字段 → 因未填科目判 flag → 建议固定资产 0.465 → 分录借 1099/贷 1099                       |
 | 智果编排实证               | `/api/v1/agentarts/invoke` 3 次 succeeded，4 节点 / 7 事件 / 可溯 execution_id                |
@@ -176,6 +178,6 @@ API（均带鉴权网关：POST 需 `X-VT-Token` + `X-VT-Nonce` + `X-VT-Timestam
 
 
 
-> **诚实声明**：主评测集为单人标注、未做双人复核，**不虚构人工 Kappa 数值** —— 现有 Kappa 0.343 来自**机器第二标注者**  
+> **标注一致性声明（v2.2 更新）**：主评测集已完成**双人工独立标注**——人工 A × 真实人类第二标注者 C（独立盲标，不读 A 结论）Cohen's Kappa = **0.6291**（中等一致），59 条分歧逐条留档；机器 B 的 0.343 降级为工程审计记录  
 > （大模型扮演、只给要素不给第一标注结论），只用于证明工具链端到端可跑并量化"单人标注"风险，**不可当作人工一致性对外宣称**；  
 > 纯大模型基线在未配置密钥时按确定性降级口径计算并以 `degraded=true` 留痕。
