@@ -119,9 +119,7 @@ API（均带鉴权网关：POST 需 `X-VT-Token` + `X-VT-Nonce` + `X-VT-Timestam
 - **平台归属**：智能体 `voucher-tutor`（盘古 openPangu-2.0-Flash）构建与托管运行时部署在  
   **华为云智果 AgentArts（cn-southwest-2）**；本服务是智果智能体 `system_prompt` 中声明的  
   「引擎契约 `POST /api/v1/voucher/check-json`」的确定性实现。
-- **大模型通道可切换**：AgentArts 侧使用盘古 openPangu；引擎侧 LLM 通道为 OpenAI 兼容协议，  
-  已实测联通 **DeepSeek（deepseek-chat）**，通过 `LLM_API_KEY` / `LLM_BASE_URL` / `LLM_MODEL` 切换。  
-  真实通道与降级通道在页面上分别标注，不会把模拟说成真实调用。
+- **大模型通道可切换（双口径，2026-11-28 线上实证）**：AgentArts 侧仲裁智能体配置 **openPangu-2.0-Flash**；引擎侧边界票 LLM 通道实测 **deepseek-v4.1-flash**（华为云 ModelArts MaaS，OpenAI 兼容协议，`LLM_API_KEY` / `LLM_BASE_URL` / `LLM_MODEL` 可插拔切换）。判定内核 0 token、模型仅做讲解/候选，切换供应商判定不变（240 题评测模型净判定贡献 −3）。真实通道与降级通道在页面上分别标注，不会把模拟说成真实调用。
 - **双向打通**：`/api/v1/agentarts/invoke`（ECS → 智果，实测 270+ SSE 事件）、  
   `/api/v1/agent/step` + `/api/v1/agent/tool`（智果 → ECS，服务端工具密钥通道 `X-VT-Tool-Key`）
 - **赛程**：报名截止 2026-11-30 → 初赛 2026-12 → 中国总决赛 2027-03 → 全球总决赛 2027-05

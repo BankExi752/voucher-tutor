@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title>VoucherTutor 部署拓扑图：AgentArts 侧 vs ECS 侧</title></head>
+<body style="margin:0;background:#f5f7fa;font-family:'Microsoft YaHei',sans-serif">
+<svg viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg" font-family="'Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker>
+    <marker id="arrowR" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#c62828"/></marker>
+  </defs>
+  <text x="600" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a237e">VoucherTutor 部署拓扑：AgentArts 侧与 ECS 侧的双轨架构（逐角色标注）</text>
+  <text x="600" y="56" text-anchor="middle" font-size="13" fill="#666">回答评委必问："七个角色哪些真的在 AgentArts 上跑、哪些在 ECS 引擎跑？" —— 注册在平台、执行分双轨、同一套逻辑</text>
+
+  <!-- AgentArts 侧 -->
+  <rect x="40" y="80" width="460" height="600" rx="12" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+  <text x="270" y="108" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a73e8">华为云 AgentArts（智果）侧 · cn-southwest-2</text>
+
+  <!-- 7 registered agents -->
+  <text x="270" y="136" text-anchor="middle" font-size="13" fill="#1a73e8">七智能体注册档案（Agent ID 可在控制台检索核验）</text>
+  <g font-size="12">
+    <rect x="70" y="150" width="180" height="30" rx="6" fill="#fff" stroke="#1a73e8"/><text x="160" y="170" text-anchor="middle">① vt-gatekeeper</text>
+    <rect x="270" y="150" width="180" height="30" rx="6" fill="#fff" stroke="#1a73e8"/><text x="360" y="170" text-anchor="middle">② vt-extractor</text>
+    <rect x="70" y="188" width="180" height="30" rx="6" fill="#fff" stroke="#1a73e8"/><text x="160" y="208" text-anchor="middle">③ vt-rulekeeper</text>
+    <rect x="270" y="188" width="180" height="30" rx="6" fill="#fff" stroke="#1a73e8"/><text x="360" y="208" text-anchor="middle">④ vt-tutor</text>
+    <rect x="70" y="226" width="180" height="30" rx="6" fill="#fff" stroke="#1a73e8"/><text x="160" y="246" text-anchor="middle">⑤ vt-challenger</text>
+    <rect x="270" y="226" width="180" height="30" rx="6" fill="#fff" stroke="#1a73e8"/><text x="360" y="246" text-anchor="middle">⑥ vt-auditor</text>
+    <rect x="170" y="264" width="180" height="30" rx="6" fill="#fff" stroke="#1a73e8"/><text x="260" y="284" text-anchor="middle">⑦ vt-nexent 仲裁</text>
+  </g>
+
+  <!-- gateway -->
+  <rect x="110" y="320" width="320" height="46" rx="8" fill="#1a73e8"/>
+  <text x="270" y="340" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">MCP 网关 voucher-tutor-gw（2026-11-01 创建，运行中）</text>
+  <text x="270" y="358" text-anchor="middle" font-size="11" fill="#dbe8ff">挂载 voucher.check / ocr.extract 等 MCP 工具 · 承接编排调用</text>
+
+  <!-- ModelArts MaaS -->
+  <rect x="110" y="392" width="320" height="46" rx="8" fill="#1565c0"/>
+  <text x="270" y="412" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">ModelArts MaaS · openPangu-2.0-Flash</text>
+  <text x="270" y="430" text-anchor="middle" font-size="11" fill="#dbe8ff">真实大模型通道：仅边界票被唤醒，逐笔成本留痕</text>
+
+  <!-- workflow trace -->
+  <rect x="110" y="464" width="320" height="70" rx="8" fill="#fff" stroke="#1a73e8" stroke-dasharray="4"/>
+  <text x="270" y="486" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a73e8">平台工作流编排（4 节点 / 7 事件）</text>
+  <text x="270" y="504" text-anchor="middle" font-size="11" fill="#444">tools/_agentarts_workflow_trace.py 逐节点追踪</text>
+  <text x="270" y="521" text-anchor="middle" font-size="11" fill="#444">/api/v1/agentarts/invoke 3 次 succeeded，可溯 execution_id</text>
+
+  <!-- evidence page -->
+  <rect x="110" y="560" width="320" height="46" rx="8" fill="#fff" stroke="#1a73e8"/>
+  <text x="270" y="580" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a73e8">平台证据公示页 /evidence/</text>
+  <text x="270" y="598" text-anchor="middle" font-size="11" fill="#444">注册档案 · 编排画布 · 网关 · MCP 注册 · 费用记录</text>
+
+  <text x="270" y="640" text-anchor="middle" font-size="12" fill="#1a73e8" font-weight="bold">职责：平台注册与可核验性 · 边界票真实大模型推理 · 编排实证</text>
+
+  <!-- ECS 侧 -->
+  <rect x="700" y="80" width="460" height="600" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="930" y="108" text-anchor="middle" font-size="17" font-weight="bold" fill="#2e7d32">华为云 ECS 侧 · 常驻生产引擎（1.95.116.232）</text>
+
+  <!-- pipeline -->
+  <text x="930" y="136" text-anchor="middle" font-size="13" fill="#2e7d32">单票复核主工作流（与平台七角色同一套逻辑/同源代码）</text>
+  <g font-size="12">
+    <rect x="730" y="150" width="190" height="34" rx="6" fill="#fff" stroke="#2e7d32"/><text x="825" y="172" text-anchor="middle">输入接入（OCR/手工/MCP）</text>
+    <rect x="940" y="150" width="190" height="34" rx="6" fill="#ffebee" stroke="#c62828"/><text x="1035" y="166" text-anchor="middle">① 安全门 Gatekeeper</text><text x="1035" y="180" text-anchor="middle" font-size="10" fill="#c62828">确定性扫描 · 命中短路 79ms</text>
+    <rect x="730" y="200" width="190" height="34" rx="6" fill="#fff" stroke="#2e7d32"/><text x="825" y="222" text-anchor="middle">② Extractor 要素抽取</text>
+    <rect x="940" y="200" width="190" height="34" rx="6" fill="#fff" stroke="#2e7d32"/><text x="1035" y="222" text-anchor="middle">③ RuleKeeper 规则校验</text>
+    <rect x="730" y="250" width="190" height="34" rx="6" fill="#fff" stroke="#2e7d32"/><text x="825" y="272" text-anchor="middle">④ Tutor 科目建议</text>
+    <rect x="940" y="250" width="190" height="34" rx="6" fill="#fff" stroke="#2e7d32"/><text x="1035" y="272" text-anchor="middle">⑤ Challenger 对抗质疑</text>
+    <rect x="730" y="300" width="190" height="34" rx="6" fill="#fff" stroke="#2e7d32"/><text x="825" y="322" text-anchor="middle">⑥ Auditor 一致性审计</text>
+    <rect x="940" y="300" width="190" height="34" rx="6" fill="#fff" stroke="#2e7d32"/><text x="1035" y="322" text-anchor="middle">⑦ Nexent 加权仲裁</text>
+  </g>
+  <text x="930" y="360" text-anchor="middle" font-size="11" fill="#555">五层裁决：P-1 安全 &gt; P0 用户指令 &gt; P1 硬规则 &gt; P1.5 票面冲突转人工 &gt; P2 角色加权</text>
+
+  <!-- knowledge/skills -->
+  <rect x="730" y="380" width="400" height="70" rx="8" fill="#fff" stroke="#2e7d32"/>
+  <text x="930" y="402" text-anchor="middle" font-size="13" font-weight="bold" fill="#2e7d32">知识资产与技能（引擎内确定性实现）</text>
+  <text x="930" y="421" text-anchor="middle" font-size="11" fill="#444">77 规则 + 23 语义常识 + 85 准则 · rules.match / kb.retrieve /</text>
+  <text x="930" y="438" text-anchor="middle" font-size="11" fill="#444">conflict.detect / cost.escalate / audit.chain</text>
+
+  <!-- audit & cost -->
+  <rect x="730" y="466" width="400" height="60" rx="8" fill="#fff" stroke="#2e7d32"/>
+  <text x="930" y="488" text-anchor="middle" font-size="13" font-weight="bold" fill="#2e7d32">审计与成本台账（引擎内）</text>
+  <text x="930" y="506" text-anchor="middle" font-size="11" fill="#444">审计单号 + SHA256 链式留痕 · /api/v1/cost/summary 逐笔可复算</text>
+
+  <!-- demo -->
+  <rect x="730" y="542" width="400" height="46" rx="8" fill="#2e7d32"/>
+  <text x="930" y="562" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">可视化 Demo /demo/（免登录）· 评委复现页 curl 三件套</text>
+  <text x="930" y="580" text-anchor="middle" font-size="11" fill="#d7ecd9">240 题评测报告 / 消融对照 / 批量留痕 全部可现场复现</text>
+
+  <text x="930" y="630" text-anchor="middle" font-size="12" fill="#2e7d32" font-weight="bold">职责：确定性规则判定（常见票 0 token）· 全链路留痕 · 对外服务</text>
+
+  <!-- cross arrows -->
+  <path d="M 510 430 C 600 430 620 240 700 240" fill="none" stroke="#c62828" stroke-width="2.5" marker-end="url(#arrowR)"/>
+  <rect x="560" y="196" width="120" height="52" rx="8" fill="#fff" stroke="#c62828"/>
+  <text x="620" y="216" text-anchor="middle" font-size="11" font-weight="bold" fill="#c62828">边界票升级调用</text>
+  <text x="620" y="232" text-anchor="middle" font-size="10" fill="#c62828">ECS → MaaS（openPangu）</text>
+  <text x="620" y="245" text-anchor="middle" font-size="10" fill="#c62828">逐笔留痕 ¥0.0012/张</text>
+
+  <path d="M 700 490 C 620 490 600 400 520 400" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="6" marker-end="url(#arrow)"/>
+  <rect x="540" y="428" width="130" height="40" rx="8" fill="#fff" stroke="#555"/>
+  <text x="605" y="445" text-anchor="middle" font-size="11" fill="#444">编排实证回传</text>
+  <text x="605" y="461" text-anchor="middle" font-size="10" fill="#444">270+ SSE 事件 / execution_id</text>
+
+  <!-- footer note -->
+  <rect x="40" y="692" width="1120" height="52" rx="8" fill="#fff8e1" stroke="#f9a825"/>
+  <text x="600" y="713" text-anchor="middle" font-size="12.5" fill="#795548" font-weight="bold">一句话口径：七角色全部注册在 AgentArts 平台（ID 可核验），生产判定由 ECS 引擎以同源代码执行；常见票零模型调用，</text>
+  <text x="600" y="732" text-anchor="middle" font-size="12.5" fill="#795548" font-weight="bold">仅规则未覆盖的边界票经网关升级 openPangu-2.0-Flash —— "注册在平台、执行分双轨、留痕全链路"。</text>
+</svg>
+</body>
+</html>
