@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title>VoucherTutor 首页四格图</title></head>
+<body style="margin:0;background:#fff;font-family:'Microsoft YaHei',sans-serif">
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="'Microsoft YaHei',sans-serif">
+  <text x="640" y="44" text-anchor="middle" font-size="24" font-weight="bold" fill="#b71c1c">VoucherTutor 财务凭证多智能体智能复核</text>
+  <text x="640" y="72" text-anchor="middle" font-size="14" fill="#555">规则算底线 · 模型讲人话 · 人工终负责</text>
+
+  <!-- 格1 痛点 -->
+  <rect x="30" y="95" width="590" height="270" rx="12" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+  <text x="325" y="128" text-anchor="middle" font-size="18" font-weight="bold" fill="#e65100">① 痛点：谁在为什么买单</text>
+  <text x="60" y="165" font-size="13.5" fill="#333">· 会计：一张报销单要查 5 本制度，新人 9.5 分钟/张还漏</text>
+  <text x="60" y="196" font-size="13.5" fill="#333">· 主管：整票丢给大模型 → 会幻觉、不可审计、¥0.006/张</text>
+  <text x="60" y="227" font-size="13.5" fill="#333">· 内审：纸质留痕难回放，"模型觉得不对"过不了检查</text>
+  <text x="60" y="258" font-size="13.5" fill="#333">· 录入摘要与票面"两张皮"，个人消费混报难发现</text>
+  <text x="60" y="305" font-size="15" font-weight="bold" fill="#e65100">高频 × 高错 × 高责任 —— 财务 AI 最该做的地方</text>
+
+  <!-- 格2 机制 -->
+  <rect x="660" y="95" width="590" height="270" rx="12" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+  <text x="955" y="128" text-anchor="middle" font-size="18" font-weight="bold" fill="#1a73e8">② 机制：7 个智能体一条流水线</text>
+  <text x="690" y="165" font-size="13.5" fill="#333">安全门 Gatekeeper → 要素抽取 → 规则校验（77 条）</text>
+  <text x="690" y="196" font-size="13.5" fill="#333">→ 科目建议 → 对抗质疑 → 一致性审计 → 加权仲裁</text>
+  <text x="690" y="233" font-size="13.5" fill="#333">· 常见票：确定性规则判定，0 token，0.15 秒</text>
+  <text x="690" y="264" font-size="13.5" fill="#333">· 边界票：才升级真实大模型（deepseek-v4.1-flash）</text>
+  <text x="690" y="295" font-size="13.5" fill="#333">· 注入攻击：79ms 短路拒识，20/20 拦截</text>
+
+  <!-- 格3 结论 -->
+  <rect x="30" y="385" width="590" height="270" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="325" y="418" text-anchor="middle" font-size="18" font-weight="bold" fill="#2e7d32">③ 结论：三色判定 + 证据链</text>
+  <rect x="70" y="445" width="150" height="42" rx="21" fill="#c8e6c9"/><text x="145" y="472" text-anchor="middle" font-size="14" font-weight="bold" fill="#1b5e20">✓ 可入账</text>
+  <rect x="250" y="445" width="150" height="42" rx="21" fill="#fff9c4"/><text x="325" y="472" text-anchor="middle" font-size="14" font-weight="bold" fill="#f57f17">⚠ 需复核</text>
+  <rect x="430" y="445" width="150" height="42" rx="21" fill="#ffcdd2"/><text x="505" y="472" text-anchor="middle" font-size="14" font-weight="bold" fill="#b71c1c">✕ 不通过</text>
+  <text x="60" y="515" font-size="13.5" fill="#333">· 每张票：Top-3 科目建议 + 逐条整改话术 + 法条依据</text>
+  <text x="60" y="546" font-size="13.5" fill="#333">· 七角色表态、仲裁依据、输入哈希 —— 可回放、可导出</text>
+  <text x="60" y="577" font-size="13.5" fill="#333">· 冲突强制转人工，投票永远推翻不了硬性规则</text>
+
+  <!-- 格4 收益 -->
+  <rect x="660" y="385" width="590" height="270" rx="12" fill="#fce4ec" stroke="#c2185b" stroke-width="2"/>
+  <text x="955" y="418" text-anchor="middle" font-size="18" font-weight="bold" fill="#c2185b">④ 实测收益：数据说话</text>
+  <text x="690" y="455" font-size="14" fill="#333">· 准确率 <tspan font-weight="bold" fill="#b71c1c">97.5%</tspan>（240 题，F1 0.974）· 幻觉 0 条</text>
+  <text x="690" y="486" font-size="14" fill="#333">· 复核耗时 <tspan font-weight="bold" fill="#b71c1c">9.5 分钟 → 1.6 秒</tspan>（两家企业 1812 张实测）</text>
+  <text x="690" y="517" font-size="14" fill="#333">· 成本 <tspan font-weight="bold" fill="#b71c1c">¥0.0009/张</tspan>，较纯大模型省 84.7%</text>
+  <text x="690" y="548" font-size="14" fill="#333">· 注入拦截 100% · 真实票据盲测 60 笔零失败</text>
+  <text x="690" y="585" font-size="14" font-weight="bold" fill="#c2185b">两家企业盖章试用 · 评委可当场复现</text>
+
+  <!-- 底部一句话 -->
+  <rect x="30" y="668" width="1220" height="40" rx="8" fill="#e3f2fd"/>
+  <text x="640" y="694" text-anchor="middle" font-size="15" font-weight="bold" fill="#0d47a1">让每一张凭证的复核，都有依据、有留痕、有教学价值</text>
+</svg>
+</body>
+</html>
