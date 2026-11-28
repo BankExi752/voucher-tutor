@@ -5279,10 +5279,10 @@ function renderRoute(j){
     // ③ 规则
     if(hits.length){
       const rs=[...new Set(hits.map(h=>h.clause_id||h.rule_id))].slice(0,6).join("、");
-      steps.push({n:"RuleKeeper 规则引擎", tag:AA_TAG.rulekeeper, ch:"确定性规则（76 条）",
+      steps.push({n:"RuleKeeper 规则引擎", tag:AA_TAG.rulekeeper, ch:"确定性规则（77 条在册）",
         d:"命中 "+hits.length+" 条："+rs, off:false});
     }else{
-      steps.push({n:"RuleKeeper 规则引擎", tag:AA_TAG.rulekeeper, ch:"确定性规则（76 条）",
+      steps.push({n:"RuleKeeper 规则引擎", tag:AA_TAG.rulekeeper, ch:"确定性规则（77 条在册）",
         d:"未命中业务规则", off:false});
     }
     // ④ Challenger 疑点复核（对抗质疑，展示真实表态与置信）
