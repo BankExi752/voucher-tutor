@@ -5,8 +5,9 @@
 
 **Q1 标注质量怎么保证？**
 一句话：**两层验证**。① **60 条分层子集做了双人工独立盲标**——人工 A × 人工 D，D 在不知道 A 结论、不查看系统判定的前提下逐条判断，Cohen's Kappa = **0.6020**，一致 44/60；分层看 L1 简单票 12/12、L5 安全票 11/12 完全一致，分歧集中在 L3/L4「该转人工还是该拒识」的阈值线上。② **其余 180 条**由 AI 辅助标注者 C 覆盖，属「AI 辅助 + 人工审阅」口径，Kappa 0.6291。
-**注意**：C 是 AI，不是人类。人工一致性只有 0.6020 这一套。
-证据：`data/annotation_D_independent.csv`、`data/kappa_manual_pair.json`、`tools/make_manual_label_template.py`（模板不含标签，代码可审）。
+**追问「60 条会不会太少 / 分歧是不是噪声」时，用三方归因回答**：同一 60 条上人工 D 与 AI 辅助 C 的一致性反而最高（**D×C Kappa 0.7465** > A×C 0.6479 > A×D 0.6020），三方完全一致 42/60、至少两方一致 56/60；**A 单方异议 12 条，全部比另两方更严**（9 条 reject、3 条 flag，另两方一致更宽），三方全不同仅 4 条。说明分歧是「A 取严口径」而非随机噪声——这正是评测基准取 A 口径的依据。
+**注意**：C 是 AI，不是人类。人工一致性只有 0.6020 这一套；D×C / A×C 只用于归因，不能说成人工一致性。
+证据：`data/annotation_D_independent.csv`、`data/kappa_manual_pair.json`、`data/kappa_triple_report.json`（`tools/annotation_kappa.py tri` 一键复现）、`tools/make_manual_label_template.py`（模板不含标签，代码可审）。
 
 **Q2 语料是合成的，能代表真实票据吗？**
 一句话：主集 240 条按真实报销场景五层难度分桶；另有两家单位对 **1812 张真实历史凭证**复核比对（提示属实率 94.3% / 91.3%），两家均加盖公章。
@@ -17,8 +18,8 @@
 证据：`data/agentarts_fleet.json`（7 个 UUID）、平台控制台截图、`data/ablation.json`。
 
 **Q4 ★ 核心判定跑在 ECS 上，是不是没真正用 AgentArts？**
-一句话：**不是套壳**。七个智能体在 AgentArts 注册并编排，工作流 voucher-review-native 画布 6 节点、3 次 succeeded 执行（execution_id 可查）；ECS 承载的是**同一套开源代码的确定性判定内核**（规则求值 + 仲裁），经平台 HTTP 节点回调。平台负责多智能体编排、边界票模型升级与 MCP 网关挂载——这三件是 ECS 做不了的。代码哈希可现场对照。
-证据：`07-补充-双轨架构说明-20261130.pdf`（双栏对照表 + 5 个文件 SHA256 + 日志节选）。
+一句话：**不是套壳**。七个智能体在 AgentArts 注册并编排，工作流 voucher-review-native 画布 6 节点、3 次 succeeded 执行（execution_id 可查）；ECS 承载的是**同一套开源代码的确定性判定内核**（规则求值 + 仲裁），经平台 HTTP 节点回调。**补强证据（2026-11-30）**：四个业务节点已做成可被平台挂载的独立端点，线上真实 HTTP 跑通 3 张票 × 4 节点、断言 12/12 全过，且 extract 产出的 elements 真实传给下游节点（不是三个互不相干的调用）；6 个自定义工具在 `/mcp` 现场调用 6/6 成功。
+证据：`09-补充-平台原生化与三方一致性.pdf`（节点级追踪表 + 工具契约表）、`data/agentarts_workflow_trace.json`、`data/mcp_tool_probe.json`；复现命令 `tools/_agentarts_workflow_trace.py --base-url https://1.95.116.232 --insecure`。
 
 **Q5 ★ 评审时点健康检查为什么显示 LLM 降级？**
 一句话：当时华为云 MaaS 把 `deepseek-v4.1-flash` 这个模型 ID 下线了，换成了带日期后缀的 `deepseek-v4.1-flash-1017`；用旧 ID 请求返回 `ModelArts.81009`（404），系统如实判为通道不可用并降级——**这正是我们"不把降级说成真实调用"的证明**。现已修正模型 ID，`health` 返回 `llm=real`，现场可复验。

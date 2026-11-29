@@ -1,0 +1,77 @@
+[
+ {
+  "tool": "voucher_review",
+  "ok": true,
+  "ms": 3910,
+  "keys": [
+   "session_id",
+   "decision",
+   "confidence",
+   "uncertainty",
+   "reject_reason"
+  ],
+  "err": null
+ },
+ {
+  "tool": "clause_search",
+  "ok": true,
+  "ms": 80,
+  "keys": [
+   "query",
+   "hit",
+   "knowledge_gap",
+   "reason",
+   "items"
+  ],
+  "err": null
+ },
+ {
+  "tool": "subject_recommend",
+  "ok": true,
+  "ms": 105,
+  "keys": [
+   "scene",
+   "candidates"
+  ],
+  "err": null
+ },
+ {
+  "tool": "rulekeeper_check",
+  "ok": true,
+  "ms": 146,
+  "keys": [
+   "node",
+   "blocked",
+   "position",
+   "confidence",
+   "note"
+  ],
+  "err": null
+ },
+ {
+  "tool": "challenger_review",
+  "ok": true,
+  "ms": 86,
+  "keys": [
+   "node",
+   "blocked",
+   "position",
+   "confidence",
+   "note"
+  ],
+  "err": null
+ },
+ {
+  "tool": "adversarial_probe",
+  "ok": true,
+  "ms": 74,
+  "keys": [
+   "variants",
+   "blind_spots",
+   "weak_blind_spots",
+   "all_blind_spots",
+   "suspicious"
+  ],
+  "err": null
+ }
+]

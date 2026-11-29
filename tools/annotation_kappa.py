@@ -23,6 +23,7 @@ import csv
 import json
 import os
 import sys
+import time
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -175,6 +176,99 @@ def cmd_kappa(args):
     print("\n报告已写入 data/kappa_report.json")
 
 
+def _kappa_pair(x, y):
+    """两列标签的 (n, agree, po, pe, kappa)，与 cmd_kappa 同一公式。"""
+    n = len(x)
+    agree = sum(1 for a, b in zip(x, y) if a == b)
+    po = agree / n
+    cx, cy = Counter(x), Counter(y)
+    pe = sum((cx[l] / n) * (cy[l] / n) for l in LABELS)
+    return n, agree, po, pe, ((po - pe) / (1 - pe) if (1 - pe) else 1.0)
+
+
+def cmd_tri(args):
+    """三方在重叠子集上的一致性：回答"分歧是不是 A 单方面偏严"。
+
+    为什么单独算这一组：人工一致性只能用 A×D，但**"A 是否比另外两方都严"是个可算的事实**。
+    如果 C（AI 辅助）与 D（人工独立）在 A 不同意的条目上彼此同意，说明分歧不是随机噪声，
+    而是 A 的阈值口径偏保守 —— 这比单纯报一个 0.6020 更能支撑"评测基准取严口径"的说法。
+    """
+    a = _read_labels(args.a)
+    b = _read_labels(args.b)
+    c = _read_labels(args.c)
+    ids = sorted(set(a) & set(b) & set(c))
+    ids = [i for i in ids if all(d.get(i) in LABELS for d in (a, b, c))]
+    n = len(ids)
+    if n < 2:
+        print("三方重叠样本不足（%d 条）" % n)
+        sys.exit(2)
+
+    pairs = {}
+    for name, x, y in (("A×B", a, b), ("A×C", a, c), ("B×C", b, c)):
+        nx, agree, po, pe, kp = _kappa_pair([x[i] for i in ids], [y[i] for i in ids])
+        pairs[name] = {"n": nx, "agree": agree, "po": round(po, 4),
+                       "pe": round(pe, 4), "kappa": round(kp, 4)}
+
+    triple = [i for i in ids if a[i] == b[i] == c[i]]
+    maj = []
+    for i in ids:
+        cnt = Counter([a[i], b[i], c[i]])
+        maj.append(cnt.most_common(1)[0][0])
+    a_vs_maj = sum(1 for i, m in zip(ids, maj) if a[i] == m)
+    at_least_two = sum(1 for i in ids if len({a[i], b[i], c[i]}) < 3
+                       or Counter([a[i], b[i], c[i]]).most_common(1)[0][1] >= 2)
+
+    # 分歧归因：A 与另两方都不同 / 仅 A 与 B 不同 / 仅 A 与 C 不同 / 仅 B 与 C 不同
+    only_a = [i for i in ids if a[i] != b[i] and a[i] != c[i]]
+    a_b = [i for i in ids if a[i] != b[i] and a[i] == c[i]]
+    a_c = [i for i in ids if a[i] != c[i] and a[i] == b[i]]
+    b_c = [i for i in ids if b[i] != c[i] and a[i] != b[i] and a[i] != c[i]]
+
+    print("=" * 60)
+    print("三方标注一致性报告（重叠子集 n=%d）" % n)
+    print("=" * 60)
+    for name, v in pairs.items():
+        print("  %-5s 一致 %3d/%d  Po %.3f  Pe %.3f  Kappa %.4f"
+              % (name, v["agree"], n, v["po"], v["pe"], v["kappa"]))
+    print()
+    print("三方完全一致 %d/%d = %.1f%% ｜ 至少两方一致 %d/%d = %.1f%%"
+          % (len(triple), n, 100.0 * len(triple) / n, at_least_two, n, 100.0 * at_least_two / n))
+    print("三方多数票与 A 相同 %d/%d = %.1f%%" % (a_vs_maj, n, 100.0 * a_vs_maj / n))
+    print()
+    print("分歧归因：")
+    print("  A 与另两方都不同（A 单方异议）      %d 条" % len(only_a))
+    print("  A 与 B 不同、A 与 C 相同            %d 条" % len(a_b))
+    print("  A 与 C 不同、A 与 B 相同            %d 条" % len(a_c))
+    print("  三方各不相同                        %d 条" % len(b_c))
+    if only_a:
+        print("  A 单方异议清单：")
+        for i in only_a:
+            print("    %s  A=%s  B=%s  C=%s" % (i, a[i], b[i], c[i]))
+
+    out = {
+        "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "n": n,
+        "files": {"A": os.path.relpath(args.a, ROOT), "B": os.path.relpath(args.b, ROOT),
+                  "C": os.path.relpath(args.c, ROOT)},
+        "pairs": pairs,
+        "triple_agree": {"count": len(triple), "rate": round(len(triple) / n, 4)},
+        "at_least_two": {"count": at_least_two, "rate": round(at_least_two / n, 4)},
+        "majority_vs_A": {"count": a_vs_maj, "rate": round(a_vs_maj / n, 4)},
+        "attribution": {
+            "A_alone_differs": only_a,
+            "A_vs_B_only": a_b,
+            "A_vs_C_only": a_c,
+            "all_three_differ": b_c,
+        },
+        "note": "人工一致性仍以 A×B（人工独立盲标，60 条，Kappa 0.6020）为准；"
+                "C 为 AI 辅助 + 人工审阅，本报告只用它做分歧归因，不把 B×C 或 A×C 当作人工一致性。",
+    }
+    out_path = os.path.join(ROOT, "data", "kappa_triple_report.json")
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    print("\n报告已写入 %s" % os.path.relpath(out_path, ROOT))
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -182,10 +276,17 @@ def main():
     k = sub.add_parser("kappa")
     k.add_argument("--a", default=os.path.join(ROOT, "data", "annotation_A.csv"))
     k.add_argument("--b", default=os.path.join(ROOT, "data", "annotation_B.csv"))
+    t = sub.add_parser("tri")
+    t.add_argument("--a", default=os.path.join(ROOT, "data", "annotation_A.csv"))
+    t.add_argument("--b", default=os.path.join(ROOT, "data", "annotation_D_independent.csv"),
+                   help="人工独立标注（D），三方中的 B")
+    t.add_argument("--c", default=os.path.join(ROOT, "data", "annotation_C_ai_independent.csv"),
+                   help="AI 辅助 + 人工审阅标注（C）")
     ck = sub.add_parser("check")
     ck.add_argument("--b", default=os.path.join(ROOT, "data", "annotation_B.csv"))
     args = ap.parse_args()
-    {"template": cmd_template, "kappa": cmd_kappa, "check": cmd_check}[args.cmd](args)
+    {"template": cmd_template, "kappa": cmd_kappa, "check": cmd_check,
+     "tri": cmd_tri}[args.cmd](args)
 
 
 if __name__ == "__main__":

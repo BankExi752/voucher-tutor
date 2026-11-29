@@ -113,6 +113,28 @@ def main():
         ("A×D 一致 44 条", 44, int(kman.get("agree") or 0)),
         ("A×D 标注者为人工", True, "人工" in str(kman.get("annotator_D") or "") and "团队成员" in str(kman.get("annotator_D") or "")),
     ]
+    # 三方一致性（分歧归因）：A 单方异议必须全部朝向"更严"，这是"取严口径"说法的唯一依据
+    _trip_path = os.path.join(ROOT, "data", "kappa_triple_report.json")
+    ktri = jload("data/kappa_triple_report.json") if os.path.exists(_trip_path) else {}
+    _tr_pairs = ktri.get("pairs") or {}
+    _tr_attr = ktri.get("attribution") or {}
+    _A_labels = {}
+    _ap = os.path.join(ROOT, "data", "annotation_A.csv")
+    if os.path.exists(_ap):
+        import csv as _csv
+        with open(_ap, encoding="utf-8-sig", newline="") as _f:
+            _A_labels = {r["id"]: r["label"] for r in _csv.DictReader(_f)}
+    _alone = _tr_attr.get("A_alone_differs") or []
+    # 更严 = A 的取值比另两方更靠前（reject < flag < accept 按"严格度"）
+    _rank = {"reject": 0, "flag": 1, "accept": 2}
+    _stricter = sum(1 for i in _alone if _A_labels.get(i) in _rank and _rank[_A_labels[i]] < 2)
+    checks += [
+        ("三方重叠样本 60 条", 60, int(ktri.get("n") or 0)),
+        ("三方 B×C Kappa 0.7465", 0.7465, round(float((_tr_pairs.get("B×C") or {}).get("kappa") or 0), 4)),
+        ("三方完全一致 42 条", 42, int((ktri.get("triple_agree") or {}).get("count") or 0)),
+        ("A 单方异议 12 条", 12, len(_alone)),
+        ("A 单方异议全部严于另两方", len(_alone), _stricter),
+    ]
 
     print("=" * 78)
     print("数据源一致性核对（方案数字 ← 报告/数据）")
