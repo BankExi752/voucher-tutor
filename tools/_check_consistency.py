@@ -99,10 +99,17 @@ def main():
     ]
     # AI 辅助标注者 C：Kappa 报告存在且身份字段如实
     kap = jload("data/kappa_ai_pair.json") if os.path.exists(os.path.join(ROOT, "data", "kappa_ai_pair.json")) else {}
+    # 人工独立标注者 D（2026-11-30 补做）：这是一份真正的人工他证
+    _dpath = os.path.join(ROOT, "data", "kappa_manual_pair.json")
+    kman = jload("data/kappa_manual_pair.json") if os.path.exists(_dpath) else {}
     checks += [
         ("A×C Kappa 0.6291（AI 辅助，非人工）", 0.6291, round(float(kap.get("kappa") or 0), 4)),
         ("A×C 分歧 59 条", 59, int(kap.get("disagreement_count") or -1)),
         ("A×C 报告身份注明 AI 辅助", True, ("AI 辅助" in str(kap.get("annotator_C") or "")) and ("不是人类" in str(kap.get("annotator_C") or ""))),
+        ("A×D 人工独立 Kappa 0.6020", 0.6020, round(float(kman.get("kappa") or 0), 4)),
+        ("A×D 样本 60 条", 60, int(kman.get("n") or 0)),
+        ("A×D 一致 44 条", 44, int(kman.get("agree") or 0)),
+        ("A×D 标注者为人工", True, "人工" in str(kman.get("annotator_D") or "") and "团队成员" in str(kman.get("annotator_D") or "")),
     ]
 
     print("=" * 78)
@@ -162,6 +169,27 @@ def main():
         found = sorted(set(found))
         print("  %s %s%s" % ("❌" if found else "✅", rel, ("  不一致: " + ",".join(found)) if found else ""))
         bad += len(found)
+
+    print()
+    print("标注 Kappa 口径混写检查：")
+    print("  （A×D 0.6020 才是人工一致性证据；A×C 0.6291 是 AI 辅助+人工审阅，不得写成人工一致性）")
+    _mix = 0
+    # 只在「0.6291 前后 25 字内直接出现 人工一致/人工他证/双人独立」时判为混写，
+    # 避免把「A×D 0.6020 是人工一致性；A×C 0.6291 不是」这类正确区分误判。
+    _NEAR = re.compile(r"(人工一致|人工他证|双人独立|双人工)[^\n]{0,25}0\.6291|0\.6291[^\n]{0,25}(人工一致|人工他证|双人独立|双人工)")
+    for rel in PUBLIC_DOCS:
+        _t = read(rel)
+        if not _t:
+            continue
+        for _ln in _t.splitlines():
+            if "0.6291" not in _ln:
+                continue
+            if _NEAR.search(_ln) and "非" not in _ln and "不是" not in _ln:
+                print("  ❌ %s：把 A×C 0.6291 说成人工一致性 → %s" % (rel, _ln.strip()[:60]))
+                _mix += 1
+    if _mix == 0:
+        print("  ✅ 未发现混写")
+    bad += _mix
 
     print()
     print("结论：%s" % ("全部一致 ✅" if bad == 0 else "存在 %d 处不一致 ❌" % bad))
