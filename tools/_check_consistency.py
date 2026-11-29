@@ -113,6 +113,23 @@ def main():
         ("A×D 一致 44 条", 44, int(kman.get("agree") or 0)),
         ("A×D 标注者为人工", True, "人工" in str(kman.get("annotator_D") or "") and "团队成员" in str(kman.get("annotator_D") or "")),
     ]
+    # 数据源自洽：eval_report 自述的标注口径不得与对外主张冲突；500 条出处必须真实存在
+    _selfann = str((ev.get("dataset") or {}).get("annotation") or "")
+    _exp_path = os.path.join(ROOT, "data", "eval_expanded.json")
+    _exp_n = 0
+    if os.path.exists(_exp_path):
+        _e = jload("data/eval_expanded.json")
+        _exp_n = len(_e if isinstance(_e, list) else (_e.get("cases") or []))
+    checks += [
+        ("eval_report 标注自述含 0.6020", True, "0.6020" in _selfann),
+        ("eval_report 标注自述不再写「单人标注」", False, "单人标注" in _selfann),
+        ("500 条出处 eval_expanded.json", 500, _exp_n),
+    ]
+    # 废弃消融值不得出现在对外材料里
+    _stale_bl = ["0.746", "0.642", "0.922"]
+    _hit_bl = [x for x in _stale_bl if x in read("参赛材料/设计方案.html")]
+    checks.append(("设计方案.html 无废弃消融值", [], _hit_bl))
+
     # 三方一致性（分歧归因）：A 单方异议必须全部朝向"更严"，这是"取严口径"说法的唯一依据
     _trip_path = os.path.join(ROOT, "data", "kappa_triple_report.json")
     ktri = jload("data/kappa_triple_report.json") if os.path.exists(_trip_path) else {}
