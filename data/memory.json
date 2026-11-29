@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "created_ts": 1794125092.0513756,
-  "updated_ts": 1795795129.737444,
+  "updated_ts": 1795955693.382211,
   "tenants": {
     "t_df5de5be6026ed81": {
       "tenant_key": "t_df5de5be6026ed81",
@@ -332,10 +332,10 @@
             "last_ts": 1795328616.4726129
           },
           "R004": {
-            "count": 19,
+            "count": 22,
             "severity": "block",
             "first_ts": 1794420202.247875,
-            "last_ts": 1795338812.2226827
+            "last_ts": 1795955693.382211
           },
           "R008": {
             "count": 2,
@@ -350,10 +350,10 @@
             "last_ts": 1794422405.2119603
           },
           "R030": {
-            "count": 107,
+            "count": 110,
             "severity": "block",
             "first_ts": 1794420202.2478807,
-            "last_ts": 1795792129.310077
+            "last_ts": 1795955693.382211
           },
           "SEM-NEARTOP": {
             "count": 5,
@@ -450,40 +450,23 @@
             "severity": "warn",
             "first_ts": 1795791433.718838,
             "last_ts": 1795792102.0063832
+          },
+          "R031": {
+            "count": 3,
+            "severity": "warn",
+            "first_ts": 1795943510.384063,
+            "last_ts": 1795955693.382211
+          },
+          "SEM-PARTIAL": {
+            "count": 3,
+            "severity": "warn",
+            "first_ts": 1795943510.384063,
+            "last_ts": 1795955693.382211
           }
         },
         "patterns": {}
       },
       "short_term": [
-        {
-          "ts": 1795791520.6116643,
-          "session": "s_dd73b9cf793fcb0f",
-          "rule_ids": [
-            "R030"
-          ],
-          "subject": "管理费用-办公费",
-          "amount_bucket": "100-1k",
-          "decision": "accept",
-          "severity": "info"
-        },
-        {
-          "ts": 1795791527.040462,
-          "session": "s_6832a7d05baa9b8b",
-          "rule_ids": [],
-          "subject": "管理费用-差旅费",
-          "amount_bucket": "100-1k",
-          "decision": "accept",
-          "severity": ""
-        },
-        {
-          "ts": 1795791542.3533168,
-          "session": "s_ffb85bd8e7cba401",
-          "rule_ids": [],
-          "subject": "管理费用-差旅费",
-          "amount_bucket": "100-1k",
-          "decision": "accept",
-          "severity": ""
-        },
         {
           "ts": 1795791545.8846574,
           "session": "s_7744da147d8b4085",
@@ -669,6 +652,48 @@
           "amount_bucket": "10k-100k",
           "decision": "reject",
           "severity": "block"
+        },
+        {
+          "ts": 1795943510.384063,
+          "session": "s_66f85c5a5e4a1cc6",
+          "rule_ids": [
+            "R004",
+            "R030",
+            "R031",
+            "SEM-PARTIAL"
+          ],
+          "subject": "",
+          "amount_bucket": "100-1k",
+          "decision": "flag",
+          "severity": "warn"
+        },
+        {
+          "ts": 1795943548.473268,
+          "session": "s_66f85c5a5e4a1cc6",
+          "rule_ids": [
+            "R004",
+            "R030",
+            "R031",
+            "SEM-PARTIAL"
+          ],
+          "subject": "",
+          "amount_bucket": "100-1k",
+          "decision": "flag",
+          "severity": "warn"
+        },
+        {
+          "ts": 1795955693.382211,
+          "session": "s_66f85c5a5e4a1cc6",
+          "rule_ids": [
+            "R004",
+            "R030",
+            "R031",
+            "SEM-PARTIAL"
+          ],
+          "subject": "",
+          "amount_bucket": "100-1k",
+          "decision": "flag",
+          "severity": "warn"
         }
       ]
     },

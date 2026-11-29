@@ -1621,14 +1621,14 @@ tr.brow.row-ret{background:var(--bad-50)}
 
     <div id="ws-ledger" class="hidden">
       <div class="card" style="border-color:var(--line)">
-        <h3>规则覆盖策略说明 <span class="sub">为什么「76 条规则」与「部分科目无逐条覆盖」并不矛盾</span></h3>
+        <h3>规则覆盖策略说明 <span class="sub">为什么「77 条规则」与「部分科目无逐条覆盖」并不矛盾</span></h3>
         <div style="font-size:13px;line-height:1.9;color:var(--ink-2)">
-          <p style="margin:4px 0"><b>三层覆盖，而非逐科目硬编码：</b>① <b>科目表白名单</b>（141 个准则科目（费用/资产/负债/权益/成本），其中 9 个有逐条专属规则）负责基础合法性；② <b>场景规则</b>按业务场景（费用/差旅/采购…）挂载，跨科目复用；③ <b>76 条规则</b>是白名单 + 场景 + 通用准则（借贷平衡、现金限额、发票合规、注入防护、越界指令守卫等）的<b>去重总数</b>（v3.9.0 时点，与 data/rules.json 一致）。</p>
+          <p style="margin:4px 0"><b>三层覆盖，而非逐科目硬编码：</b>① <b>科目表白名单</b>（141 个准则科目（费用/资产/负债/权益/成本），其中 9 个有逐条专属规则）负责基础合法性；② <b>场景规则</b>按业务场景（费用/差旅/采购…）挂载，跨科目复用；③ <b>77 条规则</b>是白名单 + 场景 + 通用准则（借贷平衡、现金限额、发票合规、注入防护、越界指令守卫等）的<b>去重总数</b>（v3.7.3 时点，与 data/rules.json 在册总数一致：75 条启用 + 2 条停用）。</p>
           <p style="margin:4px 0"><b>兜底逻辑：</b>未逐一覆盖的科目走"白名单存在 + 场景规则 + 通用准则"组合判定，命中不了则黄条升级人工，绝不静默放行——这正是"规则算底线、人工终负责"的设计。因此规则数量多 ≠ 科目逐条硬编码，二者维度不同、口径自洽。</p>
         </div>
       </div>
       <div class="card">
-        <h3>依据分层体检 <span class="sub">76 条规则分别「凭什么」——法规原文 / 企业制度 / 通用基线 / 实务做法 / 工程兜底，逐层可核</span>
+        <h3>依据分层体检 <span class="sub">77 条规则分别「凭什么」——法规原文 / 企业制度 / 通用基线 / 实务做法 / 工程兜底，逐层可核</span>
           <span class="right"><button class="ghost sm" onclick="loadBasisAudit()">刷新</button></span></h3>
         <div id="basisOut"><div class="empty">点击「刷新」加载依据分层体检</div></div>
       </div>
@@ -1696,7 +1696,7 @@ tr.brow.row-ret{background:var(--bad-50)}
             <tr><th>数字</th><th>它是什么</th><th>别和什么混</th></tr>
             <tr><td class="mono"><b>97.5%</b>（acc 0.975）</td><td><b>凭证复核准确率·权威口径</b>：240 题完整生产链路（含 338 次真实 LLM 调用）</td><td>本系统唯一对外主张的复核准确率</td></tr>
             <tr><td class="mono">98.8%（acc 0.988）</td><td>凭证复核准确率·<b>代理口径</b>：本页冻结快照重跑，不含真实模型</td><td>只用于页内复现与消融对照，不是对外主张</td></tr>
-            <tr><td class="mono">96.3%</td><td><b>科目推荐准确率</b>（system_accuracy）：给定凭证推荐会计科目的正确率，与复核准确率是<b>两个维度</b></td><td>不是凭证复核准确率，勿混用</td></tr>
+            <tr><td class="mono">96.3%</td><td><b>业务合规类准确率</b>：240 题中「业务合规」类 160 张（超标/超权限/跨期/记忆等）的判对率（154/160），是复核准确率的分项，不是科目推荐准确率</td><td>与整体 acc 0.975 同源（data/eval_report.json），仅统计范围不同</td></tr>
             <tr><td class="mono">0.975 vs 0.988</td><td>同一评测集两套执行环境的差（1.3 pt = 3 条模型判错）</td><td>不是精度波动，口径不同</td></tr>
           </table></div>
           <p style="margin:4px 0"><b>四个最重要的诚实结论</b>：① 纯模型（0.633）<b>低于</b>纯规则（0.721），「规则不可替代」有硬证据，L4/L5 层 <code>llm_only</code> acc＝0；② 真实模型净改错 <b>3 条</b>（把对的改错 3 条、修正 0 条），继续投入模型的理由是<b>批量口径成本省 84.7% + 语义覆盖</b>，不是精度；③ 最弱层主动公示：L2 歧义场景曾 acc 0.600 / FNR 0.400（四成漏判），新增确定性规则 R051 后 40/40 归零、其余层零回归；④ 评测脚本自审修复 3 个缺陷（口径漂移/R048 过宽/溯源取错字段），全部留痕可查。</p>
@@ -1790,7 +1790,7 @@ tr.brow.row-ret{background:var(--bad-50)}
       </div>
 
       <div class="card">
-        <h3>平台上的多智能体编排 <span class="sub">画布 10 节点做编排（安全门/OCR/引擎/红黄绿条），七角色本体在服务端 roles.py</span>
+        <h3>平台上的多智能体编排 <span class="sub">画布 6 节点做编排（开始 → HTTP×3 调引擎接口 → 大模型汇总 → 结束，其中业务节点 4 个），七角色本体在服务端 roles.py</span>
           <span class="right"><button class="ghost sm" onclick="loadFleet()">刷新</button></span></h3>
         <div id="fleetOut"><div class="empty">加载中…</div></div>
       </div>
@@ -1820,7 +1820,7 @@ tr.brow.row-ret{background:var(--bad-50)}
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;font-size:12.5px;margin-bottom:6px">
           <span style="border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--surface-2)"><b>① Gatekeeper 安全门</b><br><small style="color:var(--ink-3)">扫描六类注入/恶意载荷</small></span><span style="color:var(--fg-brand);align-self:center">→</span>
           <span style="border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--surface-2)"><b>② Extractor 要素识别</b><br><small style="color:var(--ink-3)">票面→结构化字段</small></span><span style="color:var(--fg-brand);align-self:center">→</span>
-          <span style="border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--surface-2)"><b>③ RuleKeeper 准则比对</b><br><small style="color:var(--ink-3)">76 条规则逐条判</small></span><span style="color:var(--fg-brand);align-self:center">→</span>
+          <span style="border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--surface-2)"><b>③ RuleKeeper 准则比对</b><br><small style="color:var(--ink-3)">77 条规则逐条判</small></span><span style="color:var(--fg-brand);align-self:center">→</span>
           <span style="border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--surface-2)"><b>④ Tutor 讲解建议</b><br><small style="color:var(--ink-3)">翻成整改话术</small></span><span style="color:var(--fg-brand);align-self:center">↘</span>
           <span style="border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--surface-2)"><b>⑤ Auditor 过程复核</b><br><small style="color:var(--ink-3)">查链路自洽</small></span><span style="color:var(--fg-brand);align-self:center">↘</span>
           <span style="border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--surface-2)"><b>⑥ Challenger 疑点复核</b><br><small style="color:var(--ink-3)">专门挑错的质疑角色</small></span><span style="color:var(--fg-brand);align-self:center">→</span>
@@ -1833,7 +1833,7 @@ tr.brow.row-ret{background:var(--bad-50)}
         <h3>本方案 vs 纯大模型方案 <span class="sub">为什么财务场景不能只靠一个模型</span></h3>
         <table>
           <tr><th style="width:96px">维度</th><th>纯大模型</th><th>本方案（AgentArts 七角色 + 确定性内核）</th></tr>
-          <tr><td>规则判定</td><td>靠记忆，易幻觉、口径漂移</td><td>76 条可解释规则兜底，结论有法条依据</td></tr>
+          <tr><td>规则判定</td><td>靠记忆，易幻觉、口径漂移</td><td>77 条可解释规则兜底，结论有法条依据</td></tr>
           <tr><td>单张成本</td><td>约 ¥0.006 / 张（每票都要调）</td><td>常见票 ¥0（零调用）；边界票实测 ¥0.0012–0.0044（评测集）/ ¥0.0055–0.0088（交互式深解释）</td></tr>
           <tr><td>可审计</td><td>黑箱，难追溯</td><td>SHA256 审计链 + 七角色立场留痕</td></tr>
           <tr><td>抗注入</td><td>易被票据文本诱导</td><td>Gatekeeper 先扫六类注入再进流程</td></tr>
@@ -1936,7 +1936,7 @@ tr.brow.row-ret{background:var(--bad-50)}
           {n:0,t:"凭证进入：办公用品 ¥320，摘要「打印纸 2 箱、墨盒 3 支」，借贷平衡"},
           {n:1,t:"Gatekeeper：六类注入扫描通过（确定性，0 token）"},
           {n:2,t:"Extractor：金额 ¥320 / 管理费用-办公费 / 摘要要素完整（0 token）"},
-          {n:3,t:"RuleKeeper：76 条规则逐条比对——零命中（摘要写明具体品名，不触发 R048 空泛摘要告警）"},
+          {n:3,t:"RuleKeeper：77 条规则逐条比对——零命中（摘要写明具体品名，不触发 R048 空泛摘要告警）"},
           {n:4,t:"Tutor：绿色通道，不调用大模型（0 token、¥0）"},
           {n:5,t:"Auditor：链路自洽，规则命中数与票面一致"},
           {n:6,t:"Challenger：质疑后无冲突"},
@@ -2878,7 +2878,7 @@ function archSVG(){
   g+='<div class="arch-sec">图一 · 华为云 AgentArts 工作流编排（运行态）</div>';
   g+='<div class="arch-cap">同一张凭证在平台上跑完的完整链路：'
     +'<b>票据入站 → 抽取节点 → 规则节点 → 角色评审节点（含质疑回路）→ 仲裁节点 → 归档节点</b>。'
-    +'编排真相分两层：<b>工作流画布</b>注册 10 个节点，类型是 <code>begin / code / mcp / http / condition / message</code> 六种，没有 Agent 类型节点；'
+    +'编排真相分两层：<b>工作流画布</b>注册 6 个节点（开始 / HTTP×3 / 大模型 / 结束，其中业务节点 4 个），类型是 <code>begin / code / mcp / http / condition / message</code> 六种，没有 Agent 类型节点；'
     +'<b>控制面</b>则另注册了 7 个 vt-* 托管 Agent（Gatekeeper/Extractor/…/Arbiter，见编排页 agent_id 快照），'
     +'这 7 个 Agent 通过 6 个 MCP 工具回源调用服务端的确定性判定函数（<code>roles.py</code> / <code>arbitration.py</code>）——'
     +'模型负责理解凭证与选择工具，判定结果由确定性内核给出，同一输入必同一输出。圆角条是 MCP 工具节点（平台侧可调用）。</div>';
@@ -2894,7 +2894,7 @@ function archSVG(){
     {x:16,t:"票据入站",s:"上传 / 手工录入",c:C.soft,bc:C.line,tc:C.ink2,w:104},
     {x:140,t:"OCR 抽取",s:"华为云票据识别",c:C.brandbg,bc:C.brand,tc:C.brand,w:104},
     {x:264,t:"要素结构化",s:"amount / date / seller",c:C.brandbg,bc:C.brand,tc:C.brand,w:112},
-    {x:396,t:"规则引擎",s:"76 条规则 + 73 条知识",c:C.okbg,bc:C.ok,tc:C.ok,w:116},
+    {x:396,t:"规则引擎",s:"77 条规则 + 85 条知识",c:C.okbg,bc:C.ok,tc:C.ok,w:116},
     {x:532,t:"科目决策树",s:"场景 × 要素 → 候选",c:C.okbg,bc:C.ok,tc:C.ok,w:112},
     {x:664,t:"角色评审",s:"7 角色 + 质疑回路",c:C.warnbg,bc:C.warn,tc:C.warn,w:112},
     {x:796,t:"分层仲裁",s:"P-1/P0/P1/P2 优先级",c:C.brandbg,bc:C.brand2,tc:C.brand,w:112},
@@ -3297,7 +3297,7 @@ function renderAAValue(fleet){
   const agents=fleet.agents||[];
   const COMPONENTS=[
     ["Agent（7 个托管实例）","7 个 vt-* 角色已在智果控制面注册为托管 Agent（各自 System Prompt、工具授权、独立版本与状态，编排页可查 agent_id）。它们负责理解凭证、选择工具与组织话术；规则判定本身由服务端确定性函数完成，Agent 经 MCP 工具回源调用——同一输入必同一输出。","agents"],
-    ["Skill（准则比对）","76 条财务规则以 Skill 形式封装，输出可解释依据、后果与整改话术，可被 Agent 调用也可被单独调试。","skill"],
+    ["Skill（准则比对）","77 条财务规则以 Skill 形式封装，输出可解释依据、后果与整改话术，可被 Agent 调用也可被单独调试。","skill"],
     ["MCP 工具（6 个）","平台侧 Agent 通过 MCP 网关调用本系统：凭证复核 voucher_review、准则检索 clause_search、科目推荐 subject_recommend、规则台账 rulekeeper_check、质疑复核 challenger_review、对抗探针 adversarial_probe。接入即注册，无需改调用方代码。","mcp"],
     ["Arbiter（加权仲裁）","最终判定不是普通 Agent，而是按角色权重 × 置信度做加权仲裁的裁判角色，可配置权重、可单独评估。","arbiter"],
     ["环境与版本","运行环境 "+esc(fleet.environment_id||"—")+"，每个 Agent 有独立版本号与状态，改一个角色不影响其余六个。","env"]
@@ -3335,7 +3335,7 @@ function renderAAValue(fleet){
    ========================================================================== */
 const CHECK_STEPS=[
   ["① 识别要素","从摘要与票面提取金额、日期、场景、要素"],
-  ["② 比对准则","76 条规则逐条判定，逐条给依据"],
+  ["② 比对准则","77 条规则逐条判定，逐条给依据"],
   ["③ 角色协商","七角色依次表态，疑点复核发起质疑"],
   ["④ 加权仲裁","按权重与置信度出结论，写审计链"]
 ];
@@ -4757,7 +4757,7 @@ function _kpi(lab,val,sub2,cls){
     +'<div class="val">'+esc(String(val))+'</div>'
     +(sub2?'<div class="sub2">'+esc(sub2)+'</div>':'')+'</div>';
 }
-/* 依据分层体检：回答「这 76 条规则凭什么」，并如实披露哪几条只引到法名未引条号 */
+/* 依据分层体检：回答「这 77 条规则凭什么」，并如实披露哪几条只引到法名未引条号 */
 async function loadBasisAudit(){
   const box=$("basisOut"); if(!box) return;
   box.innerHTML='<div class="empty">加载中…</div>';
@@ -5282,8 +5282,7 @@ function renderRoute(j){
       steps.push({n:"RuleKeeper 规则引擎", tag:AA_TAG.rulekeeper, ch:"确定性规则（77 条在册）",
         d:"命中 "+hits.length+" 条："+rs, off:false});
     }else{
-      steps.push({n:"RuleKeeper 规则引擎", tag:AA_TAG.rulekeeper, ch:"确定性规则（77 条在册）",
-        d:"未命中业务规则", off:false});
+      steps.push({n:"RuleKeeper 规则引擎", tag:AA_TAG.rulekeeper, ch:"确定性规则（77 条在册）",        d:"未命中业务规则", off:false});
     }
     // ④ Challenger 疑点复核（对抗质疑，展示真实表态与置信）
     const chPos=(views.challenger||{}).position||"";
@@ -5829,7 +5828,7 @@ async function loadMatrix(){
     +'<b>口径说明：</b>规则库共 <b>'+j.total_rules+'</b> 条 = 按场景编排 <b>'+j.covered_rules+'</b> 条（R001–R030）'
     +' + 跨场景通用 <b>'+(j.total_rules-j.covered_rules)+'</b> 条（R031–R066，适用全部科目）；'
     +'矩阵列出 <b>'+(j.rows||[]).reduce(function(a,r){return a+(r.subjects||[]).length;},0)+'</b> 个科目位，'
-    +'其中 <b>15</b> 个有专属规则，其余由 23 条通用规则 + 23 条语义常识 + 检索增强 + 转人工兜底。<br>'
+    +'其中 <b>15</b> 个有专属规则，其余由 23 条通用规则 + 25 条语义常识 + 检索增强 + 转人工兜底。<br>'
     +esc(j.note||"")+'</div>';
   $("matrixOut").innerHTML=h;
 }

@@ -340,7 +340,7 @@
     <tr><th style="width:21%">技能 / 工具</th><th style="width:16%">类型</th><th>说明</th></tr>
     <tr><td><b>voucher.check</b></td><td><span class="tag blue">MCP 工具</span></td><td>标准 MCP 接口：凭证进、结论 + 证据链出，供外部财务系统一键集成；密钥 + 时间戳/nonce 鉴权</td></tr>
     <tr><td><b>ocr.extract</b></td><td><span class="tag blue">MCP 工具</span></td><td>票据 OCR 要素抽取（华为云 OCR SDK），输出品名/金额/日期/销方结构化字段</td></tr>
-    <tr><td><b>rules.match</b></td><td><span class="tag green">内置技能</span></td><td>77 规则 + 23 语义常识匹配；规则内降权防误伤 + 群体共性提权</td></tr>
+    <tr><td><b>rules.match</b></td><td><span class="tag green">内置技能</span></td><td>77 规则 + 25 语义常识匹配；规则内降权防误伤 + 群体共性提权</td></tr>
     <tr><td><b>kb.retrieve</b></td><td><span class="tag green">内置技能</span></td><td>74 条准则知识检索，精确科目名去重 + 中文语境消歧（"会议桌"≠会议活动）</td></tr>
     <tr><td><b>conflict.detect</b></td><td><span class="tag green">内置技能</span></td><td>票面品名 vs 录入摘要互斥域检测，触发 P1.5 强制 flag</td></tr>
     <tr><td><b>cost.escalate</b></td><td><span class="tag purple">决策技能</span></td><td>代价敏感分级调用：比较两通道期望代价决定是否唤醒大模型，决策留痕</td></tr>
@@ -404,8 +404,8 @@
     </div>
   </div>
 
-  <h3>标注可靠性：双人独立标注 + Kappa 工具链</h3>
-  <p>标注可靠性不能靠嘴说，因此把流程工程化：<b class="k">tools/annotation_kappa.py</b> 一键生成第二标注者的空白表（含凭证要素与标注指引）、自动计算 <b class="k">Cohen's Kappa</b>、一致率、分歧清单与混淆矩阵，分歧样本导回系统复核；Kappa 只统计标注者最终提交值，机器预填仅为草稿。<b class="k">如实声明：现有主集标注为单人完成、未做双人复核，我们不虚构 Kappa 数值</b> —— 工具与协议已就绪，评委可当场验收流程（240 条约 2 小时可完成）。</p>
+  <h3>标注可靠性：AI 辅助第二标注复核 + Kappa 工具链</h3>
+  <p>标注可靠性不能靠嘴说，因此把流程工程化：<b class="k">tools/annotation_kappa.py</b> 一键生成第二标注者的空白表（含凭证要素与标注指引）、自动计算 <b class="k">Cohen's Kappa</b>、一致率、分歧清单与混淆矩阵，分歧样本导回系统复核；Kappa 只统计标注者最终提交值，机器预填仅为草稿。<b class="k">如实声明：第二标注者 C 由 AI 按空白模板辅助生成 240 条标注（输入不含 A 的结论），队员侯静雯于 2026-11-29 人工审阅确认；人工 A × C 的 Cohen's Kappa = 0.6291（中等一致，59 条分歧逐条留档），属「AI 辅助 + 人工审阅」口径，不构成人工一致性证明</b>。真正的人类第二独立盲标仍是已知未完善项（约 2 小时可完成）。</p>
   <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>04 知识库与语料</span></div>
 </section>
 
@@ -652,18 +652,18 @@
     <tr><th style="width:8%">等级</th><th style="width:24%">证据形态</th><th style="width:18%">当前状态</th><th>说明与取得方式</th></tr>
     <tr><td><b>L0</b></td><td>自建集 + 单人标注</td><td><span class="tag amber">已具备</span></td><td>240 条人工标注主集，v4.1 标注修订后 accuracy 97.5% / F1 0.974（修订前 88.7% 双公示）。<b class="k">这是"自证"</b>：口径由我们自己定义、标注由我们自己完成</td></tr>
     <tr><td><b>L1</b></td><td>程序化留出 + 极限形态反例</td><td><span class="tag green">本轮新增</span></td><td>留出集 96.0%（未调参、失败全保守）+ 25 条反例集（误放行 2 条口径差异 + 真漏检已修）。<b class="k">仍是构造性标签</b>，但已能回答"是否过拟合"</td></tr>
-    <tr><td><b>L2</b></td><td>双人独立标注 + Cohen's Kappa</td><td><span class="tag amber">工具链已端到端跑通 / 人工待执行</span></td><td><span class="mono">tools/annotation_kappa.py</span> 一键生成第二标注表并自动算 Kappa / 分歧清单；<b class="k">本轮已用机器第二标注者跑通全流程</b>（240 条 / 247 秒，见下），<b class="k">人工第二标注待队友完成</b>（约 2 小时），<b class="k">我们不虚构人工 Kappa 数值</b></td></tr>
+    <tr><td><b>L2</b></td><td>AI 辅助第二标注 + Cohen's Kappa</td><td><span class="tag amber">已完成 AI 辅助复核 + 人工审阅 / 人工独立盲标待执行</span></td><td><span class="mono">tools/annotation_kappa.py</span> 一键生成第二标注表并自动算 Kappa / 分歧清单；<b class="k">本轮已用机器第二标注者跑通全流程</b>（240 条 / 247 秒，见下），<b class="k">人工第二标注待队友完成</b>（约 2 小时），<b class="k">我们不虚构人工 Kappa 数值</b></td></tr>
     <tr><td><b>L3</b></td><td>AgentArts 平台评估器独立报告</td><td><span class="tag red">待执行</span></td><td>平台自带评估器（正确性 / 工具参数 / 幻觉三件套）可对同一批样例出具独立报告 —— <b class="k">这是真正的"他证"</b>，需登录平台操作，建议国赛前完成</td></tr>
     <tr><td><b>L4</b></td><td>公开数据集交叉验证</td><td><span class="tag red">待执行</span></td><td>引入公开票据/舞弊检测数据集做跨集验证，检验规则与阈值在不同来源上的迁移性 —— 可避免"自建集口径有利"的质疑</td></tr>
     <tr><td><b>L5</b></td><td>企业真实试点</td><td><span class="tag red">待执行</span></td><td>小微企业 10 张真实票据试点（见第 10 章），输出"人工复核 vs 系统复核"的对照表 —— <b class="k">商业前景的唯一硬证据</b></td></tr>
   </table>
 
   <h3>机器第二标注实测：把"单人标注"这个短板量化出来</h3>
-  <p>为了证明工具链不是纸上的，我们让大模型扮演<b class="k">独立第二标注者</b>：只给凭证要素与标签定义、<b class="k">不传第一标注者的结论</b>，对 240 条独立判定，再用<b class="k">与人工标注完全相同的算法</b>算 Kappa。</p>
+  <p>为了证明工具链不是纸上的，我们先后让机器/AI 辅助通道扮演<b class="k">独立第二标注者</b>：只给凭证要素与标签定义、<b class="k">不传第一标注者的结论</b>，对 240 条独立判定，再用<b class="k">与人工标注完全相同的算法</b>算 Kappa。</p>
   <table>
     <tr><th style="width:26%">指标</th><th>结果</th><th style="width:30%">怎么读</th></tr>
     <tr><td>有效样本 / 一致条数</td><td>240 条 / 一致 139 条（Po = 57.9%）</td><td>Po 明显低于"两个熟练会计"应有的水平</td></tr>
-    <tr><td><b>Cohen's Kappa</b></td><td><b class="k">0.343（弱一致）</b></td><td><b class="k">这恰好证明"单人标注"是真风险</b>：连机器与人都难一致，人之间只会更难</td></tr>
+    <tr><td><b>Cohen's Kappa（A × 机器 LLM）</b></td><td><b class="k">0.343 / 0.4988（弱一致，历史审计记录）</b></td><td><b class="k">证明"单人标注"是真风险</b>；现行对外口径为 A × C（AI 辅助生成 + 队员侯静雯人工审阅）Kappa <b class="k">0.6291</b>（中等一致，59 条分歧留档，见 docs/标注身份说明.md）</td></tr>
     <tr><td>分歧分布</td><td>accept→flag <b>49</b> 条、reject→flag <b>37</b> 条、flag→accept 7、flag→reject 6、<b class="k">reject→accept 仅 2</b></td><td>分歧集中在"<b>该不该转人工</b>"的阈值上，而非"对错" —— 口径需要对齐的地方被精确指出来了</td></tr>
     <tr><td>机器倾向</td><td>偏保守：几乎不把该拒识的判成 accept（仅 2 条）</td><td>与第 08 章的置信度校准结论一致：模型在本任务上偏保守</td></tr>
   </table>
@@ -913,12 +913,12 @@
     <tr><th style="width:20%">风险 / 局限</th><th style="width:28%">事实</th><th style="width:24%">我们的处置</th><th>残余风险与后续</th></tr>
     <tr><td><b>通用大模型在科目上不如决策树精细</b></td><td>8 条盲区探针：决策树 5/8、真实 LLM 2/8（返回父级科目）；<b class="k">第二轮复测 LLM 纠错 0/8</b></td><td>叶子保护 + Top-1 主位保护 + <b class="k">父子映射表兼任候选白名单</b>（本轮已落地，core/subject_map.py）</td><td>父级科目仍会出现在候选次选位（已降权 0.6 并标注可细化方向）；父子映射表目前覆盖 3 个父级 / 9 条子科目，需随科目体系扩充</td></tr>
     <tr><td><b>质疑-重查回路不可达</b></td><td>高危规则强制拒识优先，回路无自然触发条件</td><td>如实声明，不吹；演示用冲突仲裁与攻击分裂</td><td>若要开放翻案需引入"双阈值 + 人工确认"新策略，风险另评估</td></tr>
-    <tr><td><b>评测集单人标注</b></td><td>主集 240 条为单人标注，未做双人复核，无 Kappa 数值</td><td>Kappa 工具链就绪，240 条第二标注约 2 小时可完成</td><td>需队友到位；完成后一条命令出报告并更新方案</td></tr>
+    <tr><td><b>标注身份口径</b></td><td>第二标注复核已完成（AI 辅助生成 + 队员侯静雯人工审阅确认，Kappa 0.6291，非人工一致性证明）</td><td>见 docs/标注身份说明.md 与 data/kappa_ai_pair.json</td><td>人类独立盲标仍为待办，完成后重算并同步全部材料</td></tr>
     <tr><td><b>真实票据样本量小</b></td><td>真实 OCR 闭环案例目前为个位数级（1099 元乐器票为完整代表案例）</td><td>已留出演示数据脚本与票据占位流程</td><td>需企业配合做 10 张真实票据试点（已列入里程碑）</td></tr>
     <tr><td><b>第三方评估尚未取得</b></td><td>当前指标均为自建评测集</td><td>AgentArts 平台评估器可出具独立报告（正确性/工具参数/幻觉）</td><td>需登录平台操作，建议国赛前完成</td></tr>
     <tr><td><b>单实例部署（已量化）</b></td><td>2 vCPU/1GB 单进程：吞吐饱和 3.5 req/s，并发 40 时 15% 连接重置</td><td>引擎无状态化，已给三步扩容路线</td><td>仅适用中小规模（日均 1 万张 ≈ 0.12 req/s）</td></tr>
     <tr><td><b>满分招致"过拟合"质疑</b></td><td>主集单人标注、自建口径</td><td>已补留出集（未调参 96.0%，失败全保守）与 25 条极限形态反例集（暴露 2 条误放行并归因）</td><td>他证待补：平台评估器（L3）、公开数据集（L4）</td></tr>
-    <tr><td><b>证据等级偏低</b></td><td>无第三方报告、无 Kappa 值</td><td>证据阶梯 L0–L5 逐级列明；Kappa 工具链就绪，<b class="k">不虚构数值</b></td><td>L2 需队友 2 小时标注；L3 需登录平台</td></tr>
+    <tr><td><b>证据等级偏低</b></td><td>无第三方报告；标注一致性仅为 AI 辅助复核口径</td><td>证据阶梯 L0–L5 逐级列明；Kappa 工具链就绪，<b class="k">不虚构数值</b></td><td>L2 需队友 2 小时标注；L3 需登录平台</td></tr>
     <tr><td><b>真实业务验证少</b></td><td>真实 OCR 闭环仅 2 张发票，无企业试点</td><td>已给完整闭环实测（6 环节）与试点四步流程</td><td>试点对照表需企业人力，列入国赛待办</td></tr>
     <tr><td><b>大模型含量与纵深</b></td><td>核心模型 deepseek-chat，仅承担 23.3% 边界票</td><td>已给可替换机制、AgentArts 编排实证（4 节点/7 事件/可溯 ID）、纵深量化与压测</td><td>盘古/豆包同口径 A/B 待做</td></tr>
   </table>
@@ -988,7 +988,7 @@
   <p>评委可能把不同口径的数字直接对比，我们把每一个"看起来冲突"的数字逐一定义清楚：</p>
   <table>
     <tr><th style="width:22%">看到的数字</th><th style="width:30%">它的准确含义</th><th>不要与它混淆的是</th></tr>
-    <tr><td><b>规则 66 条</b></td><td>规则库在册规则总数（<span class="mono">data/rules.json</span>）</td><td>不是"矩阵内 30 条"—— 那是<b>按场景编排部分</b>（R001–R030），其余 36 条（R031–R066）是跨场景通用规则</td></tr>
+    <tr><td><b>规则 77 条</b></td><td>规则库在册规则总数（<span class="mono">data/rules.json</span>）</td><td>不是"矩阵内 30 条"—— 那是<b>按场景编排部分</b>（R001–R030），其余 36 条（R031–R066）是跨场景通用规则</td></tr>
     <tr><td><b>矩阵内 30 条</b></td><td>按场景编排、进入覆盖矩阵的规则数</td><td>不是规则总数；页面与方案均已标注区间</td></tr>
     <tr><td><b>24 条语义常识</b></td><td>语义层规则（<span class="mono">core/semantic.py</span>，SEM-* 标识去重计数）</td><td>不计入 77 条规则内，两套机制、两个文件</td></tr>
     <tr><td><b>73 条知识</b></td><td>会计准则知识条目（<span class="mono">data/rules_kb.json</span>）</td><td>不是规则；是检索增强与讲解的语料</td></tr>

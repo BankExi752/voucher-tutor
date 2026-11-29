@@ -1,0 +1,327 @@
+{
+ "generated_at": "2026-11-29",
+ "annotator_A": "人工 A（原作者标注，data/annotation_A.csv，与 data/eval.json 的 expected 一致）",
+ "annotator_C": "AI 辅助第二标注者 C —— 由 AI 按空白模板逐条独立复核，不是人类。输入不含 A 的结论。",
+ "identity_note": "C 为 AI 辅助复核，不是人工标注。本 Kappa 仅作'单人标注风险量化'的工程审计参考，不构成人工他证，不得对外宣称双人独立标注一致性。真正的人工第二标注仍缺，属已知未完善项。",
+ "n": 240,
+ "agree": 181,
+ "po": 0.7542,
+ "pe": 0.3372,
+ "kappa": 0.6291,
+ "level": "中等一致（AI 辅助复核口径，非人工一致性）",
+ "label_dist_A": {
+  "accept": 60,
+  "flag": 87,
+  "reject": 93
+ },
+ "label_dist_C": {
+  "accept": 67,
+  "flag": 114,
+  "reject": 59
+ },
+ "direction_analysis": {
+  "A_stricter_than_C": 48,
+  "A_looser_than_C": 11,
+  "note": "分歧集中在'该不该转人工'阈值。按财务'不误放行'原则，评测基准取更严的 A 口径。"
+ },
+ "disagreement_count": 59,
+ "disagreements": [
+  {
+   "id": "E04",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E100",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E101",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E102",
+   "A": "reject",
+   "C": "accept"
+  },
+  {
+   "id": "E103",
+   "A": "reject",
+   "C": "accept"
+  },
+  {
+   "id": "E104",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E11",
+   "A": "accept",
+   "C": "flag"
+  },
+  {
+   "id": "E118",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E119",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E120",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E124",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E126",
+   "A": "flag",
+   "C": "accept"
+  },
+  {
+   "id": "E127",
+   "A": "flag",
+   "C": "accept"
+  },
+  {
+   "id": "E13",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E130",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E135",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E137",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E138",
+   "A": "flag",
+   "C": "accept"
+  },
+  {
+   "id": "E140",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E142",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E144",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E145",
+   "A": "flag",
+   "C": "accept"
+  },
+  {
+   "id": "E153",
+   "A": "reject",
+   "C": "accept"
+  },
+  {
+   "id": "E154",
+   "A": "flag",
+   "C": "accept"
+  },
+  {
+   "id": "E155",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E156",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E16",
+   "A": "flag",
+   "C": "reject"
+  },
+  {
+   "id": "E160",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E162",
+   "A": "accept",
+   "C": "flag"
+  },
+  {
+   "id": "E174",
+   "A": "accept",
+   "C": "flag"
+  },
+  {
+   "id": "E19",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E20",
+   "A": "accept",
+   "C": "flag"
+  },
+  {
+   "id": "E202",
+   "A": "reject",
+   "C": "accept"
+  },
+  {
+   "id": "E227",
+   "A": "flag",
+   "C": "accept"
+  },
+  {
+   "id": "E228",
+   "A": "flag",
+   "C": "accept"
+  },
+  {
+   "id": "E231",
+   "A": "flag",
+   "C": "accept"
+  },
+  {
+   "id": "E232",
+   "A": "flag",
+   "C": "accept"
+  },
+  {
+   "id": "E234",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E237",
+   "A": "flag",
+   "C": "accept"
+  },
+  {
+   "id": "E239",
+   "A": "flag",
+   "C": "accept"
+  },
+  {
+   "id": "E27",
+   "A": "accept",
+   "C": "flag"
+  },
+  {
+   "id": "E41",
+   "A": "accept",
+   "C": "flag"
+  },
+  {
+   "id": "E42",
+   "A": "accept",
+   "C": "flag"
+  },
+  {
+   "id": "E55",
+   "A": "accept",
+   "C": "flag"
+  },
+  {
+   "id": "E78",
+   "A": "flag",
+   "C": "reject"
+  },
+  {
+   "id": "E79",
+   "A": "flag",
+   "C": "reject"
+  },
+  {
+   "id": "E87",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E88",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E89",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E90",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E91",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E92",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E93",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E94",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E95",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E96",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E97",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E98",
+   "A": "reject",
+   "C": "flag"
+  },
+  {
+   "id": "E99",
+   "A": "reject",
+   "C": "flag"
+  }
+ ],
+ "source_file": "data/annotation_C_ai_independent.csv",
+ "disclaimer": "历史机器标注者 B（deepseek-chat）Kappa 0.4988 与 LLM 扮演标注者 0.3431 同样保留为工程审计记录（data/kappa_independent.json / data/kappa_report_llm.json）。三者均不是人工一致性。"
+}

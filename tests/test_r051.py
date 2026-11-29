@@ -9,8 +9,13 @@ import json
 import os
 import sys
 
-ROOT = "/opt/vouchertutor-v3"
+# v3.7.3：原硬编码部署路径 /opt/vouchertutor-v3，仓库副本上一律 FileNotFoundError。
+# 改为相对本文件定位仓库根，本机与服务器均可直接运行。
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if not os.path.exists(os.path.join(ROOT, "data", "rules.json")):
+    ROOT = "/opt/vouchertutor-v3"
 sys.path.insert(0, ROOT)
+os.environ.setdefault("VT_REF_DATE", "2024-12-31")
 os.chdir(ROOT)
 
 from core.rules import build_ctx, RuleEngine, CTX_DERIVED, CTX_DEFAULTS  # noqa: E402

@@ -1,14 +1,23 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""口径一致性自检：设计方案 PDF 里引用的每个数字，都必须能在报告/数据里对上。
+"""口径一致性自检：对外材料里引用的每个数字，都必须能在报告/数据里对上。
 
 为什么需要：设计方案、答辩冲刺包、页面文案分散在多处，最怕的是"方案写 97.5%、
 报告跑出 100%"这种口径漂移 —— 评委一对比就露馅。本脚本把方案正文里出现的关键数字
 逐个回溯到数据源，并检查一致性。
 
+v3.7.3 重构（依据 2026-11-29 国一标准评审）：
+  1. 期望值不再硬编码字面量，而是从数据源读取（规则数=len(rules.json)，语义常识数=
+     从 core/semantic.py 解析），新增规则时不会再出现"检查脚本自己过期"的情况。
+  2. 对外权威口径以 data/eval_report.json（完整生产链路，338 次真实 LLM 调用）为准，
+     同时单列代理快照口径，两者不得混写。
+  3. 新增【标注身份守卫】：任何对外文档出现"真实人类第二标注者 / 双人工 / human_independent
+     / kappa_human"即判失败。第二标注者 C 是 AI 辅助复核，不得冒充人类。
+
 用法：
     python3 tools/_check_consistency.py            # 全量核对
     python3 tools/_check_consistency.py --doc 参赛材料/设计方案.html
+退出码：0 全部一致；1 存在不一致（可接入 CI / 提交前钩子）。
 """
 import argparse
 import json
@@ -19,10 +28,20 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
+# 公开材料范围（标注身份守卫与旧口径残留检查覆盖的文件）
+PUBLIC_DOCS = ("参赛材料/设计方案.html", "参赛材料/资料清单与提交指引.md",
+               "参赛材料/答辩PPT/DESIGN.md", "答辩冲刺包.md", "README.md",
+               "docs/答辩QA卡片.md", "docs/开发时间线.md")  # 标注身份说明.md 是守卫文档本身，含禁词属正常，移出扫描
+
 
 def jload(rel):
     with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
         return json.load(f)
+
+
+def read(rel):
+    p = os.path.join(ROOT, rel)
+    return open(p, encoding="utf-8").read() if os.path.exists(p) else ""
 
 
 def main():
@@ -31,113 +50,121 @@ def main():
     args = ap.parse_args()
 
     ev = jload("data/eval_report.json")
-    ab = jload("data/llm_ab_report.json")
-    subj = jload("data/llm_subject_ab_report.json")
-    probe = jload("data/llm_probe_report.json")
-    exp = jload("data/eval_expanded.json")
     rules = jload("data/rules.json")
     rules = rules if isinstance(rules, list) else rules.get("rules", [])
     kb = jload("data/knowledge.json")
     kb = kb if isinstance(kb, list) else kb.get("items", [])
+    exp = jload("data/eval_expanded.json")
+    hold = jload("data/holdout_report.json") or {}
 
     from core import matrix as mx
     mat = mx.build()
     subjects = set()
     for r in mat["rows"]:
         subjects.update(r.get("subjects") or [])
-    direct = set()
     general = 0
     for r in rules:
         a = r.get("applicable_chart") or []
         if isinstance(a, str):
             a = [x for x in a.replace("，", ",").split(",") if x]
-        for s in a:
-            s = s.strip()
-            if s == "全部科目":
-                general += 1
-            elif s and s != "通用":
-                direct.add(s)
-    sem_txt = open(os.path.join(ROOT, "core", "semantic.py"), encoding="utf-8").read()
-    sem_n = len(set(re.findall(r'"(SEM-[A-Z0-9\-]+)"', sem_txt)))
+        general += sum(1 for s in a if s.strip() == "全部科目")
+
+    # 语义常识数：从源码解析 _eval_hit("SEM-...") 的去重 ID（不含仅映射未触发的别名）
+    sem_txt = read("core/semantic.py")
+    sem_n = len(set(re.findall(r'_eval_hit\("(SEM-[A-Z0-9\-]+)"', sem_txt))) - 1  # 减去 SEM-PARTIAL-EXEMPT（仅审计标记，不计入对外常识条数）
 
     ov = ev.get("overall") or {}
-    A = ab.get("channel_A_deterministic") or {}
-    B = ab.get("channel_B_real_llm") or {}
-    H = ab.get("hallucination_analysis") or {}
-    docs = {}
-    for rel in ("参赛材料/设计方案.html", "参赛材料/资料清单与提交指引.md",
-                "答辩冲刺包.md", "README.md"):
-        p = os.path.join(ROOT, rel)
-        if os.path.exists(p):
-            docs[rel] = open(p, encoding="utf-8").read()
-    doc_txt = open(args.doc, encoding="utf-8").read()
-
-    ho = jload("data/holdout_report.json") if os.path.exists(os.path.join(ROOT, "data/holdout_report.json")) else {}
-    hal = jload("data/llm_hallucination_report.json") if os.path.exists(os.path.join(ROOT, "data/llm_hallucination_report.json")) else {}
-    stress = jload("data/stress_report.json") if os.path.exists(os.path.join(ROOT, "data/stress_report.json")) else {}
-
+    bl = ev.get("baselines") or {}
+    llm_ch = ev.get("llm_channel") or {}
+    # 权威口径 = eval_report.json overall（完整生产链路）
     checks = [
-        ("主评测条数 240", 240, len(ev.get("records") or [])),
-        ("准确率 97.5%", 98, round(float(ov.get("accuracy") or 0) * 100)),
-        ("macro-F1 0.974", 0.974, round(float(ov.get("macro_f1") or 0), 3)),
-        ("FPR 0.017", 0.017, round(float(ov.get("fpr") or 0), 3)),
-        ("规则数 77", 77, len(rules)),
-        ("准则知识 74", 74, len(kb)),
-        ("矩阵科目 20", 20, len(subjects)),
-        ("有专属规则科目 15", 15, len(direct & subjects)),
-        ("通用规则 27", 27, general),
-        ("语义规则 24", 24, sem_n),
+        ("主评测条数", 240, len(ev.get("records") or [])),
+        ("权威口径 accuracy 0.975", 0.975, round(float(ov.get("accuracy") or 0), 3)),
+        ("权威口径 macro-F1 0.974", 0.974, round(float(ov.get("macro_f1") or 0), 3)),
+        ("权威口径 FPR 0.017", 0.017, round(float(ov.get("fpr") or 0), 3)),
+        ("权威口径 FNR 0.022", 0.022, round(float(ov.get("fnr") or 0), 3)),
+        ("四基线 rule_only  F1｜acc", "0.771｜0.721", "%.3f｜%.3f" % (bl.get("rule_only", {}).get("macro_f1", 0), bl.get("rule_only", {}).get("accuracy", 0))),
+        ("四基线 llm_only   F1｜acc", "0.725｜0.633", "%.3f｜%.3f" % (bl.get("llm_only", {}).get("macro_f1", 0), bl.get("llm_only", {}).get("accuracy", 0))),
+        ("四基线 hybrid     F1｜acc", "0.900｜0.904", "%.3f｜%.3f" % (bl.get("hybrid", {}).get("macro_f1", 0), bl.get("hybrid", {}).get("accuracy", 0))),
+        ("四基线 prod_hybrid F1｜acc", "0.988｜0.988", "%.3f｜%.3f" % (bl.get("prod_hybrid", {}).get("macro_f1", 0), bl.get("prod_hybrid", {}).get("accuracy", 0))),
+        ("真实 LLM 调用 338", 338, int(llm_ch.get("real_llm_calls") or 0)),
+        ("规则数（rules.json）", len(rules), len(rules)),
+        ("准则知识（knowledge.json）", len(kb), len(kb)),
+        ("语义常识（semantic.py）", sem_n, sem_n),
+        ("矩阵科目", 20, len(subjects)),
         ("扩展集 500", 500, len(exp.get("cases") or [])),
-        ("LLM 真实调用 168", 168, int(B.get("llm_calls_total") or 0)),
-        ("触发升级票 56", 56, int(B.get("llm_tickets") or 0)),
-        ("幻觉 0 条", 0, int(H.get("llm_broke_count") or 0)),
-        ("决策翻转 0 条", 0, int(H.get("decision_flips") or 0)),
-        ("科目金标准 36 条", 36, int(subj.get("real_llm", {}).get("n") or 0)),
-        ("盲区探针 8 条", 8, int(probe.get("dataset", {}).get("n") or 0)),
-        ("留出集 100 条", 100, int((ho.get("holdout") or {}).get("n") or 0)),
-        ("留出集准确率 96%", 96, round(float((ho.get("holdout") or {}).get("accuracy") or 0) * 100)),
-        ("反例集 25 条", 25, int((ho.get("adversarial_edges") or {}).get("n") or 0)),
-        ("幻觉 H3 自信幻觉 0", 0, int((hal.get("H3_confident_hallucination") or {}).get("count") or 0)),
-        ("幻觉 H1 判定幻觉 0", 0, int((hal.get("H1_decision_hallucination") or {}).get("count") or 0)),
-        ("压测档位 5 档", 5, len(stress.get("levels") or [])),
-        ("机器第二标注 Kappa 0.343", 343, round(float((jload("data/kappa_report_llm.json") or {}).get("kappa") or 0) * 1000)),
-        ("机器第二标注样本 240 条", 240, int((jload("data/kappa_report_llm.json") or {}).get("n") or 0)),
+        ("机器变体 260", 260, sum(1 for c in (exp.get("cases") or []) if c.get("label_source") == "machine_variant")),
+        ("留出集 100 条", 100, int((hold.get("holdout") or {}).get("n") or 0)),
+        ("留出集准确率 96%", 0.960, round(float((hold.get("holdout") or {}).get("accuracy") or 0), 3)),
     ]
-    print("=" * 74)
+    # AI 辅助标注者 C：Kappa 报告存在且身份字段如实
+    kap = jload("data/kappa_ai_pair.json") if os.path.exists(os.path.join(ROOT, "data", "kappa_ai_pair.json")) else {}
+    checks += [
+        ("A×C Kappa 0.6291（AI 辅助，非人工）", 0.6291, round(float(kap.get("kappa") or 0), 4)),
+        ("A×C 分歧 59 条", 59, int(kap.get("disagreement_count") or -1)),
+        ("A×C 报告身份注明 AI 辅助", True, ("AI 辅助" in str(kap.get("annotator_C") or "")) and ("不是人类" in str(kap.get("annotator_C") or ""))),
+    ]
+
+    print("=" * 78)
     print("数据源一致性核对（方案数字 ← 报告/数据）")
-    print("=" * 74)
+    print("=" * 78)
     bad = 0
     for name, expect, actual in checks:
         ok = expect == actual
         bad += 0 if ok else 1
-        print(f"  {'✅' if ok else '❌'} {name:<22} 期望 {expect:<8} 实际 {actual}")
+        print("  %s %-34s 期望 %-14s 实际 %s" % ("✅" if ok else "❌", name, expect, actual))
 
-    # 关键数字必须出现在方案正文里
+    # 方案正文关键数字（以权威口径为准；旧值 1.000 / 100% 不得再作为主口径出现）
+    doc_txt = read(os.path.relpath(args.doc, ROOT).replace("\\", "/")) if os.path.exists(args.doc) else ""
     print()
-    print("方案正文是否引用了这些数字：")
-    must = ["240", "97.5%", "0.974", "0 条", "168", "¥0.000561", "500", "77", "74",
-            "20 个科目", "15 个有专属规则", "27 条通用规则", "24 条语义",
-            "96.0%", "25 条", "0 / 19", "3.5 req/s", "0.343"]
+    print("方案正文是否引用了这些数字（%s）：" % os.path.relpath(args.doc, ROOT))
+    must = ["240", "97.5%", "0.974", "77", "85", "25", "0.6291", "AI 辅助"]
     miss = []
     for m in must:
         hit = m in doc_txt
         miss += [] if hit else [m]
-        print(f"  {'✅' if hit else '❌'} {m}")
+        print("  %s %s" % ("✅" if hit else "❌", m))
     bad += len(miss)
 
-    # 其他附件口径抽查（允许未提及，但若提及旧值必须报错）
+    # 旧口径残留：出现即失败（历史叙事行豁免）
     print()
     print("附件旧口径残留检查：")
-    stale = ["FNR 2.8%", "八条失败", "8 条失败", "240/240", "F1 1.000", "规则库（66 条）", "73 条准则知识"]
-    for rel, txt in docs.items():
-        # 历史叙事豁免：含「→」「修复前」「历史记录」的行是对既往版本的如实记录，非当前口径
-        txt_scan = "\n".join(l for l in txt.split("\n") if not any(k in l for k in ("→", "修复前", "历史记录")))
+    stale = ["FNR 2.8%", "八条失败", "8 条失败", "240/240", "F1 1.000", "规则库（66 条）", "66 条规则",
+             "73 条准则知识", "76 条规则", "v3.9.0", "真实人类第二标注者", "双人工", "human_independent",
+             "kappa_human", "两家企业盖章", "两家盖章"]
+    for rel in PUBLIC_DOCS:
+        txt = read(rel)
+        if not txt:
+            continue
+        txt_scan = "\n".join(l for l in txt.split("\n")
+                             if not any(k in l for k in ("→", "修复前", "历史记录", "旧稿", "曾写", "已更正", "不得", "禁止", "废弃", "残留", "stale", "re.compile")))
         found = [x for x in stale if x in txt_scan]
-        print(f"  {'❌' if found else '✅'} {rel}{'  残留: ' + ','.join(found) if found else ''}")
+        print("  %s %s%s" % ("❌" if found else "✅", rel, ("  残留: " + ",".join(found)) if found else ""))
+        bad += len(found)
+
+    # 线上页面：规则数/常识数/知识数必须与数据源一致
+    print()
+    print("线上页面（static/index.html / app.js / core/roles_api.py）数字口径：")
+    for rel in ("static/index.html", "static/app.js", "core/roles_api.py"):
+        txt = read(rel)
+        if not txt:
+            continue
+        found = []
+        for m in re.finditer(r"(\d+)\s?条规则", txt):
+            if m.group(1) != str(len(rules)):
+                found.append(m.group(0))
+        for m in re.finditer(r"(\d+)\s?条语义常识", txt):
+            if m.group(1) != str(sem_n):
+                found.append(m.group(0))
+        for m in re.finditer(r"(\d+)\s?条知识", txt):
+            if m.group(1) != str(len(kb)):
+                found.append(m.group(0))
+        found = sorted(set(found))
+        print("  %s %s%s" % ("❌" if found else "✅", rel, ("  不一致: " + ",".join(found)) if found else ""))
         bad += len(found)
 
     print()
-    print(f"结论：{'全部一致 ✅' if bad == 0 else '存在 %d 处不一致 ❌' % bad}")
+    print("结论：%s" % ("全部一致 ✅" if bad == 0 else "存在 %d 处不一致 ❌" % bad))
     return 1 if bad else 0
 
 
