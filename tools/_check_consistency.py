@@ -113,6 +113,46 @@ def main():
         ("A×D 一致 44 条", 44, int(kman.get("agree") or 0)),
         ("A×D 标注者为人工", True, "人工" in str(kman.get("annotator_D") or "") and "团队成员" in str(kman.get("annotator_D") or "")),
     ]
+    # 外发 PDF 守卫：评委拿到的是 PDF，只查 .md 会漏（2026-11-30 实测漏过一次）
+    # 教训：材料汇编 PDF 里写着 data/evalset_v2_2.json（实测 63 条），
+    # 而 Markdown 早已改对，脚本因此放行。
+    _pdf_bad = {}
+    # 扫描 参赛材料/ 下全部 PDF：这一层曾经漏过（只查 .md 不查 PDF）
+    _pdf_all = []
+    _mat_dir = os.path.join(ROOT, "参赛材料")
+    if os.path.isdir(_mat_dir):
+        _pdf_all = sorted("参赛材料/" + f for f in os.listdir(_mat_dir) if f.lower().endswith(".pdf"))
+    for _rel in _pdf_all:
+        _fp = os.path.join(ROOT, _rel)
+        if not os.path.exists(_fp):
+            continue
+        try:
+            import pymupdf as _fz
+            _doc = _fz.open(_fp)
+            _txt = "".join(_pg.get_text() for _pg in _doc).replace(" ", " ")
+            _doc.close()
+        except Exception as _e:
+            _pdf_bad[_rel] = ["无法解析: %s" % str(_e)[:40]]
+            continue
+        _found = []
+        # 废弃值出现在「已废弃/不得再出现」声明行里属正常引用，按行过滤
+        _lines = [ln for ln in _txt.splitlines()
+                  if not any(k in ln for k in ("已废弃", "不得再出现", "历史", "旧口径", "禁止"))]
+        _scan = "\n".join(_lines)
+        # 数字类用词边界匹配：0.7465（真实 D×C Kappa）不能被 0.746 误伤
+        import re as _re
+        for _bad in ("evalset_v2_2", "evalset v2 2", "0.746", "0.642",
+                     "真实人类第二标注者", "单人标注"):
+            if _bad[0].isdigit():
+                _pat = _re.escape(_bad) + r"(?!\d)"
+                if _re.search(_pat, _scan):
+                    _found.append(_bad)
+            elif _bad in _scan:
+                _found.append(_bad)
+        if _found:
+            _pdf_bad[_rel] = _found
+    checks.append(("外发 PDF 无旧口径/错误出处", {}, _pdf_bad))
+
     # 数据源自洽：eval_report 自述的标注口径不得与对外主张冲突；500 条出处必须真实存在
     _selfann = str((ev.get("dataset") or {}).get("annotation") or "")
     _exp_path = os.path.join(ROOT, "data", "eval_expanded.json")
