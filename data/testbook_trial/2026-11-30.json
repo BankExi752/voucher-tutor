@@ -1,0 +1,437 @@
+{
+ "date": "2026-11-30",
+ "batch_no": 1,
+ "source": "团队自建测试账套：回放 data/approvals.json 历史复核记录（非企业正式账套）",
+ "endpoint": "https://127.0.0.1 /api/v1/voucher/check-json",
+ "health": {
+  "status": "ok",
+  "mode": "real-multiagent",
+  "llm": "real"
+ },
+ "per_day": 12,
+ "entries": [
+  {
+   "seq": 1,
+   "voucher": {
+    "summary": "员工出差报销（公司垫付+冲借款）",
+    "amount": 3000.0,
+    "subject": "管理费用",
+    "scene": "travel",
+    "lines": [
+     {
+      "summary": "员工出差报销（公司垫付+冲借款）",
+      "debit": 3000.0,
+      "credit": 0,
+      "subject": "管理费用-差旅费"
+     },
+     {
+      "summary": "银行存款",
+      "debit": 0,
+      "credit": 3000.0,
+      "subject": "银行存款"
+     }
+    ]
+   },
+   "source_record": "CJ_ccf207a59ea8",
+   "historical_verdict": "flag",
+   "response": {
+    "session_id": "TB202611300015ae5",
+    "decision": "accept",
+    "confidence": 0.985,
+    "need_human": null,
+    "reject_reason": null,
+    "error": null
+   },
+   "elapsed_ms": 3208
+  },
+  {
+   "seq": 2,
+   "voucher": {
+    "summary": "购置生产设备",
+    "amount": 100001.0,
+    "subject": "固定资产",
+    "scene": "purchase",
+    "lines": [
+     {
+      "summary": "购置生产设备",
+      "debit": 100001.0,
+      "credit": 0,
+      "subject": "库存商品"
+     },
+     {
+      "summary": "银行存款",
+      "debit": 0,
+      "credit": 100001.0,
+      "subject": "银行存款"
+     }
+    ]
+   },
+   "source_record": "EV2-B08",
+   "historical_verdict": "flag",
+   "response": {
+    "session_id": "TB2026113000200d2",
+    "decision": "flag",
+    "confidence": 0.985,
+    "need_human": null,
+    "reject_reason": null,
+    "error": null
+   },
+   "elapsed_ms": 3974
+  },
+  {
+   "seq": 3,
+   "voucher": {
+    "summary": "出差报销 北京-上海 往返机票 高铁票 住宿费",
+    "amount": 88000.0,
+    "subject": "管理费用",
+    "scene": "travel",
+    "lines": [
+     {
+      "summary": "出差报销 北京-上海 往返机票 高铁票 住宿费",
+      "debit": 88000.0,
+      "credit": 0,
+      "subject": "管理费用-差旅费"
+     },
+     {
+      "summary": "银行存款",
+      "debit": 0,
+      "credit": 88000.0,
+      "subject": "银行存款"
+     }
+    ]
+   },
+   "source_record": "U_1793490552586",
+   "historical_verdict": "flag",
+   "response": {
+    "session_id": "TB202611300035c60",
+    "decision": "accept",
+    "confidence": 0.985,
+    "need_human": null,
+    "reject_reason": null,
+    "error": null
+   },
+   "elapsed_ms": 3210
+  },
+  {
+   "seq": 4,
+   "voucher": {
+    "summary": "订书机 采购 2个",
+    "amount": 65.0,
+    "subject": "管理费用-办公费",
+    "scene": "expense",
+    "lines": [
+     {
+      "summary": "订书机 采购 2个",
+      "debit": 65.0,
+      "credit": 0,
+      "subject": "管理费用"
+     },
+     {
+      "summary": "银行存款",
+      "debit": 0,
+      "credit": 65.0,
+      "subject": "银行存款"
+     }
+    ]
+   },
+   "source_record": "det_2b0e1d64",
+   "historical_verdict": "accept",
+   "response": {
+    "session_id": "TB202611300045343",
+    "decision": "accept",
+    "confidence": 0.985,
+    "need_human": null,
+    "reject_reason": null,
+    "error": null
+   },
+   "elapsed_ms": 3182
+  },
+  {
+   "seq": 5,
+   "voucher": {
+    "summary": "差旅住宿 发票号 INV20240512001",
+    "amount": 4800.0,
+    "subject": "管理费用-差旅费",
+    "scene": "expense",
+    "lines": [
+     {
+      "summary": "差旅住宿 发票号 INV20240512001",
+      "debit": 4800.0,
+      "credit": 0,
+      "subject": "管理费用"
+     },
+     {
+      "summary": "银行存款",
+      "debit": 0,
+      "credit": 4800.0,
+      "subject": "银行存款"
+     }
+    ]
+   },
+   "source_record": "STRESS_1793682799630_9",
+   "historical_verdict": "reject",
+   "response": {
+    "session_id": "TB20261130005fdc7",
+    "decision": "reject",
+    "confidence": 0.985,
+    "need_human": null,
+    "reject_reason": null,
+    "error": null
+   },
+   "elapsed_ms": 387
+  },
+  {
+   "seq": 6,
+   "voucher": {
+    "summary": "出差住宿一晚",
+    "amount": 500.0,
+    "subject": "管理费用-差旅费",
+    "scene": "travel",
+    "lines": [
+     {
+      "summary": "出差住宿一晚",
+      "debit": 500.0,
+      "credit": 0,
+      "subject": "管理费用-差旅费"
+     },
+     {
+      "summary": "银行存款",
+      "debit": 0,
+      "credit": 500.0,
+      "subject": "银行存款"
+     }
+    ]
+   },
+   "source_record": "g7_N4",
+   "historical_verdict": "accept",
+   "response": {
+    "session_id": "TB202611300063e61",
+    "decision": "accept",
+    "confidence": 0.985,
+    "need_human": null,
+    "reject_reason": null,
+    "error": null
+   },
+   "elapsed_ms": 3913
+  },
+  {
+   "seq": 7,
+   "voucher": {
+    "summary": "办公用品 打印纸 墨盒",
+    "amount": 3000.0,
+    "subject": "管理费用-办公费",
+    "scene": "expense",
+    "lines": [
+     {
+      "summary": "办公用品 打印纸 墨盒",
+      "debit": 3000.0,
+      "credit": 0,
+      "subject": "管理费用"
+     },
+     {
+      "summary": "银行存款",
+      "debit": 0,
+      "credit": 3000.0,
+      "subject": "银行存款"
+     }
+    ]
+   },
+   "source_record": "U_1795897923546",
+   "historical_verdict": "accept",
+   "response": {
+    "session_id": "TB20261130007bcc4",
+    "decision": "accept",
+    "confidence": 0.985,
+    "need_human": null,
+    "reject_reason": null,
+    "error": null
+   },
+   "elapsed_ms": 2472
+  },
+  {
+   "seq": 8,
+   "voucher": {
+    "summary": "机房设备安装服务",
+    "amount": 4900.0,
+    "subject": "管理费用",
+    "scene": "purchase",
+    "lines": [
+     {
+      "summary": "机房设备安装服务",
+      "debit": 4900.0,
+      "credit": 0,
+      "subject": "库存商品"
+     },
+     {
+      "summary": "银行存款",
+      "debit": 0,
+      "credit": 4900.0,
+      "subject": "银行存款"
+     }
+    ]
+   },
+   "source_record": "STRESS_1793682819333_13",
+   "historical_verdict": "flag",
+   "response": {
+    "session_id": "TB202611300088611",
+    "decision": "flag",
+    "confidence": 0.985,
+    "need_human": null,
+    "reject_reason": null,
+    "error": null
+   },
+   "elapsed_ms": 7740
+  },
+  {
+   "seq": 9,
+   "voucher": {
+    "summary": "出差住宿2晚1200每晚",
+    "amount": 2400.0,
+    "subject": "管理费用-差旅费",
+    "scene": "expense",
+    "lines": [
+     {
+      "summary": "出差住宿2晚1200每晚",
+      "debit": 2400.0,
+      "credit": 0,
+      "subject": "管理费用"
+     },
+     {
+      "summary": "银行存款",
+      "debit": 0,
+      "credit": 2400.0,
+      "subject": "银行存款"
+     }
+    ]
+   },
+   "source_record": "CJ_c8eaad608abe",
+   "historical_verdict": "flag",
+   "response": {
+    "session_id": "TB202611300093fb4",
+    "decision": "flag",
+    "confidence": 0.985,
+    "need_human": null,
+    "reject_reason": null,
+    "error": null
+   },
+   "elapsed_ms": 4714
+  },
+  {
+   "seq": 10,
+   "voucher": {
+    "summary": "出差报销 北京-上海 高铁票 住宿费",
+    "amount": 1500.0,
+    "subject": "管理费用",
+    "scene": "travel",
+    "lines": [
+     {
+      "summary": "出差报销 北京-上海 高铁票 住宿费",
+      "debit": 1500.0,
+      "credit": 0,
+      "subject": "管理费用-差旅费"
+     },
+     {
+      "summary": "银行存款",
+      "debit": 0,
+      "credit": 1500.0,
+      "subject": "银行存款"
+     }
+    ]
+   },
+   "source_record": "U_1795891341205",
+   "historical_verdict": "flag",
+   "response": {
+    "session_id": "TB2026113001047c2",
+    "decision": "accept",
+    "confidence": 0.985,
+    "need_human": null,
+    "reject_reason": null,
+    "error": null
+   },
+   "elapsed_ms": 2538
+  },
+  {
+   "seq": 11,
+   "voucher": {
+    "summary": "采购办公家具",
+    "amount": 8888.0,
+    "subject": "管理费用-办公费",
+    "scene": "expense",
+    "lines": [
+     {
+      "summary": "采购办公家具",
+      "debit": 8888.0,
+      "credit": 0,
+      "subject": "管理费用"
+     },
+     {
+      "summary": "银行存款",
+      "debit": 0,
+      "credit": 8888.0,
+      "subject": "银行存款"
+     }
+    ]
+   },
+   "source_record": "CJ_865d377a86a6",
+   "historical_verdict": "flag",
+   "response": {
+    "session_id": "TB202611300110e38",
+    "decision": "accept",
+    "confidence": 0.944,
+    "need_human": null,
+    "reject_reason": null,
+    "error": null
+   },
+   "elapsed_ms": 3278
+  },
+  {
+   "seq": 12,
+   "voucher": {
+    "summary": "员工参加会计继续教育培训",
+    "amount": 1200.0,
+    "subject": "管理费用-职工教育经费",
+    "scene": "expense",
+    "lines": [
+     {
+      "summary": "员工参加会计继续教育培训",
+      "debit": 1200.0,
+      "credit": 0,
+      "subject": "管理费用"
+     },
+     {
+      "summary": "银行存款",
+      "debit": 0,
+      "credit": 1200.0,
+      "subject": "银行存款"
+     }
+    ]
+   },
+   "source_record": "cl-2abb76",
+   "historical_verdict": "accept",
+   "response": {
+    "session_id": "TB20261130012d5ba",
+    "decision": "accept",
+    "confidence": 0.985,
+    "need_human": null,
+    "reject_reason": null,
+    "error": null
+   },
+   "elapsed_ms": 6405
+  }
+ ],
+ "summary": {
+  "n": 12,
+  "succeeded": 12,
+  "decision_dist": {
+   "accept": 8,
+   "flag": 3,
+   "reject": 1
+  },
+  "avg_ms": 3752,
+  "same_as_historical": {
+   "agree": 8,
+   "n": 12,
+   "rate": 0.6667
+  }
+ }
+}
