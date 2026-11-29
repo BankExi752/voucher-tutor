@@ -65,8 +65,9 @@ SEM- 非 info 命中进 P1 的既有判据（v3.7.2-fix3）自动覆盖新规则
 ## 五、自检工具升级（tools/_check_consistency.py）
 
 - 期望值从数据源读取（规则数=len(rules.json) 等），新增规则不再导致检查脚本自身过期。
-- 新增**标注身份守卫**：对外文档出现「真实人类第二标注者 / 双人工 / human_independent /
-  kappa_human / 两家盖章」即失败。
+- 新增**标注身份守卫**：对外文档出现「真实人类第二标注者 / human_independent /
+  kappa_human / 两家盖章」即失败；「双人工」允许出现，但同一行必须限定「60 条」子集
+  （2026-11-30 起 A×D 0.6020 为人工一致性证据，A×C 0.6291 为 AI 辅助+人工审阅口径）。
 - 新增线上页面数字核对：`static/index.html`、`static/app.js`、`core/roles_api.py` 中的
   规则/常识/知识条数必须与数据源一致。
 - 退出码非 0 时禁止提交。

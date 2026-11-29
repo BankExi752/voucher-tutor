@@ -11,8 +11,10 @@ v3.7.3 重构（依据 2026-11-29 国一标准评审）：
      从 core/semantic.py 解析），新增规则时不会再出现"检查脚本自己过期"的情况。
   2. 对外权威口径以 data/eval_report.json（完整生产链路，338 次真实 LLM 调用）为准，
      同时单列代理快照口径，两者不得混写。
-  3. 新增【标注身份守卫】：任何对外文档出现"真实人类第二标注者 / 双人工 / human_independent
-     / kappa_human"即判失败。第二标注者 C 是 AI 辅助复核，不得冒充人类。
+  3. 新增【标注身份守卫】：
+       · "真实人类第二标注者 / human_independent / kappa_human" 一律判失败（C 是 AI 辅助，不得冒充人类）；
+       · "双人工" 允许出现，但同一行必须带 60 条子集的范围限定（"双人工"不得让人误以为 240 条全量双标）；
+       · A×D 0.6020（60 条双人工）= 人工一致性；A×C 0.6291（240 条 AI 辅助+审阅）≠ 人工一致性。
 
 用法：
     python3 tools/_check_consistency.py            # 全量核对
@@ -137,7 +139,7 @@ def main():
     print()
     print("附件旧口径残留检查：")
     stale = ["FNR 2.8%", "八条失败", "8 条失败", "240/240", "F1 1.000", "规则库（66 条）", "66 条规则",
-             "73 条准则知识", "76 条规则", "v3.9.0", "真实人类第二标注者", "双人工", "human_independent",
+             "73 条准则知识", "76 条规则", "v3.9.0", "真实人类第二标注者", "human_independent",
              "kappa_human", "两家企业盖章", "两家盖章"]
     for rel in PUBLIC_DOCS:
         txt = read(rel)
@@ -148,6 +150,26 @@ def main():
         found = [x for x in stale if x in txt_scan]
         print("  %s %s%s" % ("❌" if found else "✅", rel, ("  残留: " + ",".join(found)) if found else ""))
         bad += len(found)
+
+    # 双人工范围守卫：可以说「双人工」，但同一行必须限定 60 条子集，不能让人以为 240 条全量双标
+    print()
+    print("「双人工」范围限定检查（须与 60 条同现）：")
+    _unscoped = 0
+    for rel in PUBLIC_DOCS:
+        txt = read(rel)
+        if not txt:
+            continue
+        for ln in txt.splitlines():
+            if "双人工" not in ln:
+                continue
+            if any(k in ln for k in ("→", "修复前", "历史记录", "旧稿", "曾写", "已更正", "不得", "禁止", "废弃", "残留")):
+                continue
+            if not re.search(r"60\s?条", ln):
+                print("  ❌ %s：说「双人工」未限定 60 条子集 → %s" % (rel, ln.strip()[:60]))
+                _unscoped += 1
+    if _unscoped == 0:
+        print("  ✅ 全部带 60 条范围限定")
+    bad += _unscoped
 
     # 线上页面：规则数/常识数/知识数必须与数据源一致
     print()

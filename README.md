@@ -2,7 +2,7 @@
 
 > ## ⚠️ 版本口径说明（2026-11-29）
 >
-> **对外口径以参赛材料为准**：规则 **77 条** / 准则 **85 条** / 语义常识 **25 条** / 评测集 **240 主集 + 260 抗回归**，权威口径 **acc 0.975 / macro-F1 0.974 / FPR 0.017 / FNR 0.022**，四基线 **macro-F1 0.771 / 0.725 / 0.900 / 0.988 ｜ accuracy 0.721 / 0.633 / 0.904 / 0.988**，A×C **Cohen's Kappa = 0.6291**（第二标注者 C 为 AI 辅助生成 + 队员侯静雯人工审阅确认，非人工一致性证明）。
+> **对外口径以参赛材料为准**：规则 **77 条** / 准则 **85 条** / 语义常识 **25 条** / 评测集 **240 主集 + 260 抗回归**，权威口径 **acc 0.975 / macro-F1 0.974 / FPR 0.017 / FNR 0.022**，四基线 **macro-F1 0.771 / 0.725 / 0.900 / 0.988 ｜ accuracy 0.721 / 0.633 / 0.904 / 0.988**。标注：**60 条分层子集完成双人工独立盲标**（人工 A × 人工 D，Cohen's Kappa = 0.6020，一致 44/60）；其余 180 条由 AI 辅助标注 + 队员侯静雯人工审阅覆盖（240 条全量，Kappa 0.6291）。
 >
 > 本 README 中 **§5「20 条标注集 / 0.859 / 0.85」为 v3 早期小样本历史数据**，**§3 中「21 条可进化规则」为早期规则库数量**，**§7 中「accuracy 100% / F1 1.000」为规则内回归集口径（仅证无回归，非泛化指标）**——以上均为开发期历史记录，**不得作为对外指标引用**。
 >
@@ -150,7 +150,7 @@ API（均带鉴权网关：POST 需 `X-VT-Token` + `X-VT-Nonce` + `X-VT-Timestam
 | `python3 tools/_llm_subject_ab.py --probe`                                               | 规则盲区探针（8 条）—— 发现并修复大模型退化                       | `data/llm_probe_report.json`                     |
 | `python3 tools/expand_eval.py --target 260`                                              | 评测集扩容 240 → 500（双通道校验变体）                       | `data/eval_expanded.json`                        |
 | `python3 tools/annotation_kappa.py template` / `kappa --a ... --b ...`                   | 双人标注表生成 / Cohen's Kappa 与分歧清单                  | `data/annotation_*.csv`、`data/kappa_report.json` |
-| `python3 tools/annotation_kappa.py kappa --a data/annotation_A.csv --b data/annotation_C_ai_independent.csv` | **AI 辅助标注 + 队员侯静雯人工审阅独立标注一致性**（人工 A × 人工 C 独立盲标）        | `data/annotation_C_ai_independent.csv`（Kappa 0.6291）        |
+| `python3 tools/annotation_kappa.py kappa --a data/annotation_A.csv --b data/annotation_C_ai_independent.csv` | **AI 辅助标注者 C 的一致性**（240 条，「AI 辅助 + 人工审阅」口径）        | `data/annotation_C_ai_independent.csv`（Kappa 0.6291）        |
 | `python3 tools/_kappa_demo_llm.py`                                                       | 机器第二标注实测（工程审计记录，大模型扮演独立第二标注者）         | `data/kappa_report_llm.json`（Kappa 0.343，非人工他证）        |
 | `python3 tools/_holdout_eval.py`                                                         | 留出集 100 条 + 极限形态反例集 25 条                       | `data/holdout_report.json`                       |
 | `python3 tools/_llm_hallucination.py`                                                    | 幻觉四分类（H1–H4）+ 置信度校准                            | `data/llm_hallucination_report.json`             |
@@ -178,7 +178,7 @@ API（均带鉴权网关：POST 需 `X-VT-Token` + `X-VT-Nonce` + `X-VT-Timestam
 | 留出集（未调参，不同扰动族）       | 准确率 **96.0%**，4 条失败全部为"更保守"方向，**误放行 0 条**                                             |
 | 极限形态反例集              | 25 条畸形票，92% 被转人工或拒识；初测 4 条误放行 → **真漏检 2 条已修**（SEM-PERSONAL / SEM-TAXMODE），剩余 2 条为口径差异 |
 | 幻觉四分类                | H1 判定幻觉 0/240、H2 科目幻觉 3/44、**H3 自信幻觉 0/19**；校准差全负 → 模型偏保守                             |
-| 标注一致性（四套，身份如实）        | **人工 A × 人工 D：Kappa 0.6020**（60 条分层子集独立盲标，一致 44/60）——**唯一可作为人工一致性的证据**；A × AI 辅助第二标注者 C：0.6291（240 条，「AI 辅助 + 人工审阅」口径，非人工一致性）；A × 机器 B：0.4988 / 0.3431，仅工程审计 |
+| 标注一致性（四套，身份如实）        | **人工 A × 人工 D：Kappa 0.6020**（60 条分层子集双人工独立盲标，一致 44/60）——**唯一可作为人工一致性的证据**；A × AI 辅助第二标注者 C：0.6291（240 条，「AI 辅助 + 人工审阅」口径，非人工一致性）；A × 机器 B：0.4988 / 0.3431，仅工程审计 |
 | 真实票据盲测（2026-11-28，60 笔） | 4 批 60 笔：0 崩溃 / 0 超时。修复前 59 通过 / 1 待复核；**v3.7.3 修复后**：2 笔红包零票据 → 待复核，个人消费品类发票由 43/43 放行转为命中转人工（牙膏/香薰等品名仍为已知盲区，见 CHANGELOG v3.7.3） || 压测（2 vCPU/1GB 单进程）   | 吞吐饱和 **3.5 req/s**，p95 3.9–5.4s，并发 40 错误率 15%（连接重置）                                   |
 | 真实 OCR 闭环            | 电子琴发票 1099：识别全字段 → 因未填科目判 flag → 建议固定资产 0.465 → 分录借 1099/贷 1099                       |
 | 智果编排实证               | `/api/v1/agentarts/invoke` 3 次 succeeded，4 节点 / 7 事件 / 可溯 execution_id                |
@@ -190,8 +190,7 @@ API（均带鉴权网关：POST 需 `X-VT-Token` + `X-VT-Nonce` + `X-VT-Timestam
 
 
 
-> **诚实声明（标注身份）**：主评测集 240 条标签由**人工 A 单人**标注。第二标注者 **C 为 AI 辅助独立复核**
-> （按空白模板逐条给出 accept/flag/reject 与理由，输入不含 A 的结论，`data/annotation_C_ai_independent.csv`），
-> 与 A 的 Kappa = 0.6291 仅作**"单人标注风险量化"的工程审计参考，不是人工他证，不构成人工一致性宣称**。
-> **人工独立标注已完成（2026-11-30）**：成员 D 在 60 条分层子集上做独立盲标，与 A 的 Cohen's Kappa = **0.6020**（一致 44/60，分歧 16 条；分层 L1 12/12、L5 11/12，分歧集中在 L3/L4 的「转人工 vs 拒识」阈值）。数据 `data/annotation_D_independent.csv`，报告 `data/kappa_manual_pair.json`。历史机器标注者 B 的 0.4988 / 0.3431 同样保留为审计记录。
+> **诚实声明（标注身份）**：主评测集 240 条的基准标签由**人工 A** 标注。第二标注的覆盖情况分两层，如实说明：
+> ① **60 条分层子集做了双人工独立盲标**——人工 A × **人工 D**（团队成员，在不知道 A 结论、不查看系统判定的前提下逐条判断），Cohen's Kappa = **0.6020**（一致 44/60，分歧 16 条；分层 L1 12/12、L5 11/12，分歧集中在 L3/L4 的「转人工 vs 拒识」阈值）。这是**人工一致性证据**。数据 `data/annotation_D_independent.csv`，报告 `data/kappa_manual_pair.json`。
+> ② **其余 180 条**由 **AI 辅助标注者 C** 覆盖，属「AI 辅助 + 人工审阅确认」口径，Kappa 0.6291 —— **C 是 AI，不是人类**，不构成人工一致性证明，仅作单人标注风险量化的工程参考。历史机器标注者 B 的 0.4988 / 0.3431 同样保留为审计记录。
 > 纯大模型基线在未配置密钥时按确定性降级口径计算并以 `degraded=true` 留痕。
