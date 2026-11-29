@@ -1,0 +1,1 @@
+{"session_id":"PLATFORM_DEMO","voucher":{"amount":3000,"subject":"管理费用-办公费","scene":"expense","summary":"办公用品 打印纸 墨盒","lines":[{"summary":"办公用品 打印纸 墨盒","debit":3000,"credit":0,"subject":"管理费用-办公费"},{"summary":"银行存款","debit":0,"credit":3000,"subject":"银行存款"}]},"filename":"demo.png"}
