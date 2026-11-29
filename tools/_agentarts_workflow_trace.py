@@ -27,6 +27,12 @@ import urllib.error
 import urllib.request
 import uuid
 
+# 自签证书：线上 ECS 用自签证书，这里是**显式开关**而不是全局放宽，
+# 只有带 --insecure 时才免校验，避免把"不验证证书"变成默认行为。
+if "--insecure" in sys.argv:
+    import ssl
+    ssl._create_default_https_context = ssl._create_unverified_context
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
@@ -83,7 +89,8 @@ def http_get(base, path, tool_key=None, timeout=30):
     return json.loads(raw), 0
 
 
-def http_token(base, api_key="vt_demo_key_2026", timeout=20):
+def http_token(base, api_key=None, timeout=20):
+    api_key = api_key or os.getenv("VT_API_KEY", "vt_demo_key_2026")
     req = urllib.request.Request(base.rstrip("/") + "/api/v1/auth/token",
                                  data=json.dumps({"api_key": api_key}).encode("utf-8"),
                                  headers={"Content-Type": "application/json"}, method="POST")
@@ -113,7 +120,7 @@ def local_node(node_id, voucher, elements=None, rule_hits=None, views=None,
 
 # ---------------------------------------------------------------- 单票追踪
 
-def trace_case(case, base=None, tool_key=None):
+def trace_case(case, base=None, tool_key=None, args_api_key=None):
     """按平台工作流的节点顺序跑一张票，返回节点级追踪记录。"""
     nodes = []
     v = case["voucher"]
@@ -142,6 +149,9 @@ def trace_case(case, base=None, tool_key=None):
         el = out.pop("_elapsed", 0)
     record("extract", "平台 OCR / 要素抽取节点", "工作流入参",
            out, el, [{"assert": "要素已抽取", "ok": out.get("position") == "extracted"}])
+    # 节点间传参：下游 rulekeeper / challenger 吃的是本节点产出的 elements，
+    # 这是平台工作流"变量传递"的真实形态；留空就退化成三个节点各自独立调用。
+    elems = out.get("elements") or out.get("extracted")
 
     # ---------- 节点2：规则校验（RuleKeeper）----------
     if base:
@@ -153,7 +163,7 @@ def trace_case(case, base=None, tool_key=None):
         out2 = local_node("rulekeeper", v, elements=elems)
         el2 = out2.pop("_elapsed", 0)
     hits = out2.get("rule_hits") or []
-    record("rulekeeper", "确定性规则节点（66 规则 + 23 语义）", "节点1.elements",
+    record("rulekeeper", "确定性规则节点（77 规则 + 25 语义）", "节点1.elements",
            out2, el2, [
                {"assert": "规则命中可结构化传递", "ok": isinstance(hits, list)},
                {"assert": "严重级已标注", "ok": bool(out2.get("severities") is not None)},
@@ -186,7 +196,7 @@ def trace_case(case, base=None, tool_key=None):
                                      data=json.dumps(dict(v, session_id=sid)).encode("utf-8"),
                                      headers={"Content-Type": "application/json"}, method="POST")
         # 终裁节点走完整复核接口，需要标准 Token 鉴权（节点端点本身用 Tool-Key）
-        tok = http_token(base)
+        tok = http_token(base, args_api_key)
         req.add_header("X-VT-Token", tok)
         req.add_header("X-VT-Nonce", "wf%s" % uuid.uuid4().hex[:13])
         req.add_header("X-VT-Timestamp", str(int(time.time())))
@@ -228,6 +238,10 @@ def main():
                     help="线上服务地址；留空则本地直调同一实现")
     ap.add_argument("--tool-key", default=os.getenv("VT_TOOL_KEY", ""),
                     help="平台工具密钥（X-VT-Tool-Key）")
+    ap.add_argument("--api-key", default=os.getenv("VT_API_KEY", ""),
+                    help="终裁节点走完整复核接口所需的 api_key（默认取 VT_API_KEY）")
+    ap.add_argument("--insecure", action="store_true",
+                    help="跳过 TLS 证书校验（自签证书的线上 Demo 用；默认仍严格校验）")
     ap.add_argument("--out", default=OUT)
     args = ap.parse_args()
 
@@ -245,7 +259,8 @@ def main():
 
     traces = []
     for c in CASES:
-        t = trace_case(c, base=args.base_url or None, tool_key=args.tool_key or None)
+        t = trace_case(c, base=args.base_url or None, tool_key=args.tool_key or None,
+                       args_api_key=args.api_key)
         traces.append(t)
         print("─" * 72)
         print("%s  %s" % (c["id"], c["title"]))
