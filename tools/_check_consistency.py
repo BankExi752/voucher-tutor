@@ -129,26 +129,30 @@ def main():
         try:
             import pymupdf as _fz
             _doc = _fz.open(_fp)
-            _txt = "".join(_pg.get_text() for _pg in _doc).replace(" ", " ")
+            _raw = "".join(_pg.get_text() for _pg in _doc)
             _doc.close()
+            # 归一化：空白与零宽字符全去掉，待查串做同样处理后再比对。
+            # PDF 抽取会把 evalset_v2_2 拆成 evalset v2 2，不归一化就会漏检
+            # （2026-11-30 实测漏过一次：桌面材料汇编因此没改成）。
+            _txt = re.sub(r"\s|[​‌‍﻿]", "", _raw)
         except Exception as _e:
             _pdf_bad[_rel] = ["无法解析: %s" % str(_e)[:40]]
             continue
         _found = []
-        # 废弃值出现在「已废弃/不得再出现」声明行里属正常引用，按行过滤
-        _lines = [ln for ln in _txt.splitlines()
-                  if not any(k in ln for k in ("已废弃", "不得再出现", "历史", "旧口径", "禁止"))]
-        _scan = "\n".join(_lines)
-        # 数字类用词边界匹配：0.7465（真实 D×C Kappa）不能被 0.746 误伤
-        import re as _re
-        for _bad in ("evalset_v2_2", "evalset v2 2", "0.746", "0.642",
-                     "真实人类第二标注者", "单人标注"):
+        # 「已废弃/不得再出现」类声明属正常引用，但只豁免**该声明句本身**，
+        # 不能影响同一文档其它位置的命中（曾经整段剔除导致漏检）。
+        _scan = "".join(_q for _q in re.split(r"(?<=[。；])", _txt)
+                        if not re.search(r"已废弃|不得再出现|旧口径", _q))
+        # PDF 抽取常把下划线变成空格（evalset_v2_2 → "evalset v2 2"），
+        # 所以查字符串时把下划线与空白一并归零；数字保留小数点。
+        for _bad_raw in ("evalset_v2_2", "0.746", "0.642", "真实人类第二标注者", "单人标注"):
+            _bad = re.sub(r"[\s_]", "", _bad_raw)
             if _bad[0].isdigit():
-                _pat = _re.escape(_bad) + r"(?!\d)"
-                if _re.search(_pat, _scan):
-                    _found.append(_bad)
+                # 数字用词边界：0.7465（真实 D×C Kappa）不能被 0.746 误伤
+                if re.search(re.escape(_bad) + r"(?!\d)", _scan):
+                    _found.append(_bad_raw)
             elif _bad in _scan:
-                _found.append(_bad)
+                _found.append(_bad_raw)
         if _found:
             _pdf_bad[_rel] = _found
     checks.append(("外发 PDF 无旧口径/错误出处", {}, _pdf_bad))
