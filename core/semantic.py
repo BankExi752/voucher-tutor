@@ -145,6 +145,14 @@ _EVAL_PERSONAL_CATEGORIES = (
     ("小家电/养生", ("养生壶", "电饭煲", "空气炸锅", "破壁机", "吹风机", "电动牙刷",
                   "剃须刀", "加湿器", "电吹风", "挂烫机", "豆浆机")),
 )
+# 【v3.7.4 误伤修复】"皮带" 这类词本身就横跨个人用品与工业物料：
+# 「皮带/腰带」是服饰，「传动皮带/输送皮带/三角皮带/同步带」是设备耗材。
+# 办公/设备报销里出现机械皮带是常态，按词直接拉黑会把正常的设备维护票
+# 判成个人消费混报。故对该词加工业语境豁免（见 SEM-PERSONAL-CAT 判定处）。
+_EVAL_INDUSTRIAL_AMBIGUOUS = ("皮带",)
+# 这些词说明是工业/设备场景，品类词不作为个人消费依据
+_EVAL_INDUSTRIAL_WORDS = ("设备", "机械", "机床", "生产", "输送", "传动", "电机", "机台",
+                          "维修", "配件", "耗材", "零件", "机组", "皮带轮")
 # 红包/转账类支出：无发票、无事由是个人性质支出高发形态（第一批盲测 #2/#7 放行）
 _EVAL_REDPACKET_WORDS = ("红包", "群红包", "微信红包", "抢红包", "发红包")
 # 这些词出现说明摘要已写明事由，不再按"无事由"处理
@@ -568,6 +576,14 @@ def _eval_semantic_hits(v, ctx):
         _cat_hits = [(c, [k for k in kws if k in text])
                      for c, kws in _EVAL_PERSONAL_CATEGORIES]
         _cat_hits = [(c, ks) for c, ks in _cat_hits if ks]
+        # 【v3.7.4】工业/设备场景豁免：同一摘要里出现"传动/设备/耗材/维修"等
+        # 工业语境词时，横跨品类的词（如"皮带"）不作为个人消费依据——
+        # 「更换设备传动皮带」是设备维护，不是买个人皮带。
+        # 不带工业语境的「男士皮带」仍然按个人消费判（见测试 test_personal_category_v373）。
+        _industrial = any(w in text for w in _EVAL_INDUSTRIAL_WORDS)
+        if _cat_hits and _industrial:
+            _cat_hits = [(c, [k for k in ks if k not in _EVAL_INDUSTRIAL_AMBIGUOUS]) for c, ks in _cat_hits]
+            _cat_hits = [(c, ks) for c, ks in _cat_hits if ks]
         if _cat_hits:
             out.append(_eval_hit("SEM-PERSONAL-CAT", "warn", 2.0,
                                  "品名（%s）属个人/家庭消费品类（%s），记入费用科目须人工确认是否为个人消费混报，请补充用途与事由说明"

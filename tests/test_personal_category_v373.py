@@ -67,6 +67,11 @@ for s, sub in (("服装 批量进货 200件", "库存商品"), ("母婴用品批
                ("牙膏", "管理费用-办公费"), ("香薰", "管理费用-办公费")):
     check("B no-hit  %s [%s]" % (s, sub), "SEM-PERSONAL-CAT" not in hits(s, sub))
 
+# ---- B2: 工业语境豁免（v3.7.4）----
+check("B2 no-hit 更换设备传动皮带", "SEM-PERSONAL-CAT" not in hits("更换设备传动皮带"))
+check("B2 no-hit 设备皮带轮更换", "SEM-PERSONAL-CAT" not in hits("设备皮带轮更换"))
+check("B2 hit 男士皮带（无工业语境）", "SEM-PERSONAL-CAT" in hits("男士皮带"))
+
 # ---- C: 红包命中 ----
 for s in ("微信群红包-发出群红包", "微信红包", "抢红包"):
     check("C hit  %s" % s, "SEM-REDPACKET" in hits(s))
