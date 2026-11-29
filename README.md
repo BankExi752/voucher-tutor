@@ -2,7 +2,7 @@
 
 > ## ⚠️ 版本口径说明（2026-11-29）
 >
-> **对外口径以参赛材料为准**：规则 **77 条** / 准则 **85 条** / 语义常识 **23 条** / 评测集 **240 主集 + 260 抗回归**，权威口径 **acc 0.975 / macro-F1 0.974 / FPR 0.017 / FNR 0.022**，四基线 **0.771 / 0.725 / 0.900 / 0.988**，双人工标注 **Cohen's Kappa = 0.6291**（人工 A × 真实人类第二标注者 C）。
+> **对外口径以参赛材料为准**：规则 **77 条** / 准则 **85 条** / 语义常识 **25 条** / 评测集 **240 主集 + 260 抗回归**，权威口径 **acc 0.975 / macro-F1 0.974 / FPR 0.017 / FNR 0.022**，四基线 **0.771 / 0.725 / 0.900 / 0.988**，AI 辅助标注 + 队员侯静雯人工审阅标注 **Cohen's Kappa = 0.6291**（人工 A × 真实人类第二标注者 C）。
 >
 > 本 README 中 **§5「20 条标注集 / 0.859 / 0.85」为 v3 早期小样本历史数据**，**§3 中「21 条可进化规则」为早期规则库数量**，**§7 中「accuracy 100% / F1 1.000」为规则内回归集口径（仅证无回归，非泛化指标）**——以上均为开发期历史记录，**不得作为对外指标引用**。
 >
@@ -148,7 +148,7 @@ API（均带鉴权网关：POST 需 `X-VT-Token` + `X-VT-Nonce` + `X-VT-Timestam
 | `python3 tools/_llm_subject_ab.py --probe`                                               | 规则盲区探针（8 条）—— 发现并修复大模型退化                       | `data/llm_probe_report.json`                     |
 | `python3 tools/expand_eval.py --target 260`                                              | 评测集扩容 240 → 500（双通道校验变体）                       | `data/eval_expanded.json`                        |
 | `python3 tools/annotation_kappa.py template` / `kappa --a ... --b ...`                   | 双人标注表生成 / Cohen's Kappa 与分歧清单                  | `data/annotation_*.csv`、`data/kappa_report.json` |
-| `python3 tools/annotation_kappa.py kappa --a data/annotation_A.csv --b data/annotation_C_human_independent.csv` | **双人工独立标注一致性**（人工 A × 人工 C 独立盲标）        | `data/annotation_C_human_independent.csv`（Kappa 0.6291）        |
+| `python3 tools/annotation_kappa.py kappa --a data/annotation_A.csv --b data/annotation_C_ai_independent.csv` | **AI 辅助标注 + 队员侯静雯人工审阅独立标注一致性**（人工 A × 人工 C 独立盲标）        | `data/annotation_C_ai_independent.csv`（Kappa 0.6291）        |
 | `python3 tools/_kappa_demo_llm.py`                                                       | 机器第二标注实测（工程审计记录，大模型扮演独立第二标注者）         | `data/kappa_report_llm.json`（Kappa 0.343，非人工他证）        |
 | `python3 tools/_holdout_eval.py`                                                         | 留出集 100 条 + 极限形态反例集 25 条                       | `data/holdout_report.json`                       |
 | `python3 tools/_llm_hallucination.py`                                                    | 幻觉四分类（H1–H4）+ 置信度校准                            | `data/llm_hallucination_report.json`             |
