@@ -2,7 +2,7 @@
 
 > ## ⚠️ 版本口径说明（2026-11-29）
 >
-> **对外口径以参赛材料为准**：规则 **77 条** / 准则 **85 条** / 语义常识 **25 条** / 评测集 **240 主集 + 260 抗回归**，权威口径 **acc 0.975 / macro-F1 0.974 / FPR 0.017 / FNR 0.022**，四基线 **0.771 / 0.725 / 0.900 / 0.988**，A×C **Cohen's Kappa = 0.6291**（第二标注者 C 为 AI 辅助生成 + 队员侯静雯人工审阅确认，非人工一致性证明）。
+> **对外口径以参赛材料为准**：规则 **77 条** / 准则 **85 条** / 语义常识 **25 条** / 评测集 **240 主集 + 260 抗回归**，权威口径 **acc 0.975 / macro-F1 0.974 / FPR 0.017 / FNR 0.022**，四基线 **macro-F1 0.771 / 0.725 / 0.900 / 0.988 ｜ accuracy 0.721 / 0.633 / 0.904 / 0.988**，A×C **Cohen's Kappa = 0.6291**（第二标注者 C 为 AI 辅助生成 + 队员侯静雯人工审阅确认，非人工一致性证明）。
 >
 > 本 README 中 **§5「20 条标注集 / 0.859 / 0.85」为 v3 早期小样本历史数据**，**§3 中「21 条可进化规则」为早期规则库数量**，**§7 中「accuracy 100% / F1 1.000」为规则内回归集口径（仅证无回归，非泛化指标）**——以上均为开发期历史记录，**不得作为对外指标引用**。
 >
@@ -40,7 +40,7 @@ Gatekeeper 安全门 → Extractor 要素抽取 → RuleKeeper 规则校验 → 
 # 启用真·LLM 多智能体（三选一即可，需 OpenAI 兼容端点）
 export LLM_API_KEY=sk-xxxx
 export LLM_BASE_URL=https://api.modelarts-maas.com/openai/v1   # 华为云 MaaS
-export LLM_MODEL=deepseek-v4.1-flash
+export LLM_MODEL=deepseek-v4.1-flash-1017
 python3 app.py
 ```
 
@@ -129,7 +129,9 @@ API（均带鉴权网关：POST 需 `X-VT-Token` + `X-VT-Nonce` + `X-VT-Timestam
 - **平台归属**：智能体 `voucher-tutor`（盘古 openPangu-2.0-Flash）构建与托管运行时部署在  
   **华为云智果 AgentArts（cn-southwest-2）**；本服务是智果智能体 `system_prompt` 中声明的  
   「引擎契约 `POST /api/v1/voucher/check-json`」的确定性实现。
-- **大模型通道可切换（双口径，2026-11-28 线上实证）**：AgentArts 侧仲裁智能体配置 **openPangu-2.0-Flash**；引擎侧边界票 LLM 通道实测 **deepseek-v4.1-flash**（华为云 ModelArts MaaS，OpenAI 兼容协议，`LLM_API_KEY` / `LLM_BASE_URL` / `LLM_MODEL` 可插拔切换）。判定内核 0 token、模型仅做讲解/候选，切换供应商判定不变（240 题评测模型净判定贡献 −3）。真实通道与降级通道在页面上分别标注，不会把模拟说成真实调用。
+- **大模型通道可切换（双口径，2026-11-28 线上实证）**：AgentArts 侧仲裁智能体配置 **openPangu-2.0-Flash**；引擎侧边界票 LLM 通道实测 **deepseek-v4.1-flash-1017**（华为云 ModelArts MaaS，OpenAI 兼容协议，`LLM_API_KEY` / `LLM_BASE_URL` / `LLM_MODEL` 可插拔切换）。判定内核 0 token、模型仅做讲解/候选，切换供应商判定不变（240 题评测模型净判定贡献 −3）。真实通道与降级通道在页面上分别标注，不会把模拟说成真实调用。
+
+> **模型名注意**：MaaS 的模型 ID 带日期后缀（如 `deepseek-v4.1-flash-1017`）。若健康检查报 `ModelArts.81009` 或 `llm_probe` 404，多半是该 ID 已下线——用 `curl $LLM_BASE_URL/models -H "Authorization: Bearer $LLM_API_KEY"` 查当前可用的版本号，改 `LLM_MODEL` 后重启即可。
 - **双向打通**：`/api/v1/agentarts/invoke`（ECS → 智果，实测 270+ SSE 事件）、  
   `/api/v1/agent/step` + `/api/v1/agent/tool`（智果 → ECS，服务端工具密钥通道 `X-VT-Tool-Key`）
 - **赛程**：报名截止 2026-11-30 → 初赛 2026-12 → 中国总决赛 2027-03 → 全球总决赛 2027-05
