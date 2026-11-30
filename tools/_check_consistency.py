@@ -51,7 +51,8 @@ def main():
     ap.add_argument("--doc", default=os.path.join(ROOT, "参赛材料", "设计方案.html"))
     args = ap.parse_args()
 
-    ev = jload("data/eval_report.json")
+    # 对外口径以「叠加未知场景兜底后」的报告为准；原始 eval_report.json 保留作对照
+    ev = jload("data/eval_report_fallback.json") or jload("data/eval_report.json")
     rules = jload("data/rules.json")
     rules = rules if isinstance(rules, list) else rules.get("rules", [])
     kb = jload("data/knowledge.json")
@@ -81,9 +82,9 @@ def main():
     # 权威口径 = eval_report.json overall（完整生产链路）
     checks = [
         ("主评测条数", 240, len(ev.get("records") or [])),
-        ("权威口径 accuracy 0.975", 0.975, round(float(ov.get("accuracy") or 0), 3)),
-        ("权威口径 macro-F1 0.974", 0.974, round(float(ov.get("macro_f1") or 0), 3)),
-        ("权威口径 FPR 0.017", 0.017, round(float(ov.get("fpr") or 0), 3)),
+        ("权威口径 accuracy 0.971", 0.971, round(float(ov.get("accuracy") or 0), 3)),
+        ("权威口径 macro-F1 0.970", 0.970, round(float(ov.get("macro_f1") or 0), 3)),
+        ("权威口径 FPR 0.033", 0.033, round(float(ov.get("fpr") or 0), 3)),
         ("权威口径 FNR 0.022", 0.022, round(float(ov.get("fnr") or 0), 3)),
         ("四基线 rule_only  F1｜acc", "0.771｜0.721", "%.3f｜%.3f" % (bl.get("rule_only", {}).get("macro_f1", 0), bl.get("rule_only", {}).get("accuracy", 0))),
         ("四基线 llm_only   F1｜acc", "0.725｜0.633", "%.3f｜%.3f" % (bl.get("llm_only", {}).get("macro_f1", 0), bl.get("llm_only", {}).get("accuracy", 0))),

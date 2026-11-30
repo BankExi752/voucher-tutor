@@ -32,6 +32,11 @@ OUT = os.path.join(ROOT, "data", "agentarts_native", "platform_arbitration.py")
 # 需要原样搬运的顶层定义
 SEEDS = ["LEVELS", "SAFETY_ZH", "USER_ZH", "CONFLICT_ZH", "resolve", "arbitrate"]
 
+# 未知场景兜底层单独成模块，也要一并搬进平台节点，
+# 否则导出的代码跑起来会因缺 _unknown_scene_fallback 而 NameError。
+FALLBACK_MODULE = os.path.join(ROOT, "core", "unknown_scene_fallback.py")
+FALLBACK_NAMES = ["BUSINESS_KEYWORDS", "SCENE_GROUPS", "_text_of", "detect", "apply"]
+
 
 def top_map(path):
     src = open(path, encoding="utf-8").read()
@@ -79,11 +84,14 @@ def close_over(seed_maps, names):
 def main():
     arb_map, _ = top_map(ARB)
     nex_map, _ = top_map(NEX)
+    fb_src = open(FALLBACK_MODULE, encoding="utf-8").read()
+    fb_map, _ = top_map(FALLBACK_MODULE)
     missing = [n for n in SEEDS if n not in arb_map and n not in nex_map]
     if missing:
         raise SystemExit("core/arbitration.py 缺定义：%s" % missing)
 
     order = close_over([arb_map, nex_map], SEEDS)
+    fb_order = close_over([fb_map], FALLBACK_NAMES)
     # 按依赖深度排序：被依赖的定义必须在前（拓扑排序，失败则保持原序）
     def _deps(nm):
         try:
@@ -121,6 +129,23 @@ def main():
             src = src.replace("def arbitrate(", "def _nexent_arbitrate(", 1)
             src = src.replace(" arbitrate(", " _nexent_arbitrate(")
         parts.append("# ---- %s ----\n%s" % (n, src))
+
+    # ---- 未知场景兜底层 ----
+    # 它在 core/unknown_scene_fallback.py（独立模块），resolve 里以
+    # `_unknown_scene_fallback.apply(...)` 调用，这里生成同名命名空间替身，
+    # 否则平台节点跑起来会 NameError。
+    for n in fb_order:
+        parts.append("# ---- fallback.%s ----\n%s" % (n, fb_map[n]))
+    parts.append("\n".join([
+        "# ---- fallback 命名空间 ----",
+        "class _UnknownSceneFallback:",
+        "    BUSINESS_KEYWORDS = BUSINESS_KEYWORDS",
+        "    SCENE_GROUPS = SCENE_GROUPS",
+        "    detect = staticmethod(detect)",
+        "    apply = staticmethod(apply)",
+        "",
+        "_unknown_scene_fallback = _UnknownSceneFallback()",
+    ]))
 
     body = "\n\n\n".join(parts)
 
@@ -192,8 +217,12 @@ def main(args: dict) -> dict:
     hard_check = _pick("hard_check", None)
     user_directive = _pick("user_directive", None)
     evidence_conflict = _pick("evidence_conflict", None)
+    # 凭证本身：未知场景兜底层要靠它判断「是不是规则覆盖不了的业务形态」
+    voucher = _pick("voucher", None)
+    if not isinstance(voucher, dict):
+        voucher = {}
 
-    res = resolve(rule_hits, agent_votes, AGENT_WEIGHTS,
+    res = resolve(rule_hits, agent_votes, AGENT_WEIGHTS, voucher=voucher,
                   hard_check=hard_check, user_directive=user_directive,
                   evidence_conflict=evidence_conflict)
     return {

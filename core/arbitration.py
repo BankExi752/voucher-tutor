@@ -23,6 +23,7 @@ import math
 import config
 
 from core import nexent as _nexent
+from core import unknown_scene_fallback as _unknown_scene_fallback
 
 # 硬性规则层：这些语义域的命中属于 P1（程序算的确定性结论）
 HARD_DOMAINS = (
@@ -425,6 +426,29 @@ def resolve(rule_hits, agent_votes, weights, voucher=None,
         final["adversarial_evidence"] = _adv_evidence
         final["reason"] = ("%s；提示（不参与判定）：%s"
                            % (final.get("reason"), _adv_evidence["detail"]))
+
+    # ---------------- P3 未知场景兜底 ----------------
+    # 与评测链路 core/eval.py 共用 core/unknown_scene_fallback 同一实现，
+    # 保证「评测说的」和「线上做的」是同一套逻辑。
+    # 只在规则零命中 + 命中业务实质关键词时，把 accept 改成 flag。
+    # 为什么必须有这一层：规则外盲测显示，22 条明显该转人工的样本里有 7 条被判 accept
+    # （误放行 32%），全部集中在预付卡/代垫/预付款/分期这类需要业务上下文的形态。
+    # 规则覆盖不了不等于没问题，静默放行等于默认它没错。
+    _fb_decision, _fb_note = _unknown_scene_fallback.apply(
+        final.get("decision"), voucher, rule_hits)
+    if _fb_note:
+        final["decision"] = _fb_decision
+        final["resolved_by"] = {
+            "level": "P3",
+            "name": "未知场景兜底",
+            "desc": "规则未覆盖的业务形态，宁可转人工也不静默放行",
+        }
+        final["reason"] = _fb_note
+        trace.append({
+            "level": "P3", "name": "未知场景兜底", "hit": True,
+            "detail": _fb_note,
+            "overrides": "P2 角色投票（原本判 accept）",
+        })
     return final
 
 

@@ -60,8 +60,12 @@ def main(args: dict) -> dict:
     hard_check = _pick("hard_check", None)
     user_directive = _pick("user_directive", None)
     evidence_conflict = _pick("evidence_conflict", None)
+    # 凭证本身：未知场景兜底层要靠它判断「是不是规则覆盖不了的业务形态」
+    voucher = _pick("voucher", None)
+    if not isinstance(voucher, dict):
+        voucher = {}
 
-    res = resolve(rule_hits, agent_votes, AGENT_WEIGHTS,
+    res = resolve(rule_hits, agent_votes, AGENT_WEIGHTS, voucher=voucher,
                   hard_check=hard_check, user_directive=user_directive,
                   evidence_conflict=evidence_conflict)
     return {
@@ -496,6 +500,29 @@ def resolve(rule_hits, agent_votes, weights, voucher=None,
         final["adversarial_evidence"] = _adv_evidence
         final["reason"] = ("%s；提示（不参与判定）：%s"
                            % (final.get("reason"), _adv_evidence["detail"]))
+
+    # ---------------- P3 未知场景兜底 ----------------
+    # 与评测链路 core/eval.py 共用 core/unknown_scene_fallback 同一实现，
+    # 保证「评测说的」和「线上做的」是同一套逻辑。
+    # 只在规则零命中 + 命中业务实质关键词时，把 accept 改成 flag。
+    # 为什么必须有这一层：规则外盲测显示，22 条明显该转人工的样本里有 7 条被判 accept
+    # （误放行 32%），全部集中在预付卡/代垫/预付款/分期这类需要业务上下文的形态。
+    # 规则覆盖不了不等于没问题，静默放行等于默认它没错。
+    _fb_decision, _fb_note = _unknown_scene_fallback.apply(
+        final.get("decision"), voucher, rule_hits)
+    if _fb_note:
+        final["decision"] = _fb_decision
+        final["resolved_by"] = {
+            "level": "P3",
+            "name": "未知场景兜底",
+            "desc": "规则未覆盖的业务形态，宁可转人工也不静默放行",
+        }
+        final["reason"] = _fb_note
+        trace.append({
+            "level": "P3", "name": "未知场景兜底", "hit": True,
+            "detail": _fb_note,
+            "overrides": "P2 角色投票（原本判 accept）",
+        })
     return final
 
 
@@ -622,3 +649,80 @@ def _nexent_arbitrate(rule_hits: list, agent_votes: list, weights: dict) -> dict
         "advisory_accept_skipped": _advisory_accept_skipped,
         "abstained": _abstained,
     }
+
+
+# ---- fallback.BUSINESS_KEYWORDS ----
+# 12 类业务实质关键词。这些场景的判断需要票面之外的上下文
+# （业务发生年度、资金性质、合同状态），现行规则无法可靠覆盖。
+BUSINESS_KEYWORDS = (
+    "预付卡", "充值", "押金", "保证金", "代垫", "垫付",
+    "跨年", "上年", "去年", "预付", "购物卡", "礼品卡", "分期", "摊销",
+)
+
+
+# ---- fallback.SCENE_GROUPS ----
+# 命中的场景归类，用于在提示里说清「属于哪一类未覆盖形态」
+SCENE_GROUPS = {
+    "预付卡": ("预付卡", "充值", "购物卡", "礼品卡"),
+    "押金保证金": ("押金", "保证金"),
+    "代垫款": ("代垫", "垫付"),
+    "跨年度费用": ("跨年", "上年", "去年"),
+    "预付款": ("预付",),
+    "分期摊销": ("分期", "摊销"),
+}
+
+
+# ---- fallback._text_of ----
+def _text_of(voucher):
+    """把凭证里所有可读文本拼起来（摘要 + 各分录摘要 + 科目）。"""
+    if not isinstance(voucher, dict):
+        return ""
+    parts = [str(voucher.get("summary") or ""), str(voucher.get("subject") or "")]
+    for ln in (voucher.get("lines") or []):
+        if isinstance(ln, dict):
+            parts.append(str(ln.get("summary") or ""))
+            parts.append(str(ln.get("subject") or ""))
+    return " ".join(parts)
+
+
+# ---- fallback.detect ----
+def detect(voucher):
+    """返回命中的场景组列表；空列表表示不属于已知的未覆盖形态。"""
+    txt = _text_of(voucher)
+    if not txt.strip():
+        return []
+    return [g for g, kws in SCENE_GROUPS.items() if any(k in txt for k in kws)]
+
+
+# ---- fallback.apply ----
+def apply(decision, voucher, rule_hits):
+    """兜底层主入口。
+
+    返回 (decision, note)：
+      decision —— 兜底后的结论（只可能在 accept → flag 时变化）
+      note     —— 触发说明；未触发时为 None
+    """
+    if decision != "accept":
+        return decision, None
+    # 已有规则命中时不动（规则给了结论，就不该被兜底覆盖）
+    if [h for h in (rule_hits or []) if h.get("severity") != "info"]:
+        return decision, None
+    groups = detect(voucher)
+    if not groups:
+        return decision, None
+    note = (
+        "规则未覆盖的形态（%s）：现行 81 条规则只用凭证字段复算，"
+        "该类判断需要业务上下文（业务年度/资金性质/合同状态），规则无法可靠覆盖。"
+        "为不误放行，转人工复核。" % "、".join(groups)
+    )
+    return "flag", note
+
+
+# ---- fallback 命名空间 ----
+class _UnknownSceneFallback:
+    BUSINESS_KEYWORDS = BUSINESS_KEYWORDS
+    SCENE_GROUPS = SCENE_GROUPS
+    detect = staticmethod(detect)
+    apply = staticmethod(apply)
+
+_unknown_scene_fallback = _UnknownSceneFallback()

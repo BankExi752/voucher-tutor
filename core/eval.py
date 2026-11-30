@@ -22,6 +22,7 @@ import threading
 import types
 
 import config
+from core import unknown_scene_fallback as _fallback
 from core import rules as _rules
 from core import nexent as _nexent
 from core import memory as _memory
@@ -86,7 +87,10 @@ def _hybrid(v):
         votes.append({"agent": "tutor", "vote": "flag", "confidence": 0.7})
         votes.extend(mem_votes)
     res = _nexent.arbitrate(hits, votes, config.AGENT_WEIGHTS)
-    return res["decision"]
+    # ---- 未知场景兜底（与生产链路 core/unknown_scene_fallback 共用同一实现）----
+    # 规则零命中 + 命中 12 类业务实质关键词 → accept 改 flag，不让未覆盖形态静默放行。
+    decision, _ = _fallback.apply(res["decision"], v, hits)
+    return decision
 
 
 # =====================================================================
