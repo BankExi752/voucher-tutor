@@ -113,6 +113,15 @@ def main():
         ("A×D 一致 44 条", 44, int(kman.get("agree") or 0)),
         ("A×D 标注者为人工", True, "人工" in str(kman.get("annotator_D") or "") and "团队成员" in str(kman.get("annotator_D") or "")),
     ]
+    # 规则口径自洽：77 = 75 启用 + 2 停用；启用 75 中 info 5 条不计入 → 参与判定 70
+    _en = [r for r in rules if r.get("enabled", True)]
+    _info_en = [r for r in _en if r.get("severity") == "info"]
+    checks += [
+        ("启用规则 75", 75, len(_en)),
+        ("启用且 info 级 5 条（不计入判定）", 5, len(_info_en)),
+        ("参与判定 70 = 启用 - info", 70, len(_en) - len(_info_en)),
+    ]
+
     # 知识库编号唯一性 + 引用可核验（2026-11-30 发现 CAS-GEN-001 被两条共用）
     _cids = [e.get("clause_id") for e in kb if e.get("clause_id")]
     _dup = sorted({c for c in _cids if _cids.count(c) > 1})
@@ -163,7 +172,8 @@ def main():
                         if not re.search(r"已废弃|不得再出现|旧口径", _q))
         # PDF 抽取常把下划线变成空格（evalset_v2_2 → "evalset v2 2"），
         # 所以查字符串时把下划线与空白一并归零；数字保留小数点。
-        for _bad_raw in ("evalset_v2_2", "0.746", "0.642", "真实人类第二标注者", "单人标注"):
+        for _bad_raw in ("evalset_v2_2", "0.746", "0.642", "真实人类第二标注者", "单人标注",
+                     "6 节点", "执行分双轨", "7 条 info"):
             _bad = re.sub(r"[\s_]", "", _bad_raw)
             if _bad[0].isdigit():
                 # 数字用词边界：0.7465（真实 D×C Kappa）不能被 0.746 误伤
