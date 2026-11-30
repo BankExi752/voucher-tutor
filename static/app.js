@@ -15,7 +15,7 @@
           {n:0,t:"凭证进入：办公用品 ¥320，摘要完整、借贷平衡"},
           {n:1,t:"Gatekeeper：六类注入扫描通过（确定性，0 token）"},
           {n:2,t:"Extractor：金额 ¥320 / 管理费用-办公费 / 摘要完整（0 token）"},
-          {n:3,t:"RuleKeeper：77 条规则逐条比对——零命中（0 token）"},
+          {n:3,t:"RuleKeeper：81 条规则逐条比对——零命中（0 token）"},
           {n:4,t:"Tutor：绿色通道，不调用大模型（0 token、¥0）"},
           {n:5,t:"Auditor：链路自洽，规则命中数与票面一致"},
           {n:6,t:"Challenger：红队质疑无冲突"},
@@ -683,7 +683,7 @@ function archSVG(){
     {x:16,t:"票据入站",s:"上传 / 手工录入",c:C.soft,bc:C.line,tc:C.ink2,w:104},
     {x:140,t:"OCR 抽取",s:"华为云票据识别",c:C.brandbg,bc:C.brand,tc:C.brand,w:104},
     {x:264,t:"要素结构化",s:"amount / date / seller",c:C.brandbg,bc:C.brand,tc:C.brand,w:112},
-    {x:396,t:"规则引擎",s:"77 条规则 + 85 条知识",c:C.okbg,bc:C.ok,tc:C.ok,w:116},
+    {x:396,t:"规则引擎",s:"81 条规则 + 85 条知识",c:C.okbg,bc:C.ok,tc:C.ok,w:116},
     {x:532,t:"科目决策树",s:"场景 × 要素 → 候选",c:C.okbg,bc:C.ok,tc:C.ok,w:112},
     {x:664,t:"角色评审",s:"7 角色 + 质疑回路",c:C.warnbg,bc:C.warn,tc:C.warn,w:112},
     {x:796,t:"分层仲裁",s:"P-1/P0/P1/P2 优先级",c:C.brandbg,bc:C.brand2,tc:C.brand,w:112},
@@ -1107,7 +1107,7 @@ function renderAAValue(fleet){
    ========================================================================== */
 const CHECK_STEPS=[
   ["① 识别要素","从摘要与票面提取金额、日期、场景、要素"],
-  ["② 比对准则","77 条规则逐条判定，逐条给依据"],
+  ["② 比对准则","81 条规则逐条判定，逐条给依据"],
   ["③ 角色协商","七角色依次表态，疑点复核发起质疑"],
   ["④ 加权仲裁","按权重与置信度出结论，写审计链"]
 ];
@@ -2026,7 +2026,7 @@ function _kpi(lab,val,sub2,cls){
     +'<div class="val">'+esc(String(val))+'</div>'
     +(sub2?'<div class="sub2">'+esc(sub2)+'</div>':'')+'</div>';
 }
-/* 依据分层体检：回答「这 77 条规则凭什么」，并如实披露哪几条只引到法名未引条号 */
+/* 依据分层体检：回答「这 81 条规则凭什么」，并如实披露哪几条只引到法名未引条号 */
 async function loadBasisAudit(){
   const box=$("basisOut"); if(!box) return;
   box.innerHTML='<div class="empty">加载中…</div>';
@@ -2508,10 +2508,10 @@ function renderRoute(j){
     // ③ 规则
     if(hits.length){
       const rs=[...new Set(hits.map(h=>h.clause_id||h.rule_id))].slice(0,6).join("、");
-      steps.push({n:"RuleKeeper 规则引擎", tag:AA_TAG.rulekeeper, ch:"确定性规则（启用 75 / 在册 77）",
+      steps.push({n:"RuleKeeper 规则引擎", tag:AA_TAG.rulekeeper, ch:"确定性规则（启用 79 / 在册 81）",
         d:"命中 "+hits.length+" 条："+rs, off:false});
     }else{
-      steps.push({n:"RuleKeeper 规则引擎", tag:AA_TAG.rulekeeper, ch:"确定性规则（启用 75 / 在册 77）",
+      steps.push({n:"RuleKeeper 规则引擎", tag:AA_TAG.rulekeeper, ch:"确定性规则（启用 79 / 在册 81）",
         d:"未命中业务规则", off:false});
     }
     // ④ Challenger 疑点复核（对抗质疑，展示真实表态与置信）

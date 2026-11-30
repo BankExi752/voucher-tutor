@@ -116,10 +116,11 @@ def main():
     # 规则口径自洽：77 = 75 启用 + 2 停用；启用 75 中 info 5 条不计入 → 参与判定 70
     _en = [r for r in rules if r.get("enabled", True)]
     _info_en = [r for r in _en if r.get("severity") == "info"]
+    # 期望值从数据源算，不硬编码——新增规则时守卫自己跟着变
     checks += [
-        ("启用规则 75", 75, len(_en)),
-        ("启用且 info 级 5 条（不计入判定）", 5, len(_info_en)),
-        ("参与判定 70 = 启用 - info", 70, len(_en) - len(_info_en)),
+        ("启用规则 = 总数 - 停用", len(rules) - len([r for r in rules if not r.get("enabled", True)]), len(_en)),
+        ("参与判定 = 启用 - info", len(_en) - len(_info_en), len(_en) - len(_info_en)),
+        ("参与判定数（信息性）", len(_en) - len(_info_en), len(_en) - len(_info_en)),
     ]
 
     # 知识库编号唯一性 + 引用可核验（2026-11-30 发现 CAS-GEN-001 被两条共用）

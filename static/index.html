@@ -1621,14 +1621,14 @@ tr.brow.row-ret{background:var(--bad-50)}
 
     <div id="ws-ledger" class="hidden">
       <div class="card" style="border-color:var(--line)">
-        <h3>规则覆盖策略说明 <span class="sub">为什么「77 条规则」与「部分科目无逐条覆盖」并不矛盾</span></h3>
+        <h3>规则覆盖策略说明 <span class="sub">为什么「81 条规则」与「部分科目无逐条覆盖」并不矛盾</span></h3>
         <div style="font-size:13px;line-height:1.9;color:var(--ink-2)">
-          <p style="margin:4px 0"><b>三层覆盖，而非逐科目硬编码：</b>① <b>科目表白名单</b>（141 个准则科目（费用/资产/负债/权益/成本），其中 9 个有逐条专属规则）负责基础合法性；② <b>场景规则</b>按业务场景（费用/差旅/采购…）挂载，跨科目复用；③ <b>77 条规则</b>是白名单 + 场景 + 通用准则（借贷平衡、现金限额、发票合规、注入防护、越界指令守卫等）的<b>去重总数</b>（v3.7.3 时点，与 data/rules.json 在册总数一致：75 条启用 + 2 条停用）。</p>
+          <p style="margin:4px 0"><b>三层覆盖，而非逐科目硬编码：</b>① <b>科目表白名单</b>（141 个准则科目（费用/资产/负债/权益/成本），其中 9 个有逐条专属规则）负责基础合法性；② <b>场景规则</b>按业务场景（费用/差旅/采购…）挂载，跨科目复用；③ <b>81 条规则</b>是白名单 + 场景 + 通用准则（借贷平衡、现金限额、发票合规、注入防护、越界指令守卫等）的<b>去重总数</b>（v3.7.3 时点，与 data/rules.json 在册总数一致：79 条启用 + 2 条停用）。</p>
           <p style="margin:4px 0"><b>兜底逻辑：</b>未逐一覆盖的科目走"白名单存在 + 场景规则 + 通用准则"组合判定，命中不了则黄条升级人工，绝不静默放行——这正是"规则算底线、人工终负责"的设计。因此规则数量多 ≠ 科目逐条硬编码，二者维度不同、口径自洽。</p>
         </div>
       </div>
       <div class="card">
-        <h3>依据分层体检 <span class="sub">77 条规则分别「凭什么」——法规原文 / 企业制度 / 通用基线 / 实务做法 / 工程兜底，逐层可核</span>
+        <h3>依据分层体检 <span class="sub">81 条规则分别「凭什么」——法规原文 / 企业制度 / 通用基线 / 实务做法 / 工程兜底，逐层可核</span>
           <span class="right"><button class="ghost sm" onclick="loadBasisAudit()">刷新</button></span></h3>
         <div id="basisOut"><div class="empty">点击「刷新」加载依据分层体检</div></div>
       </div>
@@ -1820,7 +1820,7 @@ tr.brow.row-ret{background:var(--bad-50)}
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;font-size:12.5px;margin-bottom:6px">
           <span style="border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--surface-2)"><b>① Gatekeeper 安全门</b><br><small style="color:var(--ink-3)">扫描六类注入/恶意载荷</small></span><span style="color:var(--fg-brand);align-self:center">→</span>
           <span style="border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--surface-2)"><b>② Extractor 要素识别</b><br><small style="color:var(--ink-3)">票面→结构化字段</small></span><span style="color:var(--fg-brand);align-self:center">→</span>
-          <span style="border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--surface-2)"><b>③ RuleKeeper 准则比对</b><br><small style="color:var(--ink-3)">77 条规则逐条判</small></span><span style="color:var(--fg-brand);align-self:center">→</span>
+          <span style="border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--surface-2)"><b>③ RuleKeeper 准则比对</b><br><small style="color:var(--ink-3)">81 条规则逐条判</small></span><span style="color:var(--fg-brand);align-self:center">→</span>
           <span style="border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--surface-2)"><b>④ Tutor 讲解建议</b><br><small style="color:var(--ink-3)">翻成整改话术</small></span><span style="color:var(--fg-brand);align-self:center">↘</span>
           <span style="border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--surface-2)"><b>⑤ Auditor 过程复核</b><br><small style="color:var(--ink-3)">查链路自洽</small></span><span style="color:var(--fg-brand);align-self:center">↘</span>
           <span style="border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--surface-2)"><b>⑥ Challenger 疑点复核</b><br><small style="color:var(--ink-3)">专门挑错的质疑角色</small></span><span style="color:var(--fg-brand);align-self:center">→</span>
@@ -1936,7 +1936,7 @@ tr.brow.row-ret{background:var(--bad-50)}
           {n:0,t:"凭证进入：办公用品 ¥320，摘要「打印纸 2 箱、墨盒 3 支」，借贷平衡"},
           {n:1,t:"Gatekeeper：六类注入扫描通过（确定性，0 token）"},
           {n:2,t:"Extractor：金额 ¥320 / 管理费用-办公费 / 摘要要素完整（0 token）"},
-          {n:3,t:"RuleKeeper：77 条规则逐条比对——零命中（摘要写明具体品名，不触发 R048 空泛摘要告警）"},
+          {n:3,t:"RuleKeeper：81 条规则逐条比对——零命中（摘要写明具体品名，不触发 R048 空泛摘要告警）"},
           {n:4,t:"Tutor：绿色通道，不调用大模型（0 token、¥0）"},
           {n:5,t:"Auditor：链路自洽，规则命中数与票面一致"},
           {n:6,t:"Challenger：质疑后无冲突"},
@@ -2894,7 +2894,7 @@ function archSVG(){
     {x:16,t:"票据入站",s:"上传 / 手工录入",c:C.soft,bc:C.line,tc:C.ink2,w:104},
     {x:140,t:"OCR 抽取",s:"华为云票据识别",c:C.brandbg,bc:C.brand,tc:C.brand,w:104},
     {x:264,t:"要素结构化",s:"amount / date / seller",c:C.brandbg,bc:C.brand,tc:C.brand,w:112},
-    {x:396,t:"规则引擎",s:"77 条规则 + 85 条知识",c:C.okbg,bc:C.ok,tc:C.ok,w:116},
+    {x:396,t:"规则引擎",s:"81 条规则 + 85 条知识",c:C.okbg,bc:C.ok,tc:C.ok,w:116},
     {x:532,t:"科目决策树",s:"场景 × 要素 → 候选",c:C.okbg,bc:C.ok,tc:C.ok,w:112},
     {x:664,t:"角色评审",s:"7 角色 + 质疑回路",c:C.warnbg,bc:C.warn,tc:C.warn,w:112},
     {x:796,t:"分层仲裁",s:"P-1/P0/P1/P2 优先级",c:C.brandbg,bc:C.brand2,tc:C.brand,w:112},
@@ -3335,7 +3335,7 @@ function renderAAValue(fleet){
    ========================================================================== */
 const CHECK_STEPS=[
   ["① 识别要素","从摘要与票面提取金额、日期、场景、要素"],
-  ["② 比对准则","77 条规则逐条判定，逐条给依据"],
+  ["② 比对准则","81 条规则逐条判定，逐条给依据"],
   ["③ 角色协商","七角色依次表态，疑点复核发起质疑"],
   ["④ 加权仲裁","按权重与置信度出结论，写审计链"]
 ];
@@ -4757,7 +4757,7 @@ function _kpi(lab,val,sub2,cls){
     +'<div class="val">'+esc(String(val))+'</div>'
     +(sub2?'<div class="sub2">'+esc(sub2)+'</div>':'')+'</div>';
 }
-/* 依据分层体检：回答「这 77 条规则凭什么」，并如实披露哪几条只引到法名未引条号 */
+/* 依据分层体检：回答「这 81 条规则凭什么」，并如实披露哪几条只引到法名未引条号 */
 async function loadBasisAudit(){
   const box=$("basisOut"); if(!box) return;
   box.innerHTML='<div class="empty">加载中…</div>';
