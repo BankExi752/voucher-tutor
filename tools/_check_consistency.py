@@ -113,7 +113,8 @@ def main():
         ("A×D 一致 44 条", 44, int(kman.get("agree") or 0)),
         ("A×D 标注者为人工", True, "人工" in str(kman.get("annotator_D") or "") and "团队成员" in str(kman.get("annotator_D") or "")),
     ]
-    # 规则口径自洽：77 = 75 启用 + 2 停用；启用 75 中 info 5 条不计入 → 参与判定 70
+    # 规则口径自洽（数字随 data/rules.json 走，不在这里写死）
+    # 当前：在册 81 = 启用 79 + 停用 2；启用 79 中 info 5 条不计入 → 参与判定 74
     _en = [r for r in rules if r.get("enabled", True)]
     _info_en = [r for r in _en if r.get("severity") == "info"]
     # 期望值从数据源算，不硬编码——新增规则时守卫自己跟着变
@@ -173,8 +174,11 @@ def main():
                         if not re.search(r"已废弃|不得再出现|旧口径", _q))
         # PDF 抽取常把下划线变成空格（evalset_v2_2 → "evalset v2 2"），
         # 所以查字符串时把下划线与空白一并归零；数字保留小数点。
+        # 规则数旧值也纳入黑名单：81 条之前的 77 / 75 启用 / 70 参与
+        # （2026-12-01 实测：四份必交材料共 34 处仍在写 77 条，此前守卫没拦）
         for _bad_raw in ("evalset_v2_2", "0.746", "0.642", "真实人类第二标注者", "单人标注",
-                     "6 节点", "执行分双轨", "7 条 info"):
+                         "6 节点", "执行分双轨", "7 条 info",
+                         "77 条规则", "77 条可执行规则", "启用 75", "实际参与 70"):
             _bad = re.sub(r"[\s_]", "", _bad_raw)
             if _bad[0].isdigit():
                 # 数字用词边界：0.7465（真实 D×C Kappa）不能被 0.746 误伤
@@ -239,7 +243,8 @@ def main():
     doc_txt = read(os.path.relpath(args.doc, ROOT).replace("\\", "/")) if os.path.exists(args.doc) else ""
     print()
     print("方案正文是否引用了这些数字（%s）：" % os.path.relpath(args.doc, ROOT))
-    must = ["240", "97.5%", "0.974", "77", "85", "25", "0.6291", "AI 辅助"]
+    _n_rules = len(rules)
+    must = ["240", "97.5%", "0.974", str(_n_rules), "85", "25", "0.6291", "AI 辅助"]
     miss = []
     for m in must:
         hit = m in doc_txt

@@ -156,7 +156,7 @@
     <div class="it"><span class="n">01</span><span class="t">场景识别与真实痛点</span><span class="d">高频 · 高错 · 高责任</span></div>
     <div class="it"><span class="n">02</span><span class="t">Agent 架构设计</span><span class="d">七角色 + 分层仲裁</span></div>
     <div class="it"><span class="n">03</span><span class="t">技能编排与工作流</span><span class="d">MCP 技能 + 调试实录</span></div>
-    <div class="it"><span class="n">04</span><span class="t">知识库、规则覆盖与语料</span><span class="d">77 规则 / 73 知识 / 500 条</span></div>
+    <div class="it"><span class="n">04</span><span class="t">知识库、规则覆盖与语料</span><span class="d">81 规则 / 85 知识 / 500 条</span></div>
     <div class="it"><span class="n">05</span><span class="t">多智能体协作机制</span><span class="d">两个真实协商案例</span></div>
     <div class="it"><span class="n">06</span><span class="t">效果评估</span><span class="d">基线 / A-B / 幻觉 / 成本</span></div>
     <div class="it"><span class="n">07</span><span class="t">反例、留出集与错误分析</span><span class="d">满分之外的边界</span></div>
@@ -248,7 +248,7 @@
       <g font-size="10.5" font-weight="700">
         <rect x="112" y="16" width="94" height="42" rx="9" fill="#fdeaea" stroke="#C7000B"/><text x="159" y="34" text-anchor="middle" fill="#C7000B">① Gatekeeper</text><text x="159" y="49" text-anchor="middle" font-size="8.6" font-weight="400" fill="#8a3a3a">安全门 · 注入扫描</text>
         <rect x="112" y="68" width="94" height="42" rx="9" fill="#eef2f9" stroke="#4b82e8"/><text x="159" y="86" text-anchor="middle" fill="#1e4a90">② Extractor</text><text x="159" y="101" text-anchor="middle" font-size="8.6" font-weight="400" fill="#5a6a85">票面要素抽取</text>
-        <rect x="112" y="120" width="94" height="42" rx="9" fill="#e9f7f1" stroke="#0a8f56"/><text x="159" y="138" text-anchor="middle" fill="#0a8f56">③ RuleKeeper</text><text x="159" y="153" text-anchor="middle" font-size="8.6" font-weight="400" fill="#3d6b55">77 规则 + 23 语义</text>
+        <rect x="112" y="120" width="94" height="42" rx="9" fill="#e9f7f1" stroke="#0a8f56"/><text x="159" y="138" text-anchor="middle" fill="#0a8f56">③ RuleKeeper</text><text x="159" y="153" text-anchor="middle" font-size="8.6" font-weight="400" fill="#3d6b55">81 规则 + 25 语义</text>
         <rect x="112" y="172" width="94" height="42" rx="9" fill="#f3effc" stroke="#6b4fd8"/><text x="159" y="190" text-anchor="middle" fill="#6b4fd8">④ Tutor</text><text x="159" y="205" text-anchor="middle" font-size="8.6" font-weight="400" fill="#6a5aa8">科目建议 · 人话讲解</text>
       </g>
       <g font-size="10.5" font-weight="700">
@@ -292,7 +292,7 @@
     <tr><th style="width:15%">角色</th><th style="width:26%">职责</th><th style="width:41%">关键机制</th><th>权重</th></tr>
     <tr><td><b>Gatekeeper</b></td><td>安全门：SQL/Shell/XSS/穿越/提示词注入扫描</td><td>确定性特征扫描，先于一切业务讨论；命中即拒识并<b>短路后续 LLM 调用</b></td><td>1.0</td></tr>
     <tr><td><b>Extractor</b></td><td>票面要素抽取（OCR 品名/金额/日期/销方）</td><td>结构化输出供冲突检测与规则消费；OCR 文本二次过安全门</td><td>1.2</td></tr>
-    <tr><td><b>RuleKeeper</b></td><td>77 条规则 + 24 条语义常识硬校验</td><td>规则内命中语义降权防误伤；记忆派生命（科目错配/重复报销/拆单）；群体共性提权</td><td>1.5</td></tr>
+    <tr><td><b>RuleKeeper</b></td><td>81 条规则 + 25 条语义常识硬校验</td><td>规则内命中语义降权防误伤；记忆派生命（科目错配/重复报销/拆单）；群体共性提权</td><td>1.5</td></tr>
     <tr><td><b>Tutor</b></td><td>科目建议 + 会计人话讲解</td><td>决策树主位 + 大模型候选仅作补充；知识检索给出准则依据</td><td>1.3</td></tr>
     <tr><td><b>Challenger</b></td><td>对抗质疑</td><td>低置信 veto、对抗回变体证据、近期错误回查</td><td>0.8</td></tr>
     <tr><td><b>Auditor</b></td><td>一致性审计</td><td>发现"链路异常"即报 inconsistent（真实案例：安全层拦截后仍在讨论）</td><td>1.0</td></tr>
@@ -303,7 +303,7 @@
   <p>仲裁员不裁判语气，只执行优先级：<b class="k">P-1 安全红线</b>（不可被任何层覆盖）＞ <b class="k">P0 用户指令</b> ＞ <b class="k">P1 硬性财务规则</b>（程序算出的确定性结论，不接受投票推翻）＞ <b class="k">P1.5 票面录入冲突</b> ＞ <b class="k">P2 角色加权</b>。每层命中都留"约束轨迹"，被覆盖的角色异议留痕备查。</p>
     <div style="border:1px solid #C7000B22;background:#fff5f5;border-radius:2mm;padding:2mm 3mm;margin-top:2mm;font-size:11.4px">
       <b>一句话卖点（函评版）</b>：凭证复核不缺规则，缺的是能对质的解释——多智能体互相引用仲裁，每条结论追到条款。<br/>
-      <b>原创性声明</b>：77 条规则、74 条准则语料、500 条评测语料与全部验证脚本均为团队自建，无第三方开源二次开发；模型仅经标准协议调用（华为云 MaaS / DeepSeek），不涉及权重二开。
+      <b>原创性声明</b>：81 条规则、85 条准则语料、500 条评测语料与全部验证脚本均为团队自建，无第三方开源二次开发；模型仅经标准协议调用（华为云 MaaS / DeepSeek），不涉及权重二开。
     </div>
   <div class="foot"><span>VoucherTutor · 作品设计方案 v3.2</span><span>02 架构设计</span></div>
 </section>
@@ -340,7 +340,7 @@
     <tr><th style="width:21%">技能 / 工具</th><th style="width:16%">类型</th><th>说明</th></tr>
     <tr><td><b>voucher.check</b></td><td><span class="tag blue">MCP 工具</span></td><td>标准 MCP 接口：凭证进、结论 + 证据链出，供外部财务系统一键集成；密钥 + 时间戳/nonce 鉴权</td></tr>
     <tr><td><b>ocr.extract</b></td><td><span class="tag blue">MCP 工具</span></td><td>票据 OCR 要素抽取（华为云 OCR SDK），输出品名/金额/日期/销方结构化字段</td></tr>
-    <tr><td><b>rules.match</b></td><td><span class="tag green">内置技能</span></td><td>77 规则 + 25 语义常识匹配；规则内降权防误伤 + 群体共性提权</td></tr>
+    <tr><td><b>rules.match</b></td><td><span class="tag green">内置技能</span></td><td>81 规则 + 25 语义常识匹配；规则内降权防误伤 + 群体共性提权</td></tr>
     <tr><td><b>kb.retrieve</b></td><td><span class="tag green">内置技能</span></td><td>74 条准则知识检索，精确科目名去重 + 中文语境消歧（"会议桌"≠会议活动）</td></tr>
     <tr><td><b>conflict.detect</b></td><td><span class="tag green">内置技能</span></td><td>票面品名 vs 录入摘要互斥域检测，触发 P1.5 强制 flag</td></tr>
     <tr><td><b>cost.escalate</b></td><td><span class="tag purple">决策技能</span></td><td>代价敏感分级调用：比较两通道期望代价决定是否唤醒大模型，决策留痕</td></tr>
@@ -361,11 +361,11 @@
 </section>
 
 <section class="page pb">
-  <div class="chip-row"><div class="chip-num">04</div><div><h2 class="sec">知识库、规则覆盖与语料构建</h2><div class="sec-sub">77 条规则 + 24 条语义常识 + 74 条准则知识 + 500 条评测语料</div></div></div>
+  <div class="chip-row"><div class="chip-num">04</div><div><h2 class="sec">知识库、规则覆盖与语料构建</h2><div class="sec-sub">81 条规则 + 25 条语义常识 + 85 条准则知识 + 500 条评测语料</div></div></div>
 
   <div class="grid3">
     <div class="card">
-      <b>规则库（77 条）</b>
+      <b>规则库（81 条）</b>
       <p style="margin-top:1.4mm;font-size:11.4px">来源：会计基础工作规范、费用报销通则、差旅/招待/住宿限额标准。每条含 severity 分级（block / high / warn / info），<b>warn 级只提示不否决</b>。</p>
       <div><span class="tag red">借贷平衡</span><span class="tag amber">限额类</span><span class="tag blue">权限类</span><span class="tag green">业务合规</span></div>
     </div>
@@ -387,7 +387,7 @@
     <tr><td><b>费用报销</b></td><td>管理费用、管理费用-差旅费、管理费用-业务招待费、销售费用、交通费、会议费、职工教育经费</td><td class="mono">R001–R012</td><td>12</td><td>低置信 → 转人工（挂黄条 + 检索最近准则）</td></tr>
     <tr><td><b>采购与付款</b></td><td>原材料、库存商品、固定资产、应付账款、应交税费-进项税额</td><td class="mono">R013–R021</td><td>9</td><td>模型轻量校验</td></tr>
     <tr><td><b>银行收付</b></td><td>银行存款、库存现金、其他货币资金、财务费用-手续费</td><td class="mono">R022–R030</td><td>9</td><td>双边自动核对</td></tr>
-    <tr><td><b>通用与跨场景</b></td><td>应付职工薪酬、管理费用-租赁费、其他应收款、全部科目</td><td class="mono">R031–R066</td><td>36</td><td>检索增强 + 转人工</td></tr>
+    <tr><td><b>通用与跨场景</b></td><td>应付职工薪酬、管理费用-租赁费、其他应收款、全部科目</td><td class="mono">R040–R155</td><td>47</td><td>检索增强 + 转人工</td></tr>
   </table>
   <p style="font-size:11.4px;margin-top:1.6mm"><b class="k">如实给出覆盖口径</b>：科目表共 <b class="k">20 个科目</b>入矩阵，其中 <b class="k">15 个有专属规则</b>；其余 5 个（管理费用、销售费用、财务费用-手续费、应交税费-进项税额及跨科目场景）由 <b class="k">27 条通用规则 + 24 条语义常识 + 检索增强 + 转人工兜底</b> 覆盖 —— 任何一张票都至少被 27 条通用规则过一遍，没有"裸奔"的科目。</p>
 
@@ -874,7 +874,7 @@
   <table>
     <tr><th style="width:18%">台阶</th><th style="width:40%">做法</th><th>为什么可行</th></tr>
     <tr><td><b>① MCP 集成</b></td><td>凭证复核以标准 MCP 工具对外输出，用友/金蝶/自研财务系统一次接入即得复核能力</td><td>不改造客户业务流，是最短变现路径；本项目已提供可用 MCP 接口</td></tr>
-    <tr><td><b>② 规则库订阅</b></td><td>77 规则 + 23 语义 + 73 知识按行业/地区可扩展（差旅标准、限额政策按客户配置）</td><td>规则与知识本身即持续运营资产，随客户制度变化产生续费黏性</td></tr>
+    <tr><td><b>② 规则库订阅</b></td><td>81 规则 + 25 语义 + 73 知识按行业/地区可扩展（差旅标准、限额政策按客户配置）</td><td>规则与知识本身即持续运营资产，随客户制度变化产生续费黏性</td></tr>
     <tr><td><b>③ 私有化部署</b></td><td>面向国企/高校财务的本地化部署 + 审计留痕对接</td><td>数据不出域是财务系统采购的硬门槛；引擎与模型解耦，支持本地模型替换</td></tr>
   </table>
 
@@ -988,9 +988,9 @@
   <p>评委可能把不同口径的数字直接对比，我们把每一个"看起来冲突"的数字逐一定义清楚：</p>
   <table>
     <tr><th style="width:22%">看到的数字</th><th style="width:30%">它的准确含义</th><th>不要与它混淆的是</th></tr>
-    <tr><td><b>规则 77 条</b></td><td>规则库在册规则总数（<span class="mono">data/rules.json</span>）</td><td>不是"矩阵内 30 条"—— 那是<b>按场景编排部分</b>（R001–R030），其余 36 条（R031–R066）是跨场景通用规则</td></tr>
+    <tr><td><b>规则 81 条</b></td><td>规则库在册规则总数（<span class="mono">data/rules.json</span>）</td><td>不是"矩阵内 31 条"—— 那是<b>按场景编排部分</b>（R001–R031，31 条），另有 47 条（R040–R155）跨场景通用规则与 3 条（R900–R902）工程兜底</td></tr>
     <tr><td><b>矩阵内 30 条</b></td><td>按场景编排、进入覆盖矩阵的规则数</td><td>不是规则总数；页面与方案均已标注区间</td></tr>
-    <tr><td><b>24 条语义常识</b></td><td>语义层规则（<span class="mono">core/semantic.py</span>，SEM-* 标识去重计数）</td><td>不计入 77 条规则内，两套机制、两个文件</td></tr>
+    <tr><td><b>25 条语义常识</b></td><td>语义层规则（<span class="mono">core/semantic.py</span>，SEM-* 标识去重计数）</td><td>不计入 81 条规则内，两套机制、两个文件</td></tr>
     <tr><td><b>85 条准则知识</b></td><td>会计准则知识条目（<span class="mono">data/rules_kb.json</span>）</td><td>不是规则；是检索增强与讲解的语料</td></tr>
     <tr><td><b>240 条</b></td><td>人工标注主评测集（<b class="k">对外指标唯一口径</b>）</td><td>不是全部评测语料</td></tr>
     <tr><td><b>500 条</b></td><td>240 条人工标注 + 260 条机器生成抗回归变体</td><td>变体<b class="k">不计入对外指标</b>，只做回归保护</td></tr>
@@ -1141,7 +1141,7 @@
   <table>
     <tr><th style="width:24%">角色</th><th>职责</th></tr>
     <tr><td><b>Agent 架构 / 编排</b></td><td>七角色设计、AgentArts Fleet 编排、分层裁决与代价敏感分级调用</td></tr>
-    <tr><td><b>知识库 / 评测</b></td><td>77 规则 + 23 语义 + 73 知识构建、500 条语料与口径管理、消融与 A/B 实验</td></tr>
+    <tr><td><b>知识库 / 评测</b></td><td>81 规则 + 25 语义 + 73 知识构建、500 条语料与口径管理、消融与 A/B 实验</td></tr>
     <tr><td><b>工程 / 部署</b></td><td>华为云 ECS 部署、MCP 服务与鉴权、安全加固、Demo 前端与可视化</td></tr>
     <tr><td><b>指导教师</b></td><td>财务领域指导、作品打磨与答辩辅导</td></tr>
   </table>
