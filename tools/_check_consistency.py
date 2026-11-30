@@ -113,6 +113,24 @@ def main():
         ("A×D 一致 44 条", 44, int(kman.get("agree") or 0)),
         ("A×D 标注者为人工", True, "人工" in str(kman.get("annotator_D") or "") and "团队成员" in str(kman.get("annotator_D") or "")),
     ]
+    # 知识库编号唯一性 + 引用可核验（2026-11-30 发现 CAS-GEN-001 被两条共用）
+    _cids = [e.get("clause_id") for e in kb if e.get("clause_id")]
+    _dup = sorted({c for c in _cids if _cids.count(c) > 1})
+    _selfbad = 0
+    try:
+        from core import citation_gate as _cg
+        _idx0 = _cg.build_index(kb)
+        for e in kb:
+            if e.get("clause_id") and e.get("content"):
+                if not _cg.verify_quote(e["clause_id"], e["content"], _idx0)["ok"]:
+                    _selfbad += 1
+    except Exception:
+        _selfbad = -1
+    checks += [
+        ("知识库 clause_id 无重复", [], _dup),
+        ("知识条目原文自校验全部通过", 0, _selfbad),
+    ]
+
     # 外发 PDF 守卫：评委拿到的是 PDF，只查 .md 会漏（2026-11-30 实测漏过一次）
     # 教训：材料汇编 PDF 里写着 data/evalset_v2_2.json（实测 63 条），
     # 而 Markdown 早已改对，脚本因此放行。

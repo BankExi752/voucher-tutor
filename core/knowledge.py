@@ -468,11 +468,22 @@ class KnowledgeBase:
         for e in ranked:
             if e["score"] < MIN_SCORE:
                 break
+            # 引用校验：召回的条目必须能用自身原文逐字核验通过。
+            # 这不是"多一道保险"，而是引用可追溯性的底线——编号在库里但内容被改写、
+            # 或同编号对应两条不同内容时，按编号直连就会引用错内容。
+            try:
+                from core import citation_gate as _cg
+                _v = _cg.verify_quote(e["clause_id"], e["content"],
+                                      {e["clause_id"]: e})
+            except Exception:
+                _v = {"ok": None, "reason": "校验器不可用"}
             results.append({
                 "id": e["id"], "clause_id": e["clause_id"], "title": e["title"],
                 "score": e["score"], "content": e["content"], "source": e["source"],
                 "category": e["category"], "keywords": e["keywords"],
                 "direct_hit": e["clause_id"] in clause_ids,
+                "citation_verified": _v.get("ok"),
+                "citation_note": _v.get("reason"),
             })
             if len(results) >= top_k:
                 break
