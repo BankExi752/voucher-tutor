@@ -2289,7 +2289,7 @@ async function boot(){
     /* P0 修复（2026-11-22）：status 接口异常时不再显示「规则 0 条」这种
        自毁式口径——改为内置缓存口径并明确标注「（缓存）」，口径来源
        data/rules.json（与引擎同源，方案正文引用同一数字）。 */
-    const RULE_FALLBACK=77, KB_FALLBACK=74;
+    const RULE_FALLBACK=81, KB_FALLBACK=85;
     const rnRaw=(cap.rules&&cap.rules.count)||0;
     const knRaw=(cap.knowledge&&cap.knowledge.count)||0;
     const rn=rnRaw>0?rnRaw:RULE_FALLBACK;
