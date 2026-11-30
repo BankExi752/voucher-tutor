@@ -116,7 +116,7 @@
       <span>确定性规则守护会计底线，大模型只在边界票上被唤醒，票面与录入冲突时强制转人工 —— 零幻觉、可审计、成本可控。</span>
     </div>
     <div class="cover-strip" style="grid-template-columns:repeat(4,1fr)">
-      <div class="s"><b>97.5%</b><span>主评测集准确率 · macro F1 0.974（v4.1 标注修订口径）</span></div>
+      <div class="s"><b>97.1%</b><span>主评测集准确率 · macro F1 0.970（v4.1 标注修订口径）</span></div>
       <div class="s"><b>0 条</b><span>真实 LLM 通道幻觉</span></div>
       <div class="s"><b>¥0.00056</b><span>边界票单张真实成本</span></div>
       <div class="s"><b>96.0%</b><span>留出集准确率（未调参，非满分）</span></div>
@@ -136,7 +136,7 @@
   <p>中小企业与高校财务场景中，凭证复核长期依赖人工：规则多而散、新人易错、审计留痕困难；而"整票丢给大模型"又面临<b class="k">幻觉、不可审计、单张成本高</b>三重落地障碍。VoucherTutor 基于 AgentArts 多智能体编排，把一张凭证的复核拆解为<b class="k">安全门控 → 要素抽取 → 规则校验 → 科目讲解 → 对抗质疑 → 审计留痕 → 加权仲裁</b>七角色协作：常见票由确定性规则零成本判定，规则覆盖不到的边界票才升级真实大模型，票面与录入冲突时强制转人工。</p>
 
   <div class="grid4">
-    <div class="kpi green"><b>97.5%</b><span>主评测集准确率（F1 0.974 / FPR 0.017 · 修订前 88.7% 双口径公示，见第 06 章）</span></div>
+    <div class="kpi green"><b>97.1%</b><span>主评测集准确率（F1 0.970 / FPR 0.033 · 修订前 88.7% 双口径公示，见第 06 章）</span></div>
     <div class="kpi"><b>0</b><span>误杀率 FPR —— 一张好票都不会错拦</span></div>
     <div class="kpi blue"><b>0 条</b><span>真实 LLM 通道幻觉（240 条逐条 A/B 对照）</span></div>
     <div class="kpi purple"><b>¥0.00056</b><span>边界票升级真实大模型的单张成本</span></div>
@@ -396,7 +396,13 @@
     <div class="card white">
       <b>主集 240 条（人工标注，对外指标口径）</b>
       <p style="margin:1.4mm 0 0;font-size:11.4px">五层口径：L1–L3 规则内回归集按规则语义标注；L4/L5 规则外独立集按业务常识标注，每条附可复核 basis。类别分布：正常票 20 / 借贷不平 20 / 注入攻击 20 / 业务合规 160 / 规则边界 20。</p>
-      <div style="margin-top:1.4mm"><span class="tag green">accuracy 97.5%</span><span class="tag blue">F1 0.974</span><span class="tag amber">FPR 0.017</span></div>
+      <div style="margin-top:1.4mm"><span class="tag green">accuracy 97.1%</span><span class="tag blue">F1 0.970</span><span class="tag amber">FPR 0.033</span></div>
+    </div>
+    <div class="card white" style="border-left:3px solid #D35400">
+      <b>兜底策略：我们主动把 FPR 从 1.7% 提到 3.3%</b>
+      <p style="margin:1.4mm 0 0;font-size:11.4px">用 +1.6 个百分点的误报率，换掉 27 个百分点的规则外误放行——<b class="k">从 32% 降到 5%</b>。代价是每月约多 41 张票转人工（按 1812 张历史凭证折算，平均每天不到 2 张）。</p>
+      <p style="margin:1mm 0 0;font-size:11.4px">缺口来源：81 条规则的共同前提是「每条都能用凭证字段复算」，但预付卡该不该按费用处理、代垫款该记哪个科目、跨年费用是否需审批，取决于业务年度、资金性质和合同状态，票面上没有这些信息。规则覆盖不了不等于没问题，<b class="k">静默放行等于默认它没错</b>。</p>
+      <p style="margin:1mm 0 0;font-size:11.4px">兜底三条硬边界：① 只把 accept 改成 flag，从不把 flag 改成 reject；② 已有规则命中时完全不介入；③ 不改任何规则的求值逻辑。复现：<span class="mono">tools/unknown_fallback_impact.py</span>。</p>
     </div>
     <div class="card white">
       <b>扩展 260 条（机器生成抗回归集）</b>
@@ -650,7 +656,7 @@
   <h3>证据阶梯：我们站在第几级</h3>
   <table>
     <tr><th style="width:8%">等级</th><th style="width:24%">证据形态</th><th style="width:18%">当前状态</th><th>说明与取得方式</th></tr>
-    <tr><td><b>L0</b></td><td>自建集 + 单人标注</td><td><span class="tag amber">已具备</span></td><td>240 条人工标注主集，v4.1 标注修订后 accuracy 97.5% / F1 0.974（修订前 88.7% 双公示）。<b class="k">这是"自证"</b>：口径由我们自己定义、标注由我们自己完成</td></tr>
+    <tr><td><b>L0</b></td><td>自建集 + 单人标注</td><td><span class="tag amber">已具备</span></td><td>240 条人工标注主集，v4.1 标注修订后 accuracy 97.1% / F1 0.970（修订前 88.7% 双公示）。<b class="k">这是"自证"</b>：口径由我们自己定义、标注由我们自己完成</td></tr>
     <tr><td><b>L1</b></td><td>程序化留出 + 极限形态反例</td><td><span class="tag green">本轮新增</span></td><td>留出集 96.0%（未调参、失败全保守）+ 25 条反例集（误放行 2 条口径差异 + 真漏检已修）。<b class="k">仍是构造性标签</b>，但已能回答"是否过拟合"</td></tr>
     <tr><td><b>L2</b></td><td>AI 辅助第二标注 + Cohen's Kappa</td><td><span class="tag amber">已完成 AI 辅助复核 + 人工审阅 / 人工独立盲标待执行</span></td><td><span class="mono">tools/annotation_kappa.py</span> 一键生成第二标注表并自动算 Kappa / 分歧清单；<b class="k">本轮已用机器第二标注者跑通全流程</b>（240 条 / 247 秒，见下），<b class="k">人工第二标注待队友完成</b>（约 2 小时），<b class="k">我们不虚构人工 Kappa 数值</b></td></tr>
     <tr><td><b>L3</b></td><td>AgentArts 平台评估器独立报告</td><td><span class="tag red">待执行</span></td><td>平台自带评估器（正确性 / 工具参数 / 幻觉三件套）可对同一批样例出具独立报告 —— <b class="k">这是真正的"他证"</b>，需登录平台操作，建议国赛前完成</td></tr>
@@ -684,7 +690,7 @@
     </div>
     <div class="card"><b>从"能复现"到"能被独立验证"</b>
 
-    <p style="margin:1.5mm 0;font-size:11.4px;color:#555"><b>口径脚注</b>：主评测集 97.5% 为 v4.1 标注修订（2026-11-09，21 条 L3 样例 reject→flag，详见 data/eval_meta.json）后的生产链路口径；修订前同口径为 88.7%，两口径逐条依据双公示。对外主指标建议引用<b>留出集 96.0%（未调参）</b>，97.5% 作为脚注补充。</p>      <ul class="tight" style="margin-top:1.4mm">
+    <p style="margin:1.5mm 0;font-size:11.4px;color:#555"><b>口径脚注</b>：主评测集 97.1% 为 v4.1 标注修订（2026-11-09，21 条 L3 样例 reject→flag，详见 data/eval_meta.json）后的生产链路口径；修订前同口径为 88.7%，两口径逐条依据双公示。对外主指标建议引用<b>留出集 96.0%（未调参）</b>，97.1% 作为脚注补充。</p>      <ul class="tight" style="margin-top:1.4mm">
         <li>全部数字由脚本产出，附一键复现命令（附录 A），评委可当场重跑。</li>
         <li>口径定义、扰动族、金标准来源全部写在脚本与报告里，不藏在脑子里。</li>
         <li>L2–L5 的<b class="k">取得路径、所需条件、当前缺口</b>逐项列明，不含糊带过。</li>
