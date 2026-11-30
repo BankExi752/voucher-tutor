@@ -18,7 +18,7 @@
 证据：`data/agentarts_fleet.json`（7 个 UUID）、平台控制台截图、`data/ablation.json`。
 
 **Q4 ★ 核心判定跑在 ECS 上，是不是没真正用 AgentArts？**
-一句话：**不是套壳**。七个智能体在 AgentArts 注册并编排，工作流 voucher-review-native 画布 6 节点、3 次 succeeded 执行（execution_id 可查）；ECS 承载的是**同一套开源代码的确定性判定内核**（规则求值 + 仲裁），经平台 HTTP 节点回调。**补强证据（2026-11-30）**：四个业务节点已做成可被平台挂载的独立端点，线上真实 HTTP 跑通 3 张票 × 4 节点、断言 12/12 全过，且 extract 产出的 elements 真实传给下游节点（不是三个互不相干的调用）；6 个自定义工具在 `/mcp` 现场调用 6/6 成功。
+一句话：**不是套壳**。七个智能体在 AgentArts 注册并编排，工作流 voucher-review-native 画布 8 节点、3 次 succeeded 执行（execution_id 可查）；ECS 承载的是**同一套开源代码的确定性判定内核**（规则求值 + 仲裁），经平台 HTTP 节点回调。**补强证据（2026-11-30）**：四个业务节点已做成可被平台挂载的独立端点，线上真实 HTTP 跑通 3 张票 × 4 节点、断言 12/12 全过，且 extract 产出的 elements 真实传给下游节点（不是三个互不相干的调用）；6 个自定义工具在 `/mcp` 现场调用 6/6 成功。
 证据：`09-补充-平台原生化与三方一致性.pdf`（节点级追踪表 + 工具契约表）、`data/agentarts_workflow_trace.json`、`data/mcp_tool_probe.json`；复现命令 `tools/_agentarts_workflow_trace.py --base-url https://1.95.116.232 --insecure`。
 
 **Q5 ★ 评审时点健康检查为什么显示 LLM 降级？**

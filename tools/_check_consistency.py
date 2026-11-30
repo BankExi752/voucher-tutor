@@ -296,7 +296,13 @@ def main():
         if not txt:
             continue
         found = []
-        for m in re.finditer(r"(\d+)\s?条规则", txt):
+        # 规则数写法的各种变体都要查：只匹配「N 条规则」会漏掉
+        # 「N 条在册」「N 条可解释规则」「N 条财务规则」（2026-12-01 实测漏了 4 处）
+        for m in re.finditer(r"(\d+)\s?条(?:规则|在册|可解释规则|财务规则)", txt):
+            if m.group(1) != str(len(rules)):
+                found.append(m.group(0))
+        # 括号内写法：（N 条在册）/（N 条）
+        for m in re.finditer(r"[（(]\s*(\d+)\s*条在册", txt):
             if m.group(1) != str(len(rules)):
                 found.append(m.group(0))
         for m in re.finditer(r"(\d+)\s?条语义常识", txt):
@@ -308,6 +314,31 @@ def main():
         found = sorted(set(found))
         print("  %s %s%s" % ("❌" if found else "✅", rel, ("  不一致: " + ",".join(found)) if found else ""))
         bad += len(found)
+
+    # 工作流节点数：只查「画布 N 节点 / 共 N 节点 / N 节点」这类描述画布结构的表述。
+    # 不查「4 节点 / 7 事件」（invoke 追踪）与「4 节点（extract/…）」（端点个数）——
+    # 那是两回事，混在一起查只会产生误报（2026-12-01 实测误报 5 处）。
+    WORKFLOW_NODES = 8
+    print()
+    print("工作流节点数口径（应为 %d 节点）：" % WORKFLOW_NODES)
+    _nbad = []
+    # 只认「画布(共) N 节点」「共 N 节点」「七/六节点」三种画布结构表述
+    _NODE = re.compile(r"(?:画布\s*)?共\s*(\d+)\s*个?节点|画布\s*(\d+)\s*个?节点|([六七])节点")
+    for _rel in PUBLIC_DOCS:
+        _t = read(_rel)
+        if not _t:
+            continue
+        for _m in _NODE.finditer(_t):
+            _n = _m.group(1) or _m.group(2) or {"六": "6", "七": "7"}.get(_m.group(3))
+            if _n != str(WORKFLOW_NODES):
+                _s0 = max(0, _m.start() - 8)
+                _nbad.append("%s: …%s…" % (_rel, _t[_s0:_m.end() + 2].strip()))
+    _nbad = sorted(set(_nbad))
+    for _x in _nbad:
+        print("  ❌ %s" % _x)
+    if not _nbad:
+        print("  ✅ 画布结构表述均为 %d 节点" % WORKFLOW_NODES)
+    bad += len(_nbad)
 
     print()
     print("标注 Kappa 口径混写检查：")

@@ -1833,7 +1833,7 @@ tr.brow.row-ret{background:var(--bad-50)}
         <h3>本方案 vs 纯大模型方案 <span class="sub">为什么财务场景不能只靠一个模型</span></h3>
         <table>
           <tr><th style="width:96px">维度</th><th>纯大模型</th><th>本方案（AgentArts 七角色 + 确定性内核）</th></tr>
-          <tr><td>规则判定</td><td>靠记忆，易幻觉、口径漂移</td><td>77 条可解释规则兜底，结论有法条依据</td></tr>
+          <tr><td>规则判定</td><td>靠记忆，易幻觉、口径漂移</td><td>81 条可解释规则兜底，结论有法条依据</td></tr>
           <tr><td>单张成本</td><td>约 ¥0.006 / 张（每票都要调）</td><td>常见票 ¥0（零调用）；边界票实测 ¥0.0012–0.0044（评测集）/ ¥0.0055–0.0088（交互式深解释）</td></tr>
           <tr><td>可审计</td><td>黑箱，难追溯</td><td>SHA256 审计链 + 七角色立场留痕</td></tr>
           <tr><td>抗注入</td><td>易被票据文本诱导</td><td>Gatekeeper 先扫六类注入再进流程</td></tr>
@@ -3297,7 +3297,7 @@ function renderAAValue(fleet){
   const agents=fleet.agents||[];
   const COMPONENTS=[
     ["Agent（7 个托管实例）","7 个 vt-* 角色已在智果控制面注册为托管 Agent（各自 System Prompt、工具授权、独立版本与状态，编排页可查 agent_id）。它们负责理解凭证、选择工具与组织话术；规则判定本身由服务端确定性函数完成，Agent 经 MCP 工具回源调用——同一输入必同一输出。","agents"],
-    ["Skill（准则比对）","77 条财务规则以 Skill 形式封装，输出可解释依据、后果与整改话术，可被 Agent 调用也可被单独调试。","skill"],
+    ["Skill（准则比对）","81 条财务规则以 Skill 形式封装，输出可解释依据、后果与整改话术，可被 Agent 调用也可被单独调试。","skill"],
     ["MCP 工具（6 个）","平台侧 Agent 通过 MCP 网关调用本系统：凭证复核 voucher_review、准则检索 clause_search、科目推荐 subject_recommend、规则台账 rulekeeper_check、质疑复核 challenger_review、对抗探针 adversarial_probe。接入即注册，无需改调用方代码。","mcp"],
     ["Arbiter（加权仲裁）","最终判定不是普通 Agent，而是按角色权重 × 置信度做加权仲裁的裁判角色，可配置权重、可单独评估。","arbiter"],
     ["环境与版本","运行环境 "+esc(fleet.environment_id||"—")+"，每个 Agent 有独立版本号与状态，改一个角色不影响其余六个。","env"]
@@ -5279,10 +5279,10 @@ function renderRoute(j){
     // ③ 规则
     if(hits.length){
       const rs=[...new Set(hits.map(h=>h.clause_id||h.rule_id))].slice(0,6).join("、");
-      steps.push({n:"RuleKeeper 规则引擎", tag:AA_TAG.rulekeeper, ch:"确定性规则（77 条在册）",
+      steps.push({n:"RuleKeeper 规则引擎", tag:AA_TAG.rulekeeper, ch:"确定性规则（81 条在册）",
         d:"命中 "+hits.length+" 条："+rs, off:false});
     }else{
-      steps.push({n:"RuleKeeper 规则引擎", tag:AA_TAG.rulekeeper, ch:"确定性规则（77 条在册）",        d:"未命中业务规则", off:false});
+      steps.push({n:"RuleKeeper 规则引擎", tag:AA_TAG.rulekeeper, ch:"确定性规则（81 条在册）",        d:"未命中业务规则", off:false});
     }
     // ④ Challenger 疑点复核（对抗质疑，展示真实表态与置信）
     const chPos=(views.challenger||{}).position||"";
