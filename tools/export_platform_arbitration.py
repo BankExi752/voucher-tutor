@@ -156,22 +156,42 @@ def main(args: dict) -> dict:
     """
     import json as _json
 
-    def _load(key, default):
-        v = args.get(key)
-        if v is None:
-            return default
-        if isinstance(v, str):
-            try:
-                return _json.loads(v)
-            except Exception:
-                return default
-        return v
+    # 入参兼容三种形态：
+    #   a) 平台按参数逐个传入（rule_hits / agent_votes 各是一个字段）
+    #   b) rule_hits 字段里装了一个完整 JSON 对象 {...}
+    #   c) rule_hits 字段里装了一个 JSON 数组 [...]
+    _v = args.get("rule_hits")
+    if isinstance(_v, str):
+        try:
+            _v = _json.loads(_v)
+        except Exception:
+            _v = None
+    if isinstance(_v, dict):
+        _payload = _v
+    else:
+        _payload = {"rule_hits": _v}
 
-    rule_hits = _load("rule_hits", [])
-    agent_votes = _load("agent_votes", [])
-    hard_check = _load("hard_check", None)
-    user_directive = _load("user_directive", None)
-    evidence_conflict = _load("evidence_conflict", None)
+    def _pick(key, default):
+        if args.get(key) is not None:
+            val = args.get(key)
+            if isinstance(val, str):
+                try:
+                    val = _json.loads(val)
+                except Exception:
+                    return default
+            return val
+        return _payload.get(key, default)
+
+    rule_hits = _pick("rule_hits", []) or []
+    if isinstance(rule_hits, dict):
+        rule_hits = rule_hits.get("rule_hits", [])
+    # 过滤掉非 dict 元素，避免下游 .get 崩
+    rule_hits = [h for h in rule_hits if isinstance(h, dict)]
+    agent_votes = _pick("agent_votes", []) or []
+    agent_votes = [v for v in agent_votes if isinstance(v, dict)]
+    hard_check = _pick("hard_check", None)
+    user_directive = _pick("user_directive", None)
+    evidence_conflict = _pick("evidence_conflict", None)
 
     res = resolve(rule_hits, agent_votes, AGENT_WEIGHTS,
                   hard_check=hard_check, user_directive=user_directive,
