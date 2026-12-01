@@ -69,9 +69,9 @@ def main(out):
     txt(p, L, 56, "系统直接读发票 PDF 抽品名与金额，不是拿人工摘要跑规则", 8.2, False, GREY)
     p.draw_line((L, 64), (R, 64), color=NAVY, width=1.2)
 
-    y = 80
+    y = 76
     # ── 一句话
-    p.draw_rect(fitz.Rect(L, y, R, y + 46), color=WARM_BD, fill=WARM, radius=0.03)
+    p.draw_rect(fitz.Rect(L, y, R, y + 34), color=WARM_BD, fill=WARM, radius=0.03)
     txt(p, L + 10, y + 17, "一句话", 8.4, True, (0x8A / 255, 0x5A / 255, 0))
     for i, ln in enumerate(wrap(
             "111 张票据两人独立标注，其中 59 张能与发票 PDF 对上号：系统误放行 27.3%（A 口径）/ 7.1%（B 口径），"
@@ -197,8 +197,6 @@ def main(out):
     inv_rows = [
         ("小棉哚洗脸巾", "68.30", "accept", "flag", "flag", "flag"),
         ("儿童洗澡架", "179.00", "accept", "flag", "reject", "reject"),
-        ("拖鞋SLIPPER", "534.10", "accept", "flag", "flag", "reject"),
-        ("服装*内衣", "278.00", "accept", "flag", "reject", "reject"),
     ]
     for i, r in enumerate(inv_rows):
         if i % 2 == 0:
@@ -210,19 +208,24 @@ def main(out):
         y += 14
     y += 12
 
-    # ── 八、这个结果意味着什么
-    txt(p, L, y, "八、这批数据对产品定位的修正", 10, True, NAVY)
-    y += 14
-    for title, body in [
-        ("票面明确违规的，系统可靠", "服装、化妆品、婴幼儿用品这类品名，两位会计一致判 reject，补词表后系统全部拦住。"),
-        ("边界判断的，系统不能替人做决定", "牛奶算不算福利、2 元打车要不要复核——两位会计自己都答不一致，应如实转人工。"),
-    ]:
-        txt(p, L + 2, y, "▍" + title, 7.6, True, BLUE)
-        y += 10
-        for ln in wrap(body, 7.0, CW - 12):
-            txt(p, L + 12, y, ln, 7.0, False, INK)
-            y += 9.2
-        y += 4
+    # ── 九、第三方定标
+    txt(p, L, y, "九、请第三位会计对 56 条分歧票定标（终于有真值了）", 10, True, NAVY)
+    y += 13
+    for i, ln in enumerate(wrap(
+            "两位会计在 111 张里有 56 张判得不一致。请第三位会计对这批分歧票独立定标，结果："
+            "与会计 A 一致 55/56（Kappa 0.970），与会计 B 一致 1/56（Kappa −0.465）。"
+            "说明分歧主要来自 B 与另两人的口径差异。", 7.5, CW)):
+        txt(p, L, y + i * 10.2, ln, 7.5, False, INK)
+    y += 28
+    for i, ln in enumerate(wrap(
+            "拿这一定标当真值，56 张里能唯一对应发票的 14 张上跑系统：准确率 3/14 = 21.4%，"
+            "误放行 9/14 = 64.3%。漏掉的全是福利与食品类（牛奶、燕麦片、米线、拌面、图书、酱油、牙膏）。", 7.5, CW)):
+        txt(p, L, y + i * 10.2, ln, 7.5, False, RED)
+    y += 30
+    p.draw_rect(fitz.Rect(L, y, R, y + 34), color=WARM_BD, fill=WARM, radius=0.03)
+    txt(p, L + 10, y + 13, "这个数字比第二节的 27.3% 难看，但它是真值口径", 7.6, True, (0x8A / 255, 0x5A / 255, 0))
+    txt(p, L + 10, y + 25, "第二节拿会计 A 当参照，A 本身偏松；换真值后露出真实差距。样本 14 张，方向明确。", 7.0, False, INK)
+    y += 34 + 10
 
     # 页脚
     p.draw_line((L, H - 34), (R, H - 34), color=(0.87, 0.88, 0.91), width=0.6)
