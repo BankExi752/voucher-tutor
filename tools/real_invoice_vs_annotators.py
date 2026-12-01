@@ -34,7 +34,9 @@ os.environ.setdefault("VT_REF_DATE", "2026-12-31")
 from tools.invoice_pdf_run import parse_invoice   # noqa: E402
 from core.eval import _hybrid                     # noqa: E402
 
-TICKETS = "C:/Users/k1753/Downloads/_all_tickets"
+# 发票原件默认放仓库内的样例目录；完整 59 张需自备（票据含真实商户与金额，
+# 不宜全部入库）。用 --tickets 指定任意目录即可。
+DEFAULT_TICKETS = os.path.join(ROOT, "data", "ruleout_real", "tickets")
 LABEL_A = os.path.join(ROOT, "data", "ruleout_real", "标注表-A-111张.csv")
 LABEL_B = os.path.join(ROOT, "data", "ruleout_real", "标注表-B-111张.csv")
 
@@ -45,12 +47,27 @@ def load_labels(path):
 
 
 def main():
+    tickets = DEFAULT_TICKETS
+    argv = sys.argv[1:]
+    if "--tickets" in argv:
+        i = argv.index("--tickets")
+        if i + 1 >= len(argv):
+            raise SystemExit("--tickets 后面要跟目录路径")
+        tickets = argv[i + 1]
+    if not os.path.isdir(tickets):
+        raise SystemExit(
+            "找不到发票目录：%s\n"
+            "用法：python tools/real_invoice_vs_annotators.py --tickets <发票目录>\n"
+            "      默认读 %s（仓库内仅附少量脱敏样例）" % (tickets, DEFAULT_TICKETS))
+
     A = load_labels(LABEL_A)
     B = load_labels(LABEL_B)
 
     # 发票文件：从文件名抽金额
     invoices = []
-    for f in sorted(glob.glob(os.path.join(TICKETS, "**", "*.pdf"), recursive=True)):
+    all_pdf = sorted(glob.glob(os.path.join(tickets, "**", "*.pdf"), recursive=True))
+    print("发票目录：%s（%d 个 PDF）" % (tickets, len(all_pdf)))
+    for f in all_pdf:
         m = re.search(r"([\d]+(?:\.[\d]+)?)\.pdf$", os.path.basename(f))
         fname_amt = float(m.group(1)) if m else None
         inv = parse_invoice(f)
@@ -110,6 +127,11 @@ def main():
     print("真实发票 PDF → 系统判定 vs 两位会计标注")
     print("=" * 78)
     print("比对成功 %d 张；未配对 %d 张（同金额多张或标注无对应发票）" % (n, len(unmatched)))
+    if tickets == DEFAULT_TICKETS or n < 50:
+        print()
+        print("  ⚠️ 当前为**样例目录**（%d 张脱敏样例），只用于验证流程可跑通。" % n)
+        print("     完整 59 张的结果见 docs/真实票据双人盲标-111张.md；")
+        print("     把完整发票放进任意目录，用 --tickets <目录> 指定即可。")
     print()
 
     def stat(who):
