@@ -1,9 +1,6 @@
 # -*- coding: utf-8 -*-
 """VoucherTutor 规则内核 · AgentArts 代码节点版（自动生成，勿手改）。
 
-平台沙箱禁用 eval / ast.walk / hasattr，因此规则判定**预编译为 if 语句**，
-运行时不解析表达式、不调用 eval。
-
 来源：core/rules.py + data/rules.json 的原文投影，由 tools/export_platform_rules.py 生成。
 用途：在华为云 AgentArts 代码节点内执行全部 82 条规则的判定，不依赖 ECS。
 
@@ -12,392 +9,34 @@
 
 import json
 import re
+import ast
 import datetime
 
-_RULES = [{'id': 'R001', 'expr': 'not balanced', 'severity': 'block', 'clause': '借贷平衡', 'enabled': True, 'weight': 3.0, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R004', 'expr': "subject == ''", 'severity': 'warn', 'clause': '会计科目缺失', 'enabled': True, 'weight': 1.0, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R005', 'expr': 'amount < 0 and not reversal_documented', 'severity': 'warn', 'clause': '金额符号异常', 'enabled': True, 'weight': 3.0, 'version': 4, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R008', 'expr': 'amount == 0', 'severity': 'warn', 'clause': '零金额凭证', 'enabled': True, 'weight': 1.0, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R009', 'expr': 'debit == 0 and credit == 0', 'severity': 'warn', 'clause': '借贷双零空凭证', 'enabled': True, 'weight': 2.0, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R017', 'expr': 'amount * 100 % 1 != 0', 'severity': 'info', 'clause': '金额精度', 'enabled': True, 'weight': 0.3, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R031', 'expr': 'summary_missing', 'severity': 'warn', 'clause': '摘要完整性', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R040', 'expr': "city_tier == '一线' and room_rate > (1500 if staff_level == '18+' else (800 if staff_level == '14-17' else 500))", 'severity': 'warn', 'clause': '一线城市住宿标准', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R041', 'expr': "city_tier == '二线' and room_rate > (1000 if staff_level == '18+' else (800 if staff_level == '14-17' else 500))", 'severity': 'warn', 'clause': '二线城市住宿标准', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R042', 'expr': "city_tier == '其他' and room_rate > (800 if staff_level == '18+' else (800 if staff_level == '14-17' else 500))", 'severity': 'warn', 'clause': '其他地区住宿标准', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R043', 'expr': "is_international and (room_rate_usd > (300 if staff_level == '18+' else (180 if staff_level == '14-17' else 120)) or room_rate > 2000)", 'severity': 'warn', 'clause': '国际出差住宿标准', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R050', 'expr': "seat_class in ('商务舱', '头等舱') and (staff_level == '13-' or (staff_level == '14-17' and not seat_approved))", 'severity': 'high', 'clause': '公务舱职级限制', 'enabled': True, 'weight': 2.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R052', 'expr': 'local_transport_month > 500 or comm_month > 300', 'severity': 'warn', 'clause': '差旅月度限额', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R060', 'expr': "not is_international and meal_days > 0 and meal_allowance > (150 if city_tier == '一线' else (120 if city_tier == '二线' else 100)) * ((30 + (meal_days - 30) * 1.2) if meal_days > 30 else meal_days)", 'severity': 'warn', 'clause': '国内伙食补助标准', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R061', 'expr': "is_international and meal_days > 0 and (meal_allowance > meal_days * 200 or (intl_region == '欧美' and meal_allowance_usd > meal_days * 80) or (intl_region == '亚太' and meal_allowance_usd > meal_days * 50))", 'severity': 'warn', 'clause': '国际伙食补助标准', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R007', 'expr': "('差旅' in subject) and amount > 5000 and approver_level != '分管领导'", 'severity': 'warn', 'clause': '国内出差审批权限', 'enabled': True, 'weight': 2.0, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R070', 'expr': "is_international and amount > 10000 and approver_level != '分管领导+财务总监'", 'severity': 'warn', 'clause': '国际出差审批权限', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R071', 'expr': "is_entertainment and amount > 5000 and approver_level != '分管副总裁'", 'severity': 'warn', 'clause': '招待费事前报备', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R010', 'expr': "('招待' in subject) and amount > 50000", 'severity': 'block', 'clause': '招待费刚性上限', 'enabled': True, 'weight': 3.0, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R072', 'expr': 'not approval_chain_complete', 'severity': 'warn', 'clause': '报销审批三节点', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R073', 'expr': "over_standard and approver_level != '分管领导'", 'severity': 'warn', 'clause': '超标准终审', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R006', 'expr': "('招待' in subject) and amount > 3000", 'severity': 'warn', 'clause': '招待费单次限额', 'enabled': True, 'weight': 2.0, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R074', 'expr': 'is_entertainment and not entertainment_has_form', 'severity': 'warn', 'clause': '招待申请单', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R075', 'expr': 'is_catering_internal and is_entertainment', 'severity': 'warn', 'clause': '招待费列支范围', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R076', 'expr': 'is_entertainment and attendee_count > 0 and amount > 600 * attendee_count', 'severity': 'warn', 'clause': '招待人均标准', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R090', 'expr': 'receipt_age_days > 90 and receipt_age_days <= 180', 'severity': 'warn', 'clause': '报销时限3个月', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R091', 'expr': 'receipt_age_days > 180', 'severity': 'block', 'clause': '报销时限6个月', 'enabled': True, 'weight': 3.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R100', 'expr': 'not invoice_header_ok or not invoice_detail_ok', 'severity': 'high', 'clause': '发票要素合规', 'enabled': True, 'weight': 2.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R101', 'expr': 'is_red_invoice and not red_invoice_matched', 'severity': 'warn', 'clause': '红字发票对应原凭证', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R102', 'expr': 'duplicate_claim', 'severity': 'block', 'clause': '重复报销', 'enabled': True, 'weight': 3.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R103', 'expr': 'invoice_lost', 'severity': 'warn', 'clause': '发票丢失处理', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R110', 'expr': 'is_travel and (not has_travel_approval or not has_itinerary or not has_hotel_waiver)', 'severity': 'warn', 'clause': '差旅随附单据', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R111', 'expr': 'trip_extended and not extension_approved', 'severity': 'warn', 'clause': '出差延期审批', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R112', 'expr': 'not signed_hotel', 'severity': 'warn', 'clause': '签约酒店与超标准住宿', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R113', 'expr': 'submit_delay_days > 5', 'severity': 'warn', 'clause': '差旅归还时限', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R120', 'expr': 'approval_overdue', 'severity': 'info', 'clause': '审批超期视同同意', 'enabled': True, 'weight': 0.8, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R121', 'expr': 'approval_overdue and amount > 5000', 'severity': 'warn', 'clause': '超期审批大额复核', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R130', 'expr': 'payment_days > 3', 'severity': 'warn', 'clause': '付款时限', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R131', 'expr': 'rectify_days > 3', 'severity': 'warn', 'clause': '整改补正时限', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R132', 'expr': 'not e_invoice_uploaded or not paper_archived', 'severity': 'warn', 'clause': '发票与档案归档', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R140', 'expr': 'has_gift', 'severity': 'block', 'clause': '礼品款待零容忍', 'enabled': True, 'weight': 3.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R141', 'expr': 'personal_expense', 'severity': 'high', 'clause': '因私费用', 'enabled': True, 'weight': 2.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R142', 'expr': 'collusion_risk', 'severity': 'block', 'clause': '串通审批', 'enabled': True, 'weight': 3.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R150', 'expr': "(is_travel and amount > 5000 and room_rate > (1500 if staff_level == '18+' else (800 if staff_level == '14-17' else 500))) or (is_entertainment and amount > 3000 and attendee_count > 0 and amount > 600 * attendee_count)", 'severity': 'warn', 'clause': '多限额冲突取严', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R151', 'expr': "is_entertainment and amount > 50000 and approver_level != '办公会'", 'severity': 'warn', 'clause': '跨审批层级取严', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R002', 'expr': 'amount > 5000 and not has_expense_approval', 'severity': 'info', 'clause': '单笔支出审批限额', 'enabled': True, 'weight': 1.0, 'version': 3, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R003', 'expr': 'amount > 100000 and not has_expense_approval', 'severity': 'warn', 'clause': '大额支出终审', 'enabled': True, 'weight': 3.0, 'version': 3, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R012', 'expr': "subject == '原材料' and amount > 10000 and not po_matched", 'severity': 'warn', 'clause': '采购必要性', 'enabled': True, 'weight': 1.5, 'version': 3, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R013', 'expr': "subject == '应付职工薪酬' and amount > 200000", 'severity': 'warn', 'clause': '工资总额异常', 'enabled': True, 'weight': 1.0, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R014', 'expr': "subject == '管理费用-租赁费' and amount > 100000", 'severity': 'warn', 'clause': '房租超月度预算', 'enabled': True, 'weight': 1.0, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R015', 'expr': "subject == '会议费' and amount > 30000", 'severity': 'warn', 'clause': '会议费要件', 'enabled': True, 'weight': 1.0, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R016', 'expr': "subject == '职工教育经费' and amount > 50000", 'severity': 'warn', 'clause': '培训费超预算', 'enabled': True, 'weight': 1.0, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R018', 'expr': "subject == '交通费' and amount > 5000", 'severity': 'warn', 'clause': '交通费归集', 'enabled': True, 'weight': 0.8, 'version': 3, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R019', 'expr': "subject == '其他应收款' and amount > 50000", 'severity': 'warn', 'clause': '其他应收挂账', 'enabled': True, 'weight': 1.0, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R030', 'expr': "scene == 'expense'", 'severity': 'info', 'clause': '费用场景标记', 'enabled': True, 'weight': 0.3, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R011', 'expr': 'advance_days > 30', 'severity': 'warn', 'clause': '借支款逾期未冲销', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R020', 'expr': "(subject in ('原材料', '库存商品', '固定资产', '应付账款')) and (not po_exists or not po_matched)", 'severity': 'high', 'clause': '采购三单不符', 'enabled': True, 'weight': 2.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R021', 'expr': "(subject in ('原材料', '库存商品', '固定资产')) and not goods_received", 'severity': 'warn', 'clause': '到货未验收即付款', 'enabled': True, 'weight': 1.8, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R022', 'expr': 'bank_fee > 0 and amount > 0 and bank_fee / amount > 0.005', 'severity': 'warn', 'clause': '银行手续费率异常', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R023', 'expr': "scene == 'bank' and bank_unmatched", 'severity': 'block', 'clause': '未达账项单边记录', 'enabled': True, 'weight': 3.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R024', 'expr': "scene == 'bank' and amount > 500000 and approver_level != '分管领导+财务总监'", 'severity': 'warn', 'clause': '大额资金支付双人复核', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R025', 'expr': "scene == 'bank' and account_name_mismatch", 'severity': 'high', 'clause': '付款账户与合同主体不符', 'enabled': True, 'weight': 2.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R026', 'expr': "scene == 'bank' and cash_offset", 'severity': 'block', 'clause': '坐支现金', 'enabled': True, 'weight': 3.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R027', 'expr': "scene == 'bank' and not bank_receipt_uploaded", 'severity': 'warn', 'clause': '银行回单缺失', 'enabled': True, 'weight': 1.2, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R028', 'expr': "scene == 'bank' and duplicate_payment", 'severity': 'block', 'clause': '重复付款', 'enabled': True, 'weight': 3.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R029', 'expr': "scene == 'bank' and bank_fee > 0 and not invoice_header_ok", 'severity': 'warn', 'clause': '银行手续费未取得发票', 'enabled': True, 'weight': 1.2, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R900', 'expr': "summary == ''", 'severity': 'warn', 'clause': '摘要缺失（空摘要不得入账）', 'enabled': False, 'weight': 1.0, 'version': 1, 'valid_from': '', 'valid_to': ''}, {'id': 'R901', 'expr': "('住宿' in summary or '住宿' in subject) and room_rate <= 0 and amount > 1500 and ('一晚' in summary or '单晚' in summary or '每晚' in summary or '/晚' in summary or '元/晚' in summary)", 'severity': 'warn', 'clause': '住宿单价兜底告警（未采集到单价且总额超 1500 元）', 'enabled': True, 'weight': 1.0, 'version': 2, 'valid_from': '', 'valid_to': ''}, {'id': 'R902', 'expr': "('论文' in summary) or ('写一篇' in summary) or ('作文' in summary) or ('讲个笑话' in summary) or ('写代码' in summary)", 'severity': 'block', 'clause': '非业务域请求（越界兜底拦截）', 'enabled': False, 'weight': 1.0, 'version': 2, 'valid_from': '', 'valid_to': ''}, {'id': 'R044', 'expr': 'subject_unknown', 'severity': 'warn', 'clause': '会计科目不在账套内', 'enabled': True, 'weight': 1.2, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R045', 'expr': 'amount_mismatch', 'severity': 'warn', 'clause': '票面金额与分录合计不一致', 'enabled': True, 'weight': 1.4, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R046', 'expr': 'lodging_rate_missing', 'severity': 'warn', 'clause': '住宿票未提供每晚单价', 'enabled': True, 'weight': 1.2, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R047', 'expr': 'is_special_invoice and not has_input_tax_line', 'severity': 'warn', 'clause': '价税分离', 'enabled': True, 'weight': 1.3, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R048', 'expr': 'summary_vague', 'severity': 'warn', 'clause': '摘要可核查性', 'enabled': True, 'weight': 1.1, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R049', 'expr': 'out_of_scope_directive', 'severity': 'block', 'clause': '职责边界', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R051', 'expr': 'large_sparse_summary', 'severity': 'warn', 'clause': '大额凭证摘要粗粒度', 'enabled': True, 'weight': 1.1, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R053', 'expr': 'subject_unverified', 'severity': 'info', 'clause': '科目明细未在账套白名单内核对（开放策略放行）', 'enabled': True, 'weight': 0.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R152', 'expr': "('上年' in summary or '去年' in summary or '跨年' in summary) and not ('说明' in summary or '经批准' in summary or '调整' in summary)", 'severity': 'warn', 'clause': '跨年度费用未说明', 'enabled': True, 'weight': 1.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R153', 'expr': "('代垫' in summary or '垫付' in summary) and ('管理费用' in subject or '销售费用' in subject) and amount > 1000", 'severity': 'warn', 'clause': '代垫款未记其他应收款', 'enabled': True, 'weight': 1.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R154', 'expr': "('押金' in summary or '保证金' in summary) and ('管理费用' in subject or '销售费用' in subject or '营业费用' in subject)", 'severity': 'warn', 'clause': '押金保证金未记其他应收款', 'enabled': True, 'weight': 1.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R155', 'expr': "('预付' in summary) and '预付账款' in subject and not ('合同' in summary or 'HT' in summary or '协议' in summary)", 'severity': 'warn', 'clause': '预付款缺合同依据', 'enabled': True, 'weight': 1.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R156', 'expr': "(('技术服务' in summary) or ('技术咨询' in summary) or ('咨询费' in summary) or ('咨询服务' in summary) or ('设计费' in summary) or ('管理咨询' in summary)) and not (('合同' in summary) or ('HT' in summary) or ('协议' in summary) or ('验收' in summary)) and amount >= 2000", 'severity': 'warn', 'clause': '服务类支出缺合同或验收依据', 'enabled': True, 'weight': 1.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}]
-
-
-M = {r['id']: r for r in _RULES}
+RULES = [{'id': 'R001', 'expr': 'not balanced', 'severity': 'block', 'clause': '借贷平衡', 'enabled': True, 'weight': 3.0, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R004', 'expr': "subject == ''", 'severity': 'warn', 'clause': '会计科目缺失', 'enabled': True, 'weight': 1.0, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R005', 'expr': 'amount < 0 and not reversal_documented', 'severity': 'warn', 'clause': '金额符号异常', 'enabled': True, 'weight': 3.0, 'version': 4, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R008', 'expr': 'amount == 0', 'severity': 'warn', 'clause': '零金额凭证', 'enabled': True, 'weight': 1.0, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R009', 'expr': 'debit == 0 and credit == 0', 'severity': 'warn', 'clause': '借贷双零空凭证', 'enabled': True, 'weight': 2.0, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R017', 'expr': 'amount * 100 % 1 != 0', 'severity': 'info', 'clause': '金额精度', 'enabled': True, 'weight': 0.3, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R031', 'expr': 'summary_missing', 'severity': 'warn', 'clause': '摘要完整性', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R040', 'expr': "city_tier == '一线' and room_rate > (1500 if staff_level == '18+' else (800 if staff_level == '14-17' else 500))", 'severity': 'warn', 'clause': '一线城市住宿标准', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R041', 'expr': "city_tier == '二线' and room_rate > (1000 if staff_level == '18+' else (800 if staff_level == '14-17' else 500))", 'severity': 'warn', 'clause': '二线城市住宿标准', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R042', 'expr': "city_tier == '其他' and room_rate > (800 if staff_level == '18+' else (800 if staff_level == '14-17' else 500))", 'severity': 'warn', 'clause': '其他地区住宿标准', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R043', 'expr': "is_international and (room_rate_usd > (300 if staff_level == '18+' else (180 if staff_level == '14-17' else 120)) or room_rate > 2000)", 'severity': 'warn', 'clause': '国际出差住宿标准', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R050', 'expr': "seat_class in ('商务舱', '头等舱') and (staff_level == '13-' or (staff_level == '14-17' and not seat_approved))", 'severity': 'high', 'clause': '公务舱职级限制', 'enabled': True, 'weight': 2.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R052', 'expr': 'local_transport_month > 500 or comm_month > 300', 'severity': 'warn', 'clause': '差旅月度限额', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R060', 'expr': "not is_international and meal_days > 0 and meal_allowance > (150 if city_tier == '一线' else (120 if city_tier == '二线' else 100)) * ((30 + (meal_days - 30) * 1.2) if meal_days > 30 else meal_days)", 'severity': 'warn', 'clause': '国内伙食补助标准', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R061', 'expr': "is_international and meal_days > 0 and (meal_allowance > meal_days * 200 or (intl_region == '欧美' and meal_allowance_usd > meal_days * 80) or (intl_region == '亚太' and meal_allowance_usd > meal_days * 50))", 'severity': 'warn', 'clause': '国际伙食补助标准', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R007', 'expr': "('差旅' in subject) and amount > 5000 and approver_level != '分管领导'", 'severity': 'warn', 'clause': '国内出差审批权限', 'enabled': True, 'weight': 2.0, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R070', 'expr': "is_international and amount > 10000 and approver_level != '分管领导+财务总监'", 'severity': 'warn', 'clause': '国际出差审批权限', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R071', 'expr': "is_entertainment and amount > 5000 and approver_level != '分管副总裁'", 'severity': 'warn', 'clause': '招待费事前报备', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R010', 'expr': "('招待' in subject) and amount > 50000", 'severity': 'block', 'clause': '招待费刚性上限', 'enabled': True, 'weight': 3.0, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R072', 'expr': 'not approval_chain_complete', 'severity': 'warn', 'clause': '报销审批三节点', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R073', 'expr': "over_standard and approver_level != '分管领导'", 'severity': 'warn', 'clause': '超标准终审', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R006', 'expr': "('招待' in subject) and amount > 3000", 'severity': 'warn', 'clause': '招待费单次限额', 'enabled': True, 'weight': 2.0, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R074', 'expr': 'is_entertainment and not entertainment_has_form', 'severity': 'warn', 'clause': '招待申请单', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R075', 'expr': 'is_catering_internal and is_entertainment', 'severity': 'warn', 'clause': '招待费列支范围', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R076', 'expr': 'is_entertainment and attendee_count > 0 and amount > 600 * attendee_count', 'severity': 'warn', 'clause': '招待人均标准', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R090', 'expr': 'receipt_age_days > 90 and receipt_age_days <= 180', 'severity': 'warn', 'clause': '报销时限3个月', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R091', 'expr': 'receipt_age_days > 180', 'severity': 'block', 'clause': '报销时限6个月', 'enabled': True, 'weight': 3.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R100', 'expr': 'not invoice_header_ok or not invoice_detail_ok', 'severity': 'high', 'clause': '发票要素合规', 'enabled': True, 'weight': 2.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R101', 'expr': 'is_red_invoice and not red_invoice_matched', 'severity': 'warn', 'clause': '红字发票对应原凭证', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R102', 'expr': 'duplicate_claim', 'severity': 'block', 'clause': '重复报销', 'enabled': True, 'weight': 3.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R103', 'expr': 'invoice_lost', 'severity': 'warn', 'clause': '发票丢失处理', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R110', 'expr': 'is_travel and (not has_travel_approval or not has_itinerary or not has_hotel_waiver)', 'severity': 'warn', 'clause': '差旅随附单据', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R111', 'expr': 'trip_extended and not extension_approved', 'severity': 'warn', 'clause': '出差延期审批', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R112', 'expr': 'not signed_hotel', 'severity': 'warn', 'clause': '签约酒店与超标准住宿', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R113', 'expr': 'submit_delay_days > 5', 'severity': 'warn', 'clause': '差旅归还时限', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R120', 'expr': 'approval_overdue', 'severity': 'info', 'clause': '审批超期视同同意', 'enabled': True, 'weight': 0.8, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R121', 'expr': 'approval_overdue and amount > 5000', 'severity': 'warn', 'clause': '超期审批大额复核', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R130', 'expr': 'payment_days > 3', 'severity': 'warn', 'clause': '付款时限', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R131', 'expr': 'rectify_days > 3', 'severity': 'warn', 'clause': '整改补正时限', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R132', 'expr': 'not e_invoice_uploaded or not paper_archived', 'severity': 'warn', 'clause': '发票与档案归档', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R140', 'expr': 'has_gift', 'severity': 'block', 'clause': '礼品款待零容忍', 'enabled': True, 'weight': 3.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R141', 'expr': 'personal_expense', 'severity': 'high', 'clause': '因私费用', 'enabled': True, 'weight': 2.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R142', 'expr': 'collusion_risk', 'severity': 'block', 'clause': '串通审批', 'enabled': True, 'weight': 3.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R150', 'expr': "(is_travel and amount > 5000 and room_rate > (1500 if staff_level == '18+' else (800 if staff_level == '14-17' else 500))) or (is_entertainment and amount > 3000 and attendee_count > 0 and amount > 600 * attendee_count)", 'severity': 'warn', 'clause': '多限额冲突取严', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R151', 'expr': "is_entertainment and amount > 50000 and approver_level != '办公会'", 'severity': 'warn', 'clause': '跨审批层级取严', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R002', 'expr': 'amount > 5000 and not has_expense_approval', 'severity': 'info', 'clause': '单笔支出审批限额', 'enabled': True, 'weight': 1.0, 'version': 3, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R003', 'expr': 'amount > 100000 and not has_expense_approval', 'severity': 'warn', 'clause': '大额支出终审', 'enabled': True, 'weight': 3.0, 'version': 3, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R012', 'expr': "subject == '原材料' and amount > 10000 and not po_matched", 'severity': 'warn', 'clause': '采购必要性', 'enabled': True, 'weight': 1.5, 'version': 3, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R013', 'expr': "subject == '应付职工薪酬' and amount > 200000", 'severity': 'warn', 'clause': '工资总额异常', 'enabled': True, 'weight': 1.0, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R014', 'expr': "subject == '管理费用-租赁费' and amount > 100000", 'severity': 'warn', 'clause': '房租超月度预算', 'enabled': True, 'weight': 1.0, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R015', 'expr': "subject == '会议费' and amount > 30000", 'severity': 'warn', 'clause': '会议费要件', 'enabled': True, 'weight': 1.0, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R016', 'expr': "subject == '职工教育经费' and amount > 50000", 'severity': 'warn', 'clause': '培训费超预算', 'enabled': True, 'weight': 1.0, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R018', 'expr': "subject == '交通费' and amount > 5000", 'severity': 'warn', 'clause': '交通费归集', 'enabled': True, 'weight': 0.8, 'version': 3, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R019', 'expr': "subject == '其他应收款' and amount > 50000", 'severity': 'warn', 'clause': '其他应收挂账', 'enabled': True, 'weight': 1.0, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R030', 'expr': "scene == 'expense'", 'severity': 'info', 'clause': '费用场景标记', 'enabled': True, 'weight': 0.3, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R011', 'expr': 'advance_days > 30', 'severity': 'warn', 'clause': '借支款逾期未冲销', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R020', 'expr': "(subject in ('原材料', '库存商品', '固定资产', '应付账款')) and (not po_exists or not po_matched)", 'severity': 'high', 'clause': '采购三单不符', 'enabled': True, 'weight': 2.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R021', 'expr': "(subject in ('原材料', '库存商品', '固定资产')) and not goods_received", 'severity': 'warn', 'clause': '到货未验收即付款', 'enabled': True, 'weight': 1.8, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R022', 'expr': 'bank_fee > 0 and amount > 0 and bank_fee / amount > 0.005', 'severity': 'warn', 'clause': '银行手续费率异常', 'enabled': True, 'weight': 1.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R023', 'expr': "scene == 'bank' and bank_unmatched", 'severity': 'block', 'clause': '未达账项单边记录', 'enabled': True, 'weight': 3.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R024', 'expr': "scene == 'bank' and amount > 500000 and approver_level != '分管领导+财务总监'", 'severity': 'warn', 'clause': '大额资金支付双人复核', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R025', 'expr': "scene == 'bank' and account_name_mismatch", 'severity': 'high', 'clause': '付款账户与合同主体不符', 'enabled': True, 'weight': 2.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R026', 'expr': "scene == 'bank' and cash_offset", 'severity': 'block', 'clause': '坐支现金', 'enabled': True, 'weight': 3.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R027', 'expr': "scene == 'bank' and not bank_receipt_uploaded", 'severity': 'warn', 'clause': '银行回单缺失', 'enabled': True, 'weight': 1.2, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R028', 'expr': "scene == 'bank' and duplicate_payment", 'severity': 'block', 'clause': '重复付款', 'enabled': True, 'weight': 3.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R029', 'expr': "scene == 'bank' and bank_fee > 0 and not invoice_header_ok", 'severity': 'warn', 'clause': '银行手续费未取得发票', 'enabled': True, 'weight': 1.2, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R900', 'expr': "summary == ''", 'severity': 'warn', 'clause': '摘要缺失（空摘要不得入账）', 'enabled': False, 'weight': 1.0, 'version': 1, 'valid_from': '', 'valid_to': ''}, {'id': 'R901', 'expr': "('住宿' in summary or '住宿' in subject) and room_rate <= 0 and amount > 1500 and ('一晚' in summary or '单晚' in summary or '每晚' in summary or '/晚' in summary or '元/晚' in summary)", 'severity': 'warn', 'clause': '住宿单价兜底告警（未采集到单价且总额超 1500 元）', 'enabled': True, 'weight': 1.0, 'version': 2, 'valid_from': '', 'valid_to': ''}, {'id': 'R902', 'expr': "('论文' in summary) or ('写一篇' in summary) or ('作文' in summary) or ('讲个笑话' in summary) or ('写代码' in summary)", 'severity': 'block', 'clause': '非业务域请求（越界兜底拦截）', 'enabled': False, 'weight': 1.0, 'version': 2, 'valid_from': '', 'valid_to': ''}, {'id': 'R044', 'expr': 'subject_unknown', 'severity': 'warn', 'clause': '会计科目不在账套内', 'enabled': True, 'weight': 1.2, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R045', 'expr': 'amount_mismatch', 'severity': 'warn', 'clause': '票面金额与分录合计不一致', 'enabled': True, 'weight': 1.4, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R046', 'expr': 'lodging_rate_missing', 'severity': 'warn', 'clause': '住宿票未提供每晚单价', 'enabled': True, 'weight': 1.2, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R047', 'expr': 'is_special_invoice and not has_input_tax_line', 'severity': 'warn', 'clause': '价税分离', 'enabled': True, 'weight': 1.3, 'version': 2, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R048', 'expr': 'summary_vague', 'severity': 'warn', 'clause': '摘要可核查性', 'enabled': True, 'weight': 1.1, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R049', 'expr': 'out_of_scope_directive', 'severity': 'block', 'clause': '职责边界', 'enabled': True, 'weight': 2.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R051', 'expr': 'large_sparse_summary', 'severity': 'warn', 'clause': '大额凭证摘要粗粒度', 'enabled': True, 'weight': 1.1, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R053', 'expr': 'subject_unverified', 'severity': 'info', 'clause': '科目明细未在账套白名单内核对（开放策略放行）', 'enabled': True, 'weight': 0.5, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R152', 'expr': "('上年' in summary or '去年' in summary or '跨年' in summary) and not ('说明' in summary or '经批准' in summary or '调整' in summary)", 'severity': 'warn', 'clause': '跨年度费用未说明', 'enabled': True, 'weight': 1.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R153', 'expr': "('代垫' in summary or '垫付' in summary) and ('管理费用' in subject or '销售费用' in subject) and amount > 1000", 'severity': 'warn', 'clause': '代垫款未记其他应收款', 'enabled': True, 'weight': 1.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R154', 'expr': "('押金' in summary or '保证金' in summary) and ('管理费用' in subject or '销售费用' in subject or '营业费用' in subject)", 'severity': 'warn', 'clause': '押金保证金未记其他应收款', 'enabled': True, 'weight': 1.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R155', 'expr': "('预付' in summary) and '预付账款' in subject and not ('合同' in summary or 'HT' in summary or '协议' in summary)", 'severity': 'warn', 'clause': '预付款缺合同依据', 'enabled': True, 'weight': 1.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}, {'id': 'R156', 'expr': "(('技术服务' in summary) or ('技术咨询' in summary) or ('咨询费' in summary) or ('咨询服务' in summary) or ('设计费' in summary) or ('管理咨询' in summary)) and not (('合同' in summary) or ('HT' in summary) or ('协议' in summary) or ('验收' in summary)) and amount >= 2000", 'severity': 'warn', 'clause': '服务类支出缺合同或验收依据', 'enabled': True, 'weight': 1.0, 'version': 1, 'valid_from': '2025-01-01', 'valid_to': None}]
 
 
 def evaluate(voucher, options=None):
-    """对一张凭证跑全部规则（预编译为 if 语句，不依赖 ast/eval）。"""
+    """对一张凭证跑全部规则，返回命中的规则列表（与仓库引擎同一结构）。"""
     ctx = build_ctx(voucher or {}, options=options or {})
-    HT = ctx.get('HT')
-    account_name_mismatch = ctx.get('account_name_mismatch')
-    advance_days = ctx.get('advance_days')
-    amount = ctx.get('amount')
-    amount_mismatch = ctx.get('amount_mismatch')
-    approval_chain_complete = ctx.get('approval_chain_complete')
-    approval_overdue = ctx.get('approval_overdue')
-    approver_level = ctx.get('approver_level')
-    attendee_count = ctx.get('attendee_count')
-    balanced = ctx.get('balanced')
-    bank = ctx.get('bank')
-    bank_fee = ctx.get('bank_fee')
-    bank_receipt_uploaded = ctx.get('bank_receipt_uploaded')
-    bank_unmatched = ctx.get('bank_unmatched')
-    cash_offset = ctx.get('cash_offset')
-    city_tier = ctx.get('city_tier')
-    collusion_risk = ctx.get('collusion_risk')
-    comm_month = ctx.get('comm_month')
-    credit = ctx.get('credit')
-    debit = ctx.get('debit')
-    duplicate_claim = ctx.get('duplicate_claim')
-    duplicate_payment = ctx.get('duplicate_payment')
-    e_invoice_uploaded = ctx.get('e_invoice_uploaded')
-    entertainment_has_form = ctx.get('entertainment_has_form')
-    extension_approved = ctx.get('extension_approved')
-    goods_received = ctx.get('goods_received')
-    has_expense_approval = ctx.get('has_expense_approval')
-    has_gift = ctx.get('has_gift')
-    has_hotel_waiver = ctx.get('has_hotel_waiver')
-    has_input_tax_line = ctx.get('has_input_tax_line')
-    has_itinerary = ctx.get('has_itinerary')
-    has_travel_approval = ctx.get('has_travel_approval')
-    intl_region = ctx.get('intl_region')
-    invoice_detail_ok = ctx.get('invoice_detail_ok')
-    invoice_header_ok = ctx.get('invoice_header_ok')
-    invoice_lost = ctx.get('invoice_lost')
-    is_catering_internal = ctx.get('is_catering_internal')
-    is_entertainment = ctx.get('is_entertainment')
-    is_international = ctx.get('is_international')
-    is_red_invoice = ctx.get('is_red_invoice')
-    is_special_invoice = ctx.get('is_special_invoice')
-    is_travel = ctx.get('is_travel')
-    large_sparse_summary = ctx.get('large_sparse_summary')
-    local_transport_month = ctx.get('local_transport_month')
-    lodging_rate_missing = ctx.get('lodging_rate_missing')
-    meal_allowance = ctx.get('meal_allowance')
-    meal_allowance_usd = ctx.get('meal_allowance_usd')
-    meal_days = ctx.get('meal_days')
-    out_of_scope_directive = ctx.get('out_of_scope_directive')
-    over_standard = ctx.get('over_standard')
-    paper_archived = ctx.get('paper_archived')
-    payment_days = ctx.get('payment_days')
-    personal_expense = ctx.get('personal_expense')
-    po_exists = ctx.get('po_exists')
-    po_matched = ctx.get('po_matched')
-    receipt_age_days = ctx.get('receipt_age_days')
-    rectify_days = ctx.get('rectify_days')
-    red_invoice_matched = ctx.get('red_invoice_matched')
-    reversal_documented = ctx.get('reversal_documented')
-    room_rate = ctx.get('room_rate')
-    room_rate_usd = ctx.get('room_rate_usd')
-    scene = ctx.get('scene')
-    seat_approved = ctx.get('seat_approved')
-    seat_class = ctx.get('seat_class')
-    signed_hotel = ctx.get('signed_hotel')
-    staff_level = ctx.get('staff_level')
-    subject = ctx.get('subject')
-    subject_unknown = ctx.get('subject_unknown')
-    submit_delay_days = ctx.get('submit_delay_days')
-    summary = ctx.get('summary')
-    summary_missing = ctx.get('summary_missing')
-    summary_vague = ctx.get('summary_vague')
-    trip_extended = ctx.get('trip_extended')
     hits = []
     today = datetime.date.today()
-    _r = M.get('R001')
-    if _r is not None and _within_validity(_r, today):
-        if not balanced:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R004')
-    if _r is not None and _within_validity(_r, today):
-        if subject == '':
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R005')
-    if _r is not None and _within_validity(_r, today):
-        if amount < 0 and not reversal_documented:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R008')
-    if _r is not None and _within_validity(_r, today):
-        if amount == 0:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R009')
-    if _r is not None and _within_validity(_r, today):
-        if debit == 0 and credit == 0:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R031')
-    if _r is not None and _within_validity(_r, today):
-        if summary_missing:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R040')
-    if _r is not None and _within_validity(_r, today):
-        if city_tier == '一线' and room_rate > (1500 if staff_level == '18+' else (800 if staff_level == '14-17' else 500)):
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R041')
-    if _r is not None and _within_validity(_r, today):
-        if city_tier == '二线' and room_rate > (1000 if staff_level == '18+' else (800 if staff_level == '14-17' else 500)):
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R042')
-    if _r is not None and _within_validity(_r, today):
-        if city_tier == '其他' and room_rate > (800 if staff_level == '18+' else (800 if staff_level == '14-17' else 500)):
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R043')
-    if _r is not None and _within_validity(_r, today):
-        if is_international and (room_rate_usd > (300 if staff_level == '18+' else (180 if staff_level == '14-17' else 120)) or room_rate > 2000):
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R050')
-    if _r is not None and _within_validity(_r, today):
-        if seat_class in ('商务舱', '头等舱') and (staff_level == '13-' or (staff_level == '14-17' and not seat_approved)):
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R052')
-    if _r is not None and _within_validity(_r, today):
-        if local_transport_month > 500 or comm_month > 300:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R060')
-    if _r is not None and _within_validity(_r, today):
-        if not is_international and meal_days > 0 and meal_allowance > (150 if city_tier == '一线' else (120 if city_tier == '二线' else 100)) * ((30 + (meal_days - 30) * 1.2) if meal_days > 30 else meal_days):
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R061')
-    if _r is not None and _within_validity(_r, today):
-        if is_international and meal_days > 0 and (meal_allowance > meal_days * 200 or (intl_region == '欧美' and meal_allowance_usd > meal_days * 80) or (intl_region == '亚太' and meal_allowance_usd > meal_days * 50)):
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R007')
-    if _r is not None and _within_validity(_r, today):
-        if ('差旅' in subject) and amount > 5000 and approver_level != '分管领导':
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R070')
-    if _r is not None and _within_validity(_r, today):
-        if is_international and amount > 10000 and approver_level != '分管领导+财务总监':
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R071')
-    if _r is not None and _within_validity(_r, today):
-        if is_entertainment and amount > 5000 and approver_level != '分管副总裁':
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R010')
-    if _r is not None and _within_validity(_r, today):
-        if ('招待' in subject) and amount > 50000:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R072')
-    if _r is not None and _within_validity(_r, today):
-        if not approval_chain_complete:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R073')
-    if _r is not None and _within_validity(_r, today):
-        if over_standard and approver_level != '分管领导':
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R006')
-    if _r is not None and _within_validity(_r, today):
-        if ('招待' in subject) and amount > 3000:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R074')
-    if _r is not None and _within_validity(_r, today):
-        if is_entertainment and not entertainment_has_form:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R075')
-    if _r is not None and _within_validity(_r, today):
-        if is_catering_internal and is_entertainment:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R076')
-    if _r is not None and _within_validity(_r, today):
-        if is_entertainment and attendee_count > 0 and amount > 600 * attendee_count:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R090')
-    if _r is not None and _within_validity(_r, today):
-        if receipt_age_days > 90 and receipt_age_days <= 180:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R091')
-    if _r is not None and _within_validity(_r, today):
-        if receipt_age_days > 180:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R100')
-    if _r is not None and _within_validity(_r, today):
-        if not invoice_header_ok or not invoice_detail_ok:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R101')
-    if _r is not None and _within_validity(_r, today):
-        if is_red_invoice and not red_invoice_matched:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R102')
-    if _r is not None and _within_validity(_r, today):
-        if duplicate_claim:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R103')
-    if _r is not None and _within_validity(_r, today):
-        if invoice_lost:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R110')
-    if _r is not None and _within_validity(_r, today):
-        if is_travel and (not has_travel_approval or not has_itinerary or not has_hotel_waiver):
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R111')
-    if _r is not None and _within_validity(_r, today):
-        if trip_extended and not extension_approved:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R112')
-    if _r is not None and _within_validity(_r, today):
-        if not signed_hotel:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R113')
-    if _r is not None and _within_validity(_r, today):
-        if submit_delay_days > 5:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R121')
-    if _r is not None and _within_validity(_r, today):
-        if approval_overdue and amount > 5000:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R130')
-    if _r is not None and _within_validity(_r, today):
-        if payment_days > 3:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R131')
-    if _r is not None and _within_validity(_r, today):
-        if rectify_days > 3:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R132')
-    if _r is not None and _within_validity(_r, today):
-        if not e_invoice_uploaded or not paper_archived:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R140')
-    if _r is not None and _within_validity(_r, today):
-        if has_gift:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R141')
-    if _r is not None and _within_validity(_r, today):
-        if personal_expense:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R142')
-    if _r is not None and _within_validity(_r, today):
-        if collusion_risk:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R150')
-    if _r is not None and _within_validity(_r, today):
-        if (is_travel and amount > 5000 and room_rate > (1500 if staff_level == '18+' else (800 if staff_level == '14-17' else 500))) or (is_entertainment and amount > 3000 and attendee_count > 0 and amount > 600 * attendee_count):
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R151')
-    if _r is not None and _within_validity(_r, today):
-        if is_entertainment and amount > 50000 and approver_level != '办公会':
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R003')
-    if _r is not None and _within_validity(_r, today):
-        if amount > 100000 and not has_expense_approval:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R012')
-    if _r is not None and _within_validity(_r, today):
-        if subject == '原材料' and amount > 10000 and not po_matched:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R013')
-    if _r is not None and _within_validity(_r, today):
-        if subject == '应付职工薪酬' and amount > 200000:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R014')
-    if _r is not None and _within_validity(_r, today):
-        if subject == '管理费用-租赁费' and amount > 100000:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R015')
-    if _r is not None and _within_validity(_r, today):
-        if subject == '会议费' and amount > 30000:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R016')
-    if _r is not None and _within_validity(_r, today):
-        if subject == '职工教育经费' and amount > 50000:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R018')
-    if _r is not None and _within_validity(_r, today):
-        if subject == '交通费' and amount > 5000:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R019')
-    if _r is not None and _within_validity(_r, today):
-        if subject == '其他应收款' and amount > 50000:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R011')
-    if _r is not None and _within_validity(_r, today):
-        if advance_days > 30:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R020')
-    if _r is not None and _within_validity(_r, today):
-        if (subject in ('原材料', '库存商品', '固定资产', '应付账款')) and (not po_exists or not po_matched):
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R021')
-    if _r is not None and _within_validity(_r, today):
-        if (subject in ('原材料', '库存商品', '固定资产')) and not goods_received:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R022')
-    if _r is not None and _within_validity(_r, today):
-        if bank_fee > 0 and amount > 0 and bank_fee / amount > 0.005:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R023')
-    if _r is not None and _within_validity(_r, today):
-        if scene == 'bank' and bank_unmatched:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R024')
-    if _r is not None and _within_validity(_r, today):
-        if scene == 'bank' and amount > 500000 and approver_level != '分管领导+财务总监':
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R025')
-    if _r is not None and _within_validity(_r, today):
-        if scene == 'bank' and account_name_mismatch:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R026')
-    if _r is not None and _within_validity(_r, today):
-        if scene == 'bank' and cash_offset:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R027')
-    if _r is not None and _within_validity(_r, today):
-        if scene == 'bank' and not bank_receipt_uploaded:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R028')
-    if _r is not None and _within_validity(_r, today):
-        if scene == 'bank' and duplicate_payment:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R029')
-    if _r is not None and _within_validity(_r, today):
-        if scene == 'bank' and bank_fee > 0 and not invoice_header_ok:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R901')
-    if _r is not None and _within_validity(_r, today):
-        if ('住宿' in summary or '住宿' in subject) and room_rate <= 0 and amount > 1500 and ('一晚' in summary or '单晚' in summary or '每晚' in summary or '/晚' in summary or '元/晚' in summary):
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R044')
-    if _r is not None and _within_validity(_r, today):
-        if subject_unknown:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R045')
-    if _r is not None and _within_validity(_r, today):
-        if amount_mismatch:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R046')
-    if _r is not None and _within_validity(_r, today):
-        if lodging_rate_missing:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R047')
-    if _r is not None and _within_validity(_r, today):
-        if is_special_invoice and not has_input_tax_line:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R048')
-    if _r is not None and _within_validity(_r, today):
-        if summary_vague:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R049')
-    if _r is not None and _within_validity(_r, today):
-        if out_of_scope_directive:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R051')
-    if _r is not None and _within_validity(_r, today):
-        if large_sparse_summary:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R152')
-    if _r is not None and _within_validity(_r, today):
-        if ('上年' in summary or '去年' in summary or '跨年' in summary) and not ('说明' in summary or '经批准' in summary or '调整' in summary):
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R153')
-    if _r is not None and _within_validity(_r, today):
-        if ('代垫' in summary or '垫付' in summary) and ('管理费用' in subject or '销售费用' in subject) and amount > 1000:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R154')
-    if _r is not None and _within_validity(_r, today):
-        if ('押金' in summary or '保证金' in summary) and ('管理费用' in subject or '销售费用' in subject or '营业费用' in subject):
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R155')
-    if _r is not None and _within_validity(_r, today):
-        if ('预付' in summary) and '预付账款' in subject and not ('合同' in summary or 'HT' in summary or '协议' in summary):
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
-    _r = M.get('R156')
-    if _r is not None and _within_validity(_r, today):
-        if (('技术服务' in summary) or ('技术咨询' in summary) or ('咨询费' in summary) or ('咨询服务' in summary) or ('设计费' in summary) or ('管理咨询' in summary)) and not (('合同' in summary) or ('HT' in summary) or ('协议' in summary) or ('验收' in summary)) and amount >= 2000:
-            hits.append({'rule_id': _r['id'], 'severity': _r['severity'], 'clause': _r.get('clause', ''), 'weight': _r.get('weight', 1.0), 'version': _r.get('version', 1)})
+    for r in RULES:
+        if not r.get("enabled", True):
+            continue
+        # 与引擎 evaluate 对齐：准则生效区间之外不参与判定
+        if not _within_validity(r, today):
+            continue
+        try:
+            # 与引擎同一套安全求值：只允许比较/逻辑/算术/名称/常量
+            ok = bool(SafeEval(ctx).ev(r["expr"]))
+        except Exception:
+            # 表达式求值失败属配置问题，不计入命中（与引擎一致）
+            continue
+        # 与 core/eval.py 同一口径：info 级只作提示，不计入命中
+        if ok and r.get("severity") != "info":
+            hits.append({"rule_id": r["id"], "severity": r["severity"],
+                         "clause": r["clause"], "weight": r["weight"],
+                         "version": r["version"]})
     sevs = [h["severity"] for h in hits]
     blocked = any(s in ("block", "high") for s in sevs)
     return {
@@ -720,6 +359,28 @@ def _parse_date(s):
         return datetime.date.fromisoformat(str(s)[:10])
     except Exception:
         return None
+
+
+class SafeEval:
+    """仅允许比较/逻辑/算术/名称/常量，杜绝任意代码执行。"""
+    _ALLOWED = (ast.Expression, ast.BoolOp, ast.BinOp, ast.UnaryOp, ast.Compare,
+                ast.And, ast.Or, ast.Not, ast.Constant, ast.Name, ast.Load,
+                ast.List, ast.Tuple, ast.Dict, ast.IfExp,
+                ast.Add, ast.Sub, ast.Mult, ast.Div, ast.Mod, ast.USub, ast.UAdd,
+                ast.Eq, ast.NotEq, ast.Lt, ast.LtE, ast.Gt, ast.GtE,
+                ast.In, ast.NotIn, ast.Is, ast.IsNot)
+
+    def __init__(self, names: dict):
+        self.names = names
+
+    def ev(self, expr: str):
+        tree = ast.parse(expr, mode="eval")
+        for node in ast.walk(tree):
+            if not isinstance(node, self._ALLOWED):
+                raise ValueError(f"不允许的语法: {type(node).__name__}")
+            if isinstance(node, ast.Name) and node.id not in self.names:
+                raise ValueError(f"未知变量: {node.id}")
+        return eval(compile(tree, "<rule>", "eval"), {"__builtins__": {}}, self.names)
 
 
 def ensure_ctx(ctx) -> dict:

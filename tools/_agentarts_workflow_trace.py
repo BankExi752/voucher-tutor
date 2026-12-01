@@ -26,6 +26,11 @@ import time
 import urllib.error
 import urllib.request
 import uuid
+import sys as _sys
+try:  # Windows 默认 GBK 控制台打印 ❌/✅/¥ 会直接抛 UnicodeEncodeError
+    _sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
 
 # 自签证书：线上 ECS 用自签证书，这里是**显式开关**而不是全局放宽，
 # 只有带 --insecure 时才免校验，避免把"不验证证书"变成默认行为。

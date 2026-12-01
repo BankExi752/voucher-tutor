@@ -91,10 +91,17 @@ def parse_invoice(path):
     star = re.findall(r"\*([^*\s]+)\*([^\s*]+)", flat)
     star_items = ["%s*%s" % (a, b) for a, b in star]
 
+    # 开票方（销售方名称）：作为品类旁证。
+    # 电子发票文本里「购买方名称 / 销售方名称」两块并列出现，顺序为先买后卖，
+    # 中间还夹着信用代码。取两条以「公司/店/厂/中心」结尾的名称中的后者。
+    ents = re.findall(r"([\u4e00-\u9fa5A-Za-z0-9（）()]{4,40}(?:公司|有限责任公司|店|厂|中心|商行|经营部))", flat)
+    seller = ents[1] if len(ents) >= 2 else (ents[0] if ents else "")
+
     return {
         "file": os.path.basename(path),
         "text": text,
         "item": item,
+        "seller": seller,
         "star_items": star_items,
         "invoice_no": inv_no,
         "amount": total,

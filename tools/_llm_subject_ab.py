@@ -22,6 +22,11 @@ sys.path.insert(0, ROOT)
 import config                                     # noqa: E402
 from agents.orchestrator import MultiAgentEngine  # noqa: E402
 from core import memory as memory_mod             # noqa: E402
+import sys as _sys
+try:  # Windows 默认 GBK 控制台打印 ❌/✅/¥ 会直接抛 UnicodeEncodeError
+    _sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
 
 CASES = os.path.join(ROOT, "data", "eval_subject.json")
 OUT = os.path.join(ROOT, "data", "llm_subject_ab_report.json")

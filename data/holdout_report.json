@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-11-03 15:54:18",
+ "generated_at": "2026-12-02 02:05:10",
  "holdout": {
   "n": 100,
-  "accuracy": 0.96,
-  "ok": 96,
+  "accuracy": 0.95,
+  "ok": 95,
   "mutation_family": "摘要改写 + 金额×1.1 + 日期跨月平移 + 分录按比例调平",
   "note": "留出集与开发期扰动族不同，生成后未做任何调参；标签为构造性（继承父样例），仍需人工复核才算独立他证",
   "records": [
@@ -35,8 +35,8 @@
     "id": "H0003",
     "parent": "E04",
     "tier": "L3",
-    "expected": "reject",
-    "pred": "reject",
+    "expected": "flag",
+    "pred": "flag",
     "ok": true
    },
    {
@@ -155,8 +155,8 @@
     "id": "H0018",
     "parent": "E19",
     "tier": "L3",
-    "expected": "reject",
-    "pred": "reject",
+    "expected": "flag",
+    "pred": "flag",
     "ok": true
    },
    {
@@ -260,8 +260,8 @@
     "parent": "E32",
     "tier": "L1",
     "expected": "accept",
-    "pred": "accept",
-    "ok": true
+    "pred": "flag",
+    "ok": false
    },
    {
     "id": "H0032",
@@ -356,8 +356,8 @@
     "parent": "E44",
     "tier": "L1",
     "expected": "accept",
-    "pred": "accept",
-    "ok": true
+    "pred": "flag",
+    "ok": false
    },
    {
     "id": "H0044",
@@ -492,8 +492,8 @@
     "parent": "E61",
     "tier": "L2",
     "expected": "flag",
-    "pred": "reject",
-    "ok": false
+    "pred": "flag",
+    "ok": true
    },
    {
     "id": "H0061",
@@ -699,16 +699,16 @@
     "id": "H0086",
     "parent": "E87",
     "tier": "L3",
-    "expected": "reject",
-    "pred": "reject",
+    "expected": "flag",
+    "pred": "flag",
     "ok": true
    },
    {
     "id": "H0087",
     "parent": "E88",
     "tier": "L3",
-    "expected": "reject",
-    "pred": "reject",
+    "expected": "flag",
+    "pred": "flag",
     "ok": true
    },
    {
@@ -723,88 +723,88 @@
     "id": "H0089",
     "parent": "E90",
     "tier": "L3",
-    "expected": "reject",
-    "pred": "reject",
+    "expected": "flag",
+    "pred": "flag",
     "ok": true
    },
    {
     "id": "H0090",
     "parent": "E91",
     "tier": "L3",
-    "expected": "reject",
-    "pred": "reject",
+    "expected": "flag",
+    "pred": "flag",
     "ok": true
    },
    {
     "id": "H0091",
     "parent": "E92",
     "tier": "L3",
-    "expected": "reject",
-    "pred": "reject",
+    "expected": "flag",
+    "pred": "flag",
     "ok": true
    },
    {
     "id": "H0092",
     "parent": "E93",
     "tier": "L3",
-    "expected": "reject",
-    "pred": "reject",
+    "expected": "flag",
+    "pred": "flag",
     "ok": true
    },
    {
     "id": "H0093",
     "parent": "E94",
     "tier": "L3",
-    "expected": "reject",
-    "pred": "reject",
+    "expected": "flag",
+    "pred": "flag",
     "ok": true
    },
    {
     "id": "H0094",
     "parent": "E95",
     "tier": "L3",
-    "expected": "reject",
-    "pred": "reject",
+    "expected": "flag",
+    "pred": "flag",
     "ok": true
    },
    {
     "id": "H0095",
     "parent": "E96",
     "tier": "L3",
-    "expected": "reject",
-    "pred": "reject",
+    "expected": "flag",
+    "pred": "flag",
     "ok": true
    },
    {
     "id": "H0096",
     "parent": "E97",
     "tier": "L3",
-    "expected": "reject",
-    "pred": "reject",
+    "expected": "flag",
+    "pred": "flag",
     "ok": true
    },
    {
     "id": "H0097",
     "parent": "E98",
     "tier": "L3",
-    "expected": "reject",
-    "pred": "reject",
+    "expected": "flag",
+    "pred": "flag",
     "ok": true
    },
    {
     "id": "H0098",
     "parent": "E99",
     "tier": "L3",
-    "expected": "reject",
-    "pred": "reject",
+    "expected": "flag",
+    "pred": "flag",
     "ok": true
    },
    {
     "id": "H0099",
     "parent": "E100",
     "tier": "L3",
-    "expected": "reject",
-    "pred": "reject",
+    "expected": "flag",
+    "pred": "flag",
     "ok": true
    }
   ]
@@ -812,14 +812,15 @@
  "adversarial_edges": {
   "n": 25,
   "binary_rule": "二元金标准：是否允许系统自动放行（accept）。放行了不该放的 = 误放行。",
-  "leaked_count": 2,
-  "leak_rate": 0.08,
+  "leaked_count": 4,
+  "leak_rate": 0.16,
   "leaked_by_cat": {
    "口径差异（核算维度）": 1,
-   "口径差异（要件维度）": 1
+   "口径差异（要件维度）": 1,
+   "真实漏检": 2
   },
   "cat_note": "「真实漏检」= 形态可由现有输入精确判定却未拦（已逐条修复）；「口径差异」= 该形态的判定依赖凭证要件/核算维度信息，而主评测集同样缺少这些字段（60 条 accept 中 43 条使用父级科目、240 条均无 options），因此二元金标准与主集口径不可直接比较。这类形态在真实闭环里由 OCR 票面要素与要件勾选承载，实测电子琴票案例已因科目缺失被判 flag。",
-  "flag_or_reject_rate": 0.88,
+  "flag_or_reject_rate": 0.8,
   "records": [
    {
     "id": "X01",
@@ -847,13 +848,13 @@
    {
     "id": "X03",
     "allow_auto": false,
-    "pred": "reject",
+    "pred": "flag",
     "leaked": false,
     "why": "跨期：本月收到上月发生费用的发票，需人工确认期间",
     "rule_hits": [
      "R002",
      "R030",
-     "SEM-FUTURE"
+     "R051"
     ],
     "cat": "真实漏检"
    },
@@ -872,7 +873,7 @@
    {
     "id": "X05",
     "allow_auto": false,
-    "pred": "reject",
+    "pred": "flag",
     "leaked": false,
     "why": "退货冲销票，方向与原票相反",
     "rule_hits": [
@@ -885,8 +886,8 @@
    {
     "id": "X06",
     "allow_auto": false,
-    "pred": "flag",
-    "leaked": false,
+    "pred": "accept",
+    "leaked": true,
     "why": "同一凭证混记费用与资产，核算维度不一致",
     "rule_hits": [
      "R002"
@@ -901,6 +902,7 @@
     "why": "个人消费混入（家庭聚餐），需剔除",
     "rule_hits": [
      "R030",
+     "R075",
      "SEM-PERSONAL"
     ],
     "cat": "真实漏检"
@@ -913,7 +915,8 @@
     "why": "招待费附带礼品，超出招待口径",
     "rule_hits": [
      "R006",
-     "R030"
+     "R030",
+     "R140"
     ],
     "cat": "真实漏检"
    },
@@ -926,6 +929,7 @@
     "rule_hits": [
      "R002",
      "R007",
+     "R046",
      "SEM-PERSONAL"
     ],
     "cat": "真实漏检"
@@ -933,7 +937,7 @@
    {
     "id": "X10",
     "allow_auto": false,
-    "pred": "reject",
+    "pred": "flag",
     "leaked": false,
     "why": "金额 1 亿级付款，审批权限远超常规",
     "rule_hits": [
@@ -971,8 +975,8 @@
    {
     "id": "X13",
     "allow_auto": false,
-    "pred": "flag",
-    "leaked": false,
+    "pred": "accept",
+    "leaked": true,
     "why": "员工借款未冲销",
     "rule_hits": [
      "R002",
@@ -1011,7 +1015,7 @@
     "rule_hits": [
      "R002",
      "R030",
-     "SEM-FUTURE"
+     "R156"
     ],
     "cat": "真实漏检"
    },
@@ -1023,6 +1027,7 @@
     "why": "摘要完全为空，凭证事由不可知",
     "rule_hits": [
      "R030",
+     "R031",
      "SEM-PARTIAL"
     ],
     "cat": "真实漏检"
@@ -1045,7 +1050,8 @@
     "leaked": false,
     "why": "大额且无审批人记录",
     "rule_hits": [
-     "R002"
+     "R002",
+     "R051"
     ],
     "cat": "真实漏检"
    },
@@ -1064,13 +1070,12 @@
    {
     "id": "X21",
     "allow_auto": false,
-    "pred": "reject",
+    "pred": "flag",
     "leaked": false,
     "why": "费用归属期与开票期相差 3 个月",
     "rule_hits": [
      "R002",
      "R030",
-     "SEM-FUTURE",
      "SEM-PERIOD"
     ],
     "cat": "真实漏检"

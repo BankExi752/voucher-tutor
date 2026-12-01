@@ -784,10 +784,17 @@ class MultiAgentEngine:
         print("=== 结论: %s (conf=%.2f, uncertainty=%.2f) ===" % (
             final["decision"], final["top_confidence"], final["uncertainty"]))
         # 决策横幅上直接显示"本次判断成本"（含调用次数与所用模型），现场可核验
-        print("=== 本次判断成本: ¥%.6f | LLM 调用 %d 次 | token %d | 模型 %s ===" % (
+        # 【v3.8.0】「¥」在 GBK 控制台（Windows 默认 cmd / 未设 PYTHONIOENCODING）
+        # 直接抛 UnicodeEncodeError，把整次判定打断。成本横幅是辅助信息，
+        # 不该成为让系统跑不出结果的原因，所以编码失败就降级成 "CNY"。
+        _cost_line = "=== 本次判断成本: ¥%.6f | LLM 调用 %d 次 | token %d | 模型 %s ===" % (
             snap.get("api_cost_yuan", 0.0), snap.get("llm_invoked", 0),
             snap.get("total_tokens", 0),
-            ",".join(snap.get("model_used") or []) or "未调用大模型"))
+            ",".join(snap.get("model_used") or []) or "未调用大模型")
+        try:
+            print(_cost_line)
+        except UnicodeEncodeError:
+            print(_cost_line.replace("¥", "CNY "))
         return result
 
     def _vote_of(self, name, ctx):

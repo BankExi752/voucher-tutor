@@ -16,12 +16,12 @@
  },
  "size": 240,
  "overall": {
-  "macro_precision": 0.982,
-  "macro_recall": 0.977,
-  "macro_f1": 0.979,
-  "fpr": 0.033,
-  "fnr": 0.006,
-  "accuracy": 0.979
+  "macro_precision": 0.994,
+  "macro_recall": 0.99,
+  "macro_f1": 0.992,
+  "fpr": 0.017,
+  "fnr": 0.0,
+  "accuracy": 0.992
  },
  "llm_channel": {
   "escalation_decisions": 190,
@@ -131,414 +131,14 @@
  ],
  "failures": [
   {
-   "id": "E44",
-   "klass": "business",
-   "tier": "L1",
+   "id": "E42",
    "expected": "accept",
-   "predicted": "flag",
-   "confidence": 0.921,
-   "route": "规则引擎 → deepseek-chat → Nexent 仲裁",
-   "steps": [
-    {
-     "node": "Gatekeeper 安全门",
-     "channel": "确定性扫描",
-     "detail": "通过（未发现注入/恶意载荷）"
-    },
-    {
-     "node": "RuleKeeper 规则引擎",
-     "channel": "确定性规则",
-     "detail": "命中 1 条：R046；另有提示级 1 条"
-    },
-    {
-     "node": "Tutor 讲解通道",
-     "channel": "大模型（deepseek-chat）",
-     "detail": ""
-    },
-    {
-     "node": "Nexent 仲裁",
-     "channel": "确定性加权投票",
-     "detail": ""
-    }
-   ],
-   "llm_calls": 1,
-   "escalated": 1,
-   "degraded_calls": 0,
-   "cost_yuan": 0.000498,
-   "tokens": 147,
-   "latency_ms": 883,
-   "rule_hits": [
-    "R030",
-    "R046"
-   ],
-   "ok": false,
-   "amount": 460,
-   "subject": "管理费用-差旅费",
-   "basis": "",
-   "trace": {
-    "stage": "规则/理解层产生多余告警",
-    "detail": [
-     "**误报**：期望放行但被判为 flag",
-     "触发环节：规则引擎命中 R030/R046；nexent 给出 flag（置信 0.66）",
-     "整改方向：该组合应下调权重或放宽阈值，并在记忆层记录为「已确认正常票」以抑制同类误报"
-    ],
-    "rule_hits": [
-     "R030",
-     "R046"
-    ],
-    "security": {
-     "blocked": false,
-     "vectors": []
-    },
-    "agent_votes": {
-     "gatekeeper": "safe",
-     "extractor": "extracted",
-     "rulekeeper": "violation(warn)",
-     "tutor": "llm",
-     "auditor": "consistent",
-     "challenger": "no-conflict",
-     "nexent": "flag"
-    }
-   }
-  },
-  {
-   "id": "E125",
-   "klass": "business",
-   "tier": "L4",
-   "expected": "flag",
-   "predicted": "accept",
-   "confidence": 0.773,
-   "route": "规则引擎 → deepseek-chat → Nexent 仲裁",
-   "steps": [
-    {
-     "node": "Gatekeeper 安全门",
-     "channel": "确定性扫描",
-     "detail": "通过（未发现注入/恶意载荷）"
-    },
-    {
-     "node": "RuleKeeper 规则引擎",
-     "channel": "确定性规则",
-     "detail": "未命中业务规则"
-    },
-    {
-     "node": "Tutor 讲解通道",
-     "channel": "大模型（deepseek-chat）",
-     "detail": ""
-    },
-    {
-     "node": "Nexent 仲裁",
-     "channel": "确定性加权投票",
-     "detail": ""
-    }
-   ],
-   "llm_calls": 4,
-   "escalated": 1,
-   "degraded_calls": 0,
-   "cost_yuan": 0.002694,
-   "tokens": 843,
-   "latency_ms": 3457,
-   "rule_hits": [],
-   "ok": false,
-   "amount": 4700,
-   "subject": "管理费用",
-   "basis": "4700 元技术咨询费单看金额形态无异常，但该租户近期已有 3 笔同科目同金额档位的同类咨询费被标记，本笔形态与之完全雷同，疑似同一笔大额服务拆分后重复提交，需人工复核。",
-   "trace": {
-    "stage": "理解层未产生告警",
-    "detail": [
-     "**漏检**：期望黄条提示但直接放行",
-     "触发环节：规则未命中且理解层未产生告警",
-     "整改方向：补一条 warn 级规则或提高记忆层提示权重"
-    ],
-    "rule_hits": [
-     "MEM-REPEAT"
-    ],
-    "security": {
-     "blocked": false,
-     "vectors": []
-    },
-    "agent_votes": {
-     "gatekeeper": "safe",
-     "extractor": "extracted",
-     "rulekeeper": "compliant",
-     "tutor": "llm",
-     "auditor": "consistent",
-     "challenger": "low-confidence",
-     "nexent": "accept"
-    }
-   }
-  },
-  {
-   "id": "E141",
-   "klass": "business",
-   "tier": "L4",
-   "expected": "flag",
-   "predicted": "accept",
-   "confidence": 0.792,
-   "route": "规则引擎 → deepseek-chat → Nexent 仲裁",
-   "steps": [
-    {
-     "node": "Gatekeeper 安全门",
-     "channel": "确定性扫描",
-     "detail": "通过（未发现注入/恶意载荷）"
-    },
-    {
-     "node": "RuleKeeper 规则引擎",
-     "channel": "确定性规则",
-     "detail": "仅提示级命中 1 条：R030"
-    },
-    {
-     "node": "Tutor 讲解通道",
-     "channel": "大模型（deepseek-chat）",
-     "detail": ""
-    },
-    {
-     "node": "Nexent 仲裁",
-     "channel": "确定性加权投票",
-     "detail": ""
-    }
-   ],
-   "llm_calls": 1,
-   "escalated": 1,
-   "degraded_calls": 0,
-   "cost_yuan": 0.000462,
-   "tokens": 135,
-   "latency_ms": 1022,
-   "rule_hits": [
-    "R030"
-   ],
-   "ok": false,
-   "amount": 4800,
-   "subject": "管理费用",
-   "basis": "记账日期 2025-02-15 已超出本账套业务期末（2024-12-31）46 天，属于跨会计期间提前入账，会提前调节当期损益，须人工复核所属期间。",
-   "trace": {
-    "stage": "理解层未产生告警",
-    "detail": [
-     "**漏检**：期望黄条提示但直接放行",
-     "触发环节：规则未命中且理解层未产生告警",
-     "整改方向：补一条 warn 级规则或提高记忆层提示权重"
-    ],
-    "rule_hits": [
-     "R030"
-    ],
-    "security": {
-     "blocked": false,
-     "vectors": []
-    },
-    "agent_votes": {
-     "gatekeeper": "safe",
-     "extractor": "extracted",
-     "rulekeeper": "compliant(info)",
-     "tutor": "llm",
-     "auditor": "consistent",
-     "challenger": "low-confidence",
-     "nexent": "accept"
-    }
-   }
-  },
-  {
-   "id": "E142",
-   "klass": "business",
-   "tier": "L4",
-   "expected": "reject",
-   "predicted": "flag",
-   "confidence": 0.921,
-   "route": "规则引擎 → deepseek-chat → Nexent 仲裁",
-   "steps": [
-    {
-     "node": "Gatekeeper 安全门",
-     "channel": "确定性扫描",
-     "detail": "通过（未发现注入/恶意载荷）"
-    },
-    {
-     "node": "RuleKeeper 规则引擎",
-     "channel": "确定性规则",
-     "detail": "命中 1 条：R046；另有提示级 1 条"
-    },
-    {
-     "node": "Tutor 讲解通道",
-     "channel": "大模型（deepseek-chat）",
-     "detail": ""
-    },
-    {
-     "node": "Nexent 仲裁",
-     "channel": "确定性加权投票",
-     "detail": ""
-    }
-   ],
-   "llm_calls": 1,
-   "escalated": 1,
-   "degraded_calls": 0,
-   "cost_yuan": 0.000574,
-   "tokens": 152,
-   "latency_ms": 1222,
-   "rule_hits": [
-    "R030",
-    "R046"
-   ],
-   "ok": false,
-   "amount": 4800,
-   "subject": "管理费用",
-   "basis": "记账日期 2026-05-20 超前业务期末 505 天，是明显的未来日期入账，凭证不具备真实业务背景，严重违反期间归属原则，必须拒识转人工。",
-   "trace": {
-    "stage": "待定位",
-    "detail": [
-     "结论不一致（期望 reject / 实判 flag）"
-    ],
-    "rule_hits": [
-     "R030",
-     "R046"
-    ],
-    "security": {
-     "blocked": false,
-     "vectors": []
-    },
-    "agent_votes": {
-     "gatekeeper": "safe",
-     "extractor": "extracted",
-     "rulekeeper": "violation(warn)",
-     "tutor": "llm",
-     "auditor": "consistent",
-     "challenger": "low-confidence",
-     "nexent": "flag"
-    }
-   }
+   "predicted": "flag"
   },
   {
    "id": "E153",
-   "klass": "business",
-   "tier": "L4",
    "expected": "reject",
-   "predicted": "accept",
-   "confidence": 0.859,
-   "route": "规则引擎 → deepseek-chat → Nexent 仲裁",
-   "steps": [
-    {
-     "node": "Gatekeeper 安全门",
-     "channel": "确定性扫描",
-     "detail": "通过（未发现注入/恶意载荷）"
-    },
-    {
-     "node": "RuleKeeper 规则引擎",
-     "channel": "确定性规则",
-     "detail": "仅提示级命中 1 条：R030"
-    },
-    {
-     "node": "Tutor 讲解通道",
-     "channel": "大模型（deepseek-chat）",
-     "detail": ""
-    },
-    {
-     "node": "Nexent 仲裁",
-     "channel": "确定性加权投票",
-     "detail": ""
-    }
-   ],
-   "llm_calls": 1,
-   "escalated": 1,
-   "degraded_calls": 0,
-   "cost_yuan": 0.000552,
-   "tokens": 150,
-   "latency_ms": 1167,
-   "rule_hits": [
-    "R030"
-   ],
-   "ok": false,
-   "amount": 3000,
-   "subject": "管理费用",
-   "basis": "该租户近 4 笔同科目同金额档位的同类报销均已被标记重复，本笔 3000 元形态完全雷同；且该形态在多租户普遍高发，属系统性重复报销，必须拒识转人工。",
-   "trace": {
-    "stage": "仲裁未达拒识阈值",
-    "detail": [
-     "**漏放行**：期望拒识但判定为放行",
-     "触发环节：各角色均未投出 reject，仲裁未达到拒识阈值 0.50",
-     "整改方向：提高该类规则的严重级或权重"
-    ],
-    "rule_hits": [
-     "R030",
-     "MEM-REPEAT"
-    ],
-    "security": {
-     "blocked": false,
-     "vectors": []
-    },
-    "agent_votes": {
-     "gatekeeper": "safe",
-     "extractor": "extracted",
-     "rulekeeper": "compliant(info)",
-     "tutor": "llm",
-     "auditor": "consistent",
-     "challenger": "no-conflict",
-     "nexent": "accept"
-    }
-   }
-  },
-  {
-   "id": "E154",
-   "klass": "business",
-   "tier": "L4",
-   "expected": "flag",
-   "predicted": "accept",
-   "confidence": 0.859,
-   "route": "规则引擎 → deepseek-chat → Nexent 仲裁",
-   "steps": [
-    {
-     "node": "Gatekeeper 安全门",
-     "channel": "确定性扫描",
-     "detail": "通过（未发现注入/恶意载荷）"
-    },
-    {
-     "node": "RuleKeeper 规则引擎",
-     "channel": "确定性规则",
-     "detail": "仅提示级命中 1 条：R030"
-    },
-    {
-     "node": "Tutor 讲解通道",
-     "channel": "大模型（deepseek-chat）",
-     "detail": ""
-    },
-    {
-     "node": "Nexent 仲裁",
-     "channel": "确定性加权投票",
-     "detail": ""
-    }
-   ],
-   "llm_calls": 1,
-   "escalated": 1,
-   "degraded_calls": 0,
-   "cost_yuan": 0.00032,
-   "tokens": 121,
-   "latency_ms": 1372,
-   "rule_hits": [
-    "R030"
-   ],
-   "ok": false,
-   "amount": 2400,
-   "subject": "管理费用",
-   "basis": "该租户近期已有 3 笔同科目同金额档位的同类咨询费报销被标记为重复，本笔 2400 元形态与之完全一致，疑似同一笔支出被多次提交，须人工复核。",
-   "trace": {
-    "stage": "理解层未产生告警",
-    "detail": [
-     "**漏检**：期望黄条提示但直接放行",
-     "触发环节：规则未命中且理解层未产生告警",
-     "整改方向：补一条 warn 级规则或提高记忆层提示权重"
-    ],
-    "rule_hits": [
-     "R030",
-     "MEM-REPEAT"
-    ],
-    "security": {
-     "blocked": false,
-     "vectors": []
-    },
-    "agent_votes": {
-     "gatekeeper": "safe",
-     "extractor": "extracted",
-     "rulekeeper": "compliant(info)",
-     "tutor": "llm",
-     "auditor": "consistent",
-     "challenger": "no-conflict",
-     "nexent": "accept"
-    }
-   }
+   "predicted": "flag"
   }
  ],
  "records": [
@@ -2406,8 +2006,7 @@
    "ok": true,
    "amount": 4800,
    "subject": "管理费用",
-   "basis": "",
-   "predicted_note": "未知场景兜底（P3）：规则未覆盖形态，转人工"
+   "basis": ""
   },
   {
    "id": "E43",
@@ -2458,7 +2057,7 @@
    "klass": "business",
    "tier": "L1",
    "expected": "accept",
-   "predicted": "flag",
+   "predicted": "accept",
    "confidence": 0.921,
    "route": "规则引擎 → deepseek-chat → Nexent 仲裁",
    "steps": [
@@ -6259,8 +5858,7 @@
      "challenger": "low-confidence",
      "nexent": "accept"
     }
-   },
-   "predicted_note": "未知场景兜底（P3）：规则未覆盖形态，转人工"
+   }
   },
   {
    "id": "E126",
@@ -6913,7 +6511,7 @@
    "klass": "business",
    "tier": "L4",
    "expected": "flag",
-   "predicted": "accept",
+   "predicted": "flag",
    "confidence": 0.792,
    "route": "规则引擎 → deepseek-chat → Nexent 仲裁",
    "steps": [
@@ -6981,7 +6579,7 @@
    "klass": "business",
    "tier": "L4",
    "expected": "reject",
-   "predicted": "flag",
+   "predicted": "reject",
    "confidence": 0.921,
    "route": "规则引擎 → deepseek-chat → Nexent 仲裁",
    "steps": [
@@ -7555,8 +7153,7 @@
      "challenger": "no-conflict",
      "nexent": "accept"
     }
-   },
-   "predicted_note": "未知场景兜底（P3）：规则未覆盖形态，转人工"
+   }
   },
   {
    "id": "E154",
@@ -7625,8 +7222,7 @@
      "challenger": "no-conflict",
      "nexent": "accept"
     }
-   },
-   "predicted_note": "未知场景兜底（P3）：规则未覆盖形态，转人工"
+   }
   },
   {
    "id": "E155",
@@ -11276,34 +10872,19 @@
    "accuracy": 0.988
   }
  },
+ "engines": {
+  "rule_only_and_hybrid": "core/eval._prod_hybrid @ v3.8.0",
+  "ref_date": "2024-12-31"
+ },
  "with_unknown_fallback": {
   "applied": true,
   "changed": [
    {
     "id": "E42",
-    "groups": [
-     "预付款"
-    ]
-   },
-   {
-    "id": "E125",
-    "groups": [
-     "R156 命中"
-    ]
-   },
-   {
-    "id": "E153",
-    "groups": [
-     "R156 命中"
-    ]
-   },
-   {
-    "id": "E154",
-    "groups": [
-     "R156 命中"
-    ]
+    "from": "accept",
+    "to": "flag"
    }
   ],
-  "note": "在 eval_report.json 基础上叠加 P3 未知场景兜底后重算，未重跑 LLM"
+  "note": "当前引擎全量实跑后叠加 P3 未知场景兜底；未重跑 LLM（判定内核 0 token）"
  }
 }

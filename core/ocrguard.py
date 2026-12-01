@@ -262,6 +262,21 @@ def _s_is_short_unit(t):
                  "箱", "支", "张", "本", "kg", "KG", "g", "ml", "L")
 
 
+def _is_invoice_filler(t):
+    """票面上的税率值、空金额占位，拼品名时要跳过。
+
+    「免税」「不征税」「***」「0%」「13%」这些出现在商品名后面，
+    拼进去会让下游按含词判断失真，也会让摘要表看起来像有个莫名其妙的品名。
+    """
+    s = str(t or "").strip()
+    if not s:
+        return False
+    if set(s) <= {"*", "＊", "-", "—", " ", "\u3000"}:
+        return True
+    return s in ("免税", "不征税", "免税额", "零税率", "栏") \
+        or bool(re.fullmatch(r"\d{1,2}(?:\.\d+)?%", s))
+
+
 def _item_from_table_body(lines, label_idx):
     """表格式票据：标签是列头，值在下面的表体行。
 
@@ -304,6 +319,11 @@ def _item_from_table_body(lines, label_idx):
                 if not t2 or len(t2) < 2:
                     continue
                 if re.match(r"^-?[\d.,%]+$", t2) or _s_is_short_unit(t2):
+                    continue
+                # 【v3.8.0 图书113.pdf】税率与空金额占位不是品名。
+                # 那张票票面是「*印刷品*图书 / 免税 / 套 / 113.00 / ***」，
+                # 拼出来成了「印刷品*图书免税***」，把商品本身盖住了。
+                if _is_invoice_filler(t2):
                     continue
                 if any(k in t2 for k in ("合计", "小写", "备", "注", "开票人", "价税", "税率",
                                          "下载次数", "销售方地址", "购买方地址", "信用代码",
