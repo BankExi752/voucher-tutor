@@ -65,8 +65,8 @@ def main(out):
     L, R = 44, W - 44
     CW = R - L
 
-    txt(p, L, 40, "兜底策略：我们主动把 FPR 从 1.7% 提到 3.3%，为什么", 14, True, NAVY)
-    txt(p, L, 56, "这一页只讲一件事：这个指标变差是设计出来的，不是退步", 8.2, False, GREY)
+    txt(p, L, 40, "兜底策略：主动把 FPR 提到 3.3%，换取规则外误放行 32%→0%", 13, True, NAVY)
+    txt(p, L, 56, "这一页讲一件事：一个指标变差、另一个指标归零，是同一次设计取舍的结果", 8.2, False, GREY)
     p.draw_line((L, 64), (R, 64), color=NAVY, width=1.2)
 
     y = 84

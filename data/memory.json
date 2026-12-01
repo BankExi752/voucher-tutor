@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "created_ts": 1794125092.0513756,
-  "updated_ts": 1795974862.646112,
+  "updated_ts": 1796136163.2702663,
   "tenants": {
     "t_df5de5be6026ed81": {
       "tenant_key": "t_df5de5be6026ed81",
@@ -332,10 +332,10 @@
             "last_ts": 1795328616.4726129
           },
           "R004": {
-            "count": 23,
+            "count": 26,
             "severity": "block",
             "first_ts": 1794420202.247875,
-            "last_ts": 1795974862.646112
+            "last_ts": 1796136163.2702663
           },
           "R008": {
             "count": 2,
@@ -350,10 +350,10 @@
             "last_ts": 1794422405.2119603
           },
           "R030": {
-            "count": 111,
+            "count": 114,
             "severity": "block",
             "first_ts": 1794420202.2478807,
-            "last_ts": 1795974862.646112
+            "last_ts": 1796136163.2702663
           },
           "SEM-NEARTOP": {
             "count": 5,
@@ -452,54 +452,21 @@
             "last_ts": 1795792102.0063832
           },
           "R031": {
-            "count": 4,
+            "count": 7,
             "severity": "warn",
             "first_ts": 1795943510.384063,
-            "last_ts": 1795974862.646112
+            "last_ts": 1796136163.2702663
           },
           "SEM-PARTIAL": {
-            "count": 4,
+            "count": 7,
             "severity": "warn",
             "first_ts": 1795943510.384063,
-            "last_ts": 1795974862.646112
+            "last_ts": 1796136163.2702663
           }
         },
         "patterns": {}
       },
       "short_term": [
-        {
-          "ts": 1795791549.7200267,
-          "session": "s_b78d0aa0a8bbd94f",
-          "rule_ids": [
-            "R030"
-          ],
-          "subject": "管理费用-通讯费",
-          "amount_bucket": "100-1k",
-          "decision": "accept",
-          "severity": "info"
-        },
-        {
-          "ts": 1795791552.8987691,
-          "session": "s_1bc1e8a6b3333131",
-          "rule_ids": [
-            "R030"
-          ],
-          "subject": "管理费用-办公费",
-          "amount_bucket": "100-1k",
-          "decision": "accept",
-          "severity": "info"
-        },
-        {
-          "ts": 1795791636.9062083,
-          "session": "s_462c0ddb450bf0f5",
-          "rule_ids": [
-            "R030"
-          ],
-          "subject": "管理费用-办公费",
-          "amount_bucket": "100-1k",
-          "decision": "accept",
-          "severity": "info"
-        },
         {
           "ts": 1795791647.7828047,
           "session": "s_78857cb2e2205b7d",
@@ -686,6 +653,48 @@
         },
         {
           "ts": 1795974862.646112,
+          "session": "s_66f85c5a5e4a1cc6",
+          "rule_ids": [
+            "R004",
+            "R030",
+            "R031",
+            "SEM-PARTIAL"
+          ],
+          "subject": "",
+          "amount_bucket": "100-1k",
+          "decision": "flag",
+          "severity": "warn"
+        },
+        {
+          "ts": 1796064525.3069034,
+          "session": "s_66f85c5a5e4a1cc6",
+          "rule_ids": [
+            "R004",
+            "R030",
+            "R031",
+            "SEM-PARTIAL"
+          ],
+          "subject": "",
+          "amount_bucket": "100-1k",
+          "decision": "flag",
+          "severity": "warn"
+        },
+        {
+          "ts": 1796064534.8100576,
+          "session": "s_66f85c5a5e4a1cc6",
+          "rule_ids": [
+            "R004",
+            "R030",
+            "R031",
+            "SEM-PARTIAL"
+          ],
+          "subject": "",
+          "amount_bucket": "100-1k",
+          "decision": "flag",
+          "severity": "warn"
+        },
+        {
+          "ts": 1796136163.2702663,
           "session": "s_66f85c5a5e4a1cc6",
           "rule_ids": [
             "R004",
