@@ -69,15 +69,15 @@ def main(out):
     txt(p, L, 56, "这是第一次用真人真票检验，不是自建集上的自测", 8.2, False, GREY)
     p.draw_line((L, 64), (R, 64), color=NAVY, width=1.2)
 
-    y = 84
+    y = 80
     # ── 一句话
-    p.draw_rect(fitz.Rect(L, y, R, y + 52), color=WARM_BD, fill=WARM, radius=0.03)
+    p.draw_rect(fitz.Rect(L, y, R, y + 46), color=WARM_BD, fill=WARM, radius=0.03)
     txt(p, L + 10, y + 17, "一句话", 8.4, True, (0x8A / 255, 0x5A / 255, 0))
     for i, ln in enumerate(wrap(
             "111 张真实票据、两名会计独立标注：双人一致性 Kappa 仅 0.2420，"
             "说明「该不该转人工」本身依赖经验；系统误放行 65.8%，补词表后降到 30.3%。", 8.2, CW - 20)):
         txt(p, L + 10, y + 31 + i * 12, ln, 8.2, False, INK)
-    y += 66
+    y += 58
 
     # ── 一、双人一致性
     txt(p, L, y, "一、两位会计自己只同意一半（这是理解后面所有数字的前提）", 10, True, NAVY)
@@ -163,30 +163,66 @@ def main(out):
     # ── 六、下一步
     txt(p, L, y, "六、下一步", 10, True, NAVY)
     y += 13
-    for t, s in [("P1 把 29 条分歧交第三位会计仲裁", "确定「标准答案」，之后才能算真正的准确率"),
-                 ("P2 继续征集真实票据至 200 张以上", "当前 111 张，单一单位占比高"),
-                 ("P2 针对交通费补「行程佐证」规则", "需要票面增加行程/车次字段，属于产品侧改动")]:
+    for t, s in [("P1 争议仲裁", "29 条分歧交第三位会计定标准答案"),
+                 ("P2 扩大样本", "征集至 200 张以上，当前单一单位占比高"),
+                 ("P2 交通费", "补「行程佐证」规则，需票面增加车次字段")]:
         txt(p, L + 2, y, "·", 7.6, True, BLUE)
-        txt(p, L + 10, y, t, 7.6, True, INK)
-        txt(p, L + 10 + FB.text_length(t, fontsize=7.6) + 8, y, s, 7.2, False, GREY)
-        y += 12
+        txt(p, L + 10, y, t, 7.4, True, INK)
+        txt(p, L + 78, y, s, 7.0, False, GREY)
+        y += 11
 
     y += 10
 
-    # ── 七、这个结果意味着什么
-    txt(p, L, y, "七、这批数据对产品定位的修正", 10, True, NAVY)
+    # ── 六.5 真实发票端到端验证
+    txt(p, L, y, "七、直接读真实发票 PDF 跑了一遍，发现一个真 bug", 10, True, NAVY)
+    y += 13
+    for i, ln in enumerate(wrap(
+            "前六节数据来自「凭证摘要」字段。再把 8 张真实电子发票 PDF 直接喂进系统，"
+            "发现品名全被抽成表格列头「单 位」——电子发票列头是连续 14 行，逐行比对挡不住带空格的写法。", 7.5, CW)):
+        txt(p, L, y + i * 10.4, ln, 7.6, False, INK)
+    y += 24
+    for i, ln in enumerate(wrap(
+            "后果：品名判空 → 个人消费品规则失效 → 8 张全部 accept（含会计判 reject 的内衣、儿童洗澡架）。"
+            "修复后品名全对，8 张变 4 flag / 4 accept。", 7.5, CW)):
+        txt(p, L, y + i * 10.2, ln, 7.5, False, RED)
+    y += 26
+    # 小表
+    cw2 = [CW * 0.30, CW * 0.14, CW * 0.14, CW * 0.14, CW * 0.14, CW * 0.14]
+    p.draw_rect(fitz.Rect(L, y, R, y + 15), color=None, fill=NAVY)
+    xx = L
+    for c, w in zip(["票面品名", "金额", "修复前", "修复后", "会计A", "会计B"], cw2):
+        txt(p, xx + 5, y + 10.5, c, 7.0, True, WHITE)
+        xx += w
+    y += 15
+    inv_rows = [
+        ("小棉哚洗脸巾", "68.30", "accept", "flag", "flag", "flag"),
+        ("儿童洗澡架", "179.00", "accept", "flag", "reject", "reject"),
+        ("拖鞋SLIPPER", "534.10", "accept", "flag", "flag", "reject"),
+        ("服装*内衣", "278.00", "accept", "flag", "reject", "reject"),
+    ]
+    for i, r in enumerate(inv_rows):
+        if i % 2 == 0:
+            p.draw_rect(fitz.Rect(L, y, R, y + 14), color=None, fill=(0.995, 0.996, 0.998))
+        xx = L
+        for t, w, col in zip(r, cw2, [INK, INK, RED, GREEN, GREY, GREY]):
+            txt(p, xx + 5, y + 10, t, 7.0, False, col)
+            xx += w
+        y += 14
+    y += 12
+
+    # ── 八、这个结果意味着什么
+    txt(p, L, y, "八、这批数据对产品定位的修正", 10, True, NAVY)
     y += 14
     for title, body in [
-        ("票面明确违规的，系统可靠", "服装、化妆品、婴幼儿用品这类品名，两位会计一致判 reject，补词表后系统全部拦住。这类占多数，值得自动化。"),
-        ("边界判断的，系统不能替人做决定", "牛奶算不算福利、图书算不算教育经费、2 元打车要不要复核——两位会计自己都答不一致。这类应如实转人工，不该让模型猜。"),
-        ("定位应写「复核助手」而不是「自动放行」", "真实票据上 56.8% 的准确率，意味着不能让它独断。它的价值在于把 9.5 分钟/张压到几十秒，并把疑点集中挑出来给人看。"),
+        ("票面明确违规的，系统可靠", "服装、化妆品、婴幼儿用品这类品名，两位会计一致判 reject，补词表后系统全部拦住。"),
+        ("边界判断的，系统不能替人做决定", "牛奶算不算福利、2 元打车要不要复核——两位会计自己都答不一致，应如实转人工。"),
     ]:
-        txt(p, L + 2, y, "▍" + title, 7.8, True, BLUE)
-        y += 10.5
-        for ln in wrap(body, 7.2, CW - 12):
-            txt(p, L + 12, y, ln, 7.2, False, INK)
-            y += 9.6
-        y += 6
+        txt(p, L + 2, y, "▍" + title, 7.6, True, BLUE)
+        y += 10
+        for ln in wrap(body, 7.0, CW - 12):
+            txt(p, L + 12, y, ln, 7.0, False, INK)
+            y += 9.2
+        y += 4
 
     # 页脚
     p.draw_line((L, H - 34), (R, H - 34), color=(0.87, 0.88, 0.91), width=0.6)

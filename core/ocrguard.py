@@ -262,11 +262,32 @@ def _item_from_table_body(lines, label_idx):
     从 label_idx+1 开始往下找：跳过所有列头行（规格型号/数量/单价/金额/税率…），
     取第一个"像货物名称"的行。找不到返回 ""。
     """
-    for ln in lines[label_idx + 1: label_idx + 12]:
+    # 【v3.7.6 真实发票修复】电子发票的列头不是一列，而是**连续十几行**：
+    #   项目名称 / 规格型号 / 单 位 / 数 量 / 单 价 / 金 额 / 税率/征收率 / 税 额 / 合 / 计 /
+    #   价税合计（大写）/（小写）/ 备 / 注 / 开票人：
+    # 逐行比对 _COL_HEADER 只能挡住一部分（"单 位" 带空格、"税率/征收率" 不在表里），
+    # 实测会一路滑到「税率/征收率」当成品名。改成：先跳过整段连续列头，
+    # 再优先认电子发票标准的「*类别*品名」行。
+    body = lines[label_idx + 1:]
+    _hdr_re = re.compile(r"^(?:项目名称|规格型号|单\s*位|数\s*量|单\s*价|金\s*额|税\s*率"
+                         r"|税\s*额|合\s*计|价税合计.*|（小写）|\(小写\)|备\s*注?|注"
+                         r"|开票人[:：]?|税\s*率/征收率)$")
+
+    # 1) 电子发票标准格式：*类别*品名（在整段文本里找第一条，最可靠）
+    for ln in body[:40]:
+        s = str(ln or "").strip()
+        m = re.match(r"^\*([^*\s]+)\*\s*(.+)$", s)
+        if m:
+            return _strip_qty_suffix(m.group(2).strip())[:40]
+
+    # 2) 退化路径：跳过连续列头后找第一个像品名的行
+    for ln in body[:40]:
         s = str(ln or "").strip()
         if not s or len(s) < 2:
             continue
-        if s in _COL_HEADER or s in _ITEM_STOP:
+        _s_nospace = re.sub(r"\s+", "", s)
+        if _hdr_re.match(s) or s in _COL_HEADER or s in _ITEM_STOP \
+                or _s_nospace in _COL_HEADER or _s_nospace in _ITEM_STOP:
             continue
         # 单位名称不是货物
         if _looks_like_entity(s):
@@ -312,7 +333,12 @@ def extract_item_name(text, blocks=None):
             if head.strip() and len(head.strip()) > 4:
                 continue
             v = _strip_leading_label(tail)
-            if v and not v.isdigit() and v not in _ITEM_STOP \
+            # 【v3.7.6 真实发票修复】PDF 抽出的表格列头常带空格（"单 位"/"规 格 型 号"），
+            # 而 _ITEM_STOP 里是无空格形式，直接比对会漏，于是把「单 位」当成品名。
+            # 实测：8 张真实电子发票全部抽错品名、全部放行（含会计判 reject 的内衣、儿童洗澡架）。
+            # 比对前先去掉内部空白。
+            _v_nospace = re.sub(r"\s+", "", str(v or ""))
+            if v and not v.isdigit() and _v_nospace not in _ITEM_STOP \
                     and not _looks_like_entity(v):
                 return _strip_qty_suffix(v)[:40]
             # 标签独占一行（表格式票据的列头）-> 往下找表体里的值
