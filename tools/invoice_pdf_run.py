@@ -37,6 +37,27 @@ def read_pdf(path):
     return "\n".join(p.get_text() for p in d)
 
 
+def amount_by_coord(path):
+    """按坐标找「（小写）」同一行右侧的金额。
+
+    有些电子发票把 ¥ 和金额拆到不同文本块，纯文本匹配会漏（实测 轻食99.9.pdf：
+    文本里「（小写）」下一行只有一个孤立的「¥」）。这里用 word 级坐标兜底。
+    """
+    d = fitz.open(path)
+    words = d[0].get_text("words")
+    for a in [w for w in words if "小写" in w[4]]:
+        cands = [w for w in words
+                 if abs(w[1] - a[1]) < 8 and w[0] > a[0]
+                 and re.match(r"^[\d,]+\.\d{2}$", w[4])]
+        if cands:
+            cands.sort(key=lambda w: w[0])
+            try:
+                return float(cands[0][4].replace(",", ""))
+            except ValueError:
+                pass
+    return 0.0
+
+
 def parse_invoice(path):
     """从发票 PDF 抽要素。全部由系统函数完成，不人工填。"""
     text = read_pdf(path)
@@ -45,9 +66,23 @@ def parse_invoice(path):
     item = og.extract_item_name(text) or ""
     inv_no = idup.extract_invoice_no(text) or ""
 
-    # 价税合计（小写）：取 ¥ 后面最后一个金额
-    amounts = re.findall(r"[¥￥]\s*([\d,]+\.\d{2})", flat)
-    total = float(amounts[-1].replace(",", "")) if amounts else 0.0
+    # 价税合计（小写）：票面上「（小写）」后面紧跟的那个金额。
+    # 【v3.7.8 修复】原写法取「最后一个 ¥ 金额」，但电子发票表格里
+    # 「¥51.32」之后常还有两个孤立的「¥」（货币符号单元格），取最后会取空。
+    # 实测 5 张票金额被抽成税额或 0。改为优先锚定「小写」，找不到再退化。
+    total = 0.0
+    m2 = re.search(r"[（(]\s*小写\s*[）)]\s*[¥￥]?\s*([\d,]+\.\d{2})", flat)
+    if not m2:
+        m2 = re.search(r"价税合计[^¥￥]{0,20}[¥￥]\s*([\d,]+\.\d{2})", flat)
+    if m2:
+        total = float(m2.group(1).replace(",", ""))
+    if not total:
+        # 坐标兜底：¥ 与金额被拆到不同文本块时，文本匹配必然漏
+        total = amount_by_coord(path)
+    if not total:
+        # 退化：全文最大的那个金额（价税合计 ≥ 任一明细金额或税额）
+        cands = [float(x.replace(",", "")) for x in re.findall(r"[¥￥]\s*([\d,]+\.\d{2})", flat)]
+        total = max(cands) if cands else 0.0
 
     m = re.search(r"(\d{4})年(\d{1,2})月(\d{1,2})日", flat)
     date = "%s-%02d-%02d" % (m.group(1), int(m.group(2)), int(m.group(3))) if m else ""

@@ -256,6 +256,12 @@ def _strip_leading_label(s):
     return t.strip(" \u3000:：,，.。;；")
 
 
+def _s_is_short_unit(t):
+    """「件」「台」「盒」这类计量单位行，拼接品名时应跳过。"""
+    return t in ("件", "台", "盒", "个", "套", "瓶", "包", "袋", "条", "双", "只",
+                 "箱", "支", "张", "本", "kg", "KG", "g", "ml", "L")
+
+
 def _item_from_table_body(lines, label_idx):
     """表格式票据：标签是列头，值在下面的表体行。
 
@@ -278,13 +284,34 @@ def _item_from_table_body(lines, label_idx):
     #    但税务分类才是判定依据：「*美容护肤品*奕沃好气色」里的「奕沃好气色」
     #    单看认不出是化妆品，「美容护肤品」才是。实测两张化妆品发票因此漏拦。
     #    现在返回「类别*品名」，两头都保留，下游按含词判断两类都能命中。
-    for ln in body[:40]:
+    for idx, ln in enumerate(body[:40]):
         s = str(ln or "").strip()
         m = re.match(r"^\*([^*\s]+)\*\s*(.+)$", s)
         if m:
             cat = m.group(1).strip()
             name = _strip_qty_suffix(m.group(2).strip())
-            return ("%s*%s" % (cat, name))[:40]
+            # 【v3.7.8】电子发票的商品行常常是「营销标题」而不是真品名：
+            #   *纸制品*【散热口碑王】      ← 这是链接标题
+            #   好奇小桃裤铂金装婴儿纸尿裤…  ← 这才是真品名，在相邻行
+            # 只取星号行会把「婴儿纸尿裤」漏掉（实测 4 张纸尿裤全部放行）。
+            # 这里把紧随其后的纯文字行一并带上，下游按含词判断，两头都能命中。
+            # 注意：真实品名可能在星号行之后**隔着数量/单价几行**才出现
+            # （纸尿裤82.05.pdf：第 31 行星号标题，第 39 行才是「好奇小桃裤铂金装婴儿纸尿裤」）。
+            # 所以遇到数字行要跳过继续找，而不是 break。
+            extra = []
+            for nxt in body[idx + 1: idx + 9]:
+                t2 = str(nxt or "").strip()
+                if not t2 or len(t2) < 2:
+                    continue
+                if re.match(r"^-?[\d.,%]+$", t2) or _s_is_short_unit(t2):
+                    continue
+                if any(k in t2 for k in ("合计", "小写", "备", "注", "开票人", "价税", "税率")):
+                    break
+                extra.append(t2)
+                if len("".join(extra)) >= 30:
+                    break
+            tail = "".join(extra)
+            return ("%s*%s%s" % (cat, name, tail))[:60]
 
     # 2) 退化路径：跳过连续列头后找第一个像品名的行
     for ln in body[:40]:
@@ -295,8 +322,18 @@ def _item_from_table_body(lines, label_idx):
         if _hdr_re.match(s) or s in _COL_HEADER or s in _ITEM_STOP \
                 or _s_nospace in _COL_HEADER or _s_nospace in _ITEM_STOP:
             continue
+        # 【v3.7.8】购买方/销售方信息块不是品名。有的电子发票版式把列头放在最前、
+        # 购买方信息紧随其后（日用杂品59.79.pdf、食品164.pdf 实测），
+        # 退化路径会把「息统一社会信用代码/纳税人识别号」当成品名。
         # 单位名称不是货物
         if _looks_like_entity(s):
+            continue
+        # 购买方/销售方信息块、监制章、抬头，都不是品名。
+        # 有的电子发票版式商品明细缺失，整张票只有这些字
+        # （日用杂品59.79.pdf 抽成「国家税务总局」、食品164.pdf 抽成「息统一社会信用代码…」）。
+        if any(k in s for k in ("信用代码", "纳税人识别号", "下载次数", "开票日期",
+                                "发票号码", "价税合计", "机器编号", "校验码",
+                                "国家税务总局", "发票监制", "监制章", "抖音,原始订单号")):
             continue
         # 金额形态（¥ / 小数金额）不是货物
         if re.search(r"[¥￥]\s*\d|[0-9]+\.\d{1,2}", s):
@@ -393,6 +430,12 @@ def extract_item_name(text, blocks=None):
             s2 = s
         s2 = _strip_leading_label(s2)
         if not s2 or len(s2) < 2 or s2 in _ITEM_STOP or _looks_like_entity(s2):
+            continue
+        # 信息块与监制章不是品名。它们在启发式打分里「字符种类多」得分反而最高，
+        # 会把真正品名挤掉（日用杂品59.79.pdf 抽成原始订单号、食品164.pdf 抽成信用代码）。
+        if any(k in s2 for k in ("信用代码", "纳税人识别号", "下载次数", "开票日期",
+                                 "发票号码", "价税合计", "机器编号", "校验码",
+                                 "国家税务总局", "发票监制", "监制章", "原始订单号")):
             continue
         s2 = _strip_qty_suffix(s2)
         if len(s2) < 2:
