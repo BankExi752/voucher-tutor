@@ -34,7 +34,7 @@ os.environ.setdefault("VT_REF_DATE", "2026-12-31")
 from tools.invoice_pdf_run import parse_invoice   # noqa: E402
 from core.eval import _hybrid                     # noqa: E402
 
-TICKETS = "C:/Users/k1753/Downloads/_all_tickets/发票"
+TICKETS = "C:/Users/k1753/Downloads/_all_tickets"
 LABEL_A = os.path.join(ROOT, "data", "ruleout_real", "标注表-A-111张.csv")
 LABEL_B = os.path.join(ROOT, "data", "ruleout_real", "标注表-B-111张.csv")
 
@@ -50,7 +50,7 @@ def main():
 
     # 发票文件：从文件名抽金额
     invoices = []
-    for f in sorted(glob.glob(os.path.join(TICKETS, "*.pdf"))):
+    for f in sorted(glob.glob(os.path.join(TICKETS, "**", "*.pdf"), recursive=True)):
         m = re.search(r"([\d]+(?:\.[\d]+)?)\.pdf$", os.path.basename(f))
         fname_amt = float(m.group(1)) if m else None
         inv = parse_invoice(f)
