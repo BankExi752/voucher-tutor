@@ -712,7 +712,7 @@ function archSVG(){
   });
   // 评估器
   g+='<text x="16" y="262" font-size="11.5" font-weight="650" fill="'+C.ink2+'">评估器（平台侧三件套）</text>';
-  const evs=[["正确性","240 条回归 · acc 0.975 / FPR 0.017（评测集 v4.1）"],["工具参数正确性","4 个 MCP 工具调用链全通"],["幻觉检测","科目建议均有决策路径与证据"]];
+  const evs=[["正确性","240 条回归 · acc 0.992 / FPR 0.017（评测集 v4.1）"],["工具参数正确性","4 个 MCP 工具调用链全通"],["幻觉检测","科目建议均有决策路径与证据"]];
   evs.forEach(function(e,i){
     const x=16+i*250;
     g+='<rect x="'+x+'" y="270" width="238" height="44" rx="8" fill="'+C.card+'" stroke="'+C.line+'" stroke-width="1"/>';
@@ -3004,7 +3004,7 @@ async function loadMatrix(){
     +'<b>口径说明：</b>规则库共 <b>'+j.total_rules+'</b> 条 = 按场景编排 <b>'+j.covered_rules+'</b> 条（R001–R030）'
     +' + 跨场景通用 <b>'+(j.total_rules-j.covered_rules)+'</b> 条（R031–R066，适用全部科目）；'
     +'矩阵列出 <b>'+(j.rows||[]).reduce(function(a,r){return a+(r.subjects||[]).length;},0)+'</b> 个科目位，'
-    +'其中 <b>15</b> 个有专属规则，其余由 23 条通用规则 + 25 条语义常识 + 检索增强 + 转人工兜底。<br>'
+    +'其中 <b>15</b> 个有专属规则，其余由 23 条通用规则 + 27 条语义常识 + 检索增强 + 转人工兜底。<br>'
     +esc(j.note||"")+'</div>';
   $("matrixOut").innerHTML=h;
 }

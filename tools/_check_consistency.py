@@ -79,7 +79,9 @@ def main():
 
     # 语义常识数：从源码解析 _eval_hit("SEM-...") 的去重 ID（不含仅映射未触发的别名）
     sem_txt = read("core/semantic.py")
-    sem_n = len(set(re.findall(r'_eval_hit\("(SEM-[A-Z0-9\-]+)"', sem_txt))) - 1  # 减去 SEM-PARTIAL-EXEMPT（仅审计标记，不计入对外常识条数）
+    # v3.8.0：不再扣减 SEM-PARTIAL-EXEMPT——它在 _eval_semantic_hits 里真实触发并进入命中列表，
+    # 属于对外可数的常识条款，扣掉会让材料写的条数对不上源码。
+    sem_n = len(set(re.findall(r'_eval_hit\("(SEM-[A-Z0-9\-]+)"', sem_txt)))
 
     ov = ev.get("overall") or {}
     bl = ev.get("baselines") or {}
@@ -87,10 +89,10 @@ def main():
     # 权威口径 = eval_report.json overall（完整生产链路）
     checks = [
         ("主评测条数", 240, len(ev.get("records") or [])),
-        ("权威口径 accuracy 0.979", 0.979, round(float(ov.get("accuracy") or 0), 3)),
-        ("权威口径 macro-F1 0.979", 0.979, round(float(ov.get("macro_f1") or 0), 3)),
-        ("权威口径 FPR 0.033", 0.033, round(float(ov.get("fpr") or 0), 3)),
-        ("权威口径 FNR 0.006", 0.006, round(float(ov.get("fnr") or 0), 3)),
+        ("权威口径 accuracy 0.992", 0.992, round(float(ov.get("accuracy") or 0), 3)),
+        ("权威口径 macro-F1 0.992", 0.992, round(float(ov.get("macro_f1") or 0), 3)),
+        ("权威口径 FPR 0.017", 0.017, round(float(ov.get("fpr") or 0), 3)),
+        ("权威口径 FNR 0.000", 0.000, round(float(ov.get("fnr") or 0), 3)),
         ("四基线 rule_only  F1｜acc", "0.771｜0.721", "%.3f｜%.3f" % (bl.get("rule_only", {}).get("macro_f1", 0), bl.get("rule_only", {}).get("accuracy", 0))),
         ("四基线 llm_only   F1｜acc", "0.725｜0.633", "%.3f｜%.3f" % (bl.get("llm_only", {}).get("macro_f1", 0), bl.get("llm_only", {}).get("accuracy", 0))),
         ("四基线 hybrid     F1｜acc", "0.900｜0.904", "%.3f｜%.3f" % (bl.get("hybrid", {}).get("macro_f1", 0), bl.get("hybrid", {}).get("accuracy", 0))),
@@ -103,7 +105,7 @@ def main():
         ("扩展集 500", 500, len(exp.get("cases") or [])),
         ("机器变体 260", 260, sum(1 for c in (exp.get("cases") or []) if c.get("label_source") == "machine_variant")),
         ("留出集 100 条", 100, int((hold.get("holdout") or {}).get("n") or 0)),
-        ("留出集准确率 96%", 0.960, round(float((hold.get("holdout") or {}).get("accuracy") or 0), 3)),
+        ("留出集准确率 95%", 0.950, round(float((hold.get("holdout") or {}).get("accuracy") or 0), 3)),
     ]
     # AI 辅助标注者 C：Kappa 报告存在且身份字段如实
     kap = jload("data/kappa_ai_pair.json") if os.path.exists(os.path.join(ROOT, "data", "kappa_ai_pair.json")) else {}
@@ -257,7 +259,7 @@ def main():
     print()
     print("方案正文是否引用了这些数字（%s）：" % os.path.relpath(args.doc, ROOT))
     _n_rules = len(rules)
-    must = ["240", "97.9%", "0.979", str(_n_rules), "85", "25", "0.6291", "AI 辅助", "兜底"]
+    must = ["240", "99.2%", "0.992", str(_n_rules), "85", "27", "0.6291", "AI 辅助", "兜底"]
     miss = []
     for m in (must if _doc_exists else []):
         hit = m in doc_txt

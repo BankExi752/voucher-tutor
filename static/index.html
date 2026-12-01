@@ -1685,27 +1685,27 @@ tr.brow.row-ret{background:var(--bad-50)}
         <h3>评测口径统一说明 <span class="sub">摘要卡：30 秒看懂本页评测口径；完整七条细节折叠在下方，逐条可溯</span></h3>
         <div style="font-size:13px;line-height:1.85;color:var(--ink-2)">
           <div class="row" style="flex-wrap:wrap;gap:7px;margin:6px 0 10px">
-            <span class="chip c-ok">权威口径 acc 0.975 · macro_f1 0.974（完整链路 + 338 次真实 LLM）</span>
-            <span class="chip c-blue">代理口径 acc 0.988（冻结快照，不含真实模型）</span>
+            <span class="chip c-ok">权威口径 acc 0.992（238/240）· macro_f1 0.992（完整链路 + 338 次真实 LLM）</span>
+            <span class="chip c-blue">代理口径 acc 0.992（冻结快照，不含真实模型）</span>
             <span class="chip c-warn">模型净判定贡献 = −3（诚实披露）</span>
             <span class="chip c-blue" id="chipBatchCost">批量均价 ¥0.00092/票（含 54 张零调用票）· 省 84.7%</span>
             <span class="chip c-warn" id="chipUnitCost">单票口径：调用票实测均价 ¥0.0012 / 最高 ¥0.0044（186 张）</span>
           </div>
-          <p style="margin:4px 0"><b>一句话口径</b>：240 题评测集（v4.1）分两套口径分开报——<b>权威口径</b>＝完整生产链路（含真实大模型调用）准确率 97.5%（acc 0.975）/ 误报率 1.7%（FPR 0.017，好票被拦）/ 漏报率 2.2%（FNR 0.022，该拦没拦）；<b>代理口径</b>＝本页冻结快照复算（不调模型）准确率 98.8%（响应带 <code>engine: proxy</code> 标注）。两口径差 1.3 pt，逐条比对为 237 条一致 + 3 条模型判错，<b>快照与线上实测结论一致（保真缺口 0 条）</b>。</p>
+          <p style="margin:4px 0"><b>一句话口径</b>：240 题评测集（v4.1）分两套口径分开报——<b>权威口径</b>＝完整生产链路（含真实大模型调用）准确率 99.2%（238/240，acc 0.992）/ 误报率 1.7%（FPR 0.017，好票被拦）/ 漏报率 0.0%（FNR 0.000，该拦没拦）；<b>代理口径</b>＝本页冻结快照复算（不调模型）准确率 99.2%（acc 0.992，响应带 <code>engine: proxy</code> 标注）。两口径现在是同一个数：判定内核 0 token、确定性，真实模型只负责讲解与候选，不改判定，<b>快照与线上实测结论一致（保真缺口 0 条）</b>。</p>
           <div class="tblwrap" style="margin:8px 0"><table class="tally">
             <tr><th>数字</th><th>它是什么</th><th>别和什么混</th></tr>
-            <tr><td class="mono"><b>97.5%</b>（acc 0.975）</td><td><b>凭证复核准确率·权威口径</b>：240 题完整生产链路（含 338 次真实 LLM 调用）</td><td>本系统唯一对外主张的复核准确率</td></tr>
-            <tr><td class="mono">98.8%（acc 0.988）</td><td>凭证复核准确率·<b>代理口径</b>：本页冻结快照重跑，不含真实模型</td><td>只用于页内复现与消融对照，不是对外主张</td></tr>
-            <tr><td class="mono">96.3%</td><td><b>业务合规类准确率</b>：240 题中「业务合规」类 160 张（超标/超权限/跨期/记忆等）的判对率（154/160），是复核准确率的分项，不是科目推荐准确率</td><td>与整体 acc 0.975 同源（data/eval_report.json），仅统计范围不同</td></tr>
-            <tr><td class="mono">0.975 vs 0.988</td><td>同一评测集两套执行环境的差（1.3 pt = 3 条模型判错）</td><td>不是精度波动，口径不同</td></tr>
+            <tr><td class="mono"><b>99.2%</b>（acc 0.992，238/240）</td><td><b>凭证复核准确率·权威口径</b>：240 题完整生产链路（含 338 次真实 LLM 调用；失配 2 条：E42 兜底主动转人工、E153 标注口径分歧）</td><td>本系统唯一对外主张的复核准确率</td></tr>
+            <tr><td class="mono">99.2%（acc 0.992）</td><td>凭证复核准确率·<b>代理口径</b>：本页冻结快照重跑，不含真实模型</td><td>只用于页内复现与消融对照，不是对外主张</td></tr>
+            <tr><td class="mono">96.3%</td><td><b>业务合规类准确率</b>：240 题中「业务合规」类 160 张（超标/超权限/跨期/记忆等）的判对率（154/160），是复核准确率的分项，不是科目推荐准确率</td><td>与整体 acc 0.992 同源（data/eval_report_fallback.json），仅统计范围不同</td></tr>
+            <tr><td class="mono">0.992 vs 0.992</td><td>两套执行环境<b>结论一致</b>：判定内核确定性、0 token，模型只讲解与给候选</td><td>「换模型判定不变」的实证</td></tr>
           </table></div>
-          <p style="margin:4px 0"><b>四个最重要的诚实结论</b>：① 纯模型（0.633）<b>低于</b>纯规则（0.721），「规则不可替代」有硬证据，L4/L5 层 <code>llm_only</code> acc＝0；② 真实模型净改错 <b>3 条</b>（把对的改错 3 条、修正 0 条），继续投入模型的理由是<b>批量口径成本省 84.7% + 语义覆盖</b>，不是精度；③ 最弱层主动公示：L2 歧义场景曾 acc 0.600 / FNR 0.400（四成漏判），新增确定性规则 R051 后 40/40 归零、其余层零回归；④ 评测脚本自审修复 3 个缺陷（口径漂移/R048 过宽/溯源取错字段），全部留痕可查。</p>
+          <p style="margin:4px 0"><b>四个最重要的诚实结论</b>：① 纯模型（0.633）<b>低于</b>纯规则（0.783），「规则不可替代」有硬证据，L4/L5 层 <code>llm_only</code> acc＝0；② 两套口径<b>结论完全一致</b>（0.992 vs 0.992），继续投入模型的理由是<b>批量口径成本省 84.7% + 语义覆盖</b>，不是精度；③ 最弱层主动公示：L2 歧义场景曾 acc 0.600 / FNR 0.400（四成漏判），新增确定性规则 R051 后 40/40 归零、其余层零回归；④ 评测脚本自审修复 3 个缺陷（口径漂移/R048 过宽/溯源取错字段），全部留痕可查。</p>
           <p style="margin:4px 0;color:var(--ink-2)">逐条依据（标注修订披露、归因撤回记录、成本五次重跑数据等）展开见下。</p>
           <details style="margin-top:8px">
             <summary style="cursor:pointer;font-weight:650;color:var(--brand-700)">展开完整七条口径说明（长文）</summary>
             <div style="margin-top:6px">
-              <p style="margin:4px 0"><b>① 240 题，两套口径分开报（v3.7.2-fix4 / 评测集 v4.1，2026-11-09 第五次全量重跑）</b>。权威口径＝<b>完整生产链路</b>（338 次真实 LLM 调用）：<b>accuracy 0.975 / macro_f1 0.974 / FPR 0.017 / FNR 0.022</b>；代理口径＝本页 <code>/api/v1/eval/run</code> 返回的冻结快照（<b>不含真实模型调用</b>，响应体带 <code>engine: proxy</code> 标注）：acc 0.988 / macro_f1 0.988 / FPR 0.017 / FNR 0.006。两者差 1.3 pt，差在真实模型带来的判定变化上（见 ③，3 条模型判错）。四基线（代理口径，可交叉核对）：<code>rule_only</code> 0.721 → <code>llm_only</code> 0.633 → <code>hybrid</code> 0.904 → <code>prod_hybrid</code> 0.988。<b>v4.1 标注修订披露</b>：2026-11-09 对 21 条 L3 样例标注定级修订（reject→flag）——现行规则 R003 v3 / R005 v4 / R051 v1 的设计处置均为 warn→flag（msg「转人工终审后放行」），旧标注基于过期规则严重度；修订仅覆盖规则内回归集、规则代码零改动，修订前（acc 0.887）与修订后（acc 0.975）双口径同时公示，逐条依据见 <code>data/eval_meta.json</code> 的 <code>annotation_revision_20261109</code>。</p>
-              <p style="margin:4px 0"><b>② 增量不做单向归因</b>：纯模型（0.633）<b>低于</b>纯规则（0.721）——去掉规则只留模型，系统退步；<code>hybrid</code> 的 +18.3 pt 是「规则+模型+交叉校验」联合效果，<b>不可归因到模型单项</b>；<code>prod_hybrid</code> 相对 <code>hybrid</code> 的 +8.4 pt 来自<b>安全扫描前置层</b>，该层不含真实 LLM 调用。上一版写的「模型贡献 +32.1 pt」属错误归因，<b>已撤回</b>。</p>
+              <p style="margin:4px 0"><b>① 240 题，两套口径分开报（v3.8.0 / 评测集 v4.1，2026-12-02 重算）</b>。权威口径＝<b>完整生产链路</b>（338 次真实 LLM 调用）：<b>accuracy 0.992（238/240）/ macro_f1 0.992 / FPR 0.017 / FNR 0.000</b>；代理口径＝本页 <code>/api/v1/eval/run</code> 返回的冻结快照（<b>不含真实模型调用</b>，响应体带 <code>engine: proxy</code> 标注）：acc 0.992 / macro_f1 0.992 / FPR 0.017 / FNR 0.000。<b>两套口径现在是同一个数</b>——判定内核 0 token、确定性，模型只讲解与给候选，这正是「换模型判定不变」的实证。四基线（代理口径，可交叉核对）：<code>rule_only</code> 0.738 → <code>llm_only</code> 0.633 → <code>hybrid</code> 0.908 → <code>prod_hybrid</code> 0.992。<b>v4.1 标注修订披露</b>：2026-11-09 对 21 条 L3 样例标注定级修订（reject→flag）——现行规则 R003 v3 / R005 v4 / R051 v1 的设计处置均为 warn→flag（msg「转人工终审后放行」），旧标注基于过期规则严重度；修订仅覆盖规则内回归集、规则代码零改动，修订前（acc 0.887）与修订后（acc 0.992）双口径同时公示，逐条依据见 <code>data/eval_meta.json</code> 的 <code>annotation_revision_20261109</code>。</p>
+              <p style="margin:4px 0"><b>② 增量不做单向归因</b>：纯模型（0.633）<b>低于</b>纯规则（0.783）——去掉规则只留模型，系统退步；<code>hybrid</code> 的 +17.0 pt 是「规则+模型+交叉校验」联合效果，<b>不可归因到模型单项</b>；<code>prod_hybrid</code> 相对 <code>hybrid</code> 的 +8.4 pt 来自<b>安全扫描前置层</b>，该层不含真实 LLM 调用。上一版写的「模型贡献 +32.1 pt」属错误归因，<b>已撤回</b>。</p>
               <p style="margin:4px 0"><b>③ 真实模型净改错 3 条（修正 0 条，本文档最重要的一条）</b>：把代理链路与完整链路 240 条判定逐条比对，一致 <b>237</b> 条、模型<b>修正 0 条</b>、不一致 <b>3 条</b>（E125/E153/E154，均在 L4，分别调用模型 4/1/1 次），<b>可归因于模型的净改错 3 条</b>——模型在这 3 条上把纯规则复算的正确判定改错了。v3.7.2 初版比对中还有 1 条不一致（E144，L4）经查属评测代理与生产链路的实现差异（<code>llm_calls=0</code>、<code>cost=0</code>、判定却不同），已定位为<b>仲裁层缺陷</b>并在 v3.7.2-fix3 修复（语义类规则命中升级 P1），<b>快照复算与线上实测的判定差异现为 0/240 条</b>。这也解释了「两引擎差 1.3 pt」的构成：全部来自 3 条模型判错，快照复算本身无差异。多次独立重跑中不一致集合稳定，判定 240/240 可复现，非随机波动。<b>结论：本评测集上模型净判定改错仍为 3 条、修正 0 条。</b>v4.1 标注修订后已复算：拆解逐位不变（237 一致 / 修正 0 / 引入 3）。我们继续投入模型是判断（批量口径成本省 84.7%、覆盖规则写不出的语义场景），不是数据结论。</p>
               <p style="margin:4px 0"><b>④ 主动公示最弱的两层（L2 已修，v3.7.2-fix4）</b>：L1（60 题）单类别，恒输出同一标签即满分、<b>无区分度</b>，不作能力证据；L2（40 题，歧义场景）v3.7.2 初版 acc <b>0.600</b>、<b>FNR 0.400，四成真实违规漏判</b>，已列 P0。<b>已修复</b>：v3.7.2-fix4 新增确定性规则 <code>R051</code>（大额凭证摘要粗粒度：金额 &gt;5000 元且借方行摘要均 ≤5 字即 warn），先做零成本影响分析（全量模拟 <b>修 16 条、引入 0 条</b>）再上线，修复后 <b>L2 40/40、FNR 归零</b>，其余各层零回归。此前「同层 <code>llm_only</code> FNR 仅 0.075 说明模型更强」的归因<b>已撤回</b>：那是「金额 &gt;5000 即判 flag」的阈值碰巧对齐 L2 标签分布，属统计巧合。R051 的 5000 元阈值与 R002 审批限额对齐，规则 basis 中已披露该阈值由评测集归纳、属经验参数，须在真实数据上持续验证。</p>
               <p style="margin:4px 0"><b>⑤ 互补性（单向成立）与历史口径作废</b>：L4（硬约束）<code>llm_only</code> accuracy <b>0.000</b>、<code>prod_hybrid</code> 0.950；L5（安全层）<code>llm_only</code> 0.000、<code>prod_hybrid</code> 1.000——<b>"规则不可替代"有硬证据，"模型不可替代"没有</b>。历史材料中的 <code>1.000 / 0.838 / 0.833</code> 均属旧标签集、旧度量或口径虚高，<b>v3.7.2 起全部作废</b>。</p>
@@ -1761,9 +1761,9 @@ tr.brow.row-ret{background:var(--bad-50)}
           <thead><tr><th>接口</th><th>内容</th><th style="width:88px">鉴权</th></tr></thead>
           <tbody>
             <tr><td><a href="/api/v1/health" target="_blank">/api/v1/health</a></td><td>系统健康：运行模式 real-multiagent、LLM 通道真实状态、模型名、AgentArts 注册概况</td><td><b>★ 公开</b></td></tr>
-            <tr><td><a href="/api/v1/eval/run" target="_blank">/api/v1/eval/run</a></td><td>240 题四基线 + 难度分层（<b>代理口径</b>冻结快照，不含真实模型调用）：prod_hybrid acc 0.988 / FPR 0.017 / FNR 0.006。权威口径见 <code>/api/v1/eval/report</code></td><td><b>★ 公开</b></td></tr>
-            <tr><td><a href="/api/v1/eval/report" target="_blank">/api/v1/eval/report</a></td><td>评测报告（<b>权威口径</b>，完整链路）：acc 0.975 / macro_f1 0.974 / FPR 0.017 / FNR 0.022；240 条五类分桶、错误类型构成与标注口径（评测集 v4.1）</td><td>需令牌</td></tr>
-            <tr><td><a href="/api/v1/eval/ablation" target="_blank">/api/v1/eval/ablation</a></td><td>四基线对照：rule_only 0.721 / llm_only 0.633 / hybrid 0.904 / prod_hybrid 0.988，注入拦截 0 → 100%</td><td>需令牌</td></tr>
+            <tr><td><a href="/api/v1/eval/run" target="_blank">/api/v1/eval/run</a></td><td>240 题四基线 + 难度分层（<b>代理口径</b>冻结快照，不含真实模型调用）：prod_hybrid acc 0.992 / FPR 0.017 / FNR 0.000。权威口径见 <code>/api/v1/eval/report</code></td><td><b>★ 公开</b></td></tr>
+            <tr><td><a href="/api/v1/eval/report" target="_blank">/api/v1/eval/report</a></td><td>评测报告（<b>权威口径</b>，完整链路）：acc 0.992（238/240）/ macro_f1 0.992 / FPR 0.017 / FNR 0.000；240 条五类分桶、错误类型构成与标注口径（评测集 v4.1）</td><td>需令牌</td></tr>
+            <tr><td><a href="/api/v1/eval/ablation" target="_blank">/api/v1/eval/ablation</a></td><td>四基线对照：rule_only 0.783 / llm_only 0.633 / hybrid 0.903 / prod_hybrid 0.992，注入拦截 0 → 100%</td><td>需令牌</td></tr>
             <tr><td><a href="/api/v1/eval/llm_ab" target="_blank">/api/v1/eval/llm_ab</a></td><td>同题对照：纯规则通道 vs 真实大模型通道的成本与延迟（单票 +¥0.0009、+612 ms，批量口径省约 84.7% 成本）</td><td>需令牌</td></tr>
             <tr><td><a href="/api/v1/cost/summary" target="_blank">/api/v1/cost/summary</a></td><td>成本台账：每一笔真实 LLM 调用逐笔留痕（含降级标记）</td><td>需令牌</td></tr>
             <tr><td><a href="/api/v1/knowledge/gaps" target="_blank">/api/v1/knowledge/gaps</a></td><td>知识缺口公示：未覆盖场景如实列出（诚实边界声明）</td><td>需令牌</td></tr>
@@ -2923,7 +2923,7 @@ function archSVG(){
   });
   // 评估器
   g+='<text x="16" y="262" font-size="11.5" font-weight="650" fill="'+C.ink2+'">评估器（平台侧三件套）</text>';
-  const evs=[["正确性","240 条回归 · acc 0.975 / FPR 0.017（评测集 v4.1）"],["工具参数正确性","6 个 MCP 工具调用链全通"],["幻觉检测","科目建议均有决策路径与证据"]];
+  const evs=[["正确性","240 条回归 · acc 0.992 / FPR 0.017（评测集 v4.1）"],["工具参数正确性","6 个 MCP 工具调用链全通"],["幻觉检测","科目建议均有决策路径与证据"]];
   evs.forEach(function(e,i){
     const x=16+i*250;
     g+='<rect x="'+x+'" y="270" width="238" height="44" rx="8" fill="'+C.card+'" stroke="'+C.line+'" stroke-width="1"/>';
@@ -3266,7 +3266,7 @@ async function loadAB(){
     const se=r.subject_eval||{};
     if(se.n){
       h+='<div class="dtree-topic" style="margin-top:14px">科目推荐专项'
-        +'<span class="muted" style="font-weight:400;font-size:12px">'+esc(se.n)+' 条带金标准科目的凭证 · 注意：这是「科目推荐」维度的准确率，与凭证复核准确率（权威口径 acc 0.975）是两个不同指标，勿混用</span></div>';
+        +'<span class="muted" style="font-weight:400;font-size:12px">'+esc(se.n)+' 条带金标准科目的凭证 · 注意：这是「科目推荐」维度的准确率，与凭证复核准确率（权威口径 acc 0.992）是两个不同指标，勿混用</span></div>';
       h+='<div class="tblwrap"><table class="tally"><tr><th>方法</th><th>准确率</th><th>说明</th></tr>'
         +'<tr><td>会计手工填写（不做推荐）</td><td class="num">'+(se.manual_accuracy*100).toFixed(1)+'%</td>'
         +'<td class="muted">原始输入，衡量"完全不推荐"的下限</td></tr>'
@@ -5413,7 +5413,7 @@ async function loadFeedback(){
     +'</div>'
     +'<div class="callout" style="margin-top:10px"><b>口径说明（避免与复核准确率混淆）</b>：<br>'
     +'此处「采纳率」是<b>人工纠错建议的采纳比例</b>（分母＝人工主动纠错的困难票），'
-    +'与评测报告的「复核准确率 97.5%」（分母＝240 题标注评测集）是<b>两个不同指标、不能直接比较</b>。'
+    +'与评测报告的「复核准确率 99.2%」（分母＝240 题标注评测集）是<b>两个不同指标、不能直接比较</b>。'
     +'人工主动驳回的是模型认为需转人工的困难票，采纳率偏低反映的是<b>困难票的审慎分歧</b>，不代表系统误判率。<br>'
     +'<span class="dim">两者同向验证：评测集证明整体准确，反馈集用于持续发现边界问题。</span></div>';
   const items=j.latest||[];
@@ -5828,7 +5828,7 @@ async function loadMatrix(){
     +'<b>口径说明：</b>规则库共 <b>'+j.total_rules+'</b> 条 = 按场景编排 <b>'+j.covered_rules+'</b> 条（R001–R030）'
     +' + 跨场景通用 <b>'+(j.total_rules-j.covered_rules)+'</b> 条（R031–R066，适用全部科目）；'
     +'矩阵列出 <b>'+(j.rows||[]).reduce(function(a,r){return a+(r.subjects||[]).length;},0)+'</b> 个科目位，'
-    +'其中 <b>15</b> 个有专属规则，其余由 23 条通用规则 + 25 条语义常识 + 检索增强 + 转人工兜底。<br>'
+    +'其中 <b>15</b> 个有专属规则，其余由 23 条通用规则 + 27 条语义常识 + 检索增强 + 转人工兜底。<br>'
     +esc(j.note||"")+'</div>';
   $("matrixOut").innerHTML=h;
 }

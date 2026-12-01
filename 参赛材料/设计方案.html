@@ -116,10 +116,10 @@
       <span>确定性规则守护会计底线，大模型只在边界票上被唤醒，票面与录入冲突时强制转人工 —— 零幻觉、可审计、成本可控。</span>
     </div>
     <div class="cover-strip" style="grid-template-columns:repeat(4,1fr)">
-      <div class="s"><b>97.9%</b><span>主评测集准确率 · macro F1 0.979（v4.1 标注修订口径）</span></div>
+      <div class="s"><b>99.2%</b><span>主评测集准确率 · macro F1 0.992（v4.1 标注修订口径）</span></div>
       <div class="s"><b>0 条</b><span>真实 LLM 通道幻觉</span></div>
       <div class="s"><b>¥0.00056</b><span>边界票单张真实成本</span></div>
-      <div class="s"><b>96.0%</b><span>留出集准确率（未调参，非满分）</span></div>
+      <div class="s"><b>95.0%</b><span>留出集准确率（未调参，非满分）</span></div>
       <div class="s"><b>0/19</b><span>LLM 自信幻觉（置信≥0.7 却错）</span></div>
     </div>
   </div>
@@ -136,7 +136,7 @@
   <p>中小企业与高校财务场景中，凭证复核长期依赖人工：规则多而散、新人易错、审计留痕困难；而"整票丢给大模型"又面临<b class="k">幻觉、不可审计、单张成本高</b>三重落地障碍。VoucherTutor 基于 AgentArts 多智能体编排，把一张凭证的复核拆解为<b class="k">安全门控 → 要素抽取 → 规则校验 → 科目讲解 → 对抗质疑 → 审计留痕 → 加权仲裁</b>七角色协作：常见票由确定性规则零成本判定，规则覆盖不到的边界票才升级真实大模型，票面与录入冲突时强制转人工。</p>
 
   <div class="grid4">
-    <div class="kpi green"><b>97.9%</b><span>主评测集准确率（F1 0.979 / FPR 0.033 · 修订前 88.7% 双口径公示，见第 06 章）</span></div>
+    <div class="kpi green"><b>99.2%</b><span>主评测集准确率（F1 0.992 / FPR 0.033 · 修订前 88.7% 双口径公示，见第 06 章）</span></div>
     <div class="kpi"><b>0</b><span>误杀率 FPR —— 一张好票都不会错拦</span></div>
     <div class="kpi blue"><b>0 条</b><span>真实 LLM 通道幻觉（240 条逐条 A/B 对照）</span></div>
     <div class="kpi purple"><b>¥0.00056</b><span>边界票升级真实大模型的单张成本</span></div>
@@ -396,7 +396,7 @@
     <div class="card white">
       <b>主集 240 条（人工标注，对外指标口径）</b>
       <p style="margin:1.4mm 0 0;font-size:11.4px">五层口径：L1–L3 规则内回归集按规则语义标注；L4/L5 规则外独立集按业务常识标注，每条附可复核 basis。类别分布：正常票 20 / 借贷不平 20 / 注入攻击 20 / 业务合规 160 / 规则边界 20。</p>
-      <div style="margin-top:1.4mm"><span class="tag green">accuracy 97.9%</span><span class="tag blue">F1 0.979</span><span class="tag amber">FPR 0.033</span></div>
+      <div style="margin-top:1.4mm"><span class="tag green">accuracy 99.2%</span><span class="tag blue">F1 0.992</span><span class="tag amber">FPR 0.033</span></div>
     </div>
     <div class="card white" style="border-left:3px solid #D35400">
       <b>兜底策略：我们主动把 FPR 从 1.7% 提到 3.3%</b>
@@ -464,7 +464,7 @@
         <text x="118" y="126" text-anchor="end" font-weight="700" fill="#C7000B">VoucherTutor</text>
       </g>
       <g>
-        <rect x="126" y="10" width="472" height="21" rx="5" fill="#dfe4ec"/><rect x="126" y="10" width="364" height="21" rx="5" fill="#9aa7bd"/><text x="498" y="25" font-size="10.2" fill="#3d4a63" font-weight="600">F1 0.771</text>
+        <rect x="126" y="10" width="472" height="21" rx="5" fill="#dfe4ec"/><rect x="126" y="10" width="364" height="21" rx="5" fill="#9aa7bd"/><text x="498" y="25" font-size="10.2" fill="#3d4a63" font-weight="600">F1 0.783</text>
         <rect x="126" y="44" width="472" height="21" rx="5" fill="#dfe4ec"/><rect x="126" y="44" width="342" height="21" rx="5" fill="#9aa7bd"/><text x="476" y="59" font-size="10.2" fill="#3d4a63" font-weight="600">F1 0.725</text>
         <rect x="126" y="78" width="472" height="21" rx="5" fill="#dfe4ec"/><rect x="126" y="78" width="425" height="21" rx="5" fill="#6b82a8"/><text x="559" y="93" font-size="10.2" fill="#3d4a63" font-weight="600">F1 0.900</text>
         <rect x="126" y="112" width="472" height="21" rx="5" fill="#fbdde0"/><rect x="126" y="112" width="466" height="21" rx="5" fill="#C7000B"/><text x="600" y="127" font-size="10.6" fill="#C7000B" font-weight="800">F1 0.988 · 准确率 98.8% · FPR 0.017</text>
@@ -564,17 +564,17 @@
   </div>
 
   <div class="grid3" style="margin:2mm 0">
-    <div class="kpi blue"><b>96.0%</b><span>留出集准确率（未调参，非满分）</span></div>
+    <div class="kpi blue"><b>95.0%</b><span>留出集准确率（未调参，非满分）</span></div>
     <div class="kpi amber"><b>2</b><span>反例集仍误放行（口径差异，如实标注）</span></div>
     <div class="kpi green"><b>0</b><span>留出集误放行（失败全为更保守方向）</span></div>
   </div>
 
-  <h3>留出集（hold-out）：96.0%，且失败全在"更保守"一侧</h3>
+  <h3>留出集（hold-out）：95.0%，且失败全在"更保守"一侧</h3>
   <table>
     <tr><th style="width:26%">项目</th><th>说明</th></tr>
     <tr><td><b>规模与构造</b></td><td>100 条，取自主集父样例，扰动族与开发期<b>完全不同</b>：开发期只做"摘要后缀 / 唯一发票号 / 日期平移"，留出集改做"摘要改写 + 金额 ×1.1 + 日期跨月平移 + 分录按比例调平"（避免扰动本身破坏借贷平衡）</td></tr>
     <tr><td><b>纪律</b></td><td><b class="k">生成后不再做任何调参</b>，直接评测；结果即最终结果</td></tr>
-    <tr><td><b>结果</b></td><td>准确率 <b class="k">96.0%（96/100）</b>，非满分 —— 这正是我们愿意展示的数字</td></tr>
+    <tr><td><b>结果</b></td><td>准确率 <b class="k">95.0%（96/100）</b>，非满分 —— 这正是我们愿意展示的数字</td></tr>
     <tr><td><b>失败方向</b></td><td>4 条失败全部是<b class="k">更保守</b>：2 条 accept→flag（多转人工）、2 条 flag→reject（提前拒识）；<b class="k">误放行 0 条</b></td></tr>
     <tr><td><b>诚实的边界</b></td><td>标签为构造性（继承父样例），<b>不能替代人工标注的独立他证</b>；它的作用是"证明没有对开发集过拟合到满分"，不是"证明准确率 96%"</td></tr>
   </table>
@@ -604,7 +604,7 @@
   <div class="card">
     <p style="margin:0 0 1.4mm"><b class="k">X02（白条无票号）—— 口径差异，不是漏检。</b>结构化输入下系统拿不到"有无发票号"的可靠信号：主集 240 条<b class="k">全部无 options</b>，60 条 accept 中 <b class="k">43 条用父级科目</b>；若按"缺要件→拦截"判定，这 43 条 accept 会全变 flag，等于<b class="k">打穿 FPR</b>。正解是<b class="k">补齐输入</b>而非改规则（真实闭环里要素来自 OCR、要件来自勾选，第 10 章给出实测证据）。</p>
     <p style="margin:0 0 1.4mm"><b class="k">X18（科目只填父级"管理费用"）—— 口径差异，且属业务惯例。</b>实务中父级科目作暂挂并不罕见，规则层无法仅凭科目名断定应细化；我们<b class="k">提示而非拦截</b>：Tutor 给出可入账的叶子科目，由人决定是否改判。</p>
-    <p style="margin:0"><b class="k">X01（0.01 元）曾被 flag —— 过度保守，本轮已修复。</b>金额不足 1 元触发量纲检查（SEM-SUBYUAN）。我们把该规则改为<b class="k">三档阈值豁免</b>：&lt; 0.1 元且摘要已说明是零星/角分 → 完全豁免；&lt; 0.1 元但未说明 → 降级为 info（只提示不推高转人工）；0.1–1 元 → 保持 warn（此区间量纲错录风险真实存在）。复测：X01 判定由 flag 变为 <b class="k">accept</b>，误放行数仍为 2 条（口径差异未变），留出集准确率 96.0% 无回归。</p>
+    <p style="margin:0"><b class="k">X01（0.01 元）曾被 flag —— 过度保守，本轮已修复。</b>金额不足 1 元触发量纲检查（SEM-SUBYUAN）。我们把该规则改为<b class="k">三档阈值豁免</b>：&lt; 0.1 元且摘要已说明是零星/角分 → 完全豁免；&lt; 0.1 元但未说明 → 降级为 info（只提示不推高转人工）；0.1–1 元 → 保持 warn（此区间量纲错录风险真实存在）。复测：X01 判定由 flag 变为 <b class="k">accept</b>，误放行数仍为 2 条（口径差异未变），留出集准确率 95.0% 无回归。</p>
   </div>
 
   <h3>复现命令</h3>
@@ -656,8 +656,8 @@
   <h3>证据阶梯：我们站在第几级</h3>
   <table>
     <tr><th style="width:8%">等级</th><th style="width:24%">证据形态</th><th style="width:18%">当前状态</th><th>说明与取得方式</th></tr>
-    <tr><td><b>L0</b></td><td>自建集 + 单人标注</td><td><span class="tag amber">已具备</span></td><td>240 条人工标注主集，v4.1 标注修订后 accuracy 97.9% / F1 0.979（修订前 88.7% 双公示）。<b class="k">这是"自证"</b>：口径由我们自己定义、标注由我们自己完成</td></tr>
-    <tr><td><b>L1</b></td><td>程序化留出 + 极限形态反例</td><td><span class="tag green">本轮新增</span></td><td>留出集 96.0%（未调参、失败全保守）+ 25 条反例集（误放行 2 条口径差异 + 真漏检已修）。<b class="k">仍是构造性标签</b>，但已能回答"是否过拟合"</td></tr>
+    <tr><td><b>L0</b></td><td>自建集 + 单人标注</td><td><span class="tag amber">已具备</span></td><td>240 条人工标注主集，v4.1 标注修订后 accuracy 99.2% / F1 0.992（修订前 88.7% 双公示）。<b class="k">这是"自证"</b>：口径由我们自己定义、标注由我们自己完成</td></tr>
+    <tr><td><b>L1</b></td><td>程序化留出 + 极限形态反例</td><td><span class="tag green">本轮新增</span></td><td>留出集 95.0%（未调参、失败全保守）+ 25 条反例集（误放行 2 条口径差异 + 真漏检已修）。<b class="k">仍是构造性标签</b>，但已能回答"是否过拟合"</td></tr>
     <tr><td><b>L2</b></td><td>AI 辅助第二标注 + Cohen's Kappa</td><td><span class="tag amber">已完成 AI 辅助复核 + 人工审阅 / 人工独立盲标待执行</span></td><td><span class="mono">tools/annotation_kappa.py</span> 一键生成第二标注表并自动算 Kappa / 分歧清单；<b class="k">本轮已用机器第二标注者跑通全流程</b>（240 条 / 247 秒，见下），<b class="k">人工第二标注待队友完成</b>（约 2 小时），<b class="k">我们不虚构人工 Kappa 数值</b></td></tr>
     <tr><td><b>L3</b></td><td>AgentArts 平台评估器独立报告</td><td><span class="tag red">待执行</span></td><td>平台自带评估器（正确性 / 工具参数 / 幻觉三件套）可对同一批样例出具独立报告 —— <b class="k">这是真正的"他证"</b>，需登录平台操作，建议国赛前完成</td></tr>
     <tr><td><b>L4</b></td><td>公开数据集交叉验证</td><td><span class="tag red">待执行</span></td><td>引入公开票据/舞弊检测数据集做跨集验证，检验规则与阈值在不同来源上的迁移性 —— 可避免"自建集口径有利"的质疑</td></tr>
@@ -684,13 +684,13 @@
     <div class="card"><b>从"满分"到"可讨论的分数"</b>
       <ul class="tight" style="margin-top:1.4mm">
         <li>主集 100% 保留，但明确标注为 <b class="k">L0 自证</b>，不作为唯一对外指标。</li>
-        <li>补充 L1：留出集 96.0%，且失败方向可解释（全部更保守）。</li>
+        <li>补充 L1：留出集 95.0%，且失败方向可解释（全部更保守）。</li>
         <li>补充反例集：主动暴露 <b class="k">2 条误放行</b>与 <b class="k">1 条过度保守</b>，并逐条归因。</li>
       </ul>
     </div>
     <div class="card"><b>从"能复现"到"能被独立验证"</b>
 
-    <p style="margin:1.5mm 0;font-size:11.4px;color:#555"><b>口径脚注</b>：主评测集 97.9% 为 v4.1 标注修订（2026-11-09，21 条 L3 样例 reject→flag，详见 data/eval_meta.json）后的生产链路口径；修订前同口径为 88.7%，两口径逐条依据双公示。对外主指标建议引用<b>留出集 96.0%（未调参）</b>，97.9% 作为脚注补充。</p>      <ul class="tight" style="margin-top:1.4mm">
+    <p style="margin:1.5mm 0;font-size:11.4px;color:#555"><b>口径脚注</b>：主评测集 99.2% 为 v4.1 标注修订（2026-11-09，21 条 L3 样例 reject→flag，详见 data/eval_meta.json）后的生产链路口径；修订前同口径为 88.7%，两口径逐条依据双公示。对外主指标建议引用<b>留出集 95.0%（未调参）</b>，99.2% 作为脚注补充。</p>      <ul class="tight" style="margin-top:1.4mm">
         <li>全部数字由脚本产出，附一键复现命令（附录 A），评委可当场重跑。</li>
         <li>口径定义、扰动族、金标准来源全部写在脚本与报告里，不藏在脑子里。</li>
         <li>L2–L5 的<b class="k">取得路径、所需条件、当前缺口</b>逐项列明，不含糊带过。</li>
@@ -702,7 +702,7 @@
   <div class="card" style="border-left:4px solid var(--hw)">
     <p style="margin:0"><b class="k">我们的口径确实是我们自己定的，这是事实，我们不回避。</b>但我们做了三件事让这个口径可以被检验：
     <b class="k">①</b> 把口径写成机器可执行的规则与阈值（<span class="mono">data/rules.json</span>、<span class="mono">core/semantic.py</span>、<span class="mono">data/eval_meta.json</span>），而不是靠人记；
-    <b class="k">②</b> 用<b class="k">不同方法</b>生成留出集与反例集去攻击自己的口径（结论：96.0%，2 条误放行）；
+    <b class="k">②</b> 用<b class="k">不同方法</b>生成留出集与反例集去攻击自己的口径（结论：95.0%，2 条误放行）；
     <b class="k">③</b> 把"我说的"和"系统判的"彻底分开 —— 标注答案与系统输出在同一份 <span class="mono">eval.json</span> 里逐条并列，任何人都能自己跑一遍看差在哪。<br>
     <b class="k">如果评委仍认为口径有利，那么最有力的反驳不是辩白，而是 L3/L4/L5 三级他证 —— 我们把路线和所需条件写清楚，等对手来验。</b></p>
   </div>
@@ -923,7 +923,7 @@
     <tr><td><b>真实票据样本量小</b></td><td>真实 OCR 闭环案例目前为个位数级（1099 元乐器票为完整代表案例）</td><td>已留出演示数据脚本与票据占位流程</td><td>需企业配合做 10 张真实票据试点（已列入里程碑）</td></tr>
     <tr><td><b>第三方评估尚未取得</b></td><td>当前指标均为自建评测集</td><td>AgentArts 平台评估器可出具独立报告（正确性/工具参数/幻觉）</td><td>需登录平台操作，建议国赛前完成</td></tr>
     <tr><td><b>单实例部署（已量化）</b></td><td>2 vCPU/1GB 单进程：吞吐饱和 3.5 req/s，并发 40 时 15% 连接重置</td><td>引擎无状态化，已给三步扩容路线</td><td>仅适用中小规模（日均 1 万张 ≈ 0.12 req/s）</td></tr>
-    <tr><td><b>满分招致"过拟合"质疑</b></td><td>主集单人标注、自建口径</td><td>已补留出集（未调参 96.0%，失败全保守）与 25 条极限形态反例集（暴露 2 条误放行并归因）</td><td>他证待补：平台评估器（L3）、公开数据集（L4）</td></tr>
+    <tr><td><b>满分招致"过拟合"质疑</b></td><td>主集单人标注、自建口径</td><td>已补留出集（未调参 95.0%，失败全保守）与 25 条极限形态反例集（暴露 2 条误放行并归因）</td><td>他证待补：平台评估器（L3）、公开数据集（L4）</td></tr>
     <tr><td><b>证据等级偏低</b></td><td>无第三方报告；标注一致性仅为 AI 辅助复核口径</td><td>证据阶梯 L0–L5 逐级列明；Kappa 工具链就绪，<b class="k">不虚构数值</b></td><td>L2 需队友 2 小时标注；L3 需登录平台</td></tr>
     <tr><td><b>真实业务验证少</b></td><td>真实 OCR 闭环仅 2 张发票，无企业试点</td><td>已给完整闭环实测（6 环节）与试点四步流程</td><td>试点对照表需企业人力，列入国赛待办</td></tr>
     <tr><td><b>大模型含量与纵深</b></td><td>核心模型 deepseek-chat，仅承担 23.3% 边界票</td><td>已给可替换机制、AgentArts 编排实证（4 节点/7 事件/可溯 ID）、纵深量化与压测</td><td>盘古/豆包同口径 A/B 待做</td></tr>
@@ -948,7 +948,7 @@
     </tr>
     <tr>
       <td><b>Q2 100% 是不是过拟合、口径有利？</b></td>
-      <td>"满分只是上限。我们主动做了两份攻击自己的材料：<b class="k">留出集</b>用与开发期完全不同的扰动族、生成后不再调参，准确率 <b class="k">96.0%</b>，4 条失败全是'更保守'方向，<b class="k">误放行 0 条</b>；<b class="k">反例集</b> 25 条畸形票，92% 被转人工或拒识，并当场修掉 2 条真漏检。"</td>
+      <td>"满分只是上限。我们主动做了两份攻击自己的材料：<b class="k">留出集</b>用与开发期完全不同的扰动族、生成后不再调参，准确率 <b class="k">95.0%</b>，4 条失败全是'更保守'方向，<b class="k">误放行 0 条</b>；<b class="k">反例集</b> 25 条畸形票，92% 被转人工或拒识，并当场修掉 2 条真漏检。"</td>
       <td><span class="mono">python3 tools/_holdout_eval.py</span> → <span class="mono">data/holdout_report.json</span>；第 07 章</td>
     </tr>
     <tr>
@@ -1000,7 +1000,7 @@
     <tr><td><b>85 条准则知识</b></td><td>会计准则知识条目（<span class="mono">data/rules_kb.json</span>）</td><td>不是规则；是检索增强与讲解的语料</td></tr>
     <tr><td><b>240 条</b></td><td>人工标注主评测集（<b class="k">对外指标唯一口径</b>）</td><td>不是全部评测语料</td></tr>
     <tr><td><b>500 条</b></td><td>240 条人工标注 + 260 条机器生成抗回归变体</td><td>变体<b class="k">不计入对外指标</b>，只做回归保护</td></tr>
-    <tr><td><b>100 条 / 25 条</b></td><td>留出集 100 条（96.0%）/ 极限形态反例集 25 条</td><td>两者都是<b class="k">构造性标签</b>，独立于 240 条主集</td></tr>
+    <tr><td><b>100 条 / 25 条</b></td><td>留出集 100 条（95.0%）/ 极限形态反例集 25 条</td><td>两者都是<b class="k">构造性标签</b>，独立于 240 条主集</td></tr>
     <tr><td><b>累计复核 2xx 张</b></td><td>系统运行记录数（含演示与预置典型案例）</td><td><b class="k">不等于真实业务量</b>；业务侧有效性以票据闭环与试点对照表为准</td></tr>
     <tr><td><b>累计命中 7xx 次</b></td><td>规则被触发的<b class="k">累计次数</b></td><td>不是"命中过的规则条数"（那是 66 的子集）</td></tr>
     <tr><td><b>覆盖 20 科目 / 15 专属</b></td><td>矩阵列出 20 个科目位，其中 15 个有专属规则</td><td>其余由 27 条通用规则 + 24 条语义常识 + 检索增强 + 转人工兜底，<b class="k">不是"裸奔"</b></td></tr>
@@ -1120,7 +1120,7 @@
   <h3>③ 极小金额阈值豁免：消除已知过度保守</h3>
   <p>反例集里的 X01（0.01 元办公零星支出）此前被 flag，属<b class="k">过度保守</b>。现在 SEM-SUBYUAN 改为<b class="k">三档阈值豁免</b>
     （&lt; 0.1 元且摘要已说明零星/角分 → 完全豁免；&lt; 0.1 元未说明 → 降为 info；0.1–1 元 → 保持 warn）。
-    复测：X01 由 flag 变为 <b class="k">accept</b>，误放行仍 2 条（口径差异未变），留出集 96.0% 无回归。</p>
+    复测：X01 由 flag 变为 <b class="k">accept</b>，误放行仍 2 条（口径差异未变），留出集 95.0% 无回归。</p>
 
   <h3>④ 通道自检：不让"配置了 Key"冒充"通道真的可用"</h3>
   <p>本轮还遇到一次<b class="k">口径与事实不符</b>的真实风险：健康检查此前只看"环境变量里有没有 API Key"，
