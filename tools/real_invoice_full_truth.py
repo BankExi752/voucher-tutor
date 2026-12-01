@@ -77,10 +77,14 @@ def main():
             by_amt.setdefault(round(float(m.group(1)), 2), []).append(f)
 
     rows = []
-    for rid, lab in A.items():
+    used = set()                     # 已经被别的标注用掉的发票，不能再配给第二条
+    for rid in sorted(A):
+        lab = A[rid]
         cands = by_id.get(rid) or by_amt.get(round(float(lab["金额"] or 0), 2), [])
+        cands = [c for c in cands if c not in used]
         if len(cands) != 1:          # 同金额多张，无法唯一对应
             continue
+        used.add(cands[0])
         inv = parse_invoice(cands[0])
         sub = lab["录入科目"].split("/")[0] or "管理费用"
         v = {"summary": inv["item"], "amount": inv["amount"], "subject": sub,
@@ -128,7 +132,7 @@ def main():
         print("⚠️ 当前是样例目录，只验证流程可跑通；完整结果需把全部发票放进 --tickets 目录。")
     print()
     stat(rows, "全量真值（对外主口径）")
-    stat([r for r in rows if r["真值来源"] == "C定标"], "仅分歧票（说明 71.4% 为何偏高）")
+    stat([r for r in rows if r["真值来源"] == "C定标"], "仅分歧票（说明 69.2% 为何偏高）")
 
     bad = [r for r in rows if r["真值"] != r["系统判定"]]
     print("失配 %d 条：" % len(bad))
