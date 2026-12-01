@@ -12,7 +12,9 @@ import pymupdf as fitz
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-P = "C:/Users/k1753/Desktop/补充证据汇编.pdf"
+import os
+P = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                     "参赛材料", "补充证据汇编.pdf")
 
 FR = fitz.Font(fontfile="C:/Windows/Fonts/msyh.ttc")
 FB = fitz.Font(fontfile="C:/Windows/Fonts/msyhbd.ttc")
@@ -37,7 +39,7 @@ TOC = [
     ("P6", "测试账套在线试用记录", "逐日条数 / 结论分布 / 耗时 / 与历史一致率（团队自建）"),
     ("P7", "README 本地渲染截图", "仓库 README 与提交包口径一致；已注明非 GitHub 截图"),
     ("P8", "兜底策略 ∙ 主动把 FPR 提到 3.3%", "规则外误放行 32%→0%，月增约 41 张转人工"),
-    ("P9", "真实发票双人盲标 ∙ 端到端 + 第三方定标", "系统自读票面；定标 14 张：v3.7.8 的 21.4% → v3.8.0 的 71.4%，误放行 64.3%→0"),
+    ("P9", "真实发票双人盲标 ∙ 43 张全量真值", "系统自读票面；43 张准确率 22.6%→51.2%，误放行 2.5%；仅分歧票 14 张 71.4%"),
 ]
 
 NOTES = [
@@ -46,7 +48,7 @@ NOTES = [
     "② 82 条规则与五层裁决都已在 AgentArts 代码节点内执行（P4、P5），与仓库对拍一致。",
     "③ 测试账套（P6）是团队自建的，不是企业正式账套接入。",
     "④ FPR 3.3% 含 P8 的主动兜底（只把 accept 改 flag），不是规则误报。",
-    "⑤ 准确率 97.9% 来自自建 240 题，不能外推。真实发票定标 14 张：修规则前 21.4%、修后 71.4%（P9，样本小）。",
+    "⑤ 准确率 99.2% 来自自建 240 题，不能外推。真实发票 43 张全量真值：22.6%→51.2%，误放行 2.5%（P9）。",
 ]
 
 
@@ -103,7 +105,7 @@ def main():
 
     q = fitz.open(P)
     print("页数", q.page_count)
-    q[0].get_pixmap(dpi=110).save("C:/Users/k1753/Desktop/_cov_new.png")
+    q[0].get_pixmap(dpi=110).save(os.path.join(os.path.dirname(P), "_cov_new.png"))
     q.close()
 
 

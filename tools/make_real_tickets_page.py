@@ -65,7 +65,7 @@ def main(out):
     L, R = 44, W - 44
     CW = R - L
 
-    txt(p, L, 40, "真实发票双人盲标：59 张端到端，误放行 27.3%（A）/ 7.1%（B）", 13, True, NAVY)
+    txt(p, L, 40, "真实发票双人盲标：43 张全量真值，误放行 2.5%", 13, True, NAVY)
     txt(p, L, 56, "系统直接读发票 PDF 抽品名与金额，不是拿人工摘要跑规则", 8.2, False, GREY)
     p.draw_line((L, 64), (R, 64), color=NAVY, width=1.2)
 
@@ -203,31 +203,52 @@ def main(out):
         for t, w, col in zip(r, cw2, [INK, INK, RED, GREEN, GREY, GREY]):
             txt(p, xx + 5, y + 10, t, 7.0, False, col)
             xx += w
-        y += 14
-    y += 8
+        y += 12
+    y += 10
 
     # ── 九、第三方定标
     txt(p, L, y, "九、请第三位会计对 56 条分歧票定标（终于有真值了）", 10, True, NAVY)
-    y += 13
+    y += 11
     _s9a = ("两位会计在 111 张里有 56 张判得不一致。请第三位会计独立定标：与 A 一致 55/56"
             "（Kappa 0.970），与 B 一致 1/56（Kappa −0.465）——分歧主要来自 B 与另两人的口径。")
     for i, ln in enumerate(wrap(_s9a, 7.5, CW)):
         txt(p, L, y + i * 9.8, ln, 7.5, False, INK)
     y += len(wrap(_s9a, 7.5, CW)) * 9.8 + 4
-    _s9b = ("拿定标当真值，56 张里能唯一对应发票的 14 张：v3.7.8 准确率 3/14 = 21.4%，"
-            "误放行 9/14 = 64.3%，漏掉的全是福利与食品类。")
+    _s9b = ("真值合并：A/B 一致的 55 张取 A 的结论，56 张分歧取 C 定标——111 张全覆盖。"
+            "其中能唯一配到发票 PDF 的 43 张，才是对外该引用的总体口径。")
     for i, ln in enumerate(wrap(_s9b, 7.5, CW)):
         txt(p, L, y + i * 9.8, ln, 7.5, False, INK)
-    y += len(wrap(_s9b, 7.5, CW)) * 9.8 + 2
-    _s9c = ("v3.8.0 按定标修规则：5 个税务分类入表 + 新增 SEM-NONBUSINESS（科目×品名）"
-            " + 食堂/工装豁免 + 修印刷品抽取。复测 10/14 = 71.4%，误放行 0，240 主集仍 238/240。")
+    y += len(wrap(_s9b, 7.5, CW)) * 9.8 + 3
+    # 两口径对照表
+    cw9 = [CW * 0.30, CW * 0.23, CW * 0.23, CW * 0.24]
+    p.draw_rect(fitz.Rect(L, y, R, y + 14), color=None, fill=NAVY)
+    xx = L
+    for c, w in zip(["口径", "v3.7.8", "v3.8.0", "误放行 v3.8.0"], cw9):
+        txt(p, xx + 5, y + 10, c, 7.0, True, WHITE)
+        xx += w
+    y += 14
+    _r9 = [("43 张 · 全量真值（主口径）", "22.6%", "51.2%", "2.5%（1/40）", GREEN),
+           ("14 张 · 仅分歧票", "21.4%", "71.4%", "0%（0/14）", GREY)]
+    for i, (a, b, c, dv, col) in enumerate(_r9):
+        if i % 2 == 0:
+            p.draw_rect(fitz.Rect(L, y, R, y + 14), color=None, fill=(0.995, 0.996, 0.998))
+        xx = L
+        for t, w, cc, bold in ((a, cw9[0], INK, True), (b, cw9[1], GREY, False),
+                               (c, cw9[2], col, True), (dv, cw9[3], col, True)):
+            txt(p, xx + 5, y + 9.5, t, 7.0, bold, cc)
+            xx += w
+        y += 14
+    y += 8
+    _s9c = ("v3.8.0 改动：5 个税务分类入表 + 新增 SEM-NONBUSINESS（科目×品名）+ 食堂/工装豁免"
+            " + 修印刷品抽取。43 张失配 21 条，其中 19 条是 reject→flag（判了转人工、没直接退），"
+            "真正误放行只剩 1 条。")
     for i, ln in enumerate(wrap(_s9c, 7.5, CW)):
-        txt(p, L, y + i * 9.8, ln, 7.5, False, GREEN)
-    y += len(wrap(_s9c, 7.5, CW)) * 9.8 + 8
+        txt(p, L, y + i * 9.8, ln, 7.5, False, INK)
+    y += len(wrap(_s9c, 7.5, CW)) * 9.8 + 4
     p.draw_rect(fitz.Rect(L, y, R, y + 30), color=WARM_BD, fill=WARM, radius=0.03)
-    txt(p, L + 10, y + 12, "两条数字都列：修规则前 21.4%，修规则后 71.4%", 7.5, True, (0x8A / 255, 0x5A / 255, 0))
-    txt(p, L + 10, y + 24, "只报修后数字属选择性披露。样本 14 张，方向明确，不给置信区间。", 7.0, False, INK)
-    y += 34 + 10
+    txt(p, L + 10, y + 12, "为什么主口径是 51.2%、不是 71.4%", 7.4, True, (0x8A / 255, 0x5A / 255, 0))
+    txt(p, L + 10, y + 23, "14 张全是两人分歧票，难但窄；43 张含 29 张两人一致票，票面更杂。误放行 2.5% 更能说明可用性。", 6.9, False, INK)
+    y += 30 + 6
 
     # 页脚
     p.draw_line((L, H - 34), (R, H - 34), color=(0.87, 0.88, 0.91), width=0.6)
