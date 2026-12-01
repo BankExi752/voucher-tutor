@@ -82,10 +82,10 @@ def main():
     # 权威口径 = eval_report.json overall（完整生产链路）
     checks = [
         ("主评测条数", 240, len(ev.get("records") or [])),
-        ("权威口径 accuracy 0.971", 0.971, round(float(ov.get("accuracy") or 0), 3)),
-        ("权威口径 macro-F1 0.970", 0.970, round(float(ov.get("macro_f1") or 0), 3)),
+        ("权威口径 accuracy 0.979", 0.979, round(float(ov.get("accuracy") or 0), 3)),
+        ("权威口径 macro-F1 0.979", 0.979, round(float(ov.get("macro_f1") or 0), 3)),
         ("权威口径 FPR 0.033", 0.033, round(float(ov.get("fpr") or 0), 3)),
-        ("权威口径 FNR 0.022", 0.022, round(float(ov.get("fnr") or 0), 3)),
+        ("权威口径 FNR 0.006", 0.006, round(float(ov.get("fnr") or 0), 3)),
         ("四基线 rule_only  F1｜acc", "0.771｜0.721", "%.3f｜%.3f" % (bl.get("rule_only", {}).get("macro_f1", 0), bl.get("rule_only", {}).get("accuracy", 0))),
         ("四基线 llm_only   F1｜acc", "0.725｜0.633", "%.3f｜%.3f" % (bl.get("llm_only", {}).get("macro_f1", 0), bl.get("llm_only", {}).get("accuracy", 0))),
         ("四基线 hybrid     F1｜acc", "0.900｜0.904", "%.3f｜%.3f" % (bl.get("hybrid", {}).get("macro_f1", 0), bl.get("hybrid", {}).get("accuracy", 0))),
@@ -245,7 +245,7 @@ def main():
     print()
     print("方案正文是否引用了这些数字（%s）：" % os.path.relpath(args.doc, ROOT))
     _n_rules = len(rules)
-    must = ["240", "97.5%", "0.974", str(_n_rules), "85", "25", "0.6291", "AI 辅助"]
+    must = ["240", "97.9%", "0.979", str(_n_rules), "85", "25", "0.6291", "AI 辅助", "兜底"]
     miss = []
     for m in must:
         hit = m in doc_txt

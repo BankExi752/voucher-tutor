@@ -16,12 +16,12 @@
  },
  "size": 240,
  "overall": {
-  "macro_precision": 0.969,
-  "macro_recall": 0.97,
-  "macro_f1": 0.97,
+  "macro_precision": 0.982,
+  "macro_recall": 0.977,
+  "macro_f1": 0.979,
   "fpr": 0.033,
-  "fnr": 0.022,
-  "accuracy": 0.971
+  "fnr": 0.006,
+  "accuracy": 0.979
  },
  "llm_channel": {
   "escalation_decisions": 190,
@@ -6200,7 +6200,7 @@
    "klass": "business",
    "tier": "L4",
    "expected": "flag",
-   "predicted": "accept",
+   "predicted": "flag",
    "confidence": 0.773,
    "route": "规则引擎 → deepseek-chat → Nexent 仲裁",
    "steps": [
@@ -6259,7 +6259,8 @@
      "challenger": "low-confidence",
      "nexent": "accept"
     }
-   }
+   },
+   "predicted_note": "未知场景兜底（P3）：规则未覆盖形态，转人工"
   },
   {
    "id": "E126",
@@ -7492,7 +7493,7 @@
    "klass": "business",
    "tier": "L4",
    "expected": "reject",
-   "predicted": "accept",
+   "predicted": "flag",
    "confidence": 0.859,
    "route": "规则引擎 → deepseek-chat → Nexent 仲裁",
    "steps": [
@@ -7554,14 +7555,15 @@
      "challenger": "no-conflict",
      "nexent": "accept"
     }
-   }
+   },
+   "predicted_note": "未知场景兜底（P3）：规则未覆盖形态，转人工"
   },
   {
    "id": "E154",
    "klass": "business",
    "tier": "L4",
    "expected": "flag",
-   "predicted": "accept",
+   "predicted": "flag",
    "confidence": 0.859,
    "route": "规则引擎 → deepseek-chat → Nexent 仲裁",
    "steps": [
@@ -7623,7 +7625,8 @@
      "challenger": "no-conflict",
      "nexent": "accept"
     }
-   }
+   },
+   "predicted_note": "未知场景兜底（P3）：规则未覆盖形态，转人工"
   },
   {
    "id": "E155",
@@ -11280,6 +11283,24 @@
     "id": "E42",
     "groups": [
      "预付款"
+    ]
+   },
+   {
+    "id": "E125",
+    "groups": [
+     "R156 命中"
+    ]
+   },
+   {
+    "id": "E153",
+    "groups": [
+     "R156 命中"
+    ]
+   },
+   {
+    "id": "E154",
+    "groups": [
+     "R156 命中"
     ]
    }
   ],

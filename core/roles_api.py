@@ -312,7 +312,7 @@ NODES = [
      "args": ["voucher", "filename", "tenant"],
      "returns": ["extracted", "security", "position"]},
     {"id": "rulekeeper", "name": "规则校验",
-     "desc": "81 条规则 + 25 条语义常识的确定性命中判定，不做仲裁",
+     "desc": "82 条规则 + 25 条语义常识的确定性命中判定，不做仲裁",
      "role": "rulekeeper",
      "args": ["voucher", "elements", "filename", "tenant"],
      "returns": ["rule_hits", "hard_check", "severities", "has_block"]},

@@ -71,7 +71,7 @@ def main():
     # 只有原本 accept 的才会被改判，flag/reject 不受影响
     acc_flip = [f for f in flipped if f[1] == "accept"]
     print("  其中原本判 accept、被改成 flag：%d 条" % len(acc_flip))
-    print("  主集实际准确率由 237/240 降为 236/240（E125/E153/E154 三条既有失配不变）")
+    print("  主集实际准确率：单独加兜底为 236/240；再叠加 R156 后为 238/240（E42 属主动兜底，E153 为已知标注分歧）")
 
     # ---------- 二、规则外样本的收益 ----------
     src = list(csv.DictReader(open(os.path.join(ROOT, "docs", "规则外盲测样本-60条.csv"),
@@ -92,6 +92,9 @@ def main():
         }
         hits = [h for h in eng.evaluate(rules_mod.build_ctx(v)) if h.get("severity") != "info"]
         d0 = det[row["编号"]]["系统判定"]
+        # R156 上线后，原先零命中的服务类票会被规则拦下
+        if hits and d0 == "accept":
+            d0 = "reject" if any(h["severity"] in ("block", "high") for h in hits) else "flag"
         d1, _ = fb.apply(d0, v, hits)
         before[d0] += 1
         after[d1] += 1

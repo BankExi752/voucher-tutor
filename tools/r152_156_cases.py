@@ -53,6 +53,14 @@ CASES = [
     ("R155", False, "预付某供应商货款 合同号 HT2026001", "预付账款", 60000, "有合同号，不应命中"),
     ("R155", False, "预付某供应商货款 已签协议", "预付账款", 60000, "有协议依据，不应命中"),
     ("R155", False, "预付供应商货款",       "管理费用", 60000,  "未走预付账款科目，不在本条范围"),
+
+    # ---- R156 服务类支出缺合同/验收 ----
+    ("R156", True,  "技术服务费",           "管理费用", 4900,   "服务类 + 无合同无验收 + 金额达标"),
+    ("R156", True,  "管理咨询服务费",       "管理费用-服务费", 4990, "服务类 + 无依据"),
+    ("R156", False, "技术服务费 合同 HT2026001", "管理费用", 4900, "有合同号，不应命中"),
+    ("R156", False, "技术服务费 已验收",    "管理费用", 4900,  "有验收记录，不应命中"),
+    ("R156", False, "技术服务费",           "管理费用", 1500,  "金额未达 2000 门槛，不应命中"),
+    ("R156", False, "网络服务费",           "管理费用", 2900,  "非技术/咨询/设计类，不在本条范围"),
 ]
 
 
@@ -75,7 +83,7 @@ def main():
     if isinstance(all_rules, dict):
         all_rules = all_rules.get("rules", [])
     by_id = {r["id"]: r for r in all_rules}
-    missing = [r for r in ("R152", "R153", "R154", "R155") if r not in by_id]
+    missing = [r for r in ("R152", "R153", "R154", "R155", "R156") if r not in by_id]
     if missing:
         raise SystemExit("规则库缺少：%s" % missing)
 
@@ -98,7 +106,7 @@ def main():
     print()
     print("合计 %d 条，通过 %d 条，失败 %d 条" % (len(rows), ok_n, len(rows) - ok_n))
 
-    out = os.path.join(ROOT, "docs", "R152-R155专项用例.csv")
+    out = os.path.join(ROOT, "docs", "R152-R156专项用例.csv")
     with open(out, "w", encoding="utf-8-sig", newline="") as f:
         import csv
         w = csv.DictWriter(f, fieldnames=["规则", "预期", "实际", "结论", "摘要", "科目", "金额", "说明"])

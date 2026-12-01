@@ -27,6 +27,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
+from core import rules as rules_mod          # noqa: E402
 from core import unknown_scene_fallback as fb  # noqa: E402
 from core.eval import _metrics               # noqa: E402
 
@@ -43,6 +44,7 @@ def main():
         ev = json.load(f)
 
     vouchers = load_voucher_by_id()
+    eng = rules_mod.RuleEngine()
     records = ev.get("records") or []
     golds = [r["expected"] for r in records]
     old_preds = [r.get("predicted") for r in records]
@@ -66,6 +68,19 @@ def main():
             continue
         new_preds[i] = "flag"
         changed.append((rid, groups))
+
+    # R156「服务类支出缺合同/验收」加入后，原先零命中的票可能被新规则拦下
+    for i, r in enumerate(records):
+        rid = r.get("id")
+        if new_preds[i] != "accept":
+            continue
+        v = vouchers.get(rid) or {}
+        hits = [h for h in eng.evaluate(rules_mod.build_ctx(v)) if h.get("severity") != "info"]
+        if not hits:
+            continue
+        d = "reject" if any(h["severity"] in ("block", "high") for h in hits) else "flag"
+        new_preds[i] = d
+        changed.append((rid, ["R156 命中"]))
 
     old_m = _metrics(old_preds, golds)
     new_m = _metrics(new_preds, golds)

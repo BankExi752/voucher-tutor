@@ -15,7 +15,7 @@
           {n:0,t:"凭证进入：办公用品 ¥320，摘要完整、借贷平衡"},
           {n:1,t:"Gatekeeper：六类注入扫描通过（确定性，0 token）"},
           {n:2,t:"Extractor：金额 ¥320 / 管理费用-办公费 / 摘要完整（0 token）"},
-          {n:3,t:"RuleKeeper：81 条规则逐条比对——零命中（0 token）"},
+          {n:3,t:"RuleKeeper：82 条规则逐条比对——零命中（0 token）"},
           {n:4,t:"Tutor：绿色通道，不调用大模型（0 token、¥0）"},
           {n:5,t:"Auditor：链路自洽，规则命中数与票面一致"},
           {n:6,t:"Challenger：红队质疑无冲突"},
@@ -683,7 +683,7 @@ function archSVG(){
     {x:16,t:"票据入站",s:"上传 / 手工录入",c:C.soft,bc:C.line,tc:C.ink2,w:104},
     {x:140,t:"OCR 抽取",s:"华为云票据识别",c:C.brandbg,bc:C.brand,tc:C.brand,w:104},
     {x:264,t:"要素结构化",s:"amount / date / seller",c:C.brandbg,bc:C.brand,tc:C.brand,w:112},
-    {x:396,t:"规则引擎",s:"81 条规则 + 85 条知识",c:C.okbg,bc:C.ok,tc:C.ok,w:116},
+    {x:396,t:"规则引擎",s:"82 条规则 + 85 条知识",c:C.okbg,bc:C.ok,tc:C.ok,w:116},
     {x:532,t:"科目决策树",s:"场景 × 要素 → 候选",c:C.okbg,bc:C.ok,tc:C.ok,w:112},
     {x:664,t:"角色评审",s:"7 角色 + 质疑回路",c:C.warnbg,bc:C.warn,tc:C.warn,w:112},
     {x:796,t:"分层仲裁",s:"P-1/P0/P1/P2 优先级",c:C.brandbg,bc:C.brand2,tc:C.brand,w:112},
@@ -1069,7 +1069,7 @@ function renderAAValue(fleet){
   const agents=fleet.agents||[];
   const COMPONENTS=[
     ["Agent（7 个独立实体）","每个角色在智果上单独注册、独立版本、独立状态：安全检查、要素识别、准则比对、讲解建议、过程复核、疑点复核、加权仲裁。编排的是「角色」，不是「函数」。","agents"],
-    ["Skill（准则比对）","81 条财务规则以 Skill 形式封装，输出可解释依据、后果与整改话术，可被 Agent 调用也可被单独调试。","skill"],
+    ["Skill（准则比对）","82 条财务规则以 Skill 形式封装，输出可解释依据、后果与整改话术，可被 Agent 调用也可被单独调试。","skill"],
     ["MCP 工具（4 个）","平台侧 Agent 通过 MCP 网关调用本系统：凭证复核、准则检索、科目推荐、对抗探针。接入即注册，无需改调用方代码。","mcp"],
     ["Arbiter（加权仲裁）","最终判定不是普通 Agent，而是按角色权重 × 置信度做加权仲裁的裁判角色，可配置权重、可单独评估。","arbiter"],
     ["环境与版本","运行环境 "+esc(fleet.environment_id||"—")+"，每个 Agent 有独立版本号与状态，改一个角色不影响其余六个。","env"]
@@ -1107,7 +1107,7 @@ function renderAAValue(fleet){
    ========================================================================== */
 const CHECK_STEPS=[
   ["① 识别要素","从摘要与票面提取金额、日期、场景、要素"],
-  ["② 比对准则","81 条规则逐条判定，逐条给依据"],
+  ["② 比对准则","82 条规则逐条判定，逐条给依据"],
   ["③ 角色协商","七角色依次表态，疑点复核发起质疑"],
   ["④ 加权仲裁","按权重与置信度出结论，写审计链"]
 ];
@@ -2026,7 +2026,7 @@ function _kpi(lab,val,sub2,cls){
     +'<div class="val">'+esc(String(val))+'</div>'
     +(sub2?'<div class="sub2">'+esc(sub2)+'</div>':'')+'</div>';
 }
-/* 依据分层体检：回答「这 81 条规则凭什么」，并如实披露哪几条只引到法名未引条号 */
+/* 依据分层体检：回答「这 82 条规则凭什么」，并如实披露哪几条只引到法名未引条号 */
 async function loadBasisAudit(){
   const box=$("basisOut"); if(!box) return;
   box.innerHTML='<div class="empty">加载中…</div>';
