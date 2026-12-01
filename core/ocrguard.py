@@ -274,11 +274,17 @@ def _item_from_table_body(lines, label_idx):
                          r"|开票人[:：]?|税\s*率/征收率)$")
 
     # 1) 电子发票标准格式：*类别*品名（在整段文本里找第一条，最可靠）
+    #    【v3.7.7 修复】原来只返回星号后面的品名，把**类别前缀丢了**。
+    #    但税务分类才是判定依据：「*美容护肤品*奕沃好气色」里的「奕沃好气色」
+    #    单看认不出是化妆品，「美容护肤品」才是。实测两张化妆品发票因此漏拦。
+    #    现在返回「类别*品名」，两头都保留，下游按含词判断两类都能命中。
     for ln in body[:40]:
         s = str(ln or "").strip()
         m = re.match(r"^\*([^*\s]+)\*\s*(.+)$", s)
         if m:
-            return _strip_qty_suffix(m.group(2).strip())[:40]
+            cat = m.group(1).strip()
+            name = _strip_qty_suffix(m.group(2).strip())
+            return ("%s*%s" % (cat, name))[:40]
 
     # 2) 退化路径：跳过连续列头后找第一个像品名的行
     for ln in body[:40]:
