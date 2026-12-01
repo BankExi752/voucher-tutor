@@ -305,8 +305,13 @@ def _item_from_table_body(lines, label_idx):
                     continue
                 if re.match(r"^-?[\d.,%]+$", t2) or _s_is_short_unit(t2):
                     continue
-                if any(k in t2 for k in ("合计", "小写", "备", "注", "开票人", "价税", "税率")):
+                if any(k in t2 for k in ("合计", "小写", "备", "注", "开票人", "价税", "税率",
+                                         "下载次数", "销售方地址", "购买方地址", "信用代码",
+                                         "纳税人识别号", "发票号码", "开票日期")):
                     break
+                # 与已收录内容重复（同一品名被 PDF 抽了两遍）就跳过
+                if t2 in name or t2 in "".join(extra):
+                    continue
                 extra.append(t2)
                 if len("".join(extra)) >= 30:
                     break
