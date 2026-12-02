@@ -74,8 +74,8 @@ def main(out):
     p.draw_rect(fitz.Rect(L, y, R, y + 34), color=WARM_BD, fill=WARM, radius=0.03)
     txt(p, L + 10, y + 17, "一句话", 8.4, True, (0x8A / 255, 0x5A / 255, 0))
     for i, ln in enumerate(wrap(
-            "111 张票据两人独立标注，其中 42 张能与发票 PDF 唯一对上号：系统误放行 27.3%（A 口径）/ 7.1%（B 口径），"
-            "但两位会计自己只同意 49.5%（Kappa 0.2420）。", 8.2, CW - 20)):
+            "111 张票据两人独立标注，42 张能与发票 PDF 唯一对上号。补规则后系统误放行只有 2.6%–5.1%、"
+            "准确率 47.6%–50.0%——数字不好看，但「该拦没拦」这个最危险的口子基本堵住了。", 8.2, CW - 20)):
         txt(p, L + 10, y + 31 + i * 12, ln, 8.2, False, INK)
     y += 58
 
@@ -95,7 +95,7 @@ def main(out):
     y += 30
 
     # ── 二、系统表现
-    txt(p, L, y, "二、系统在这批票上的表现（两个口径都报）", 10, True, NAVY)
+    txt(p, L, y, "二、修规则前的基线（v3.7.8，不是当前表现）", 10, True, NAVY)
     y += 13
     cw = [CW * 0.28, CW * 0.18, CW * 0.18, CW * 0.18, CW * 0.18]
     p.draw_rect(fitz.Rect(L, y, R, y + 16), color=None, fill=NAVY)
@@ -120,7 +120,7 @@ def main(out):
             txt(p, xx + 6, y + 10.5, t, 7.2, bold, cl)
             xx += w
         y += 15
-    y += 10
+    y += 12      # 表格末行与下一节标题之间留白（不留会压字）
 
     # ── 三、50 条误放行拆解
     txt(p, L, y, "三、27.3% 里有多少是系统真错、多少是会计分歧", 10, True, NAVY)
@@ -132,7 +132,7 @@ def main(out):
          "牛奶（A flag / B accept）、图书（A flag / B accept）、牙膏（A reject / B accept）、2 元打车"),
     ]
     for title, sub, col, ex in items:
-        p.draw_rect(fitz.Rect(L, y, L + 4, y + 34), color=None, fill=col)
+        p.draw_rect(fitz.Rect(L, y, L + 4, y + 30), color=None, fill=col)
         txt(p, L + 10, y + 11, title, 8.4, True, col)
         txt(p, L + 10 + FB.text_length(title, fontsize=8.4) + 10, y + 11, sub, 7.4, False, GREY)
         for i, ln in enumerate(wrap(ex, 7.2, CW - 16)):
@@ -153,9 +153,9 @@ def main(out):
     # ── 五、边界
     p.draw_rect(fitz.Rect(L, y, R, y + 56), color=(0.93, 0.80, 0.55), fill=WARM, radius=0.03)
     txt(p, L + 10, y + 14, "五、必须说清的三个边界", 7.8, True, (0x8A / 255, 0x5A / 255, 0))
-    txt(p, L + 10, y + 27, "① 99.2% 不能外推：240 题围绕规则构造；真实发票上准确率 50.8%（A）/ 61.0%（B）。两个分母不同，不可混用。", 7.1, False, INK)
+    txt(p, L + 10, y + 27, "① 99.2% 不能外推：240 题围绕规则构造；真实发票上准确率 47.6%–50.0%、误放行 2.6%–5.1%。两个分母不同，不可混用。", 7.1, False, INK)
     txt(p, L + 10, y + 38, "② 系统在 B 口径误放行仅 7.1% 但误拒 19.4%——两人分歧越大，系统越只能选一边站。", 7.1, False, INK)
-    txt(p, L + 10, y + 49, "③ 42/111 配对：其余同金额多张（36 元高铁 12 张等）无法唯一对应，另有 jpg 截图与 OFD 系统尚不处理。", 7.1, False, INK)
+    txt(p, L + 10, y + 24, "③ 42 张是物理上限：88 个 PDF 里只有 47 个文件名带金额可配对，26 张 jpg / 2 个 OFD 系统不处理。要更多须重做一轮标注。", 7.1, False, INK)
     y += 56 + 8
 
     # ── 六、下一步
