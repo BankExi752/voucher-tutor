@@ -103,39 +103,11 @@ def main(out):
         txt(p, L, y + i * 10.4, ln, 7.6, False, INK)
     y += len(wrap(_s2, 7.6, CW)) * 10.4 + 10
 
-    # ── 二附、历史基线（移到附录位，不再与主口径并列）
-    txt(p, L, y, "附：修规则前的基线（v3.7.8，仅留档，不对外引用）", 8.4, True, GREY)
-    y += 12
-    cw = [CW * 0.28, CW * 0.18, CW * 0.18, CW * 0.18, CW * 0.18]
-    p.draw_rect(fitz.Rect(L, y, R, y + 14), color=None, fill=(0.62, 0.65, 0.70))
-    xx = L
-    for c, w in zip(["对比口径", "准确率", "误放行", "误拒", "说明"], cw):
-        txt(p, xx + 6, y + 10, c, 7.0, True, WHITE)
-        xx += w
-    y += 14
-    rows = [
-        ("CSV 摘要口径 · vs 会计 A", "56.8%", "30.3%", "0.0%", "拿人工摘要跑规则", GREY),
-        ("CSV 摘要口径 · vs 会计 B", "50.5%", "32.1%", "29.3%", "同上", GREY),
-        ("真实发票 PDF · vs 会计 A", "50.8%", "27.3%", "0.0%", "系统自己抽品名", GREY),
-        ("真实发票 PDF · vs 会计 B", "61.0%", "7.1%", "19.4%", "B 口径明显改善", GREY),
-    ]
-    for i, (a, b, c, d2, note, col) in enumerate(rows):
-        if i % 2 == 0:
-            p.draw_rect(fitz.Rect(L, y, R, y + 13), color=None, fill=(0.97, 0.975, 0.98))
-        xx = L
-        for t, w, bold, cl in ((a, cw[0], False, GREY), (b, cw[1], False, GREY),
-                               (c, cw[2], False, GREY), (d2, cw[3], False, GREY),
-                               (note, cw[4], False, GREY)):
-            txt(p, xx + 6, y + 9.5, t, 6.9, bold, cl)
-            xx += w
-        y += 13
-    y += 8
-
     # ── 三、50 条误放行拆解
-    txt(p, L, y, "三、27.3% 里有多少是系统真错、多少是会计分歧", 10, True, NAVY)
+    txt(p, L, y, "三、失配里多少是系统真错、多少是会计分歧", 10, True, NAVY)
     y += 13
     items = [
-        ("真该拦：两人一致判有问题的", "系统仍放行", GREEN,
+        ("真该拦：两人一致判有问题的", "早期系统仍放行（v3.8.0 已基本拦住）", GREEN,
          "半身裙、吊带、唇蜜、连裤袜、婴幼儿酸奶、儿童吸管杯、护发素、洁面乳、洗衣液、被子、香薰机、鳕鱼……"),
         ("口径分歧：两人自己就打架的", "系统无论怎么判都错一边", ORANGE,
          "牛奶（A flag / B accept）、图书（A flag / B accept）、牙膏（A reject / B accept）、2 元打车"),
@@ -163,7 +135,7 @@ def main(out):
     p.draw_rect(fitz.Rect(L, y, R, y + 58), color=(0.93, 0.80, 0.55), fill=WARM, radius=0.03)
     txt(p, L + 10, y + 14, "五、必须说清的三个边界", 7.8, True, (0x8A / 255, 0x5A / 255, 0))
     txt(p, L + 10, y + 27, "① 99.2% 不能外推：240 题围绕规则构造；真实发票 47.6%–50.0%、误放行 2.6%–5.1%。分母不同，不可混用。", 7.1, False, INK)
-    txt(p, L + 10, y + 38, "② 系统在 B 口径误放行仅 7.1% 但误拒 19.4%——两人分歧越大，系统越只能选一边站。", 7.1, False, INK)
+    txt(p, L + 10, y + 38, "② 两位会计 Kappa 仅 0.2420（轻微一致），分歧票没有唯一答案——所以真值必须由第三方定标给出。", 7.1, False, INK)
     txt(p, L + 10, y + 48, "③ 42 张是物理上限：88 个 PDF 里只有 47 个文件名带金额可配对，26 张 jpg / 2 个 OFD 系统不处理。要更多须重做一轮标注。", 7.1, False, INK)
     y += 58 + 6
 
