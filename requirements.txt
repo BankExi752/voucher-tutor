@@ -1,0 +1,10 @@
+# VoucherTutor 运行期依赖（锁定版本，保证换台电脑结果一致）
+#
+# 为什么要锁：电子发票的表格列头在不同 PDF 解析版本里可能抽成
+# 「单 位」（含空格）或「单位」，进而影响品名抽取与判定结果。
+# 实测 PyMuPDF 1.28.2 与 1.2x 系列在个别票据上差异可达 1 张。
+#
+# 安装：pip install -r requirements.txt
+# 核对：python -c "import pymupdf; print(pymupdf.__version__)"
+
+pymupdf==1.28.2

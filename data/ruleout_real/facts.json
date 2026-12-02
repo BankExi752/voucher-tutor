@@ -1,0 +1,32 @@
+{
+ "n": 42,
+ "accuracy_range": [
+  0.4762,
+  0.5
+ ],
+ "accuracy_full_face": 0.5,
+ "accuracy_desensitized": 0.4762,
+ "false_pass_range": [
+  0.0256,
+  0.0513
+ ],
+ "false_pass_full_face": 1,
+ "false_pass_desensitized": 2,
+ "should_block": 39,
+ "gap_only_n": 13,
+ "gap_only_accuracy_range": [
+  0.6154,
+  0.6923
+ ],
+ "diff": [
+  [
+   "RO040",
+   "flag",
+   "accept",
+   "flag",
+   "深圳市小彼恩母婴有限公司",
+   ""
+  ]
+ ],
+ "ref_date": "2026-12-31"
+}

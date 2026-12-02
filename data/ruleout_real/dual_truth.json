@@ -1,0 +1,64 @@
+{
+ "a": {
+  "tickets": "C:/Users/k1753/Downloads/_all_tickets",
+  "ref_date": "2026-12-31",
+  "all": {
+   "n": 42,
+   "correct": 21,
+   "accuracy": 0.5,
+   "should_block": 39,
+   "false_pass": 1,
+   "false_pass_rate": 0.0256,
+   "accept_n": 3,
+   "false_block": 1,
+   "false_block_rate": 0.3333
+  },
+  "gap_only": {
+   "n": 13,
+   "correct": 9,
+   "accuracy": 0.6923,
+   "should_block": 13,
+   "false_pass": 0,
+   "false_pass_rate": 0.0,
+   "accept_n": 0,
+   "false_block": 0,
+   "false_block_rate": 0.0
+  }
+ },
+ "b": {
+  "tickets": "data/ruleout_real/tickets",
+  "ref_date": "2026-12-31",
+  "all": {
+   "n": 42,
+   "correct": 20,
+   "accuracy": 0.4762,
+   "should_block": 39,
+   "false_pass": 2,
+   "false_pass_rate": 0.0513,
+   "accept_n": 3,
+   "false_block": 1,
+   "false_block_rate": 0.3333
+  },
+  "gap_only": {
+   "n": 13,
+   "correct": 8,
+   "accuracy": 0.6154,
+   "should_block": 13,
+   "false_pass": 1,
+   "false_pass_rate": 0.0769,
+   "accept_n": 0,
+   "false_block": 0,
+   "false_block_rate": 0.0
+  }
+ },
+ "diff": [
+  [
+   "RO040",
+   "flag",
+   "accept",
+   "flag",
+   "深圳市小彼恩母婴有限公司",
+   ""
+  ]
+ ]
+}

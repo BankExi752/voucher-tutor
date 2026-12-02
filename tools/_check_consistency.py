@@ -260,6 +260,43 @@ def main():
     print("方案正文是否引用了这些数字（%s）：" % os.path.relpath(args.doc, ROOT))
     _n_rules = len(rules)
     must = ["240", "99.2%", "0.992", str(_n_rules), "85", "27", "0.6291", "AI 辅助", "兜底"]
+
+    # 真实发票口径：必须报区间（47.6–50.0% / 2.6–5.1%），不得出现单值。
+    # 单值口径被评审抓过一次：材料写 50.0%，评审换脱敏目录跑出 47.6%。
+    try:
+        import json as _json
+        with open(os.path.join(ROOT, "data", "ruleout_real", "facts.json"), encoding="utf-8") as _f:
+            _facts = _json.load(_f)
+        lo, hi = _facts["accuracy_range"]
+        flo, fhi = _facts["false_pass_range"]
+        # 对外材料里若出现单值口径，直接判失败——评审换目录一跑就对不上。
+        import glob as _glob
+        _targets = ["README.md", "参赛材料/对外数字口径表-唯一权威.md",
+                    "参赛材料/提交包说明.md", "docs/真实票据双人盲标-111张.md"]
+        _single = ["%.1f%%" % (hi * 100), "%.1f%%" % (fhi * 100)]   # 50.0% / 2.6% 单独出现
+        _hits = []
+        for _rel in _targets:
+            _p = os.path.join(ROOT, _rel)
+            if not os.path.exists(_p):
+                continue
+            _txt = open(_p, encoding="utf-8").read()
+            for _ln in _txt.splitlines():
+                # 同一行里同时给出两套数据的，是解释性上下文，不算单值引用
+                if "完整票面" in _ln or "脱敏样例" in _ln or "单值" in _ln:
+                    continue
+                for _s in _single:
+                    if re.search(r"(?<![0-9.%–-])" + re.escape(_s), _ln):
+                        _hits.append("%s:%s" % (_rel, _s))
+                        break
+        if _hits:
+            print("  ❌ 真实发票口径出现单值：%s（必须报区间 %.1f–%.1f%%）"
+                  % (",".join(_hits), lo * 100, hi * 100))
+            bad += len(_hits)
+        else:
+            print("  ✅ 真实发票口径为区间：准确率 %.1f–%.1f%% · 误放行 %.1f–%.1f%%"
+                  % (lo * 100, hi * 100, flo * 100, fhi * 100))
+    except Exception as _e:
+        print("  ⚠️ 缺 facts.json，先跑 tools/gen_real_invoice_facts.py：%s" % _e)
     miss = []
     for m in (must if _doc_exists else []):
         hit = m in doc_txt
