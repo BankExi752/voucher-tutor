@@ -45,6 +45,7 @@ MEMBERS = [
     ("补充证据汇编.pdf", "补充证据汇编.pdf", True),
     ("README.md", "../README.md", True),
     ("提交包说明.md", "提交包说明.md", True),
+    ("真实数据使用与脱敏说明.pdf", "真实数据使用与脱敏说明.pdf", True),
 ]
 
 

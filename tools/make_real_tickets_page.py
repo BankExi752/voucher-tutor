@@ -94,33 +94,42 @@ def main(out):
         txt(p, L, y + i * 11, ln, 7.8, False, GREY)
     y += 30
 
-    # ── 二、系统表现
-    txt(p, L, y, "二、修规则前的基线（v3.7.8，不是当前表现）", 10, True, NAVY)
+    # ── 二、当前主口径（唯一对外口径，放在最前）
+    txt(p, L, y, "二、当前表现（唯一对外口径）", 10, True, NAVY)
     y += 13
+    _s2 = ("42 张全量真值：准确率 47.6%–50.0%，误放行 2.6%–5.1%。"
+           "区间来自完整票面与脱敏样例两套票面，42 张里只差 RO040 一张。")
+    for i, ln in enumerate(wrap(_s2, 7.6, CW)):
+        txt(p, L, y + i * 10.4, ln, 7.6, False, INK)
+    y += len(wrap(_s2, 7.6, CW)) * 10.4 + 10
+
+    # ── 二附、历史基线（移到附录位，不再与主口径并列）
+    txt(p, L, y, "附：修规则前的基线（v3.7.8，仅留档，不对外引用）", 8.4, True, GREY)
+    y += 12
     cw = [CW * 0.28, CW * 0.18, CW * 0.18, CW * 0.18, CW * 0.18]
-    p.draw_rect(fitz.Rect(L, y, R, y + 16), color=None, fill=NAVY)
+    p.draw_rect(fitz.Rect(L, y, R, y + 14), color=None, fill=(0.62, 0.65, 0.70))
     xx = L
     for c, w in zip(["对比口径", "准确率", "误放行", "误拒", "说明"], cw):
-        txt(p, xx + 6, y + 11, c, 7.4, True, WHITE)
+        txt(p, xx + 6, y + 10, c, 7.0, True, WHITE)
         xx += w
-    y += 16
+    y += 14
     rows = [
         ("CSV 摘要口径 · vs 会计 A", "56.8%", "30.3%", "0.0%", "拿人工摘要跑规则", GREY),
         ("CSV 摘要口径 · vs 会计 B", "50.5%", "32.1%", "29.3%", "同上", GREY),
-        ("真实发票 PDF · vs 会计 A", "50.8%", "27.3%", "0.0%", "系统自己抽品名", GREEN),
-        ("真实发票 PDF · vs 会计 B", "61.0%", "7.1%", "19.4%", "B 口径明显改善", GREEN),
+        ("真实发票 PDF · vs 会计 A", "50.8%", "27.3%", "0.0%", "系统自己抽品名", GREY),
+        ("真实发票 PDF · vs 会计 B", "61.0%", "7.1%", "19.4%", "B 口径明显改善", GREY),
     ]
     for i, (a, b, c, d2, note, col) in enumerate(rows):
         if i % 2 == 0:
-            p.draw_rect(fitz.Rect(L, y, R, y + 15), color=None, fill=(0.995, 0.996, 0.998))
+            p.draw_rect(fitz.Rect(L, y, R, y + 13), color=None, fill=(0.97, 0.975, 0.98))
         xx = L
-        for t, w, bold, cl in ((a, cw[0], True, INK), (b, cw[1], False, INK),
-                               (c, cw[2], True, col), (d2, cw[3], False, INK),
+        for t, w, bold, cl in ((a, cw[0], False, GREY), (b, cw[1], False, GREY),
+                               (c, cw[2], False, GREY), (d2, cw[3], False, GREY),
                                (note, cw[4], False, GREY)):
-            txt(p, xx + 6, y + 10.5, t, 7.2, bold, cl)
+            txt(p, xx + 6, y + 9.5, t, 6.9, bold, cl)
             xx += w
-        y += 15
-    y += 12      # 表格末行与下一节标题之间留白（不留会压字）
+        y += 13
+    y += 8
 
     # ── 三、50 条误放行拆解
     txt(p, L, y, "三、27.3% 里有多少是系统真错、多少是会计分歧", 10, True, NAVY)
@@ -151,12 +160,12 @@ def main(out):
     y += len(wrap(_s4, 7.6, CW)) * 10.0 + 6
 
     # ── 五、边界
-    p.draw_rect(fitz.Rect(L, y, R, y + 56), color=(0.93, 0.80, 0.55), fill=WARM, radius=0.03)
+    p.draw_rect(fitz.Rect(L, y, R, y + 58), color=(0.93, 0.80, 0.55), fill=WARM, radius=0.03)
     txt(p, L + 10, y + 14, "五、必须说清的三个边界", 7.8, True, (0x8A / 255, 0x5A / 255, 0))
-    txt(p, L + 10, y + 27, "① 99.2% 不能外推：240 题围绕规则构造；真实发票上准确率 47.6%–50.0%、误放行 2.6%–5.1%。两个分母不同，不可混用。", 7.1, False, INK)
+    txt(p, L + 10, y + 27, "① 99.2% 不能外推：240 题围绕规则构造；真实发票 47.6%–50.0%、误放行 2.6%–5.1%。分母不同，不可混用。", 7.1, False, INK)
     txt(p, L + 10, y + 38, "② 系统在 B 口径误放行仅 7.1% 但误拒 19.4%——两人分歧越大，系统越只能选一边站。", 7.1, False, INK)
-    txt(p, L + 10, y + 24, "③ 42 张是物理上限：88 个 PDF 里只有 47 个文件名带金额可配对，26 张 jpg / 2 个 OFD 系统不处理。要更多须重做一轮标注。", 7.1, False, INK)
-    y += 56 + 8
+    txt(p, L + 10, y + 48, "③ 42 张是物理上限：88 个 PDF 里只有 47 个文件名带金额可配对，26 张 jpg / 2 个 OFD 系统不处理。要更多须重做一轮标注。", 7.1, False, INK)
+    y += 58 + 6
 
     # ── 六、下一步
     txt(p, L, y, "六、下一步", 10, True, NAVY)
@@ -244,12 +253,10 @@ def main(out):
             "真正误放行 1–2 条，都在 5% 以内。")
     for i, ln in enumerate(wrap(_s9c, 7.5, CW)):
         txt(p, L, y + i * 9.8, ln, 7.5, False, INK)
-    y += len(wrap(_s9c, 7.5, CW)) * 9.8 + 4
-    p.draw_rect(fitz.Rect(L, y, R, y + 30), color=WARM_BD, fill=WARM, radius=0.03)
-    txt(p, L + 10, y + 12, "为什么报区间、不报单值", 7.4, True, (0x8A / 255, 0x5A / 255, 0))
-    txt(p, L + 10, y + 23, "完整票面 50.0%、脱敏样例 47.6%，42 张里只差 RO040 一张（脱敏擦掉开票方）。两个都报，不挑。", 6.9, False, INK)
-    y += 30 + 6
-
+    y += len(wrap(_s9c, 7.5, CW)) * 9.8 + 2
+    _tail = "为什么报区间：完整票面 50.0%、脱敏样例 47.6%，42 张只差 RO040 一张（脱敏擦掉开票方）。两个都报，不挑。"
+    for k, ln in enumerate(wrap(_tail, 6.9, CW)):
+        txt(p, L, y + k * 9.2, ln, 6.9, False, GREY)
     # 页脚
     p.draw_line((L, H - 34), (R, H - 34), color=(0.87, 0.88, 0.91), width=0.6)
     txt(p, L, H - 22, "VoucherTutor · 真实票据双人盲标 · 2026-12-01", 6.6, False, GREY)
